@@ -1,0 +1,11 @@
+{
+  "run_id": "control-off",
+  "clock_id": "fixture-clock",
+  "kind": "synthetic_fixture",
+  "state": "complete",
+  "device_identity": "h100-sxm-80gb",
+  "recipe": {
+    "target": "h100-sxm-80gb",
+    "custom_all_reduce": "off"
+  }
+}

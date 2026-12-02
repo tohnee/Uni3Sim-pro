@@ -193,6 +193,2756 @@
               "output_tok_s_per_allocated_gpu": 1728.6503044153187
             },
             "free": {
+              "p90_ttft_ns": 1020997.9,
+              "p90_tpot_ns": 566494.6,
+              "p99_ttft_ns": 1065933.19,
+              "p99_tpot_ns": 567339.16,
+              "output_tok_s": 2843.7113988394103,
+              "output_tok_s_per_allocated_gpu": 1421.8556994197052
+            }
+          },
+          "errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10030.0,
+                "percent": -1.652034984270255
+              },
+              "p90_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "p99_ttft_ns": {
+                "signed": -10003.0,
+                "percent": -1.6379483971750588
+              },
+              "p99_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "output_tok_s": {
+                "signed": 36.987339502687064,
+                "percent": 1.013638039071139
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -6.593316093752573
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.735041101127892
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -6.550319877256212
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.735041101127892
+              },
+              "output_tok_s": {
+                "signed": 252.70855520966506,
+                "percent": 6.925477955520871
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 50515.0,
+                "percent": 8.320293841516644
+              },
+              "p90_tpot_ns": {
+                "signed": 56333.0,
+                "percent": 10.76906901166125
+              },
+              "p99_ttft_ns": {
+                "signed": 50542.0,
+                "percent": 8.27603597820872
+              },
+              "p99_tpot_ns": {
+                "signed": 56333.0,
+                "percent": 10.76906901166125
+              },
+              "output_tok_s": {
+                "signed": -315.55805328457745,
+                "percent": -8.647868450263845
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": 515.0,
+                "percent": 0.0848253257127798
+              },
+              "p90_tpot_ns": {
+                "signed": 44333.0,
+                "percent": 8.475052571210094
+              },
+              "p99_ttft_ns": {
+                "signed": 542.0,
+                "percent": 0.08875017807346615
+              },
+              "p99_tpot_ns": {
+                "signed": 44333.0,
+                "percent": 8.475052571210094
+              },
+              "output_tok_s": {
+                "signed": -191.66855737990818,
+                "percent": -5.252676814996383
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 413867.9,
+                "percent": 68.16792120303724
+              },
+              "p90_tpot_ns": {
+                "signed": 43394.59999999998,
+                "percent": 8.29566048556681
+              },
+              "p99_ttft_ns": {
+                "signed": 455230.18999999994,
+                "percent": 74.54199340759746
+              },
+              "p99_tpot_ns": {
+                "signed": 44239.16000000003,
+                "percent": 8.457113362645773
+              },
+              "output_tok_s": {
+                "signed": -805.2577673711353,
+                "percent": -22.06808911480596
+              }
+            }
+          },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 57915.0,
+                "percent": 9.65684558051123
+              },
+              "p90_tpot_ns": {
+                "signed": 63733.0,
+                "percent": 12.35854178786116
+              },
+              "p99_ttft_ns": {
+                "signed": 57942.0,
+                "percent": 9.604129268377582
+              },
+              "p99_tpot_ns": {
+                "signed": 63733.0,
+                "percent": 12.35854178786116
+              },
+              "output_tok_s": {
+                "signed": -365.49770897157214,
+                "percent": -9.881230562046452
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": -182.74885448578607,
+                "percent": -9.881230562046452
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 421267.9,
+                "percent": 70.24292598335917
+              },
+              "p90_tpot_ns": {
+                "signed": 50794.59999999998,
+                "percent": 9.849641264300947
+              },
+              "p99_ttft_ns": {
+                "signed": 462630.18999999994,
+                "percent": 76.68289234431123
+              },
+              "p99_tpot_ns": {
+                "signed": 51639.16000000003,
+                "percent": 10.01341089780881
+              },
+              "output_tok_s": {
+                "signed": -855.19742305813,
+                "percent": -23.12026233237654
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": -427.598711529065,
+                "percent": -23.12026233237654
+              }
+            }
+          },
+          "mlperf_server_projection_errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.6846581615963363
+              },
+              "p90_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.444014745933354
+              },
+              "p99_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.6846581615963363
+              },
+              "p99_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.444014745933354
+              },
+              "output_tok_s": {
+                "signed": 29.14798534938018,
+                "percent": 0.7970880943604877
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40300,
+                "percent": -6.591429506051685
+              },
+              "p90_tpot_ns": {
+                "signed": -32333,
+                "percent": -6.153591418886899
+              },
+              "p99_ttft_ns": {
+                "signed": -40300,
+                "percent": -6.591429506051685
+              },
+              "p99_tpot_ns": {
+                "signed": -32333,
+                "percent": -6.153591418886899
+              },
+              "output_tok_s": {
+                "signed": 244.86920105635818,
+                "percent": 6.696254389387435
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 50245,
+                "percent": 8.218024206738633
+              },
+              "p90_tpot_ns": {
+                "signed": 54000,
+                "percent": 10.277238011316381
+              },
+              "p99_ttft_ns": {
+                "signed": 50245,
+                "percent": 8.218024206738633
+              },
+              "p99_tpot_ns": {
+                "signed": 54000,
+                "percent": 10.277238011316381
+              },
+              "output_tok_s": {
+                "signed": -323.39740743788434,
+                "percent": -8.843706353148244
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": 245,
+                "percent": 0.040071965979718675
+              },
+              "p90_tpot_ns": {
+                "signed": 42000,
+                "percent": 7.993407342134963
+              },
+              "p99_ttft_ns": {
+                "signed": 245,
+                "percent": 0.040071965979718675
+              },
+              "p99_tpot_ns": {
+                "signed": 42000,
+                "percent": 7.993407342134963
+              },
+              "output_tok_s": {
+                "signed": -199.50791153321506,
+                "percent": -5.455793225765183
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 499526,
+                "percent": 81.70199542034675
+              },
+              "p90_tpot_ns": {
+                "signed": 42000,
+                "percent": 7.993407342134963
+              },
+              "p99_ttft_ns": {
+                "signed": 499526,
+                "percent": 81.70199542034675
+              },
+              "p99_tpot_ns": {
+                "signed": 42000,
+                "percent": 7.993407342134963
+              },
+              "output_tok_s": {
+                "signed": -813.0971215244422,
+                "percent": -22.235157159487777
+              }
+            }
+          },
+          "coverage": {
+            "locked": {
+              "exact": 1,
+              "interpolate": 3
+            },
+            "free": {
+              "exact": 1,
+              "interpolate+layout_work_scaled": 1,
+              "interpolate": 3
+            }
+          },
+          "free_backend": "uni3sim.ConformanceBackend",
+          "first_shape_difference": {
+            "index": 0,
+            "fixed": [
+              [
+                "cmpl-eval-on-a-0",
+                0,
+                4
+              ],
+              [
+                "cmpl-eval-on-b-0",
+                0,
+                4
+              ]
+            ],
+            "free": [
+              [
+                "cmpl-eval-on-a-0",
+                0,
+                4
+              ]
+            ]
+          },
+          "deltas": {
+            "engine_to_client": {
+              "p90_ttft_ns": -10030.0,
+              "p90_tpot_ns": 0.0,
+              "p99_ttft_ns": -10003.0,
+              "p99_tpot_ns": 0.0,
+              "output_tok_s": 36.987339502687064
+            },
+            "step_host_vs_gpu": {
+              "p90_ttft_ns": -30000.0,
+              "p90_tpot_ns": -30000.0,
+              "p99_ttft_ns": -30000.0,
+              "p99_tpot_ns": -30000.0,
+              "output_tok_s": 215.721215706978
+            },
+            "cost_fit": {
+              "p90_ttft_ns": 90545.0,
+              "p90_tpot_ns": 86333.0,
+              "p99_ttft_ns": 90545.0,
+              "p99_tpot_ns": 86333.0,
+              "output_tok_s": -568.2666084942425
+            },
+            "remove_observed_idle": {
+              "p90_ttft_ns": -50000.0,
+              "p90_tpot_ns": -12000.0,
+              "p99_ttft_ns": -50000.0,
+              "p99_tpot_ns": -12000.0,
+              "output_tok_s": 123.88949590466927
+            },
+            "free_batch_policy": {
+              "p90_ttft_ns": 413352.9,
+              "p90_tpot_ns": -938.4000000000233,
+              "p99_ttft_ns": 454688.18999999994,
+              "p99_tpot_ns": -93.8399999999674,
+              "output_tok_s": -613.5892099912271
+            }
+          },
+          "replay_input_sha256": "d4c6d98f13a7af01373b975a6aa6f03f608962a242edcf2b639a9898de9e192d",
+          "request_diagnostics": {
+            "cmpl-eval-on-a-0": {
+              "issue_ns": 0,
+              "client_first_token_ns": 611100,
+              "client_last_token_ns": 2180400,
+              "client_first_choice_ns": 611100,
+              "client_last_choice_ns": 2180400,
+              "client_done_ns": 2187400,
+              "client_token_ttft_ns": 611100,
+              "client_token_tpot_ns": 523100.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10000,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40000,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": 50545,
+                  "tpot_ns": 56333.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": 545,
+                  "tpot_ns": 44333.0
+                },
+                "free": {
+                  "ttft_ns": -39455,
+                  "tpot_ns": 34949.0
+                }
+              }
+            },
+            "cmpl-eval-on-b-0": {
+              "issue_ns": 40000,
+              "client_first_token_ns": 611400,
+              "client_last_token_ns": 2180700,
+              "client_first_choice_ns": 611400,
+              "client_last_choice_ns": 2180700,
+              "client_done_ns": 2187700,
+              "client_token_ttft_ns": 571400,
+              "client_token_tpot_ns": 523100.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10300,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40300,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": 50245,
+                  "tpot_ns": 56333.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": 245,
+                  "tpot_ns": 44333.0
+                },
+                "free": {
+                  "ttft_ns": 499526,
+                  "tpot_ns": 44333.0
+                }
+              }
+            }
+          },
+          "by_step": [
+            {
+              "step_id": 0,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 571645,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32868,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46692
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    913,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35748,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "prefill",
+                    4,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44712,
+                    46944
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                544567,
+                571645
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            },
+            {
+              "step_id": 1,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 567433,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    5,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                540534,
+                567433
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            },
+            {
+              "step_id": 2,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 567433,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    6,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                540534,
+                567433
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            },
+            {
+              "step_id": 3,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 567433,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    7,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                540534,
+                567433
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            }
+          ]
+        },
+        "service_adjusted": {
+          "branches": {
+            "client": {
+              "p90_ttft_ns": 607130.0,
+              "p90_tpot_ns": 523100.0,
+              "p99_ttft_ns": 610703.0,
+              "p99_tpot_ns": 523100.0,
+              "output_tok_s": 3648.9691662105456,
+              "output_tok_s_per_allocated_gpu": 1824.4845831052728
+            },
+            "locked_host": {
+              "p90_ttft_ns": 597100.0,
+              "p90_tpot_ns": 523100.0,
+              "p99_ttft_ns": 600700.0,
+              "p99_tpot_ns": 523100.0,
+              "output_tok_s": 3685.9565057132327,
+              "output_tok_s_per_allocated_gpu": 1842.9782528566163
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": 567100.0,
+              "p90_tpot_ns": 493100.0,
+              "p99_ttft_ns": 570700.0,
+              "p99_tpot_ns": 493100.0,
+              "output_tok_s": 3901.6777214202107,
+              "output_tok_s_per_allocated_gpu": 1950.8388607101053
+            },
+            "locked_profile": {
+              "p90_ttft_ns": 559700.0,
+              "p90_tpot_ns": 485700.0,
+              "p99_ttft_ns": 563300.0,
+              "p99_tpot_ns": 485700.0,
+              "output_tok_s": 3958.8281868566905,
+              "output_tok_s_per_allocated_gpu": 1979.4140934283453
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": 509700.0,
+              "p90_tpot_ns": 473700.0,
+              "p99_ttft_ns": 513300.0,
+              "p99_tpot_ns": 473700.0,
+              "output_tok_s": 4134.794293983874,
+              "output_tok_s_per_allocated_gpu": 2067.397146991937
+            },
+            "free": {
+              "p90_ttft_ns": 704500.1000000001,
+              "p90_tpot_ns": 491423.86666666664,
+              "p99_ttft_ns": 751213.61,
+              "p99_tpot_ns": 501074.08666666667,
+              "output_tok_s": 4038.019977094332,
+              "output_tok_s_per_allocated_gpu": 2019.009988547166
+            }
+          },
+          "errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10030.0,
+                "percent": -1.652034984270255
+              },
+              "p90_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "p99_ttft_ns": {
+                "signed": -10003.0,
+                "percent": -1.6379483971750588
+              },
+              "p99_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "output_tok_s": {
+                "signed": 36.987339502687064,
+                "percent": 1.013638039071139
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -6.593316093752573
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.735041101127892
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -6.550319877256212
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.735041101127892
+              },
+              "output_tok_s": {
+                "signed": 252.70855520966506,
+                "percent": 6.925477955520871
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47430.0,
+                "percent": -7.812165434091545
+              },
+              "p90_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -7.149684572739438
+              },
+              "p99_ttft_ns": {
+                "signed": -47403.0,
+                "percent": -7.762038175676229
+              },
+              "p99_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -7.149684572739438
+              },
+              "output_tok_s": {
+                "signed": 309.8590206461449,
+                "percent": 8.491686460807601
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": -97430.0,
+                "percent": -16.04763394989541
+              },
+              "p90_tpot_ns": {
+                "signed": -49400.0,
+                "percent": -9.443701013190594
+              },
+              "p99_ttft_ns": {
+                "signed": -97403.0,
+                "percent": -15.949323975811483
+              },
+              "p99_tpot_ns": {
+                "signed": -49400.0,
+                "percent": -9.443701013190594
+              },
+              "output_tok_s": {
+                "signed": 485.8251277733284,
+                "percent": 13.314037626628066
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 97370.1000000001,
+                "percent": 16.037767858613492
+              },
+              "p90_tpot_ns": {
+                "signed": -31676.13333333336,
+                "percent": -6.055464219715802
+              },
+              "p99_ttft_ns": {
+                "signed": 140510.61,
+                "percent": 23.008010440426848
+              },
+              "p99_tpot_ns": {
+                "signed": -22025.91333333333,
+                "percent": -4.210650608551583
+              },
+              "output_tok_s": {
+                "signed": 389.0508108837862,
+                "percent": 10.66193747227016
+              }
+            }
+          },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -6.674670268287396
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.817335660267598
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -6.630664856630913
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.817335660267598
+              },
+              "output_tok_s": {
+                "signed": 259.91936495915024,
+                "percent": 7.0269200316706275
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 129.95968247957512,
+                "percent": 7.0269200316706275
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 104770.1000000001,
+                "percent": 17.469544628416138
+              },
+              "p90_tpot_ns": {
+                "signed": -24276.13333333336,
+                "percent": -4.707413871113701
+              },
+              "p99_ttft_ns": {
+                "signed": 147910.61,
+                "percent": 24.516803330996197
+              },
+              "p99_tpot_ns": {
+                "signed": -14625.91333333333,
+                "percent": -2.8361282399327767
+              },
+              "output_tok_s": {
+                "signed": 339.1111551967915,
+                "percent": 9.167870080745258
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 169.55557759839576,
+                "percent": 9.167870080745258
+              }
+            }
+          },
+          "mlperf_server_projection_errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.6846581615963363
+              },
+              "p90_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.444014745933354
+              },
+              "p99_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.6846581615963363
+              },
+              "p99_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.444014745933354
+              },
+              "output_tok_s": {
+                "signed": 29.14798534938018,
+                "percent": 0.7970880943604877
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40300,
+                "percent": -6.591429506051685
+              },
+              "p90_tpot_ns": {
+                "signed": -32333,
+                "percent": -6.153591418886899
+              },
+              "p99_ttft_ns": {
+                "signed": -40300,
+                "percent": -6.591429506051685
+              },
+              "p99_tpot_ns": {
+                "signed": -32333,
+                "percent": -6.153591418886899
+              },
+              "output_tok_s": {
+                "signed": 244.86920105635818,
+                "percent": 6.696254389387435
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47700,
+                "percent": -7.801766437684004
+              },
+              "p90_tpot_ns": {
+                "signed": -39733,
+                "percent": -7.561953664882107
+              },
+              "p99_ttft_ns": {
+                "signed": -47700,
+                "percent": -7.801766437684004
+              },
+              "p99_tpot_ns": {
+                "signed": -39733,
+                "percent": -7.561953664882107
+              },
+              "output_tok_s": {
+                "signed": 302.01966649283804,
+                "percent": 8.259105304829772
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": -97700,
+                "percent": -15.979718678442918
+              },
+              "p90_tpot_ns": {
+                "signed": -51733,
+                "percent": -9.845784334063525
+              },
+              "p99_ttft_ns": {
+                "signed": -97700,
+                "percent": -15.979718678442918
+              },
+              "p99_tpot_ns": {
+                "signed": -51733,
+                "percent": -9.845784334063525
+              },
+              "output_tok_s": {
+                "signed": 477.9857736200215,
+                "percent": 13.071118461856512
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 185004,
+                "percent": 30.25907752698724
+              },
+              "p90_tpot_ns": {
+                "signed": -23287,
+                "percent": -4.431963732768973
+              },
+              "p99_ttft_ns": {
+                "signed": 185004,
+                "percent": 30.25907752698724
+              },
+              "p99_tpot_ns": {
+                "signed": -23287,
+                "percent": -4.431963732768973
+              },
+              "output_tok_s": {
+                "signed": 381.2114567304793,
+                "percent": 10.42470379861587
+              }
+            }
+          },
+          "coverage": {
+            "locked": {
+              "exact": 1,
+              "interpolate": 3
+            },
+            "free": {
+              "exact": 1,
+              "interpolate+layout_work_scaled": 1,
+              "interpolate": 3
+            }
+          },
+          "free_backend": "uni3sim.ConformanceBackend",
+          "first_shape_difference": {
+            "index": 0,
+            "fixed": [
+              [
+                "cmpl-eval-on-a-0",
+                0,
+                4
+              ],
+              [
+                "cmpl-eval-on-b-0",
+                0,
+                4
+              ]
+            ],
+            "free": [
+              [
+                "cmpl-eval-on-a-0",
+                0,
+                4
+              ]
+            ]
+          },
+          "deltas": {
+            "engine_to_client": {
+              "p90_ttft_ns": -10030.0,
+              "p90_tpot_ns": 0.0,
+              "p99_ttft_ns": -10003.0,
+              "p99_tpot_ns": 0.0,
+              "output_tok_s": 36.987339502687064
+            },
+            "step_host_vs_gpu": {
+              "p90_ttft_ns": -30000.0,
+              "p90_tpot_ns": -30000.0,
+              "p99_ttft_ns": -30000.0,
+              "p99_tpot_ns": -30000.0,
+              "output_tok_s": 215.721215706978
+            },
+            "cost_fit": {
+              "p90_ttft_ns": -7400.0,
+              "p90_tpot_ns": -7400.0,
+              "p99_ttft_ns": -7400.0,
+              "p99_tpot_ns": -7400.0,
+              "output_tok_s": 57.15046543647986
+            },
+            "remove_observed_idle": {
+              "p90_ttft_ns": -50000.0,
+              "p90_tpot_ns": -12000.0,
+              "p99_ttft_ns": -50000.0,
+              "p99_tpot_ns": -12000.0,
+              "output_tok_s": 175.96610712718348
+            },
+            "free_batch_policy": {
+              "p90_ttft_ns": 194800.1000000001,
+              "p90_tpot_ns": 17723.86666666664,
+              "p99_ttft_ns": 237913.61,
+              "p99_tpot_ns": 27374.08666666667,
+              "output_tok_s": -96.7743168895422
+            }
+          },
+          "replay_input_sha256": "d4c6d98f13a7af01373b975a6aa6f03f608962a242edcf2b639a9898de9e192d",
+          "request_diagnostics": {
+            "cmpl-eval-on-a-0": {
+              "issue_ns": 0,
+              "client_first_token_ns": 611100,
+              "client_last_token_ns": 2180400,
+              "client_first_choice_ns": 611100,
+              "client_last_choice_ns": 2180400,
+              "client_done_ns": 2187400,
+              "client_token_ttft_ns": 611100,
+              "client_token_tpot_ns": 523100.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10000,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40000,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": -47400,
+                  "tpot_ns": -37400.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": -97400,
+                  "tpot_ns": -49400.0
+                },
+                "free": {
+                  "ttft_ns": -373735,
+                  "tpot_ns": -20953.666666666686
+                }
+              }
+            },
+            "cmpl-eval-on-b-0": {
+              "issue_ns": 40000,
+              "client_first_token_ns": 611400,
+              "client_last_token_ns": 2180700,
+              "client_first_choice_ns": 611400,
+              "client_last_choice_ns": 2180700,
+              "client_done_ns": 2187700,
+              "client_token_ttft_ns": 571400,
+              "client_token_tpot_ns": 523100.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10300,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40300,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": -47700,
+                  "tpot_ns": -37400.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": -97700,
+                  "tpot_ns": -49400.0
+                },
+                "free": {
+                  "ttft_ns": 185004,
+                  "tpot_ns": -128178.33333333331
+                }
+              }
+            }
+          },
+          "by_step": [
+            {
+              "step_id": 0,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 473700,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32868,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46692
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    913,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35748,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    271400,
+                    278700
+                  ]
+                },
+                {
+                  "case": [
+                    "prefill",
+                    4,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44712,
+                    46944
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                466300,
+                473700
+              ],
+              "training_residual_ns": [
+                -310162,
+                -334280
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            },
+            {
+              "step_id": 1,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 473700,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    271400,
+                    278700
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    5,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                466300,
+                473700
+              ],
+              "training_residual_ns": [
+                -306129,
+                -330068
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            },
+            {
+              "step_id": 2,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 473700,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    271400,
+                    278700
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    6,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                466300,
+                473700
+              ],
+              "training_residual_ns": [
+                -306129,
+                -330068
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            },
+            {
+              "step_id": 3,
+              "observed_rankmax_ns": 481100,
+              "predicted_rankmax_ns": 473700,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    271400,
+                    278700
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    7,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                466300,
+                473700
+              ],
+              "training_residual_ns": [
+                -306129,
+                -330068
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            }
+          ]
+        }
+      },
+      "legacy_cost_models": {
+        "operators": {
+          "branches": {
+            "client": {
+              "p90_ttft_ns": 607130.0,
+              "p90_tpot_ns": 523100.0,
+              "p99_ttft_ns": 610703.0,
+              "p99_tpot_ns": 523100.0,
+              "output_tok_s": 3648.9691662105456,
+              "output_tok_s_per_allocated_gpu": 1824.4845831052728
+            },
+            "locked_host": {
+              "p90_ttft_ns": 597100.0,
+              "p90_tpot_ns": 523100.0,
+              "p99_ttft_ns": 600700.0,
+              "p99_tpot_ns": 523100.0,
+              "output_tok_s": 3685.9565057132327,
+              "output_tok_s_per_allocated_gpu": 1842.9782528566163
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": 567100.0,
+              "p90_tpot_ns": 493100.0,
+              "p99_ttft_ns": 570700.0,
+              "p99_tpot_ns": 493100.0,
+              "output_tok_s": 3901.6777214202107,
+              "output_tok_s_per_allocated_gpu": 1950.8388607101053
+            },
+            "locked_profile": {
+              "p90_ttft_ns": 657645.0,
+              "p90_tpot_ns": 579433.0,
+              "p99_ttft_ns": 661245.0,
+              "p99_tpot_ns": 579433.0,
+              "output_tok_s": 3333.411112925968,
+              "output_tok_s_per_allocated_gpu": 1666.705556462984
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": 607645.0,
+              "p90_tpot_ns": 567433.0,
+              "p99_ttft_ns": 611245.0,
+              "p99_tpot_ns": 567433.0,
+              "output_tok_s": 3457.3006088306374,
+              "output_tok_s_per_allocated_gpu": 1728.6503044153187
+            },
+            "free": {
               "p90_ttft_ns": 1044649.9,
               "p90_tpot_ns": 567370.6,
               "p99_ttft_ns": 1091950.3900000001,
@@ -310,6 +3060,60 @@
               "output_tok_s": {
                 "signed": -831.5766981571351,
                 "percent": -22.789359412996287
+              }
+            }
+          },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 57915.0,
+                "percent": 9.65684558051123
+              },
+              "p90_tpot_ns": {
+                "signed": 63733.0,
+                "percent": 12.35854178786116
+              },
+              "p99_ttft_ns": {
+                "signed": 57942.0,
+                "percent": 9.604129268377582
+              },
+              "p99_tpot_ns": {
+                "signed": 63733.0,
+                "percent": 12.35854178786116
+              },
+              "output_tok_s": {
+                "signed": -365.49770897157214,
+                "percent": -9.881230562046452
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": -182.74885448578607,
+                "percent": -9.881230562046452
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 444919.9,
+                "percent": 74.18670068197355
+              },
+              "p90_tpot_ns": {
+                "signed": 51670.59999999998,
+                "percent": 10.01950746558076
+              },
+              "p99_ttft_ns": {
+                "signed": 488647.39000000013,
+                "percent": 80.99535225251658
+              },
+              "p99_tpot_ns": {
+                "signed": 51726.76000000001,
+                "percent": 10.030397517936787
+              },
+              "output_tok_s": {
+                "signed": -881.5163538441298,
+                "percent": -23.83179462617605
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": -440.7581769220649,
+                "percent": -23.83179462617605
               }
             }
           },
@@ -1633,6 +4437,60 @@
               }
             }
           },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -6.674670268287396
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.817335660267598
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -6.630664856630913
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -5.817335660267598
+              },
+              "output_tok_s": {
+                "signed": 259.91936495915024,
+                "percent": 7.0269200316706275
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 129.95968247957512,
+                "percent": 7.0269200316706275
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 128422.1000000001,
+                "percent": 21.413319327030514
+              },
+              "p90_tpot_ns": {
+                "signed": -16392.13333333336,
+                "percent": -3.1786180595953772
+              },
+              "p99_ttft_ns": {
+                "signed": 173927.80999999994,
+                "percent": 28.829263239201516
+              },
+              "p99_tpot_ns": {
+                "signed": -5953.513333333365,
+                "percent": -1.1544528472626265
+              },
+              "output_tok_s": {
+                "signed": 286.2484598067522,
+                "percent": 7.738727110875545
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 143.1242299033761,
+                "percent": 7.738727110875545
+              }
+            }
+          },
           "mlperf_server_projection_errors": {
             "locked_host": {
               "p90_ttft_ns": {
@@ -2881,6 +5739,2756 @@
               "output_tok_s_per_allocated_gpu": 1728.6503044153187
             },
             "free": {
+              "p90_ttft_ns": 1020997.9,
+              "p90_tpot_ns": 566494.6,
+              "p99_ttft_ns": 1065933.19,
+              "p99_tpot_ns": 567339.16,
+              "output_tok_s": 2843.7113988394103,
+              "output_tok_s_per_allocated_gpu": 1421.8556994197052
+            }
+          },
+          "errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10030.0,
+                "percent": -1.4313644342328715
+              },
+              "p90_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "p99_ttft_ns": {
+                "signed": -10003.0,
+                "percent": -1.4202694010958352
+              },
+              "p99_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "output_tok_s": {
+                "signed": 26.944304701481997,
+                "percent": 0.8645080163470498
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -5.712613988269376
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.864601913410086
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -5.679799745280086
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.864601913410086
+              },
+              "output_tok_s": {
+                "signed": 182.51996524202877,
+                "percent": 5.856153084790493
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -43085.0,
+                "percent": -6.14858790118876
+              },
+              "p90_tpot_ns": {
+                "signed": -37267.0,
+                "percent": -6.042970650235122
+              },
+              "p99_ttft_ns": {
+                "signed": -43058.0,
+                "percent": -6.113561918662848
+              },
+              "p99_tpot_ns": {
+                "signed": -37267.0,
+                "percent": -6.042970650235122
+              },
+              "output_tok_s": {
+                "signed": 216.68990363813873,
+                "percent": 6.95249555822968
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": -93085.0,
+                "percent": -13.284003824582935
+              },
+              "p90_tpot_ns": {
+                "signed": -49267.0,
+                "percent": -7.988811415599157
+              },
+              "p99_ttft_ns": {
+                "signed": -93058.0,
+                "percent": -13.212779158969932
+              },
+              "p99_tpot_ns": {
+                "signed": -49267.0,
+                "percent": -7.988811415599157
+              },
+              "output_tok_s": {
+                "signed": 340.579399542808,
+                "percent": 10.927490034330996
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 320267.9,
+                "percent": 45.70489346824027
+              },
+              "p90_tpot_ns": {
+                "signed": -50205.40000000002,
+                "percent": -8.140976163450627
+              },
+              "p99_ttft_ns": {
+                "signed": 361630.18999999994,
+                "percent": 51.34582558927052
+              },
+              "p99_tpot_ns": {
+                "signed": -49360.83999999997,
+                "percent": -8.004027890384297
+              },
+              "output_tok_s": {
+                "signed": -273.0098104484191,
+                "percent": -8.759519768237526
+              }
+            }
+          },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -35685.0,
+                "percent": -5.1468997447103115
+              },
+              "p90_tpot_ns": {
+                "signed": -29867.0,
+                "percent": -4.901854587231249
+              },
+              "p99_ttft_ns": {
+                "signed": -35658.0,
+                "percent": -5.116637466046208
+              },
+              "p99_tpot_ns": {
+                "signed": -29867.0,
+                "percent": -4.901854587231249
+              },
+              "output_tok_s": {
+                "signed": 180.3289751362786,
+                "percent": 5.719133446447076
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 90.1644875681393,
+                "percent": 5.719133446447076
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 327667.9,
+                "percent": 47.2600204808677
+              },
+              "p90_tpot_ns": {
+                "signed": -42805.40000000002,
+                "percent": -7.025340554734945
+              },
+              "p99_ttft_ns": {
+                "signed": 369030.18999999994,
+                "percent": 52.95287722968619
+              },
+              "p99_tpot_ns": {
+                "signed": -41960.83999999997,
+                "percent": -6.886729033316915
+              },
+              "output_tok_s": {
+                "signed": -309.37073895027925,
+                "percent": -9.811692985808106
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": -154.68536947513962,
+                "percent": -9.811692985808106
+              }
+            }
+          },
+          "mlperf_server_projection_errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.4609929078014185
+              },
+              "p90_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.3768781308912449
+              },
+              "p99_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.4609929078014185
+              },
+              "p99_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.3768781308912449
+              },
+              "output_tok_s": {
+                "signed": 21.226889423525336,
+                "percent": 0.6798176674001782
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40300,
+                "percent": -5.716312056737588
+              },
+              "p90_tpot_ns": {
+                "signed": -32333,
+                "percent": -5.2231464235347715
+              },
+              "p99_ttft_ns": {
+                "signed": -40300,
+                "percent": -5.716312056737588
+              },
+              "p99_tpot_ns": {
+                "signed": -32333,
+                "percent": -5.2231464235347715
+              },
+              "output_tok_s": {
+                "signed": 176.8025499640721,
+                "percent": 5.6623226657868635
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -43355,
+                "percent": -6.149645390070922
+              },
+              "p90_tpot_ns": {
+                "signed": -39600,
+                "percent": -6.397074146289454
+              },
+              "p99_ttft_ns": {
+                "signed": -43355,
+                "percent": -6.149645390070922
+              },
+              "p99_tpot_ns": {
+                "signed": -39600,
+                "percent": -6.397074146289454
+              },
+              "output_tok_s": {
+                "signed": 210.97248836018207,
+                "percent": 6.756657655345281
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": -93355,
+                "percent": -13.241843971631205
+              },
+              "p90_tpot_ns": {
+                "signed": -51600,
+                "percent": -8.335581463346864
+              },
+              "p99_ttft_ns": {
+                "signed": -93355,
+                "percent": -13.241843971631205
+              },
+              "p99_tpot_ns": {
+                "signed": -51600,
+                "percent": -8.335581463346864
+              },
+              "output_tok_s": {
+                "signed": 334.86198426485134,
+                "percent": 10.724373623562194
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 405926,
+                "percent": 57.578156028368795
+              },
+              "p90_tpot_ns": {
+                "signed": -51600,
+                "percent": -8.335581463346864
+              },
+              "p99_ttft_ns": {
+                "signed": 405926,
+                "percent": 57.578156028368795
+              },
+              "p99_tpot_ns": {
+                "signed": -51600,
+                "percent": -8.335581463346864
+              },
+              "output_tok_s": {
+                "signed": -278.72722572637576,
+                "percent": -8.92658781291934
+              }
+            }
+          },
+          "coverage": {
+            "locked": {
+              "exact": 1,
+              "interpolate": 3
+            },
+            "free": {
+              "exact": 1,
+              "interpolate+layout_work_scaled": 1,
+              "interpolate": 3
+            }
+          },
+          "free_backend": "uni3sim.ConformanceBackend",
+          "first_shape_difference": {
+            "index": 0,
+            "fixed": [
+              [
+                "cmpl-eval-off-a-0",
+                0,
+                4
+              ],
+              [
+                "cmpl-eval-off-b-0",
+                0,
+                4
+              ]
+            ],
+            "free": [
+              [
+                "cmpl-eval-off-a-0",
+                0,
+                4
+              ]
+            ]
+          },
+          "deltas": {
+            "engine_to_client": {
+              "p90_ttft_ns": -10030.0,
+              "p90_tpot_ns": 0.0,
+              "p99_ttft_ns": -10003.0,
+              "p99_tpot_ns": 0.0,
+              "output_tok_s": 26.944304701481997
+            },
+            "step_host_vs_gpu": {
+              "p90_ttft_ns": -30000.0,
+              "p90_tpot_ns": -30000.0,
+              "p99_ttft_ns": -30000.0,
+              "p99_tpot_ns": -30000.0,
+              "output_tok_s": 155.57566054054678
+            },
+            "cost_fit": {
+              "p90_ttft_ns": -3055.0,
+              "p90_tpot_ns": -7267.0,
+              "p99_ttft_ns": -3055.0,
+              "p99_tpot_ns": -7267.0,
+              "output_tok_s": 34.169938396109956
+            },
+            "remove_observed_idle": {
+              "p90_ttft_ns": -50000.0,
+              "p90_tpot_ns": -12000.0,
+              "p99_ttft_ns": -50000.0,
+              "p99_tpot_ns": -12000.0,
+              "output_tok_s": 123.88949590466927
+            },
+            "free_batch_policy": {
+              "p90_ttft_ns": 413352.9,
+              "p90_tpot_ns": -938.4000000000233,
+              "p99_ttft_ns": 454688.18999999994,
+              "p99_tpot_ns": -93.8399999999674,
+              "output_tok_s": -613.5892099912271
+            }
+          },
+          "replay_input_sha256": "7f980758ca308b7476bd91cf6f170cc4a41cb74bfeadeadb32f90fda042a8593",
+          "request_diagnostics": {
+            "cmpl-eval-off-a-0": {
+              "issue_ns": 0,
+              "client_first_token_ns": 704700,
+              "client_last_token_ns": 2554800,
+              "client_first_choice_ns": 704700,
+              "client_last_choice_ns": 2554800,
+              "client_done_ns": 2561800,
+              "client_token_ttft_ns": 704700,
+              "client_token_tpot_ns": 616700.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10000,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40000,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": -43055,
+                  "tpot_ns": -37267.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": -93055,
+                  "tpot_ns": -49267.0
+                },
+                "free": {
+                  "ttft_ns": -133055,
+                  "tpot_ns": -58651.0
+                }
+              }
+            },
+            "cmpl-eval-off-b-0": {
+              "issue_ns": 40000,
+              "client_first_token_ns": 705000,
+              "client_last_token_ns": 2555100,
+              "client_first_choice_ns": 705000,
+              "client_last_choice_ns": 2555100,
+              "client_done_ns": 2562100,
+              "client_token_ttft_ns": 665000,
+              "client_token_tpot_ns": 616700.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10300,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40300,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": -43355,
+                  "tpot_ns": -37267.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": -93355,
+                  "tpot_ns": -49267.0
+                },
+                "free": {
+                  "ttft_ns": 405926,
+                  "tpot_ns": -49267.0
+                }
+              }
+            }
+          },
+          "by_step": [
+            {
+              "step_id": 0,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 571645,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32868,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46692
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    913,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35748,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "prefill",
+                    4,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44712,
+                    46944
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                544567,
+                571645
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            },
+            {
+              "step_id": 1,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567433,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    5,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                540534,
+                567433
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            },
+            {
+              "step_id": 2,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567433,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    6,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                540534,
+                567433
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            },
+            {
+              "step_id": 3,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567433,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    802,
+                    842
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    59203,
+                    62123
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    7,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                540534,
+                567433
+              ],
+              "training_residual_ns": [
+                0,
+                0
+              ],
+              "network_method": "standalone_nccl"
+            }
+          ]
+        },
+        "service_adjusted": {
+          "branches": {
+            "client": {
+              "p90_ttft_ns": 700730.0,
+              "p90_tpot_ns": 616700.0,
+              "p99_ttft_ns": 704303.0,
+              "p99_tpot_ns": 616700.0,
+              "output_tok_s": 3116.7212092878294,
+              "output_tok_s_per_allocated_gpu": 1558.3606046439147
+            },
+            "locked_host": {
+              "p90_ttft_ns": 690700.0,
+              "p90_tpot_ns": 616700.0,
+              "p99_ttft_ns": 694300.0,
+              "p99_tpot_ns": 616700.0,
+              "output_tok_s": 3143.6655139893114,
+              "output_tok_s_per_allocated_gpu": 1571.8327569946557
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": 660700.0,
+              "p90_tpot_ns": 586700.0,
+              "p99_ttft_ns": 664300.0,
+              "p99_tpot_ns": 586700.0,
+              "output_tok_s": 3299.241174529858,
+              "output_tok_s_per_allocated_gpu": 1649.620587264929
+            },
+            "locked_profile": {
+              "p90_ttft_ns": 653300.0,
+              "p90_tpot_ns": 579300.0,
+              "p99_ttft_ns": 656900.0,
+              "p99_tpot_ns": 579300.0,
+              "output_tok_s": 3340.01336005344,
+              "output_tok_s_per_allocated_gpu": 1670.00668002672
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": 603300.0,
+              "p90_tpot_ns": 567300.0,
+              "p99_ttft_ns": 606900.0,
+              "p99_tpot_ns": 567300.0,
+              "output_tok_s": 3464.403256539061,
+              "output_tok_s_per_allocated_gpu": 1732.2016282695306
+            },
+            "free": {
+              "p90_ttft_ns": 704500.1000000001,
+              "p90_tpot_ns": 553823.8666666667,
+              "p99_ttft_ns": 751213.61,
+              "p99_tpot_ns": 563474.0866666667,
+              "output_tok_s": 3689.4089520741163,
+              "output_tok_s_per_allocated_gpu": 1844.7044760370582
+            }
+          },
+          "errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10030.0,
+                "percent": -1.4313644342328715
+              },
+              "p90_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "p99_ttft_ns": {
+                "signed": -10003.0,
+                "percent": -1.4202694010958352
+              },
+              "p99_tpot_ns": {
+                "signed": 0.0,
+                "percent": 0.0
+              },
+              "output_tok_s": {
+                "signed": 26.944304701481997,
+                "percent": 0.8645080163470498
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -5.712613988269376
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.864601913410086
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -5.679799745280086
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.864601913410086
+              },
+              "output_tok_s": {
+                "signed": 182.51996524202877,
+                "percent": 5.856153084790493
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47430.0,
+                "percent": -6.768655544931714
+              },
+              "p90_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -6.06453705205124
+              },
+              "p99_ttft_ns": {
+                "signed": -47403.0,
+                "percent": -6.730483896845533
+              },
+              "p99_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -6.06453705205124
+              },
+              "output_tok_s": {
+                "signed": 223.2921507656106,
+                "percent": 7.1643286573146145
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": -97430.0,
+                "percent": -13.904071468325888
+              },
+              "p90_tpot_ns": {
+                "signed": -49400.0,
+                "percent": -8.010377817415275
+              },
+              "p99_ttft_ns": {
+                "signed": -97403.0,
+                "percent": -13.829701137152618
+              },
+              "p99_tpot_ns": {
+                "signed": -49400.0,
+                "percent": -8.010377817415275
+              },
+              "output_tok_s": {
+                "signed": 347.6820472512318,
+                "percent": 11.15537848605577
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 3770.100000000093,
+                "percent": 0.5380246314557808
+              },
+              "p90_tpot_ns": {
+                "signed": -62876.1333333333,
+                "percent": -10.195578617372028
+              },
+              "p99_ttft_ns": {
+                "signed": 46910.609999999986,
+                "percent": 6.660572225306435
+              },
+              "p99_tpot_ns": {
+                "signed": -53225.91333333333,
+                "percent": -8.630762661477757
+              },
+              "output_tok_s": {
+                "signed": 572.6877427862869,
+                "percent": 18.374686227298014
+              }
+            }
+          },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -5.773585449930048
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.923682914820286
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -5.740110173151788
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.923682914820286
+              },
+              "output_tok_s": {
+                "signed": 186.93122226375044,
+                "percent": 5.928523714094846
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 93.46561113187522,
+                "percent": 5.928523714094846
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 11170.100000000093,
+                "percent": 1.6110798609608834
+              },
+              "p90_tpot_ns": {
+                "signed": -55476.1333333333,
+                "percent": -9.104896329120844
+              },
+              "p99_ttft_ns": {
+                "signed": 54310.609999999986,
+                "percent": 7.793137638954056
+              },
+              "p99_tpot_ns": {
+                "signed": -45825.91333333333,
+                "percent": -7.521075551178948
+              },
+              "output_tok_s": {
+                "signed": 536.3268142844267,
+                "percent": 17.009604915030593
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 268.1634071422134,
+                "percent": 17.009604915030593
+              }
+            }
+          },
+          "mlperf_server_projection_errors": {
+            "locked_host": {
+              "p90_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.4609929078014185
+              },
+              "p90_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.3768781308912449
+              },
+              "p99_ttft_ns": {
+                "signed": -10300,
+                "percent": -1.4609929078014185
+              },
+              "p99_tpot_ns": {
+                "signed": -2333,
+                "percent": -0.3768781308912449
+              },
+              "output_tok_s": {
+                "signed": 21.226889423525336,
+                "percent": 0.6798176674001782
+              }
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": {
+                "signed": -40300,
+                "percent": -5.716312056737588
+              },
+              "p90_tpot_ns": {
+                "signed": -32333,
+                "percent": -5.2231464235347715
+              },
+              "p99_ttft_ns": {
+                "signed": -40300,
+                "percent": -5.716312056737588
+              },
+              "p99_tpot_ns": {
+                "signed": -32333,
+                "percent": -5.2231464235347715
+              },
+              "output_tok_s": {
+                "signed": 176.8025499640721,
+                "percent": 5.6623226657868635
+              }
+            },
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47700,
+                "percent": -6.76595744680851
+              },
+              "p90_tpot_ns": {
+                "signed": -39733,
+                "percent": -6.418559269053508
+              },
+              "p99_ttft_ns": {
+                "signed": -47700,
+                "percent": -6.76595744680851
+              },
+              "p99_tpot_ns": {
+                "signed": -39733,
+                "percent": -6.418559269053508
+              },
+              "output_tok_s": {
+                "signed": 217.57473548765392,
+                "percent": 6.968102872411476
+              }
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": {
+                "signed": -97700,
+                "percent": -13.858156028368795
+              },
+              "p90_tpot_ns": {
+                "signed": -51733,
+                "percent": -8.357066586110918
+              },
+              "p99_ttft_ns": {
+                "signed": -97700,
+                "percent": -13.858156028368795
+              },
+              "p99_tpot_ns": {
+                "signed": -51733,
+                "percent": -8.357066586110918
+              },
+              "output_tok_s": {
+                "signed": 341.9646319732751,
+                "percent": 10.9518447947341
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 91404,
+                "percent": 12.965106382978723
+              },
+              "p90_tpot_ns": {
+                "signed": -54487,
+                "percent": -8.801954015375594
+              },
+              "p99_ttft_ns": {
+                "signed": 91404,
+                "percent": 12.965106382978723
+              },
+              "p99_tpot_ns": {
+                "signed": -54487,
+                "percent": -8.801954015375594
+              },
+              "output_tok_s": {
+                "signed": 566.9703275083302,
+                "percent": 18.15793345136366
+              }
+            }
+          },
+          "coverage": {
+            "locked": {
+              "exact": 1,
+              "interpolate": 3
+            },
+            "free": {
+              "exact": 1,
+              "interpolate+layout_work_scaled": 1,
+              "interpolate": 3
+            }
+          },
+          "free_backend": "uni3sim.ConformanceBackend",
+          "first_shape_difference": {
+            "index": 0,
+            "fixed": [
+              [
+                "cmpl-eval-off-a-0",
+                0,
+                4
+              ],
+              [
+                "cmpl-eval-off-b-0",
+                0,
+                4
+              ]
+            ],
+            "free": [
+              [
+                "cmpl-eval-off-a-0",
+                0,
+                4
+              ]
+            ]
+          },
+          "deltas": {
+            "engine_to_client": {
+              "p90_ttft_ns": -10030.0,
+              "p90_tpot_ns": 0.0,
+              "p99_ttft_ns": -10003.0,
+              "p99_tpot_ns": 0.0,
+              "output_tok_s": 26.944304701481997
+            },
+            "step_host_vs_gpu": {
+              "p90_ttft_ns": -30000.0,
+              "p90_tpot_ns": -30000.0,
+              "p99_ttft_ns": -30000.0,
+              "p99_tpot_ns": -30000.0,
+              "output_tok_s": 155.57566054054678
+            },
+            "cost_fit": {
+              "p90_ttft_ns": -7400.0,
+              "p90_tpot_ns": -7400.0,
+              "p99_ttft_ns": -7400.0,
+              "p99_tpot_ns": -7400.0,
+              "output_tok_s": 40.77218552358181
+            },
+            "remove_observed_idle": {
+              "p90_ttft_ns": -50000.0,
+              "p90_tpot_ns": -12000.0,
+              "p99_ttft_ns": -50000.0,
+              "p99_tpot_ns": -12000.0,
+              "output_tok_s": 124.3898964856212
+            },
+            "free_batch_policy": {
+              "p90_ttft_ns": 101200.1000000001,
+              "p90_tpot_ns": -13476.133333333302,
+              "p99_ttft_ns": 144313.61,
+              "p99_tpot_ns": -3825.9133333333302,
+              "output_tok_s": 225.0056955350551
+            }
+          },
+          "replay_input_sha256": "7f980758ca308b7476bd91cf6f170cc4a41cb74bfeadeadb32f90fda042a8593",
+          "request_diagnostics": {
+            "cmpl-eval-off-a-0": {
+              "issue_ns": 0,
+              "client_first_token_ns": 704700,
+              "client_last_token_ns": 2554800,
+              "client_first_choice_ns": 704700,
+              "client_last_choice_ns": 2554800,
+              "client_done_ns": 2561800,
+              "client_token_ttft_ns": 704700,
+              "client_token_tpot_ns": 616700.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10000,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40000,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": -47400,
+                  "tpot_ns": -37400.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": -97400,
+                  "tpot_ns": -49400.0
+                },
+                "free": {
+                  "ttft_ns": -467335,
+                  "tpot_ns": -52153.66666666663
+                }
+              }
+            },
+            "cmpl-eval-off-b-0": {
+              "issue_ns": 40000,
+              "client_first_token_ns": 705000,
+              "client_last_token_ns": 2555100,
+              "client_first_choice_ns": 705000,
+              "client_last_choice_ns": 2555100,
+              "client_done_ns": 2562100,
+              "client_token_ttft_ns": 665000,
+              "client_token_tpot_ns": 616700.0,
+              "branch_errors": {
+                "locked_host": {
+                  "ttft_ns": -10300,
+                  "tpot_ns": 0.0
+                },
+                "locked_gpu": {
+                  "ttft_ns": -40300,
+                  "tpot_ns": -30000.0
+                },
+                "locked_profile": {
+                  "ttft_ns": -47700,
+                  "tpot_ns": -37400.0
+                },
+                "locked_no_idle": {
+                  "ttft_ns": -97700,
+                  "tpot_ns": -49400.0
+                },
+                "free": {
+                  "ttft_ns": 91404,
+                  "tpot_ns": -159378.3333333333
+                }
+              }
+            }
+          },
+          "by_step": [
+            {
+              "step_id": 0,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567300,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32868,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46692
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    913,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35748,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    8,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    365000,
+                    372300
+                  ]
+                },
+                {
+                  "case": [
+                    "prefill",
+                    4,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44712,
+                    46944
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                559900,
+                567300
+              ],
+              "training_residual_ns": [
+                -310162,
+                -334280
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            },
+            {
+              "step_id": 1,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567300,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    365000,
+                    372300
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    5,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                559900,
+                567300
+              ],
+              "training_residual_ns": [
+                -306129,
+                -330068
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            },
+            {
+              "step_id": 2,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567300,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    365000,
+                    372300
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    6,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                559900,
+                567300
+              ],
+              "training_residual_ns": [
+                -306129,
+                -330068
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            },
+            {
+              "step_id": 3,
+              "observed_rankmax_ns": 574700,
+              "predicted_rankmax_ns": 567300,
+              "components": [
+                {
+                  "case": [
+                    "qkv",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    32832,
+                    34488
+                  ]
+                },
+                {
+                  "case": [
+                    "o",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    26316,
+                    27612
+                  ]
+                },
+                {
+                  "case": [
+                    "gate_up",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    44460,
+                    46656
+                  ]
+                },
+                {
+                  "case": [
+                    "down",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35784,
+                    37584
+                  ]
+                },
+                {
+                  "case": [
+                    "swiglu",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    42336,
+                    44424
+                  ]
+                },
+                {
+                  "case": [
+                    "rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    912,
+                    958
+                  ]
+                },
+                {
+                  "case": [
+                    "add_rms",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 72,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    88272,
+                    92664
+                  ]
+                },
+                {
+                  "case": [
+                    "q_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41904,
+                    43992
+                  ]
+                },
+                {
+                  "case": [
+                    "k_norm",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    41724,
+                    43812
+                  ]
+                },
+                {
+                  "case": [
+                    "rope",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    35712,
+                    37512
+                  ]
+                },
+                {
+                  "case": [
+                    "kv_write",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    48312,
+                    50724
+                  ]
+                },
+                {
+                  "case": [
+                    "lm_head",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "exact",
+                  "per_rank_total_ns": [
+                    1213,
+                    1274
+                  ]
+                },
+                {
+                  "case": [
+                    "ag",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 1,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    20500.0,
+                    20600.0
+                  ]
+                },
+                {
+                  "case": [
+                    "ar",
+                    2,
+                    1,
+                    0
+                  ],
+                  "count": 73,
+                  "method": "observed_training_collectives",
+                  "per_rank_total_ns": [
+                    365000,
+                    372300
+                  ]
+                },
+                {
+                  "case": [
+                    "decode",
+                    7,
+                    2,
+                    0
+                  ],
+                  "count": 36,
+                  "method": "interpolate",
+                  "per_rank_total_ns": [
+                    40752,
+                    42768
+                  ]
+                }
+              ],
+              "per_rank_ns": [
+                559900,
+                567300
+              ],
+              "training_residual_ns": [
+                -306129,
+                -330068
+              ],
+              "network_method": "training_dispatch_with_nccl_fallback"
+            }
+          ]
+        }
+      },
+      "legacy_cost_models": {
+        "operators": {
+          "branches": {
+            "client": {
+              "p90_ttft_ns": 700730.0,
+              "p90_tpot_ns": 616700.0,
+              "p99_ttft_ns": 704303.0,
+              "p99_tpot_ns": 616700.0,
+              "output_tok_s": 3116.7212092878294,
+              "output_tok_s_per_allocated_gpu": 1558.3606046439147
+            },
+            "locked_host": {
+              "p90_ttft_ns": 690700.0,
+              "p90_tpot_ns": 616700.0,
+              "p99_ttft_ns": 694300.0,
+              "p99_tpot_ns": 616700.0,
+              "output_tok_s": 3143.6655139893114,
+              "output_tok_s_per_allocated_gpu": 1571.8327569946557
+            },
+            "locked_gpu": {
+              "p90_ttft_ns": 660700.0,
+              "p90_tpot_ns": 586700.0,
+              "p99_ttft_ns": 664300.0,
+              "p99_tpot_ns": 586700.0,
+              "output_tok_s": 3299.241174529858,
+              "output_tok_s_per_allocated_gpu": 1649.620587264929
+            },
+            "locked_profile": {
+              "p90_ttft_ns": 657645.0,
+              "p90_tpot_ns": 579433.0,
+              "p99_ttft_ns": 661245.0,
+              "p99_tpot_ns": 579433.0,
+              "output_tok_s": 3333.411112925968,
+              "output_tok_s_per_allocated_gpu": 1666.705556462984
+            },
+            "locked_no_idle": {
+              "p90_ttft_ns": 607645.0,
+              "p90_tpot_ns": 567433.0,
+              "p99_ttft_ns": 611245.0,
+              "p99_tpot_ns": 567433.0,
+              "output_tok_s": 3457.3006088306374,
+              "output_tok_s_per_allocated_gpu": 1728.6503044153187
+            },
+            "free": {
               "p90_ttft_ns": 1044649.9,
               "p90_tpot_ns": 567370.6,
               "p99_ttft_ns": 1091950.3900000001,
@@ -2998,6 +8606,60 @@
               "output_tok_s": {
                 "signed": -299.3287412344189,
                 "percent": -9.60396266250633
+              }
+            }
+          },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -35685.0,
+                "percent": -5.1468997447103115
+              },
+              "p90_tpot_ns": {
+                "signed": -29867.0,
+                "percent": -4.901854587231249
+              },
+              "p99_ttft_ns": {
+                "signed": -35658.0,
+                "percent": -5.116637466046208
+              },
+              "p99_tpot_ns": {
+                "signed": -29867.0,
+                "percent": -4.901854587231249
+              },
+              "output_tok_s": {
+                "signed": 180.3289751362786,
+                "percent": 5.719133446447076
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 90.1644875681393,
+                "percent": 5.719133446447076
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 351319.9,
+                "percent": 50.67138303549536
+              },
+              "p90_tpot_ns": {
+                "signed": -41929.40000000002,
+                "percent": -6.881569013622193
+              },
+              "p99_ttft_ns": {
+                "signed": 395047.39000000013,
+                "percent": 56.68613709511943
+              },
+              "p99_tpot_ns": {
+                "signed": -41873.23999999999,
+                "percent": -6.872351879205644
+              },
+              "output_tok_s": {
+                "signed": -335.68966973627903,
+                "percent": -10.64639787568609
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": -167.84483486813951,
+                "percent": -10.64639787568609
               }
             }
           },
@@ -4321,6 +9983,60 @@
               }
             }
           },
+          "uninstrumented_client_errors": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -40030.0,
+                "percent": -5.773585449930048
+              },
+              "p90_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.923682914820286
+              },
+              "p99_ttft_ns": {
+                "signed": -40003.0,
+                "percent": -5.740110173151788
+              },
+              "p99_tpot_ns": {
+                "signed": -30000.0,
+                "percent": -4.923682914820286
+              },
+              "output_tok_s": {
+                "signed": 186.93122226375044,
+                "percent": 5.928523714094846
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 93.46561113187522,
+                "percent": 5.928523714094846
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 34822.10000000009,
+                "percent": 5.02244241558855
+              },
+              "p90_tpot_ns": {
+                "signed": -47592.1333333333,
+                "percent": -7.810952459106073
+              },
+              "p99_ttft_ns": {
+                "signed": 80327.80999999994,
+                "percent": 11.52639750438726
+              },
+              "p99_tpot_ns": {
+                "signed": -37153.51333333331,
+                "percent": -6.097737294162696
+              },
+              "output_tok_s": {
+                "signed": 492.1476916727893,
+                "percent": 15.608464041402511
+              },
+              "output_tok_s_per_allocated_gpu": {
+                "signed": 246.07384583639464,
+                "percent": 15.608464041402511
+              }
+            }
+          },
           "mlperf_server_projection_errors": {
             "locked_host": {
               "p90_ttft_ns": {
@@ -5491,11 +11207,11 @@
         "output_tok_s": -15.600364008493525
       },
       "free": {
-        "p90_ttft_ns": 22.98339661311045,
-        "p90_tpot_ns": 16.462053473298795,
-        "p99_ttft_ns": 23.76233776502218,
-        "p99_tpot_ns": 16.463682935458205,
-        "output_tok_s": -13.185396750489957
+        "p90_ttft_ns": 22.463027734796967,
+        "p90_tpot_ns": 16.436636649017437,
+        "p99_ttft_ns": 23.19616781832694,
+        "p99_tpot_ns": 16.46114125303007,
+        "output_tok_s": -13.308569346568435
       }
     },
     "service_adjusted": {
@@ -5507,21 +11223,213 @@
         "output_tok_s": 1.327357803492987
       },
       "free": {
-        "p90_ttft_ns": 16.020112105471192,
-        "p90_tpot_ns": 4.368865816188467,
-        "p99_ttft_ns": 16.913608161815645,
-        "p99_tpot_ns": 4.671738613311627,
-        "output_tok_s": -7.743963773197491
+        "p90_ttft_ns": 15.499743227157712,
+        "p90_tpot_ns": 4.140114397656227,
+        "p99_ttft_ns": 16.347438215120413,
+        "p99_tpot_ns": 4.420112052926174,
+        "output_tok_s": -7.712748755027853
       }
     }
   },
   "control": {
-    "on": null,
-    "off": null
+    "on": {
+      "status": "paired",
+      "control_run_id": "control-on",
+      "same_output_ids": true,
+      "instrumented": {
+        "profile": "inferencex",
+        "endpoint": "client",
+        "official_result": false,
+        "duration_ns": 2192400,
+        "completed_count": 2,
+        "failed_count": 0,
+        "input_tokens": 8,
+        "output_tokens": 8,
+        "tpot_sample_count": 2,
+        "completed_sample_s": 912.2422915526364,
+        "output_tok_s": 3648.9691662105456,
+        "total_tok_s": 7297.938332421091,
+        "output_tok_s_per_allocated_gpu": 1824.4845831052728,
+        "output_tok_s_per_source_gpu": 1824.4845831052728,
+        "per_request": [
+          {
+            "id": "cmpl-eval-on-a-0",
+            "output_tokens": 4,
+            "ttft_ns": 611100,
+            "tpot_ns": 523100.0,
+            "last_chunk_ns": 2180400,
+            "complete_ns": 2187400
+          },
+          {
+            "id": "cmpl-eval-on-b-0",
+            "output_tokens": 4,
+            "ttft_ns": 571400,
+            "tpot_ns": 523100.0,
+            "last_chunk_ns": 2180700,
+            "complete_ns": 2187700
+          }
+        ],
+        "p90_ttft_ns": 607130.0,
+        "p90_tpot_ns": 523100.0,
+        "p99_ttft_ns": 610703.0,
+        "p99_tpot_ns": 523100.0,
+        "p90_interactivity_tok_s": 1911.6803670426305
+      },
+      "control": {
+        "profile": "inferencex",
+        "endpoint": "client",
+        "official_result": false,
+        "duration_ns": 2162800,
+        "completed_count": 2,
+        "failed_count": 0,
+        "input_tokens": 8,
+        "output_tokens": 8,
+        "tpot_sample_count": 2,
+        "completed_sample_s": 924.7272054743851,
+        "output_tok_s": 3698.9088218975403,
+        "total_tok_s": 7397.817643795081,
+        "output_tok_s_per_allocated_gpu": 1849.4544109487701,
+        "output_tok_s_per_source_gpu": 1849.4544109487701,
+        "per_request": [
+          {
+            "id": "cmpl-control-on-a-0",
+            "output_tokens": 4,
+            "ttft_ns": 603700,
+            "tpot_ns": 515700.0,
+            "last_chunk_ns": 2150800,
+            "complete_ns": 2157800
+          },
+          {
+            "id": "cmpl-control-on-b-0",
+            "output_tokens": 4,
+            "ttft_ns": 564000,
+            "tpot_ns": 515700.0,
+            "last_chunk_ns": 2151100,
+            "complete_ns": 2158100
+          }
+        ],
+        "p90_ttft_ns": 599730.0,
+        "p90_tpot_ns": 515700.0,
+        "p99_ttft_ns": 603303.0,
+        "p99_tpot_ns": 515700.0,
+        "p90_interactivity_tok_s": 1939.1118867558657
+      },
+      "instrumented_minus_control": {
+        "p90_ttft_ns": 7400.0,
+        "p90_tpot_ns": 7400.0,
+        "p99_ttft_ns": 7400.0,
+        "p99_tpot_ns": 7400.0,
+        "output_tok_s": -49.93965568699468
+      },
+      "instrumented_minus_control_percent": {
+        "p90_ttft_ns": 1.2338885831957713,
+        "p90_tpot_ns": 1.4349427961993406,
+        "p99_ttft_ns": 1.2265810049013515,
+        "p99_tpot_ns": 1.4349427961993406,
+        "output_tok_s": -1.3501185914979013
+      }
+    },
+    "off": {
+      "status": "paired",
+      "control_run_id": "control-off",
+      "same_output_ids": true,
+      "instrumented": {
+        "profile": "inferencex",
+        "endpoint": "client",
+        "official_result": false,
+        "duration_ns": 2566800,
+        "completed_count": 2,
+        "failed_count": 0,
+        "input_tokens": 8,
+        "output_tokens": 8,
+        "tpot_sample_count": 2,
+        "completed_sample_s": 779.1803023219574,
+        "output_tok_s": 3116.7212092878294,
+        "total_tok_s": 6233.442418575659,
+        "output_tok_s_per_allocated_gpu": 1558.3606046439147,
+        "output_tok_s_per_source_gpu": 1558.3606046439147,
+        "per_request": [
+          {
+            "id": "cmpl-eval-off-a-0",
+            "output_tokens": 4,
+            "ttft_ns": 704700,
+            "tpot_ns": 616700.0,
+            "last_chunk_ns": 2554800,
+            "complete_ns": 2561800
+          },
+          {
+            "id": "cmpl-eval-off-b-0",
+            "output_tokens": 4,
+            "ttft_ns": 665000,
+            "tpot_ns": 616700.0,
+            "last_chunk_ns": 2555100,
+            "complete_ns": 2562100
+          }
+        ],
+        "p90_ttft_ns": 700730.0,
+        "p90_tpot_ns": 616700.0,
+        "p99_ttft_ns": 704303.0,
+        "p99_tpot_ns": 616700.0,
+        "p90_interactivity_tok_s": 1621.5339711366953
+      },
+      "control": {
+        "profile": "inferencex",
+        "endpoint": "client",
+        "official_result": false,
+        "duration_ns": 2537200,
+        "completed_count": 2,
+        "failed_count": 0,
+        "input_tokens": 8,
+        "output_tokens": 8,
+        "tpot_sample_count": 2,
+        "completed_sample_s": 788.2705344474224,
+        "output_tok_s": 3153.0821377896896,
+        "total_tok_s": 6306.164275579379,
+        "output_tok_s_per_allocated_gpu": 1576.5410688948448,
+        "output_tok_s_per_source_gpu": 1576.5410688948448,
+        "per_request": [
+          {
+            "id": "cmpl-control-off-a-0",
+            "output_tokens": 4,
+            "ttft_ns": 697300,
+            "tpot_ns": 609300.0,
+            "last_chunk_ns": 2525200,
+            "complete_ns": 2532200
+          },
+          {
+            "id": "cmpl-control-off-b-0",
+            "output_tokens": 4,
+            "ttft_ns": 657600,
+            "tpot_ns": 609300.0,
+            "last_chunk_ns": 2525500,
+            "complete_ns": 2532500
+          }
+        ],
+        "p90_ttft_ns": 693330.0,
+        "p90_tpot_ns": 609300.0,
+        "p99_ttft_ns": 696903.0,
+        "p99_tpot_ns": 609300.0,
+        "p90_interactivity_tok_s": 1641.2276382734285
+      },
+      "instrumented_minus_control": {
+        "p90_ttft_ns": 7400.0,
+        "p90_tpot_ns": 7400.0,
+        "p99_ttft_ns": 7400.0,
+        "p99_tpot_ns": 7400.0,
+        "output_tok_s": -36.360928501860144
+      },
+      "instrumented_minus_control_percent": {
+        "p90_ttft_ns": 1.0673128236193443,
+        "p90_tpot_ns": 1.214508452322337,
+        "p99_ttft_ns": 1.0618407439772823,
+        "p99_tpot_ns": 1.214508452322337,
+        "output_tok_s": -1.1531868474364944
+      }
+    }
   },
   "operators": {
-    "train_cells": 291,
-    "holdout_cells": 157,
+    "train_cells": 303,
+    "holdout_cells": 166,
     "holdout": {
       "add_rms": {
         "n_cases": 7,
@@ -5605,8 +11513,13 @@
       },
       "mixed": {
         "n_cases": 8,
-        "mape_pct": 0.0,
-        "bias_pct": 0.0
+        "mape_pct": 29.062484611126386,
+        "bias_pct": 29.062484611126386
+      },
+      "mixed_layout": {
+        "n_cases": 9,
+        "mape_pct": 0.00932922847280477,
+        "bias_pct": 0.00932922847280477
       },
       "o": {
         "n_cases": 7,
@@ -5653,6 +11566,211 @@
         "mape_pct": 0.04540745888200431,
         "bias_pct": -0.02227269890513948
       }
+    },
+    "mixed_holdout_comparison": {
+      "cases": 9,
+      "rows": [
+        {
+          "case": [
+            "mixed_layout",
+            [
+              4,
+              16,
+              1
+            ],
+            [
+              132,
+              48,
+              128
+            ],
+            2
+          ],
+          "observed_ns": 1206,
+          "legacy_predicted_ns": 1139,
+          "per_request_predicted_ns": 1206,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 5.555555555555558,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              4,
+              16,
+              1
+            ],
+            [
+              772,
+              48,
+              128
+            ],
+            2
+          ],
+          "observed_ns": 1260,
+          "legacy_predicted_ns": 1139,
+          "per_request_predicted_ns": 1260,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 9.603174603174603,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              4,
+              16,
+              1
+            ],
+            [
+              1540,
+              48,
+              128
+            ],
+            2
+          ],
+          "observed_ns": 1324,
+          "legacy_predicted_ns": 1139,
+          "per_request_predicted_ns": 1324,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 13.972809667673713,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              8,
+              1,
+              1,
+              1
+            ],
+            [
+              136,
+              64,
+              256,
+              512
+            ],
+            1
+          ],
+          "observed_ns": 1191,
+          "legacy_predicted_ns": 1156,
+          "per_request_predicted_ns": 1192,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 2.9387069689336687,
+          "per_request_abs_pct": 0.08396305625524292
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              8,
+              1,
+              1,
+              1
+            ],
+            [
+              776,
+              64,
+              256,
+              512
+            ],
+            1
+          ],
+          "observed_ns": 1299,
+          "legacy_predicted_ns": 1156,
+          "per_request_predicted_ns": 1299,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 11.008468052347965,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              8,
+              1,
+              1,
+              1
+            ],
+            [
+              1544,
+              64,
+              256,
+              512
+            ],
+            1
+          ],
+          "observed_ns": 1428,
+          "legacy_predicted_ns": 1156,
+          "per_request_predicted_ns": 1428,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 19.047619047619047,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              16,
+              1
+            ],
+            [
+              144,
+              512
+            ],
+            1
+          ],
+          "observed_ns": 1225,
+          "legacy_predicted_ns": 1185,
+          "per_request_predicted_ns": 1225,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 3.2653061224489743,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              16,
+              1
+            ],
+            [
+              784,
+              512
+            ],
+            1
+          ],
+          "observed_ns": 1440,
+          "legacy_predicted_ns": 1185,
+          "per_request_predicted_ns": 1440,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 17.708333333333336,
+          "per_request_abs_pct": 0.0
+        },
+        {
+          "case": [
+            "mixed_layout",
+            [
+              16,
+              1
+            ],
+            [
+              1552,
+              512
+            ],
+            1
+          ],
+          "observed_ns": 1698,
+          "legacy_predicted_ns": 1185,
+          "per_request_predicted_ns": 1698,
+          "method": "layout_interpolate",
+          "legacy_abs_pct": 30.212014134275623,
+          "per_request_abs_pct": 0.0
+        }
+      ],
+      "legacy_mape_pct": 12.590220831706944,
+      "per_request_mape_pct": 0.00932922847280477
     },
     "train_id": "train-h100-sxm-80gb",
     "holdout_id": "holdout-h100-sxm-80gb"
@@ -6651,7 +12769,115 @@
         "min_ns": 1500,
         "max_ns": 1600
       },
-      "target_packet_minus_micro_pct": null
+      "target_packet_minus_micro_pct": null,
+      "service_by_arm": {
+        "on": [
+          {
+            "kind": "all_reduce",
+            "input_bytes": 40960,
+            "output_bytes": 40960,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "custom",
+            "input_shape": [
+              8,
+              2560
+            ],
+            "output_shape": [
+              8,
+              2560
+            ],
+            "dim": null,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 72,
+            "wrapper_rankmax_p50_ns": 3900.0,
+            "inner_rankmax_p50_ns": 3200.0,
+            "inner_per_rank_p50_ns": [
+              3100.0,
+              3200.0
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 700.0,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 25954,
+            "service_inner_minus_micro_pct": null,
+            "target_packet_minus_micro_pct": null
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 40960,
+            "output_bytes": 40960,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "pynccl",
+            "input_shape": [
+              8,
+              2560
+            ],
+            "output_shape": [
+              8,
+              2560
+            ],
+            "dim": null,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 1,
+            "wrapper_rankmax_p50_ns": 5200,
+            "inner_rankmax_p50_ns": 4500,
+            "inner_per_rank_p50_ns": [
+              4400,
+              4500
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 700,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 25954,
+            "service_inner_minus_micro_pct": 190.3225806451613,
+            "target_packet_minus_micro_pct": null
+          }
+        ],
+        "off": [
+          {
+            "kind": "all_reduce",
+            "input_bytes": 40960,
+            "output_bytes": 40960,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "pynccl",
+            "input_shape": [
+              8,
+              2560
+            ],
+            "output_shape": [
+              8,
+              2560
+            ],
+            "dim": null,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 73,
+            "wrapper_rankmax_p50_ns": 5200,
+            "inner_rankmax_p50_ns": 4500,
+            "inner_per_rank_p50_ns": [
+              4400,
+              4500
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 700,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 25954,
+            "service_inner_minus_micro_pct": 190.3225806451613,
+            "target_packet_minus_micro_pct": null
+          }
+        ]
+      }
     },
     {
       "kind": "all_gather",
@@ -6667,7 +12893,81 @@
         "min_ns": 1500,
         "max_ns": 1600
       },
-      "target_packet_minus_micro_pct": null
+      "target_packet_minus_micro_pct": null,
+      "service_by_arm": {
+        "on": [
+          {
+            "kind": "all_gather",
+            "input_bytes": 303872,
+            "output_bytes": 607744,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "torch_nccl",
+            "input_shape": [
+              2,
+              75968
+            ],
+            "output_shape": [
+              2,
+              151936
+            ],
+            "dim": 1,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 4,
+            "wrapper_rankmax_p50_ns": 20700.0,
+            "inner_rankmax_p50_ns": 18200.0,
+            "inner_per_rank_p50_ns": [
+              18100.0,
+              18200.0
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 2500.0,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 26250,
+            "service_inner_minus_micro_pct": 1074.1935483870968,
+            "target_packet_minus_micro_pct": null
+          }
+        ],
+        "off": [
+          {
+            "kind": "all_gather",
+            "input_bytes": 303872,
+            "output_bytes": 607744,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "torch_nccl",
+            "input_shape": [
+              2,
+              75968
+            ],
+            "output_shape": [
+              2,
+              151936
+            ],
+            "dim": 1,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 4,
+            "wrapper_rankmax_p50_ns": 20700.0,
+            "inner_rankmax_p50_ns": 18200.0,
+            "inner_per_rank_p50_ns": [
+              18100.0,
+              18200.0
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 2500.0,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 26250,
+            "service_inner_minus_micro_pct": 1074.1935483870968,
+            "target_packet_minus_micro_pct": null
+          }
+        ]
+      }
     },
     {
       "kind": "all_reduce",
@@ -6683,7 +12983,115 @@
         "min_ns": 1500,
         "max_ns": 1600
       },
-      "target_packet_minus_micro_pct": null
+      "target_packet_minus_micro_pct": null,
+      "service_by_arm": {
+        "on": [
+          {
+            "kind": "all_reduce",
+            "input_bytes": 10240,
+            "output_bytes": 10240,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "custom",
+            "input_shape": [
+              2,
+              2560
+            ],
+            "output_shape": [
+              2,
+              2560
+            ],
+            "dim": null,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 216,
+            "wrapper_rankmax_p50_ns": 3900.0,
+            "inner_rankmax_p50_ns": 3200.0,
+            "inner_per_rank_p50_ns": [
+              3100.0,
+              3200.0
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 700.0,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 25894,
+            "service_inner_minus_micro_pct": null,
+            "target_packet_minus_micro_pct": null
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 10240,
+            "output_bytes": 10240,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "pynccl",
+            "input_shape": [
+              2,
+              2560
+            ],
+            "output_shape": [
+              2,
+              2560
+            ],
+            "dim": null,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 3,
+            "wrapper_rankmax_p50_ns": 5200,
+            "inner_rankmax_p50_ns": 4500,
+            "inner_per_rank_p50_ns": [
+              4400,
+              4500
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 700,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 25894,
+            "service_inner_minus_micro_pct": 190.3225806451613,
+            "target_packet_minus_micro_pct": null
+          }
+        ],
+        "off": [
+          {
+            "kind": "all_reduce",
+            "input_bytes": 10240,
+            "output_bytes": 10240,
+            "output_scope": "each_rank",
+            "dtype": "bfloat16",
+            "path": "pynccl",
+            "input_shape": [
+              2,
+              2560
+            ],
+            "output_shape": [
+              2,
+              2560
+            ],
+            "dim": null,
+            "input_contiguous": true,
+            "contiguous_by_rank": [
+              true,
+              true
+            ],
+            "calls": 219,
+            "wrapper_rankmax_p50_ns": 5200,
+            "inner_rankmax_p50_ns": 4500,
+            "inner_per_rank_p50_ns": [
+              4400,
+              4500
+            ],
+            "outer_minus_inner_same_rank_p50_ns": 700,
+            "micro_rankmax_p50_ns": 1550,
+            "packet_h200_ns": 25894,
+            "service_inner_minus_micro_pct": 190.3225806451613,
+            "target_packet_minus_micro_pct": null
+          }
+        ]
+      }
     }
   ]
 }

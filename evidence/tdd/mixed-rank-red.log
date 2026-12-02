@@ -1,0 +1,64 @@
+test_independent_links_overlap_and_decode_waits_for_slower_owner (tests.test_sxm_mixed_rank.ColdRankTests.test_independent_links_overlap_and_decode_waits_for_slower_owner) ... FAIL
+test_serving_entry_selects_two_physical_shards_on_real_tp2_graph (tests.test_sxm_mixed_rank.ColdRankTests.test_serving_entry_selects_two_physical_shards_on_real_tp2_graph) ... FAIL
+test_shared_link_serializes_shards_and_forced_copies_repeat (tests.test_sxm_mixed_rank.ColdRankTests.test_shared_link_serializes_shards_and_forced_copies_repeat) ... FAIL
+test_cached_prefix_changes_kernel_geometry_and_training_price (tests.test_sxm_mixed_rank.MixedLayoutTests.test_cached_prefix_changes_kernel_geometry_and_training_price) ... FAIL
+test_every_member_survives_unequal_counts_and_chunk_sizes (tests.test_sxm_mixed_rank.MixedLayoutTests.test_every_member_survives_unequal_counts_and_chunk_sizes) ... FAIL
+test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly (tests.test_sxm_mixed_rank.MixedLayoutTests.test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly) ... FAIL
+
+======================================================================
+FAIL: test_independent_links_overlap_and_decode_waits_for_slower_owner (tests.test_sxm_mixed_rank.ColdRankTests.test_independent_links_overlap_and_decode_waits_for_slower_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 74, in test_independent_links_overlap_and_decode_waits_for_slower_owner
+    self.assertEqual(len(run["transfers"]), 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_serving_entry_selects_two_physical_shards_on_real_tp2_graph (tests.test_sxm_mixed_rank.ColdRankTests.test_serving_entry_selects_two_physical_shards_on_real_tp2_graph)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 101, in test_serving_entry_selects_two_physical_shards_on_real_tp2_graph
+    self.assertEqual(row.get("tensor_parallel"), 2)
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_shared_link_serializes_shards_and_forced_copies_repeat (tests.test_sxm_mixed_rank.ColdRankTests.test_shared_link_serializes_shards_and_forced_copies_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 87, in test_shared_link_serializes_shards_and_forced_copies_repeat
+    self.assertEqual(len(run["transfers"]), 4)
+AssertionError: 2 != 4
+
+======================================================================
+FAIL: test_cached_prefix_changes_kernel_geometry_and_training_price (tests.test_sxm_mixed_rank.MixedLayoutTests.test_cached_prefix_changes_kernel_geometry_and_training_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 25, in test_cached_prefix_changes_kernel_geometry_and_training_price
+    self.assertNotEqual(a, b)
+AssertionError: ('mixed', 512, 2, 16) == ('mixed', 512, 2, 16)
+
+======================================================================
+FAIL: test_every_member_survives_unequal_counts_and_chunk_sizes (tests.test_sxm_mixed_rank.MixedLayoutTests.test_every_member_survives_unequal_counts_and_chunk_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 36, in test_every_member_survives_unequal_counts_and_chunk_sizes
+    self.assertCountEqual(zip(q, k), [(1, 128), (4, 1028), (16, 24), (1, 1)])
+AssertionError: Element counts were not equal:
+First has 2, Second has 0:  (7, 7)
+First has 2, Second has 1:  (1, 128)
+First has 0, Second has 1:  (4, 1028)
+First has 0, Second has 1:  (16, 24)
+First has 0, Second has 1:  (1, 1)
+
+======================================================================
+FAIL: test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly (tests.test_sxm_mixed_rank.MixedLayoutTests.test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 49, in test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly
+    self.assertNotEqual(NodeCosts(bank).lookup(new)[0], NodeCosts(bank).lookup(old)[0])
+AssertionError: 706905 == 706905
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.204s
+
+FAILED (failures=6)

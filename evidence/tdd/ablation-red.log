@@ -1,0 +1,25 @@
+test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key (tests.test_sxm_mixed_rank.MixedLayoutTests.test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key) ... FAIL
+test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret) ... FAIL
+
+======================================================================
+FAIL: test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key (tests.test_sxm_mixed_rank.MixedLayoutTests.test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_mixed_rank.py", line 55, in test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key
+    self.assertEqual(ablation.get("cases"), 9)
+AssertionError: None != 9
+
+======================================================================
+FAIL: test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_selection.py", line 75, in test_fixture_can_exercise_selection_but_cannot_claim_observed_regret
+    self.assertEqual(set(session.get("fixture_legacy_decisions") or {}), {"operators","service_adjusted"})
+AssertionError: Items in the second set but not the first:
+'service_adjusted'
+'operators'
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.464s
+
+FAILED (failures=2)

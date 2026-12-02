@@ -1,0 +1,15 @@
+test_infeasible_pick_abstention_and_best_feasible_utility (tests.test_sxm_selection.SelectionTests.test_infeasible_pick_abstention_and_best_feasible_utility) ... ok
+test_offline_workload_export_matches_the_planned_full_token_input (tests.test_sxm_selection.SelectionTests.test_offline_workload_export_matches_the_planned_full_token_input) ... ok
+test_duplicated_test_session_and_changed_cohort_are_rejected (tests.test_sxm_selection.SessionIntegrationTests.test_duplicated_test_session_and_changed_cohort_are_rejected) ... ok
+test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret) ... ok
+test_mismatched_control_output_or_unrecognized_evidence_cannot_rank_boards (tests.test_sxm_selection.SessionIntegrationTests.test_mismatched_control_output_or_unrecognized_evidence_cannot_rank_boards) ... ok
+test_three_messages_trace_observed_dispatch_and_control_is_separate (tests.test_sxm_selection.SessionIntegrationTests.test_three_messages_trace_observed_dispatch_and_control_is_separate) ... ok
+test_cached_prefix_changes_kernel_geometry_and_training_price (tests.test_sxm_mixed_rank.MixedLayoutTests.test_cached_prefix_changes_kernel_geometry_and_training_price) ... ok
+test_every_member_survives_unequal_counts_and_chunk_sizes (tests.test_sxm_mixed_rank.MixedLayoutTests.test_every_member_survives_unequal_counts_and_chunk_sizes) ... ok
+test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key (tests.test_sxm_mixed_rank.MixedLayoutTests.test_matched_ablation_reprices_every_heterogeneous_holdout_with_the_old_key) ... ok
+test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly (tests.test_sxm_mixed_rank.MixedLayoutTests.test_published_v1_profiles_can_price_unseen_ragged_layout_explicitly) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.055s
+
+OK

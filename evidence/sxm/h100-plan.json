@@ -18,8 +18,9 @@
     ]
   },
   "contract": "qwen3-4b-bf16-tp2-sxm-v1",
-  "train_cells": 291,
-  "holdout_cells": 157,
+  "workload_sha256": "0b108211977661fabf6d8da9162f22bbb2e3e53b50fcb00ddaad3e5df64c4cdf",
+  "train_cells": 303,
+  "holdout_cells": 166,
   "primitives": {
     "qkv": 13,
     "o": 13,
@@ -46,7 +47,8 @@
     "d2h_gemm": 3,
     "peer_duplex": 3,
     "cache_copy": 3,
-    "stream_copy": 3
+    "stream_copy": 3,
+    "mixed_layout": 12
   },
   "service_panel": [
     {

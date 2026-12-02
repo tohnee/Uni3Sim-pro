@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "contract": "qwen3-4b-bf16-tp2-sxm-v1",
+  "mixed_layout_grid": "request_q_kv_v2",
   "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
   "target": "h100-sxm-80gb",
   "source_kind": "synthetic_fixture",
@@ -6025,6 +6026,420 @@
             8457388,
             8457390,
             8457392
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          144,
+          512
+        ],
+        1
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1165,
+            1167,
+            1169
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1223,
+            1225,
+            1227
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          132,
+          48,
+          128
+        ],
+        2
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1147,
+            1149,
+            1151
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1204,
+            1206,
+            1208
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          136,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1133,
+            1135,
+            1137
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1189,
+            1191,
+            1193
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          784,
+          512
+        ],
+        1
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1370,
+            1372,
+            1374
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1438,
+            1440,
+            1442
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          772,
+          48,
+          128
+        ],
+        2
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1198,
+            1200,
+            1202
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1258,
+            1260,
+            1262
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          776,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1235,
+            1237,
+            1239
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1297,
+            1299,
+            1301
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          1552,
+          512
+        ],
+        1
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1616,
+            1618,
+            1620
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1696,
+            1698,
+            1700
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          1540,
+          48,
+          128
+        ],
+        2
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1260,
+            1262,
+            1264
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1322,
+            1324,
+            1326
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          1544,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "ranks": [
+        {
+          "rank": 0,
+          "uuid": "fixture-h100-sxm-80gb-0",
+          "gpu_ns": [
+            1358,
+            1360,
+            1362
+          ],
+          "host_submit_ns": [
+            80,
+            85,
+            90
+          ]
+        },
+        {
+          "rank": 1,
+          "uuid": "fixture-h100-sxm-80gb-1",
+          "gpu_ns": [
+            1426,
+            1428,
+            1430
           ],
           "host_submit_ns": [
             80,

@@ -1,0 +1,12 @@
+test_infeasible_pick_abstention_and_best_feasible_utility (tests.test_sxm_selection.SelectionTests.test_infeasible_pick_abstention_and_best_feasible_utility) ... ok
+test_offline_workload_export_matches_the_planned_full_token_input (tests.test_sxm_selection.SelectionTests.test_offline_workload_export_matches_the_planned_full_token_input) ... ok
+test_duplicated_test_session_and_changed_cohort_are_rejected (tests.test_sxm_selection.SessionIntegrationTests.test_duplicated_test_session_and_changed_cohort_are_rejected) ... ok
+test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret) ... ok
+test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator (tests.test_sxm_selection.SessionIntegrationTests.test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator) ... ok
+test_mismatched_control_output_or_unrecognized_evidence_cannot_rank_boards (tests.test_sxm_selection.SessionIntegrationTests.test_mismatched_control_output_or_unrecognized_evidence_cannot_rank_boards) ... ok
+test_three_messages_trace_observed_dispatch_and_control_is_separate (tests.test_sxm_selection.SessionIntegrationTests.test_three_messages_trace_observed_dispatch_and_control_is_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.615s
+
+OK

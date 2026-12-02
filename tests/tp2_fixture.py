@@ -183,16 +183,23 @@ def write_fixture(out, target):
 
     ctx = get_context("spawn")
     for arm in ("on", "off"):
-        for role in ("train", "eval"):
+        for role in ("train", "eval", "control"):
             run = out / (arm + "-" + role)
             run.mkdir()
             window, scheduler, workers = journals(arm, role, target)
             meta = scheduler[0]
             save_new(
                 run / "run.json",
-                dict(run_id=meta["run_id"], clock_id=meta["clock_id"], kind=meta["source_kind"]),
+                dict(run_id=meta["run_id"], clock_id=meta["clock_id"], kind=meta["source_kind"],
+                     state="complete", device_identity=target, recipe={"target":target,"custom_all_reduce":arm}),
             )
+            save_new(run / "workload.json", dict(schema=1, requests=[
+                dict(id=r["id"][len("cmpl-"+meta["run_id"]+"-"):-2],prompt_ids=r["prompt_ids"],
+                     output_tokens=r["output_tokens"],at_ns=r["scheduled_ns"]-window["window_start_ns"])
+                for r in window["requests"]]))
             save_new(run / "client.json", window)
+            if role == "control":
+                continue
             write_rank(run / "scheduler.jsonl", scheduler)
             children = [
                 ctx.Process(target=write_rank, args=(run / f"rank-{r}.jsonl", records))

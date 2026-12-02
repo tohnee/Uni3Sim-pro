@@ -88,6 +88,8 @@ def simulate(a):
         env["MPLCONFIGDIR"] = str(Path(tmp)/"mpl")
         if a.storage:
             config = {"medium":a.storage, "topology":a.topology, "policy":a.policy,
+                      "tensor_parallel":2 if a.interconnect else 1, "link_scope":a.cold_links,
+                      "link_gbytes_s":a.cold_link_gbytes_s,
                       "catalog":str(a.catalog.resolve()), "cold_tokens":a.cold_tokens,
                       "model":read(repo/"configs/model/qwen3-4b.json"), "element_bytes":2,
                       "journal":str(staging/"storage.json"), "request_ids":list(lengths),
@@ -155,6 +157,10 @@ def main():
     sim.add_argument("--network-seed",type=int,default=1)
     sim.add_argument("--keep-raw",action="store_true")
     sim.add_argument("--storage",choices=catalog().keys())
+    sim.add_argument("--cold-links", choices=("independent","shared"), default="independent",
+                     help="rank-local paths or a common FIFO uplink for cold restores")
+    sim.add_argument("--cold-link-gbytes-s", type=float, nargs="+",
+                     help="explicit uplink GB/s, one shared rate or one per independent rank")
     sim.add_argument("--topology",choices=["peer","cascade"],default="peer")
     sim.add_argument("--policy",choices=["once","each-decode"],default="once")
     sim.add_argument("--cold-tokens",type=int,default=4)

@@ -458,12 +458,12 @@ def request_diagnostics(client, scores):
     return result
 
 
-def score_errors(scores):
+def score_errors(scores, metrics=METRICS):
     observed = scores["client"]
     return {branch: {metric: dict(signed=values[metric] - observed[metric],
                                  percent=100 * (values[metric] - observed[metric]) / observed[metric]
                                  if observed[metric] else None)
-                     for metric in METRICS}
+                     for metric in metrics}
             for branch, values in scores.items() if branch != "client"}
 
 

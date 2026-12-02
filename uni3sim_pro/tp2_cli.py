@@ -180,6 +180,31 @@ def checked_capture(run):
     return rebuilt
 
 
+def paired_client_control(out, arm, evaluation):
+    from .tp2_analysis import cohort
+
+    observed, control = out / (arm + "-eval"), out / (arm + "-control")
+    if not control.is_dir():
+        return {"status": "pending_uninstrumented_control"}
+    traced_state, state = [read(d/"run.json") for d in (observed, control)]
+    expected = "client_control" if evaluation["kind"] == "vllm_cuda" else "synthetic_fixture"
+    if (state["kind"] != expected or state["run_id"] == evaluation["run_id"]
+        or state["clock_id"] != evaluation["clock_id"] or traced_state["run_id"] != evaluation["run_id"]
+        or any(control.glob("rank-*.jsonl")) or (control/"scheduler.jsonl").exists()
+        or any("uni3sim_pro.tp2_vllm." in arg for arg in state.get("argv", []))):
+        raise ValueError("client control must be an independent uninstrumented session on the same host")
+    client = dict(read(control/"client.json"), run_id=state["run_id"], profile={"tensor_parallel":2})
+    if cohort(client) != cohort(evaluation):
+        raise ValueError("client control scheduled cohort differs")
+    def outputs(raw):
+        prefix = len("cmpl-" + raw["run_id"] + "-")
+        return {r["id"][prefix:-2]: [token for _, ids in r["chunks"] for token in ids] for r in raw["requests"]}
+    scores = observer_overhead(evaluation, client, traced_state, state,
+                               read(observed/"workload.json"), read(control/"workload.json"))
+    return dict(status="paired", control_run_id=state["run_id"], same_output_ids=outputs(client)==outputs(evaluation),
+                **scores)
+
+
 def comparison(out, backend, destination=None):
     caps = {
         arm: {role: checked_capture(out / (arm + "-" + role)) for role in ("train", "eval")}
@@ -216,24 +241,8 @@ def comparison(out, backend, destination=None):
             missing_service_reference_shapes=value["missing_service_reference_shapes"],
             collectives=value["collectives"],
         )
-    if report["hardware_run_performed"]:
-        for arm in ("on", "off"):
-            observed, control = out / (arm + "-eval"), out / (arm + "-control")
-            if not control.exists():
-                summary["arms"][arm]["observer_overhead"] = {"status": "pending_uninstrumented_control"}
-                continue
-
-            def win(d):
-                return dict(read(d / "client.json"), profile={"tensor_parallel": 2})
-
-            summary["arms"][arm]["observer_overhead"] = observer_overhead(
-                win(observed),
-                win(control),
-                read(observed / "run.json"),
-                read(control / "run.json"),
-                read(observed / "workload.json"),
-                read(control / "workload.json"),
-            )
+    for arm in ("on", "off"):
+        summary["arms"][arm]["observer_overhead"] = paired_client_control(out, arm, caps[arm]["eval"])
     dest = destination or out
     if (dest / "report.json").exists() or (dest / "summary.json").exists():
         raise ValueError("comparison already exists; select a fresh output directory")

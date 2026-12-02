@@ -1,10 +1,10 @@
 # H20 SXM 141GB 与 H100 SXM 80GB 校准手册
 
-2026-12-02，固定 Qwen/Qwen3-4B、BF16、vLLM 0.11.0 V1、TP2、PP1、同步 eager。每次作业占用同一台 Linux 服务器上的两张同型号物理卡。日期标记本工程验核日。
+2026-12-03，固定 Qwen/Qwen3-4B、BF16、vLLM 0.11.0 V1、TP2、PP1、同步 eager。每次作业占用同一台 Linux 服务器上的两张同型号物理卡。日期标记本工程验核日。
 
 ## 核心结论
 
-【已证实事实】两种目标都有独立的实体识别、算子采集、独立形状验证、服务回放和新负载预测入口。每个目标运行 291 个训练形状及 157 个不相交的留出形状。成本表仅消费训练集。四份服务轨迹按 custom AllReduce 的开关与训练/评估角色组合，另采两份关闭观察钩子的客户端对照。CPU 验证已覆盖这些数据路径。本版本两种目标的真机测量次数均为零。[型号清单](../config/sxm-targets.json) · [两种卡的离线对照](../evidence/sxm/fixture-comparison.json)
+【已证实事实】两种目标都有独立的实体识别、算子采集、独立形状验证、服务回放和新负载预测入口。每个目标运行 303 个训练形状及 166 个不相交的留出形状。成本表仅消费训练集。四份服务轨迹按 custom AllReduce 的开关与训练/评估角色组合，另采两份关闭观察钩子的客户端对照。CPU 验证已覆盖这些数据路径。本版本两种目标的真机测量次数均为零。[型号清单](../config/sxm-targets.json) · [两种卡的离线对照](../evidence/sxm/fixture-comparison.json)
 
 | 目标 | 实体与容量识别 | 可用于解释、待采集的量 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | 可执行的测量与模型 | 解释边界及验收 |
 |---|---|
 | 按实际 TP2 权重分片定价 QKV、O、gate/up、down、LM head 的 BF16 GEMM。短 decode 从 M=1 起，长 prefill 覆盖到 4096。用目标 wheel 的 Q/K RMSNorm、残差加归一化、RoPE、SwiGLU、KV 写入和 paged FlashAttention | 保存每 rank 的原始 CUDA 样本和 host submit。主机窗口含 Python 调用与流依赖提交；GPU 事件覆盖带依赖的执行区间。两段可能重叠，不能直接相加。train/holdout 各起独立的两进程组 |
-| Qwen 单步遍历 36 层。每层 16 个本地 Q heads、4 个本地 KV heads、head dim 128。首层独立归一化和余下含最终归一化的 fused add/RMS 均按实际调度 token 数定价。最后按选中的行估计 LM head | 长短请求混批按平均上下文与查询长度近似，报告 exact、interpolate、nearest_geometry、outside_range。建议先看插值段误差，再看训练上界之外的比例。模型未逐条模拟 SM 发射、寄存器或 L1 |
+| Qwen 单步遍历 36 层。每层 16 个本地 Q heads、4 个本地 KV heads、head dim 128。首层独立归一化和余下含最终归一化的 fused add/RMS 均按实际调度 token 数定价。最后按选中的行估计 LM head | 混批逐请求保留 Q、可见 KV 和阶段，报告 exact、layout_interpolate 和 layout_work_scaled。只有其余长度一致时才沿一条 KV 轴插值；其余形状按因果注意力对数缩放。与旧平均模型用同一份留出计时比较。单阶段批次仍使用工程原有近似。模型未逐条模拟 SM 发射、寄存器或 L1 |
 | 基础模型逐 rank 累加，再选关键 rank。增强模型使用同一个 arm 独立训练轨迹的服务内通信与分相位残差。支持给全新到达流定价 | 两个模型都在另一条服务轨迹上评估。基础模型近似串行执行；launch 抖动、embedding、采样、库内部算法、未覆盖的融合及并发都会进入剩余误差。服务残差可能抵消算子误差，两个结果并列保留 |
 
 基础模型运行在固定 Uni³Sim 的原生单池事件循环中，设备价格来自本工程的逐算子表。原版硬件 YAML 和 kernel dataset 目录保留各自来源。部署后生成的 `profile.json` 才包含该节点实际价格。位置相同的 H200 价格不能为这两种卡的预测提供实测依据。[算子模型](../uni3sim_pro/sxm_model.py) · [GPU 实验实现](../uni3sim_pro/sxm_probe.py) · [vLLM 固定源码](https://github.com/vllm-project/vllm/tree/b8b302cde434df8c9289a2b465406b47ebab1c2d)
@@ -84,7 +84,9 @@ CUDA_VISIBLE_DEVICES='' .venv-vllm/bin/python -m uni3sim_pro sxm replay --profil
 
 ## 读结果并决定下一步
 
-【已证实事实】发布前在 macOS arm64 工作区运行了 140 个测试，全部通过。另用 PyTorch 2.8.0/Gloo 在两个本地进程执行 5 类数值检查。将上述默认 8 请求到达流交给 CPU ConformanceBackend 与 H20 夹具价格表，得到 56 个调度步骤和 128 个输出 token。分散到达的负载保留 MLPerf Offline 的场景不适用标志。两套完整示例已随包提供。[本地完整测试](../evidence/tdd/sxm-full.log) · [双平台逐 rank 示例与数字说明](../evidence/sxm/README.md)
+本版的固定输入、Linux 离线 wheel 和模型准备、三种消息归因、无钩子误差及选型命令见[离线对照手册](离线双卡对照.md)。[本版完整测试](../evidence/tdd/paired-full-tests.log) · [最新 CPU 证据](../evidence/sxm/README.md)
+
+【已证实事实】12 月 2 日版在 macOS arm64 工作区运行了 140 个测试，全部通过。另用 PyTorch 2.8.0/Gloo 在两个本地进程执行 5 类数值检查。将上述默认 8 请求到达流交给 CPU ConformanceBackend 与 H20 夹具价格表，得到 56 个调度步骤和 128 个输出 token。分散到达的负载保留 MLPerf Offline 的场景不适用标志。两套完整示例已随包提供。[本地完整测试](../evidence/tdd/sxm-full.log) · [双平台逐 rank 示例与数字说明](../evidence/sxm/README.md)
 
 | 输出 | 优先检查 |
 |---|---|

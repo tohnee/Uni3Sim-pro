@@ -1,0 +1,260 @@
+{
+  "source_kind": "uncalibrated_research_scenario",
+  "hardware_run_performed": false,
+  "scenario": "H200 TP2 HBF to HBM via cascade bridge",
+  "link_GB_s": [
+    2,
+    16
+  ],
+  "elapsed_ns": 354264,
+  "scores": {
+    "output_tok_s_per_allocated_gpu": 797.3059033525717,
+    "p90_ttft_ns": 1173736.0,
+    "p90_tpot_ns": 1281053.0
+  },
+  "storage": {
+    "schema": 1,
+    "calibration": "uncalibrated_research_scenario",
+    "medium": "HBF",
+    "topology": "cascade",
+    "policy": "once",
+    "tensor_parallel": 2,
+    "link_scope": "independent",
+    "kv_bytes_per_token": 147456,
+    "kv_bytes_per_token_per_rank": 73728,
+    "transfers": [
+      {
+        "request_id": "a",
+        "step_id": "main:conformance:1",
+        "rank": 0,
+        "address": 0,
+        "bytes": 294912,
+        "issued_ns": 1173736,
+        "events": [
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 72,
+            "row_hits": 0,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 0,
+            "activation_stall_ns": 0,
+            "issue_ns": 1173736,
+            "admit_ns": 1173736,
+            "end_ns": 1198760,
+            "energy_pj": 7077888.0,
+            "medium": "HBF",
+            "operation": "read",
+            "address": 0
+          },
+          {
+            "medium": "bridge",
+            "operation": "forward",
+            "address": 0,
+            "issue_ns": 1198760,
+            "end_ns": 1346246,
+            "requested_bytes": 294912,
+            "resource": "rank-0"
+          },
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 4608,
+            "row_hits": 4109,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 14800,
+            "activation_stall_ns": 0,
+            "issue_ns": 1346246,
+            "admit_ns": 1346246,
+            "end_ns": 1350868,
+            "energy_pj": 7077888.0,
+            "medium": "HBM",
+            "operation": "write",
+            "address": 0
+          }
+        ],
+        "end_ns": 1350868
+      },
+      {
+        "request_id": "a",
+        "step_id": "main:conformance:1",
+        "rank": 1,
+        "address": 0,
+        "bytes": 294912,
+        "issued_ns": 1173736,
+        "events": [
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 72,
+            "row_hits": 0,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 0,
+            "activation_stall_ns": 0,
+            "issue_ns": 1173736,
+            "admit_ns": 1173736,
+            "end_ns": 1198760,
+            "energy_pj": 7077888.0,
+            "medium": "HBF",
+            "operation": "read",
+            "address": 0
+          },
+          {
+            "medium": "bridge",
+            "operation": "forward",
+            "address": 0,
+            "issue_ns": 1198760,
+            "end_ns": 1217222,
+            "requested_bytes": 294912,
+            "resource": "rank-1"
+          },
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 4608,
+            "row_hits": 4109,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 14800,
+            "activation_stall_ns": 0,
+            "issue_ns": 1217222,
+            "admit_ns": 1217222,
+            "end_ns": 1221844,
+            "energy_pj": 7077888.0,
+            "medium": "HBM",
+            "operation": "write",
+            "address": 0
+          }
+        ],
+        "end_ns": 1221844
+      },
+      {
+        "request_id": "b",
+        "step_id": "main:conformance:1",
+        "rank": 1,
+        "address": 294912,
+        "bytes": 294912,
+        "issued_ns": 1173736,
+        "events": [
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 72,
+            "row_hits": 0,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 0,
+            "activation_stall_ns": 0,
+            "issue_ns": 1221844,
+            "admit_ns": 1221844,
+            "end_ns": 1246868,
+            "energy_pj": 7077888.0,
+            "medium": "HBF",
+            "operation": "read",
+            "address": 294912
+          },
+          {
+            "medium": "bridge",
+            "operation": "forward",
+            "address": 294912,
+            "issue_ns": 1246868,
+            "end_ns": 1265330,
+            "requested_bytes": 294912,
+            "resource": "rank-1"
+          },
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 4608,
+            "row_hits": 3853,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 14800,
+            "activation_stall_ns": 0,
+            "issue_ns": 1265330,
+            "admit_ns": 1265330,
+            "end_ns": 1269952,
+            "energy_pj": 7077888.0,
+            "medium": "HBM",
+            "operation": "write",
+            "address": 294912
+          }
+        ],
+        "end_ns": 1269952
+      },
+      {
+        "request_id": "b",
+        "step_id": "main:conformance:1",
+        "rank": 0,
+        "address": 294912,
+        "bytes": 294912,
+        "issued_ns": 1173736,
+        "events": [
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 72,
+            "row_hits": 0,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 0,
+            "activation_stall_ns": 0,
+            "issue_ns": 1350868,
+            "admit_ns": 1350868,
+            "end_ns": 1375892,
+            "energy_pj": 7077888.0,
+            "medium": "HBF",
+            "operation": "read",
+            "address": 294912
+          },
+          {
+            "medium": "bridge",
+            "operation": "forward",
+            "address": 294912,
+            "issue_ns": 1375892,
+            "end_ns": 1523378,
+            "requested_bytes": 294912,
+            "resource": "rank-0"
+          },
+          {
+            "requested_bytes": 294912,
+            "link_bytes": 294912,
+            "media_bytes": 294912,
+            "transactions": 4608,
+            "row_hits": 3854,
+            "page_hits": 0,
+            "erase_ops": 0,
+            "wake_ns": 0,
+            "refresh_stall_ns": 14960,
+            "activation_stall_ns": 0,
+            "issue_ns": 1523378,
+            "admit_ns": 1523378,
+            "end_ns": 1528000,
+            "energy_pj": 7077888.0,
+            "medium": "HBM",
+            "operation": "write",
+            "address": 294912
+          }
+        ],
+        "end_ns": 1528000
+      }
+    ]
+  }
+}

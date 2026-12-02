@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "contract": "qwen3-4b-bf16-tp2-sxm-v1",
+  "mixed_layout_grid": "request_q_kv_v2",
   "target": "h100-sxm-80gb",
   "source_kind": "synthetic_fixture",
   "hardware_run_performed": false,
@@ -2807,6 +2808,294 @@
     },
     {
       "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          68,
+          48,
+          128
+        ],
+        2
+      ],
+      "gpu_p50_by_rank_ns": [
+        1144,
+        1201
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          516,
+          48,
+          128
+        ],
+        2
+      ],
+      "gpu_p50_by_rank_ns": [
+        1180,
+        1238
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          1028,
+          48,
+          128
+        ],
+        2
+      ],
+      "gpu_p50_by_rank_ns": [
+        1221,
+        1281
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          2052,
+          48,
+          128
+        ],
+        2
+      ],
+      "gpu_p50_by_rank_ns": [
+        1302,
+        1368
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          72,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1125,
+        1181
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          520,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1196,
+        1256
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          1032,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1278,
+        1342
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          2056,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1442,
+        1514
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          80,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1147,
+        1204
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          528,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1290,
+        1354
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          1040,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1454,
+        1526
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          2064,
+          512
+        ],
+        1
+      ],
+      "gpu_p50_by_rank_ns": [
+        1782,
+        1870
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
         "o",
         1,
         1,
@@ -4809,8 +5098,13 @@
     },
     "mixed": {
       "n_cases": 8,
-      "mape_pct": 0.0,
-      "bias_pct": 0.0
+      "mape_pct": 29.062484611126386,
+      "bias_pct": 29.062484611126386
+    },
+    "mixed_layout": {
+      "n_cases": 9,
+      "mape_pct": 0.00932922847280477,
+      "bias_pct": 0.00932922847280477
     },
     "o": {
       "n_cases": 7,
@@ -5850,7 +6144,7 @@
         2,
         4
       ],
-      "method": "interpolate",
+      "method": "layout_interpolate",
       "predicted_rankmax_ns": 1136,
       "observed_rankmax_p50_ns": 1136,
       "signed_pct": 0.0
@@ -5862,7 +6156,7 @@
         2,
         16
       ],
-      "method": "interpolate",
+      "method": "layout_interpolate",
       "predicted_rankmax_ns": 1166,
       "observed_rankmax_p50_ns": 1166,
       "signed_pct": 0.0
@@ -5874,10 +6168,10 @@
         4,
         4
       ],
-      "method": "interpolate",
-      "predicted_rankmax_ns": 1139,
+      "method": "layout_work_scaled",
+      "predicted_rankmax_ns": 2002,
       "observed_rankmax_p50_ns": 1139,
-      "signed_pct": 0.0
+      "signed_pct": 75.76821773485514
     },
     {
       "case": [
@@ -5886,10 +6180,10 @@
         4,
         16
       ],
-      "method": "interpolate",
-      "predicted_rankmax_ns": 1169,
+      "method": "layout_work_scaled",
+      "predicted_rankmax_ns": 1388,
       "observed_rankmax_p50_ns": 1169,
-      "signed_pct": 0.0
+      "signed_pct": 18.73396065012831
     },
     {
       "case": [
@@ -5898,7 +6192,7 @@
         2,
         4
       ],
-      "method": "interpolate",
+      "method": "layout_interpolate",
       "predicted_rankmax_ns": 1144,
       "observed_rankmax_p50_ns": 1144,
       "signed_pct": 0.0
@@ -5910,7 +6204,7 @@
         2,
         16
       ],
-      "method": "interpolate",
+      "method": "layout_interpolate",
       "predicted_rankmax_ns": 1174,
       "observed_rankmax_p50_ns": 1174,
       "signed_pct": 0.0
@@ -5922,10 +6216,10 @@
         4,
         4
       ],
-      "method": "interpolate",
-      "predicted_rankmax_ns": 1155,
+      "method": "layout_work_scaled",
+      "predicted_rankmax_ns": 2205,
       "observed_rankmax_p50_ns": 1155,
-      "signed_pct": 0.0
+      "signed_pct": 90.90909090909092
     },
     {
       "case": [
@@ -5934,9 +6228,189 @@
         4,
         16
       ],
-      "method": "interpolate",
-      "predicted_rankmax_ns": 1185,
+      "method": "layout_work_scaled",
+      "predicted_rankmax_ns": 1743,
       "observed_rankmax_p50_ns": 1185,
+      "signed_pct": 47.08860759493672
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          132,
+          48,
+          128
+        ],
+        2
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1206,
+      "observed_rankmax_p50_ns": 1206,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          772,
+          48,
+          128
+        ],
+        2
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1260,
+      "observed_rankmax_p50_ns": 1260,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          4,
+          16,
+          1
+        ],
+        [
+          1540,
+          48,
+          128
+        ],
+        2
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1324,
+      "observed_rankmax_p50_ns": 1324,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          136,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1192,
+      "observed_rankmax_p50_ns": 1191,
+      "signed_pct": 0.08396305625524292
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          776,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1299,
+      "observed_rankmax_p50_ns": 1299,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          8,
+          1,
+          1,
+          1
+        ],
+        [
+          1544,
+          64,
+          256,
+          512
+        ],
+        1
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1428,
+      "observed_rankmax_p50_ns": 1428,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          144,
+          512
+        ],
+        1
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1225,
+      "observed_rankmax_p50_ns": 1225,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          784,
+          512
+        ],
+        1
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1440,
+      "observed_rankmax_p50_ns": 1440,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed_layout",
+        [
+          16,
+          1
+        ],
+        [
+          1552,
+          512
+        ],
+        1
+      ],
+      "method": "layout_interpolate",
+      "predicted_rankmax_ns": 1698,
+      "observed_rankmax_p50_ns": 1698,
       "signed_pct": 0.0
     },
     {
@@ -6743,5 +7217,210 @@
       "observed_rankmax_p50_ns": 1299,
       "signed_pct": -0.07698229407235857
     }
-  ]
+  ],
+  "mixed_holdout_comparison": {
+    "cases": 9,
+    "rows": [
+      {
+        "case": [
+          "mixed_layout",
+          [
+            4,
+            16,
+            1
+          ],
+          [
+            132,
+            48,
+            128
+          ],
+          2
+        ],
+        "observed_ns": 1206,
+        "legacy_predicted_ns": 1139,
+        "per_request_predicted_ns": 1206,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 5.555555555555558,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            4,
+            16,
+            1
+          ],
+          [
+            772,
+            48,
+            128
+          ],
+          2
+        ],
+        "observed_ns": 1260,
+        "legacy_predicted_ns": 1139,
+        "per_request_predicted_ns": 1260,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 9.603174603174603,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            4,
+            16,
+            1
+          ],
+          [
+            1540,
+            48,
+            128
+          ],
+          2
+        ],
+        "observed_ns": 1324,
+        "legacy_predicted_ns": 1139,
+        "per_request_predicted_ns": 1324,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 13.972809667673713,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            8,
+            1,
+            1,
+            1
+          ],
+          [
+            136,
+            64,
+            256,
+            512
+          ],
+          1
+        ],
+        "observed_ns": 1191,
+        "legacy_predicted_ns": 1156,
+        "per_request_predicted_ns": 1192,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 2.9387069689336687,
+        "per_request_abs_pct": 0.08396305625524292
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            8,
+            1,
+            1,
+            1
+          ],
+          [
+            776,
+            64,
+            256,
+            512
+          ],
+          1
+        ],
+        "observed_ns": 1299,
+        "legacy_predicted_ns": 1156,
+        "per_request_predicted_ns": 1299,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 11.008468052347965,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            8,
+            1,
+            1,
+            1
+          ],
+          [
+            1544,
+            64,
+            256,
+            512
+          ],
+          1
+        ],
+        "observed_ns": 1428,
+        "legacy_predicted_ns": 1156,
+        "per_request_predicted_ns": 1428,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 19.047619047619047,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            16,
+            1
+          ],
+          [
+            144,
+            512
+          ],
+          1
+        ],
+        "observed_ns": 1225,
+        "legacy_predicted_ns": 1185,
+        "per_request_predicted_ns": 1225,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 3.2653061224489743,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            16,
+            1
+          ],
+          [
+            784,
+            512
+          ],
+          1
+        ],
+        "observed_ns": 1440,
+        "legacy_predicted_ns": 1185,
+        "per_request_predicted_ns": 1440,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 17.708333333333336,
+        "per_request_abs_pct": 0.0
+      },
+      {
+        "case": [
+          "mixed_layout",
+          [
+            16,
+            1
+          ],
+          [
+            1552,
+            512
+          ],
+          1
+        ],
+        "observed_ns": 1698,
+        "legacy_predicted_ns": 1185,
+        "per_request_predicted_ns": 1698,
+        "method": "layout_interpolate",
+        "legacy_abs_pct": 30.212014134275623,
+        "per_request_abs_pct": 0.0
+      }
+    ],
+    "legacy_mape_pct": 12.590220831706944,
+    "per_request_mape_pct": 0.00932922847280477
+  }
 }

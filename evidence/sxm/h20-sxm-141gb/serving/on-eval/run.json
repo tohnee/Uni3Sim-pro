@@ -1,5 +1,11 @@
 {
   "run_id": "eval-on",
   "clock_id": "fixture-clock",
-  "kind": "synthetic_fixture"
+  "kind": "synthetic_fixture",
+  "state": "complete",
+  "device_identity": "h20-sxm-141gb",
+  "recipe": {
+    "target": "h20-sxm-141gb",
+    "custom_all_reduce": "on"
+  }
 }

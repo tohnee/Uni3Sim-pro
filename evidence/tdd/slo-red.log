@@ -1,0 +1,47 @@
+test_infeasible_pick_abstention_and_best_feasible_utility (tests.test_sxm_selection.SelectionTests.test_infeasible_pick_abstention_and_best_feasible_utility) ... FAIL
+test_duplicated_test_session_and_changed_cohort_are_rejected (tests.test_sxm_selection.SessionIntegrationTests.test_duplicated_test_session_and_changed_cohort_are_rejected) ... FAIL
+test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret) ... FAIL
+test_three_messages_trace_observed_dispatch_and_control_is_separate (tests.test_sxm_selection.SessionIntegrationTests.test_three_messages_trace_observed_dispatch_and_control_is_separate) ... FAIL
+
+======================================================================
+FAIL: test_infeasible_pick_abstention_and_best_feasible_utility (tests.test_sxm_selection.SelectionTests.test_infeasible_pick_abstention_and_best_feasible_utility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_selection.py", line 16, in test_infeasible_pick_abstention_and_best_feasible_utility
+    self.assertTrue(callable(decide), "missing SLO selection loss")
+AssertionError: False is not true : missing SLO selection loss
+
+======================================================================
+FAIL: test_duplicated_test_session_and_changed_cohort_are_rejected (tests.test_sxm_selection.SessionIntegrationTests.test_duplicated_test_session_and_changed_cohort_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_selection.py", line 66, in test_duplicated_test_session_and_changed_cohort_are_rejected
+    self.assertTrue(callable(select),"missing matched session evaluator")
+AssertionError: False is not true : missing matched session evaluator
+
+======================================================================
+FAIL: test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_selection.py", line 56, in test_fixture_can_exercise_selection_but_cannot_claim_observed_regret
+    self.assertEqual(cp.returncode,0,cp.stderr)
+AssertionError: 2 != 0 : usage: __main__.py sxm [-h]
+                       {plan,live,smoke,fit,replay,compare,counters,predict}
+                       ...
+__main__.py sxm: error: argument action: invalid choice: 'select' (choose from 'plan', 'live', 'smoke', 'fit', 'replay', 'compare', 'counters', 'predict')
+
+
+======================================================================
+FAIL: test_three_messages_trace_observed_dispatch_and_control_is_separate (tests.test_sxm_selection.SessionIntegrationTests.test_three_messages_trace_observed_dispatch_and_control_is_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_selection.py", line 43, in test_three_messages_trace_observed_dispatch_and_control_is_separate
+    self.assertEqual(set(row.get("service_by_arm",{})), {"on","off"})
+AssertionError: Items in the second set but not the first:
+'on'
+'off'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.938s
+
+FAILED (failures=4)

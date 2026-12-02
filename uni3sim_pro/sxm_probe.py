@@ -12,15 +12,15 @@ from uuid import uuid4
 
 from scripts.measure_collectives import save_new
 from .calibration import REVISION, VERSION
-from .sxm_model import CONTRACT, GEMMS, cases
+from .sxm_model import CONTRACT, GEMMS, MIXED_GRID, cases, mixed_lengths
 from .sxm_sku import CATALOG
 
 
 def attention_layout(case):
     op, x, batch, chunk = case
-    if op == "mixed":
-        n = batch // 2
-        return [chunk] * n + [1] * (batch - n), [chunk] * n + [x] * (batch - n)
+    if op in ("mixed", "mixed_layout"):
+        qs, ks, _ = mixed_lengths(case)
+        return list(qs), list(ks)
     if op == "prefill":
         return [x] * batch, [x] * batch
     if op == "extend":
@@ -147,10 +147,11 @@ def build_work(torch, dist, case, rank, fa_version, *, device=None):
             return Work([lambda: ops.rms_norm(y, x, weight, 1e-6)], [(y, -1, 1)])
         x, y = new((n, 9728)), new((n, 4864), 0)
         return Work([lambda: torch.ops._C.silu_and_mul(y, x)], [(y, -1, 0.73106)])
-    if op in ("prefill", "decode", "extend", "mixed"):
+    if op in ("prefill", "decode", "extend", "mixed", "mixed_layout"):
         from vllm.attention.utils.fa_utils import flash_attn_varlen_func
 
         qs, ks = attention_layout(case)
+        batch = len(qs)
         pages = ceil(max(ks) / 16)
         table = torch.arange(batch * pages, dtype=torch.int32, device=device).reshape(batch, pages)
 
@@ -388,6 +389,7 @@ def main():
                 dict(
                     schema=1,
                     contract=CONTRACT,
+                    mixed_layout_grid=MIXED_GRID,
                     model_revision=REVISION,
                     target=args.target,
                     source_kind="cuda",

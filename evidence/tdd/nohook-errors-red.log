@@ -1,0 +1,14 @@
+test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator (tests.test_sxm_selection.SessionIntegrationTests.test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator) ... FAIL
+
+======================================================================
+FAIL: test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator (tests.test_sxm_selection.SessionIntegrationTests.test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_sxm_selection.py", line 84, in test_locked_and_free_errors_use_the_uninstrumented_client_as_denominator
+    self.assertIsNotNone(errors, "missing raw client error baseline")
+AssertionError: unexpectedly None : missing raw client error baseline
+
+----------------------------------------------------------------------
+Ran 1 test in 1.904s
+
+FAILED (failures=1)

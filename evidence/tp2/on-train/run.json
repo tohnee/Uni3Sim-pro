@@ -1,5 +1,11 @@
 {
   "run_id": "train-on",
   "clock_id": "fixture-clock",
-  "kind": "synthetic_fixture"
+  "kind": "synthetic_fixture",
+  "state": "complete",
+  "device_identity": "h200",
+  "recipe": {
+    "target": "h200",
+    "custom_all_reduce": "on"
+  }
 }

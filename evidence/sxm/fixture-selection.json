@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "cohort_sha256": "fb8f6a642b7ec5f487f661eb98748b5bbe5daf4bc7e26f1b94a558f7f5abfef9",
+  "quantile": 90,
+  "ttft_ms": 5.0,
+  "tpot_ms": 5.0,
+  "objective": "maximum output tokens/s/allocated GPU subject to both run-level latency limits",
+  "predicted_endpoint": "virtual_engine_zero_delivery",
+  "observation_endpoint": "uninstrumented_http_client",
+  "sessions": [
+    {
+      "status": "paired",
+      "runs": {
+        "h20-sxm-141gb/on": {
+          "train": "train-on",
+          "eval": "eval-on",
+          "control": "control-on"
+        },
+        "h20-sxm-141gb/off": {
+          "train": "train-off",
+          "eval": "eval-off",
+          "control": "control-off"
+        },
+        "h100-sxm-80gb/on": {
+          "train": "train-on",
+          "eval": "eval-on",
+          "control": "control-on"
+        },
+        "h100-sxm-80gb/off": {
+          "train": "train-off",
+          "eval": "eval-off",
+          "control": "control-off"
+        }
+      },
+      "control_endpoints": {
+        "h20-sxm-141gb/on": {
+          "p90_ttft_ns": 599730.0,
+          "p90_tpot_ns": 515700.0,
+          "output_tok_s_per_allocated_gpu": 1849.4544109487701
+        },
+        "h20-sxm-141gb/off": {
+          "p90_ttft_ns": 693330.0,
+          "p90_tpot_ns": 609300.0,
+          "output_tok_s_per_allocated_gpu": 1576.5410688948448
+        },
+        "h100-sxm-80gb/on": {
+          "p90_ttft_ns": 599730.0,
+          "p90_tpot_ns": 515700.0,
+          "output_tok_s_per_allocated_gpu": 1849.4544109487701
+        },
+        "h100-sxm-80gb/off": {
+          "p90_ttft_ns": 693330.0,
+          "p90_tpot_ns": 609300.0,
+          "output_tok_s_per_allocated_gpu": 1576.5410688948448
+        }
+      },
+      "runtime_differences": {},
+      "observed_decisions": null,
+      "fixture_decisions": {
+        "operators": {
+          "locked_profile": {
+            "chosen": "h100-sxm-80gb/off",
+            "predicted_ties": [
+              "h100-sxm-80gb/off",
+              "h100-sxm-80gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1576.5410688948448,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 14.756424404855744
+          },
+          "free": {
+            "chosen": "h100-sxm-80gb/off",
+            "predicted_ties": [
+              "h100-sxm-80gb/off",
+              "h100-sxm-80gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1576.5410688948448,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 14.756424404855744
+          }
+        },
+        "service_adjusted": {
+          "locked_profile": {
+            "chosen": "h100-sxm-80gb/on",
+            "predicted_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1849.4544109487701,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 0.0
+          },
+          "free": {
+            "chosen": "h100-sxm-80gb/on",
+            "predicted_ties": [
+              "h100-sxm-80gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1849.4544109487701,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 0.0
+          }
+        }
+      },
+      "observed_legacy_decisions": null,
+      "fixture_legacy_decisions": {
+        "operators": {
+          "locked_profile": {
+            "chosen": "h100-sxm-80gb/off",
+            "predicted_ties": [
+              "h100-sxm-80gb/off",
+              "h100-sxm-80gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1576.5410688948448,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 14.756424404855744
+          },
+          "free": {
+            "chosen": "h100-sxm-80gb/off",
+            "predicted_ties": [
+              "h100-sxm-80gb/off",
+              "h100-sxm-80gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1576.5410688948448,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 14.756424404855744
+          }
+        },
+        "service_adjusted": {
+          "locked_profile": {
+            "chosen": "h100-sxm-80gb/on",
+            "predicted_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1849.4544109487701,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 0.0
+          },
+          "free": {
+            "chosen": "h100-sxm-80gb/on",
+            "predicted_ties": [
+              "h100-sxm-80gb/on"
+            ],
+            "oracle_best": "h100-sxm-80gb/on",
+            "oracle_ties": [
+              "h100-sxm-80gb/on",
+              "h20-sxm-141gb/on"
+            ],
+            "false_feasible": [],
+            "false_infeasible": [],
+            "realized_tok_s_per_gpu": 1849.4544109487701,
+            "best_feasible_tok_s_per_gpu": 1849.4544109487701,
+            "loss_pct": 0.0
+          }
+        }
+      },
+      "observed_loss_change_pp": null,
+      "fixture_loss_change_pp": {
+        "operators": {
+          "locked_profile": 0.0,
+          "free": 0.0
+        },
+        "service_adjusted": {
+          "locked_profile": 0.0,
+          "free": 0.0
+        }
+      }
+    }
+  ],
+  "mean_observed_loss_pct": null
+}

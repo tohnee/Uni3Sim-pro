@@ -18,13 +18,44 @@ GEMMS = {
 MOVE = ("h2d", "d2h", "duplex", "d2h_gemm", "peer_duplex")
 POINTWISE = ("rms", "add_rms", "q_norm", "k_norm", "rope", "kv_write", "swiglu")
 CONTRACT = "qwen3-4b-bf16-tp2-sxm-v1"
+MIXED_GRID = "request_q_kv_v2"
+
+
+def mixed_case(prefill, decode):
+    """Canonical per-sequence (query, final KV) lengths, retaining the phase split."""
+    pairs = sorted(prefill)
+    dec = sorted(decode)
+    batch = len(pairs) + len(dec)
+    q, k = zip(*pairs)
+    if (len(pairs) == batch // 2 and len(set(q)) == 1 and q == k and len(set(dec)) == 1):
+        return ("mixed", dec[0], batch, q[0])
+    return ("mixed_layout", q + (1,) * len(dec), k + tuple(dec), len(pairs))
+
+
+def case_key(case):
+    if case[0] == "mixed_layout":
+        op, q, k, npre = case
+        return op, tuple(q), tuple(k), npre
+    return tuple(case)
+
+
+def mixed_lengths(case):
+    if case[0] == "mixed_layout":
+        return case[1], case[2], case[3]
+    _, context, b, chunk = case
+    npre = b // 2
+    return (chunk,) * npre + (1,) * (b-npre), (chunk,) * npre + (context,) * (b-npre), npre
+
+
+def causal_pairs(q, k):
+    return sum(a * (b-a) + a * (a+1) // 2 for a, b in zip(q, k, strict=True))
 
 
 def geometry(op, x):
     return (x, *GEMMS[op])
 
 
-def cases(split):
+def cases(split, mixed_layout_grid=MIXED_GRID):
     if split not in ("train", "holdout"):
         raise ValueError("expected train or holdout")
     train = split == "train"
@@ -49,6 +80,16 @@ def cases(split):
         ("stream_copy", (128 * 1024, 256 * 1024, 512 * 1024) if train else (192 * 1024, 384 * 1024)),
     ):
         cells.extend((op, x * 1024, 1, 0) for x in working)
+    if mixed_layout_grid not in (None, MIXED_GRID):
+        raise ValueError("unknown mixed attention measurement grid")
+    if mixed_layout_grid:
+        # Measure prefix extension, unequal chunk lengths and non-50/50 batches.
+        for past in ((64, 512, 1024, 2048) if train else (128, 768, 1536)):
+            cells.extend((
+                mixed_case([(16, past + 16)], [512]),
+                mixed_case([(4, past + 4), (16, 48)], [128]),
+                mixed_case([(8, past + 8)], [64, 256, 512]),
+            ))
     return cells
 
 
@@ -78,8 +119,7 @@ def step_ops(shape):
     if not pre:
         attn = ("decode", k, b, 0)
     elif len(pre) < b:
-        decode_contexts = [c + n for p, c, n in shape if p == "d"]
-        attn = ("mixed", ceil(mean(decode_contexts)), b, ceil(mean(n for _, n in pre)))
+        attn = mixed_case([(n, c+n) for c, n in pre], [c+n for p, c, n in shape if p == "d"])
     elif all(c == 0 for c, _ in pre):
         attn = ("prefill", q, b, 0)
     else:
@@ -173,10 +213,10 @@ def checked_rows(raw, split):
                 )
             ):
                 raise ValueError("missing real-device geometry or clock samples")
-    expected = set(cases(split))
+    expected = set(cases(split, raw.get("mixed_layout_grid")))
     rows = {}
     for row in raw["rows"]:
-        key = tuple(row["case"])
+        key = case_key(row["case"])
         if key not in expected or key in rows or len(row["ranks"]) != 2:
             raise ValueError("unexpected or duplicate case")
         for i, r in enumerate(row["ranks"]):
@@ -208,10 +248,10 @@ class Bank:
             raise ValueError("invalid cost profile identity or evidence category")
         validate_machine(profile["machine"], profile["target"])
         self.profile = profile
-        self.table = {tuple(r["case"]): r["gpu_p50_by_rank_ns"] for r in profile["training_cells"]}
+        self.table = {case_key(r["case"]): r["gpu_p50_by_rank_ns"] for r in profile["training_cells"]}
         if (
             len(self.table) != len(profile["training_cells"])
-            or set(self.table) != set(cases("train"))
+            or set(self.table) != set(cases("train", profile.get("mixed_layout_grid")))
             or any(
                 len(v) != 2 or any(type(n) not in (float, int) or not isfinite(n) or n <= 0 for n in v)
                 for v in self.table.values()
@@ -219,14 +259,26 @@ class Bank:
         ):
             raise ValueError("incomplete, duplicate or invalid operator prices")
         self.series = defaultdict(list)
-        for (op, x, b, q), times in self.table.items():
-            self.series[op, b, q].append((x, times))
+        self.mixed = []
+        for key, times in self.table.items():
+            op, x, b, q = key
+            if op in ("mixed", "mixed_layout"):
+                qs, ks, npre = mixed_lengths(key)
+                self.mixed.append((qs, ks, npre, causal_pairs(qs, ks), times))
+            if op != "mixed_layout":
+                self.series[op, b, q].append((x, times))
         for values in self.series.values():
             values.sort()
 
-    def estimate(self, key):
+    def estimate(self, key, *, legacy_mixed=False):
+        key = case_key(key)
+        if legacy_mixed and key[0] in ("mixed", "mixed_layout"):
+            qs, ks, npre = mixed_lengths(key)
+            key = ("mixed", ceil(mean(ks[npre:])), len(qs), ceil(mean(qs[:npre])))
         if key in self.table:
             return self.table[key], "exact"
+        if not legacy_mixed and key[0] in ("mixed", "mixed_layout"):
+            return self.estimate_mixed(key)
         op, x, b, q = key
         groups = [g for g in self.series if g[0] == op]
         if not groups:
@@ -245,6 +297,27 @@ class Bank:
                 ], "nearest_geometry" if approx else "interpolate"
         raise AssertionError("unreachable")
 
+    def estimate_mixed(self, key):
+        qs, ks, npre = mixed_lengths(key)
+        work = causal_pairs(qs, ks)
+        # Interpolate only across one changing KV coordinate with identical
+        # phase membership and query geometry. All other approximations are explicit.
+        same_q = [row for row in self.mixed if row[0] == qs and row[2] == npre]
+        for axis in range(len(ks)):
+            matching = sorted((k[axis], times) for _, k, _, _, times in same_q
+                              if k[:axis] == ks[:axis] and k[axis+1:] == ks[axis+1:])
+            for (left, a), (right, b) in zip(matching, matching[1:]):
+                if left < ks[axis] < right:
+                    f = (ks[axis] - left) / (right - left)
+                    return [round(u + (v-u)*f) for u,v in zip(a,b,strict=True)], "layout_interpolate"
+        dec = len(qs)-npre
+        def distance(row):
+            q, k, p, w, _ = row
+            return (abs(p-npre) + abs(len(q)-p-dec), abs(sum(q)-sum(qs)), abs(w-work),
+                    abs(sum(k)-sum(ks)), q, k)
+        _, _, _, base_work, times = min(self.mixed, key=distance)
+        return [max(1, round(t * work / base_work)) for t in times], "layout_work_scaled"
+
 
 def fit(train, holdout):
     a, b = checked_rows(train, "train"), checked_rows(holdout, "holdout")
@@ -253,11 +326,13 @@ def fit(train, holdout):
         or train["run_id"] == holdout["run_id"]
         or machine_key(train["machine"]) != machine_key(holdout["machine"])
         or train["runtime"] != holdout["runtime"]
+        or train.get("mixed_layout_grid") != holdout.get("mixed_layout_grid")
     ):
         raise ValueError("training and holdout must be independent runs on the same target and runtime")
     profile = dict(
         schema=1,
         contract=CONTRACT,
+        mixed_layout_grid=train.get("mixed_layout_grid"),
         target=train["target"],
         source_kind=train["source_kind"],
         hardware_run_performed=train["source_kind"] == "cuda",
@@ -281,10 +356,16 @@ def fit(train, holdout):
         )
     bank = Bank(profile)
     errors = defaultdict(list)
+    mixed_rows = []
     for case, row in sorted(b.items()):
         pred, method = bank.estimate(case)
         observed = median(max(pair) for pair in zip(*(r["gpu_ns"] for r in row["ranks"]), strict=True))
         pct = 100 * (max(pred) / observed - 1)
+        if case[0] == "mixed_layout":
+            legacy, _ = bank.estimate(case, legacy_mixed=True)
+            mixed_rows.append(dict(case=list(case), observed_ns=observed, legacy_predicted_ns=max(legacy),
+                                   per_request_predicted_ns=max(pred), method=method,
+                                   legacy_abs_pct=100*abs(max(legacy)/observed-1), per_request_abs_pct=abs(pct)))
         profile["holdout_cells"].append(
             dict(
                 case=list(case),
@@ -299,6 +380,9 @@ def fit(train, holdout):
         op: dict(n_cases=len(v), mape_pct=mean(abs(n) for n in v), bias_pct=mean(v))
         for op, v in errors.items()
     }
+    profile["mixed_holdout_comparison"] = dict(cases=len(mixed_rows), rows=mixed_rows,
+        legacy_mape_pct=mean(r["legacy_abs_pct"] for r in mixed_rows) if mixed_rows else None,
+        per_request_mape_pct=mean(r["per_request_abs_pct"] for r in mixed_rows) if mixed_rows else None)
     return profile
 
 
@@ -326,8 +410,9 @@ def validate_service(profile, raw):
 
 
 class NodeCosts:
-    def __init__(self, bank, training=None):
+    def __init__(self, bank, training=None, *, legacy_mixed=False):
         self.bank = bank
+        self.legacy_mixed = legacy_mixed
         self.net = {}
         self.residual = {}
         if training is None:
@@ -367,7 +452,7 @@ class NodeCosts:
         sums = [0, 0]
         parts = []
         for key, count in step_ops(shape).items():
-            value, method = self.bank.estimate(key)
+            value, method = self.bank.estimate(key, legacy_mixed=self.legacy_mixed)
             cost = [v * count for v in value]
             if key[:2] in self.net:
                 cost = self.net[key[:2]]

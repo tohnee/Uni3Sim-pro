@@ -296,7 +296,104 @@
           "service_inner_minus_micro_pct": 190.3225806451613,
           "target_packet_minus_micro_pct": null
         }
-      ]
+      ],
+      "observer_overhead": {
+        "status": "paired",
+        "control_run_id": "control-on",
+        "same_output_ids": true,
+        "instrumented": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 2192400,
+          "completed_count": 2,
+          "failed_count": 0,
+          "input_tokens": 8,
+          "output_tokens": 8,
+          "tpot_sample_count": 2,
+          "completed_sample_s": 912.2422915526364,
+          "output_tok_s": 3648.9691662105456,
+          "total_tok_s": 7297.938332421091,
+          "output_tok_s_per_allocated_gpu": 1824.4845831052728,
+          "output_tok_s_per_source_gpu": 1824.4845831052728,
+          "per_request": [
+            {
+              "id": "cmpl-eval-on-a-0",
+              "output_tokens": 4,
+              "ttft_ns": 611100,
+              "tpot_ns": 523100.0,
+              "last_chunk_ns": 2180400,
+              "complete_ns": 2187400
+            },
+            {
+              "id": "cmpl-eval-on-b-0",
+              "output_tokens": 4,
+              "ttft_ns": 571400,
+              "tpot_ns": 523100.0,
+              "last_chunk_ns": 2180700,
+              "complete_ns": 2187700
+            }
+          ],
+          "p90_ttft_ns": 607130.0,
+          "p90_tpot_ns": 523100.0,
+          "p99_ttft_ns": 610703.0,
+          "p99_tpot_ns": 523100.0,
+          "p90_interactivity_tok_s": 1911.6803670426305
+        },
+        "control": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 2162800,
+          "completed_count": 2,
+          "failed_count": 0,
+          "input_tokens": 8,
+          "output_tokens": 8,
+          "tpot_sample_count": 2,
+          "completed_sample_s": 924.7272054743851,
+          "output_tok_s": 3698.9088218975403,
+          "total_tok_s": 7397.817643795081,
+          "output_tok_s_per_allocated_gpu": 1849.4544109487701,
+          "output_tok_s_per_source_gpu": 1849.4544109487701,
+          "per_request": [
+            {
+              "id": "cmpl-control-on-a-0",
+              "output_tokens": 4,
+              "ttft_ns": 603700,
+              "tpot_ns": 515700.0,
+              "last_chunk_ns": 2150800,
+              "complete_ns": 2157800
+            },
+            {
+              "id": "cmpl-control-on-b-0",
+              "output_tokens": 4,
+              "ttft_ns": 564000,
+              "tpot_ns": 515700.0,
+              "last_chunk_ns": 2151100,
+              "complete_ns": 2158100
+            }
+          ],
+          "p90_ttft_ns": 599730.0,
+          "p90_tpot_ns": 515700.0,
+          "p99_ttft_ns": 603303.0,
+          "p99_tpot_ns": 515700.0,
+          "p90_interactivity_tok_s": 1939.1118867558657
+        },
+        "instrumented_minus_control": {
+          "p90_ttft_ns": 7400.0,
+          "p90_tpot_ns": 7400.0,
+          "p99_ttft_ns": 7400.0,
+          "p99_tpot_ns": 7400.0,
+          "output_tok_s": -49.93965568699468
+        },
+        "instrumented_minus_control_percent": {
+          "p90_ttft_ns": 1.2338885831957713,
+          "p90_tpot_ns": 1.4349427961993406,
+          "p99_ttft_ns": 1.2265810049013515,
+          "p99_tpot_ns": 1.4349427961993406,
+          "output_tok_s": -1.3501185914979013
+        }
+      }
     },
     "off": {
       "eval_steps": 4,
@@ -522,7 +619,104 @@
           "service_inner_minus_micro_pct": 190.3225806451613,
           "target_packet_minus_micro_pct": null
         }
-      ]
+      ],
+      "observer_overhead": {
+        "status": "paired",
+        "control_run_id": "control-off",
+        "same_output_ids": true,
+        "instrumented": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 2566800,
+          "completed_count": 2,
+          "failed_count": 0,
+          "input_tokens": 8,
+          "output_tokens": 8,
+          "tpot_sample_count": 2,
+          "completed_sample_s": 779.1803023219574,
+          "output_tok_s": 3116.7212092878294,
+          "total_tok_s": 6233.442418575659,
+          "output_tok_s_per_allocated_gpu": 1558.3606046439147,
+          "output_tok_s_per_source_gpu": 1558.3606046439147,
+          "per_request": [
+            {
+              "id": "cmpl-eval-off-a-0",
+              "output_tokens": 4,
+              "ttft_ns": 704700,
+              "tpot_ns": 616700.0,
+              "last_chunk_ns": 2554800,
+              "complete_ns": 2561800
+            },
+            {
+              "id": "cmpl-eval-off-b-0",
+              "output_tokens": 4,
+              "ttft_ns": 665000,
+              "tpot_ns": 616700.0,
+              "last_chunk_ns": 2555100,
+              "complete_ns": 2562100
+            }
+          ],
+          "p90_ttft_ns": 700730.0,
+          "p90_tpot_ns": 616700.0,
+          "p99_ttft_ns": 704303.0,
+          "p99_tpot_ns": 616700.0,
+          "p90_interactivity_tok_s": 1621.5339711366953
+        },
+        "control": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 2537200,
+          "completed_count": 2,
+          "failed_count": 0,
+          "input_tokens": 8,
+          "output_tokens": 8,
+          "tpot_sample_count": 2,
+          "completed_sample_s": 788.2705344474224,
+          "output_tok_s": 3153.0821377896896,
+          "total_tok_s": 6306.164275579379,
+          "output_tok_s_per_allocated_gpu": 1576.5410688948448,
+          "output_tok_s_per_source_gpu": 1576.5410688948448,
+          "per_request": [
+            {
+              "id": "cmpl-control-off-a-0",
+              "output_tokens": 4,
+              "ttft_ns": 697300,
+              "tpot_ns": 609300.0,
+              "last_chunk_ns": 2525200,
+              "complete_ns": 2532200
+            },
+            {
+              "id": "cmpl-control-off-b-0",
+              "output_tokens": 4,
+              "ttft_ns": 657600,
+              "tpot_ns": 609300.0,
+              "last_chunk_ns": 2525500,
+              "complete_ns": 2532500
+            }
+          ],
+          "p90_ttft_ns": 693330.0,
+          "p90_tpot_ns": 609300.0,
+          "p99_ttft_ns": 696903.0,
+          "p99_tpot_ns": 609300.0,
+          "p90_interactivity_tok_s": 1641.2276382734285
+        },
+        "instrumented_minus_control": {
+          "p90_ttft_ns": 7400.0,
+          "p90_tpot_ns": 7400.0,
+          "p99_ttft_ns": 7400.0,
+          "p99_tpot_ns": 7400.0,
+          "output_tok_s": -36.360928501860144
+        },
+        "instrumented_minus_control_percent": {
+          "p90_ttft_ns": 1.0673128236193443,
+          "p90_tpot_ns": 1.214508452322337,
+          "p99_ttft_ns": 1.0618407439772823,
+          "p99_tpot_ns": 1.214508452322337,
+          "output_tok_s": -1.1531868474364944
+        }
+      }
     }
   },
   "messages": [

@@ -119,6 +119,38 @@ def verify(archive, output, jobs):
         run("compare independently fitted SXM profiles",[*cli,"sxm","compare","--h20","runs/h20-sxm-141gb/sxm-report.json",
             "--h100","runs/h100-sxm-80gb/sxm-report.json","--out","runs/sxm-comparison.json"])
         report["sxm"]=verify_sxm_fixtures(read("runs/sxm-comparison.json"),read("evidence/sxm/fixture-comparison.json"))
+        if (project / "evidence/sxm/fixture-selection.json").is_file():
+            run("rebuild the uninstrumented-client selection and both mixed-shape models", [
+                *cli, "sxm", "select", "--session", "runs/h20-sxm-141gb/sxm-report.json",
+                "runs/h100-sxm-80gb/sxm-report.json", "--quantile", "90", "--ttft-ms", "5",
+                "--tpot-ms", "5", "--out", "runs/accept-selection.json",
+            ])
+            selection = read("runs/accept-selection.json")
+            if selection != read("evidence/sxm/fixture-selection.json") or selection["hardware_run_performed"]:
+                raise ValueError("paired client control or selection evidence differs")
+            run("export the common eight-request arrival plan", [
+                *cli, "sxm", "workload", "--out", "runs/accept-arrivals.json",
+            ])
+            if read("runs/accept-arrivals.json") != read("evidence/sxm/paired-workload.json"):
+                raise ValueError("paired workload differs")
+            for case, scope, rates in (
+                ("independent", "independent", ["8"]), ("shared", "shared", ["8"]),
+                ("asymmetric", "independent", ["2", "16"]),
+            ):
+                folder = "runs/accept-cold-" + case
+                run("rebuild rank-local KV recovery " + case, [
+                    *cli, "simulate", "--cap", "2", "--interconnect", "config/interconnect-h200.json",
+                    "--network-backend", "roofline", "--storage", "HBF", "--topology", "cascade",
+                    "--cold-links", scope, "--cold-link-gbytes-s", *rates, "--out", folder,
+                ])
+                reference = read("evidence/sxm/rank-restore/" + case + ".json")
+                if read(folder + "/storage.json") != reference["storage"]:
+                    raise ValueError("rank-local KV events differ for " + case)
+                scores = read(folder + "/scores.json")["inferencex"]
+                if any(scores[key] != value for key, value in reference["scores"].items()):
+                    raise ValueError("rank-local KV scores differ for " + case)
+            report["sxm"].update(mixed_holdout_shapes=9, paired_workload_requests=8,
+                                 rank_restore_policies=3, selection_source=selection["source_kind"])
         run("predict a fresh workload from the SXM operator profile",[*cli,"sxm","predict","--profile",
             "runs/h100-sxm-80gb/profile.json","--workload","config/qwen-tp2-plan.json","--out","runs/sxm-new.json"])
         if read("runs/sxm-new.json")["trace"]["endpoint"]!="virtual_engine_zero_delivery":
@@ -192,13 +224,17 @@ def verify_sxm_fixtures(actual, reference):
     if (actual!=reference or actual["source_kind"]!="synthetic_fixture" or actual["hardware_run_performed"]
         or actual["observed_h100_over_h20"] is not None or set(actual["targets"])!=targets):
         raise ValueError("SXM offline evidence or source classification differs")
+    grids = {(r["train_cells"], r["holdout_cells"]) for r in actual["targets"].values()}
+    if len(grids) != 1 or next(iter(grids)) not in {(291,157), (303,166)}:
+        raise ValueError("unknown or inconsistent SXM grid")
+    train, holdout = grids.pop()
     for result in actual["targets"].values():
-        if (result["train_cells"],result["holdout_cells"])!=(291,157) or set(result["arms"])!={"on","off"}:
+        if set(result["arms"])!={"on","off"}:
             raise ValueError("incomplete SXM operator or serving evidence")
         for arm in result["arms"].values():
             if set(arm)!={"operators","service_adjusted"} or any(set(m)!={"free","locked_profile"} for m in arm.values()):
                 raise ValueError("missing SXM control or replay branch")
-    return dict(targets=sorted(targets),train_cells=291,holdout_cells=157,hardware_run_performed=False)
+    return dict(targets=sorted(targets),train_cells=train,holdout_cells=holdout,hardware_run_performed=False)
 
 
 if __name__ == "__main__":

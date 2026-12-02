@@ -1,6 +1,6 @@
 # Uni3Sim-pro
 
-Uni3Sim-pro 为 Qwen3-4B BF16 服务建立可复现的计算、KV 存储与互连实验。当前版本支持 **NVIDIA H20 SXM5 141GB** 和 **NVIDIA H100 SXM5 80GB** 独立校准。在每种卡上采两 rank 的 291 个训练形状与 157 个留出形状，生成该节点的算子价格，驱动 Uni³Sim 单池调度、固定回放和新负载预测。版本日期为 2026-12-02，两种 SKU 的硬件结果待采。[双平台校准、证据与命令](docs/SXM双平台校准.md) · [公开版本和完整下载包](https://github.com/tohnee/Uni3Sim-pro/releases)
+Uni3Sim-pro 为 Qwen3-4B BF16 服务建立可复现的计算、KV 存储与互连实验。当前版本支持 **NVIDIA H20 SXM5 141GB** 和 **NVIDIA H100 SXM5 80GB** 独立校准。2026-12-03 版为每种卡提供 303 个训练形状和 166 个独立留出形状。混批按每个请求的 Q/KV 长度定价；冷 KV 按 rank 恢复。两卡在相同到达轨迹上比较新旧模型、固定与自由调度、custom AllReduce 开关及无钩子客户端的 SLO 选型损失。当前两种 SKU 的 CUDA 实测会话数均为零。[离线双卡运行与选型验收](docs/离线双卡对照.md) · [两款硬件的校准对象](docs/SXM双平台校准.md) · [公开版本和完整下载包](https://github.com/tohnee/Uni3Sim-pro/releases)
 
 ```bash
 python3.11 scripts/bootstrap.py
@@ -9,16 +9,18 @@ bash scripts/calibrate-sxm.slurm smoke h100-sxm-80gb runs/cpu-h100
 .venv/bin/python -m uni3sim_pro sxm compare --h20 runs/cpu-h20/sxm-report.json --h100 runs/cpu-h100/sxm-report.json --out runs/cpu-pair.json
 ```
 
-集群准备好手册中的 GPU 环境和模型后，在相应两卡队列依次执行。可在有 Nsight Compute 权限时追加 `--with-counters`。
+按离线手册准备 GPU 环境和固定权重后，用同一个全 token 到达文件在两组队列依次执行。可在有 Nsight Compute 权限时追加 `--with-counters`。
 
 ```bash
-sbatch --wait --partition="$H20_PARTITION" scripts/calibrate-sxm.slurm live h20-sxm-141gb runs/h20-01 --with-offload
-sbatch --wait --partition="$H100_PARTITION" scripts/calibrate-sxm.slurm live h100-sxm-80gb runs/h100-01 --with-offload
+cp evidence/sxm/paired-workload.json runs/paired-arrivals.json
+sbatch --wait --partition="$H20_PARTITION" scripts/calibrate-sxm.slurm live h20-sxm-141gb runs/h20-01 --workload "$PWD/runs/paired-arrivals.json" --with-offload
+sbatch --wait --partition="$H100_PARTITION" scripts/calibrate-sxm.slurm live h100-sxm-80gb runs/h100-01 --workload "$PWD/runs/paired-arrivals.json" --with-offload
+.venv/bin/python -m uni3sim_pro sxm select --session runs/h20-01/sxm-report.json runs/h100-01/sxm-report.json --quantile 90 --ttft-ms "${TTFT_MS:?}" --tpot-ms "${TPOT_MS:?}" --out runs/slo-01.json
 ```
 
 ## 既有 TP2、存储与包级实验
 
-面向 LLM serving 的调度、存储与互连研究原型，版本日期 2026-12-02。固定版本的 Uni³Sim 在 CPU 上执行 Qwen3-4B 的原生模型图，输出逐请求事件与 InferenceX、MLPerf 口径的指标。工程包含冷 KV 升迁、vLLM 单卡采集、H200 TP2 通信替换与超节点包级仿真。
+2026-12-02 发布的调度、存储与互连实验也随包提供。固定版本的 Uni³Sim 在 CPU 上执行 Qwen3-4B 的原生模型图，输出逐请求事件与 InferenceX、MLPerf 口径的指标。工程包含冷 KV 升迁、vLLM 单卡采集、H200 TP2 通信替换与超节点包级仿真。
 
 基础 TP2 实验包括三种参考通信消息、动态形状补测和 custom AllReduce 成对实验。已验证两进程 rank 日志、HTTP 流式 token、固定回放与自由调度。按模块给出的完成度、测量缺口和下一步见[架构、存储和互连审计](docs/架构存储互连审计.md)。Linux GPU 环境安装、留出实验及输出字段见[TP2 校准与 H20 迁移](docs/TP2校准与H20迁移.md)。
 

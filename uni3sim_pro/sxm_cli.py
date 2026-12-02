@@ -12,11 +12,12 @@ from scripts.measure_collectives import save_new
 from .calibration import METRICS, ROOT, compare_runs, free_replay, score_errors
 from .calibration_cli import add_options
 from .metrics import score
-from .sxm_model import Bank, CONTRACT, KV_BLOCK, NodeCosts, cases, fit, validate_service
+from .sxm_model import Bank, CONTRACT, KV_BLOCK, NodeCosts, case_key, cases, fit, validate_service
 from .sxm_probe import movement, overlap
 from .sxm_sku import CATALOG
+from .sxm_selection import cross_board, select_sessions
 from .tp2_analysis import cohort
-from .tp2_cli import checked_capture, comparison, read
+from .tp2_cli import checked_capture, comparison, paired_client_control, read
 
 
 def panel_workload():
@@ -105,7 +106,7 @@ def predict(profile, workload, args):
 
 def storage_profile(profile):
     training = profile["training_cells"]
-    values = {tuple(r["case"]): r["gpu_p50_by_rank_ns"] for r in training}
+    values = {case_key(r["case"]): r["gpu_p50_by_rank_ns"] for r in training}
     traffic = []
     for (op, x, b, q), times in values.items():
         paths = movement(op, x)
@@ -127,13 +128,20 @@ def storage_profile(profile):
     )
 
 
-def summarize_model(raw, training, costs, backend):
+def summarize_model(raw, training, costs, backend, control):
     result = compare_runs(raw, training, backend, costs=costs)
     ml = {k: score(v, "mlperf-server") for k, v in result["traces"].items()}
     keys = (*METRICS, "output_tok_s_per_allocated_gpu")
+    control_errors = None
+    if control["status"] == "paired" and control["same_output_ids"] and not control["control"]["failed_count"]:
+        control_errors = score_errors({
+            "client": control["control"],
+            **{b: result["branches"][b] for b in ("locked_profile", "free")},
+        }, keys)
     return dict(
         branches={b: {k: values[k] for k in keys} for b, values in result["branches"].items()},
         errors=result["errors"],
+        uninstrumented_client_errors=control_errors,
         mlperf_server_projection_errors=score_errors(ml),
         coverage=result["coverage"],
         free_backend=result["free_backend"],
@@ -168,6 +176,7 @@ def replay(profile, serving, backend):
     bank = Bank(profile)
     arms = {}
     timing = {}
+    controls = {arm: paired_client_control(serving, arm, data["eval"]) for arm, data in caps.items()}
     for arm, raws in caps.items():
         train, evaluation = raws["train"], raws["eval"]
         for raw in (train, evaluation):
@@ -177,9 +186,11 @@ def replay(profile, serving, backend):
             and profile["runtime"]["attention"] != evaluation["profile"]["attention"]
         ):
             raise ValueError("operator and service attention backends differ")
-        models = {}
+        models, legacy_models = {}, {}
         for name, training in (("operators", None), ("service_adjusted", train)):
-            models[name] = summarize_model(evaluation, train, NodeCosts(bank, training), backend)
+            models[name] = summarize_model(evaluation, train, NodeCosts(bank, training), backend, controls[arm])
+            legacy_models[name] = summarize_model(evaluation, train, NodeCosts(bank, training, legacy_mixed=True),
+                                                  backend, controls[arm])
         base = paired["arms"][arm]
         arms[arm] = dict(
             train_run=train["run_id"],
@@ -189,6 +200,7 @@ def replay(profile, serving, backend):
             gather_to_root=[r for r in base["collectives"] if r["kind"] == "gather"],
             missing_shapes=base["missing_service_reference_shapes"],
             cost_models=models,
+            legacy_cost_models=legacy_models,
         )
         timing[arm] = {
             k: dict(issue_offset_ns=v[arm]["issue_offset_ns"], output_digest=digest(v[arm]["output_ids"]))
@@ -224,8 +236,15 @@ def replay(profile, serving, backend):
                 )
                 changes[metric] = None if on is None or off is None else on - off
             errors[model][branch] = changes
-    stat = serving / "summary.json"
-    summary = read(stat) if stat.exists() else {}
+    ids = [r["run_id"] for cap in caps.values() for r in cap.values()]
+    ids.extend(c["control_run_id"] for c in controls.values() if c["status"] == "paired")
+    if len(ids) != len(set(ids)):
+        raise ValueError("control, evaluation and training sessions must have distinct identities")
+    for message in paired["reference_messages"]:
+        message["service_by_arm"] = {
+            arm: [row for row in data["collectives"] if row["kind"] == message["kind"]
+                  and row["input_bytes"] == message["per_rank_input_bytes"] and row["dtype"] == "bfloat16"]
+            for arm, data in paired["arms"].items()}
     return dict(
         schema=1,
         contract=CONTRACT,
@@ -240,84 +259,17 @@ def replay(profile, serving, backend):
         observed_request_pairs=timing,
         arms=arms,
         operator_error_change_on_minus_off_pp=errors,
-        control={a: summary.get("arms", {}).get(a, {}).get("observer_overhead") for a in arms},
+        control=controls,
         operators=dict(
             train_cells=len(profile["training_cells"]),
             holdout_cells=len(profile["holdout_cells"]),
             holdout=profile["holdout"],
+            mixed_holdout_comparison=profile.get("mixed_holdout_comparison"),
             train_id=profile["train_id"],
             holdout_id=profile["holdout_id"],
         ),
         storage=storage_profile(profile),
         reference_messages=paired["reference_messages"],
-    )
-
-
-def cross_board(h20, h100):
-    if (h20["target"], h100["target"]) != ("h20-sxm-141gb", "h100-sxm-80gb"):
-        raise ValueError("expected distinct H20 141GB and H100 80GB results in target order")
-    if any(
-        h20[key] != h100[key]
-        for key in (
-            "schema",
-            "contract",
-            "service_contract",
-            "cohort_sha256",
-            "source_kind",
-            "hardware_run_performed",
-        )
-    ):
-        raise ValueError("workload, runtime contract or evidence category differs")
-    real = h20["source_kind"] == "cuda"
-    if real != h20["hardware_run_performed"]:
-        raise ValueError("inconsistent evidence category")
-    runtime = {
-        k: [h20["machine"][k], h100["machine"][k]]
-        for k in ("driver", "cuda", "torch", "nccl", "topology", "nccl_env")
-        if h20["machine"][k] != h100["machine"][k]
-    }
-    if h20["runtime"] != h100["runtime"]:
-        runtime["operator_runtime"] = [h20["runtime"], h100["runtime"]]
-    ratios = {}
-    pairs = {}
-    for arm in ("on", "off"):
-        a, b = [r["arms"][arm]["cost_models"]["operators"]["branches"]["client"] for r in (h20, h100)]
-        ratios[arm] = {k: b[k] / a[k] if a[k] else None for k in a}
-        req = h20["observed_request_pairs"][arm]
-        other = h100["observed_request_pairs"][arm]
-        if req.keys() != other.keys():
-            raise ValueError("request IDs differ")
-        pairs[arm] = {
-            k: dict(
-                same_output=req[k]["output_digest"] == other[k]["output_digest"],
-                issue_h100_minus_h20_ns=other[k]["issue_offset_ns"] - req[k]["issue_offset_ns"],
-            )
-            for k in req
-        }
-    return dict(
-        schema=1,
-        source_kind=h20["source_kind"],
-        hardware_run_performed=real,
-        cohort_sha256=h20["cohort_sha256"],
-        service_contract=h20["service_contract"],
-        runtime_differences=runtime,
-        paired_requests=pairs,
-        observed_h100_over_h20=ratios if real else None,
-        targets={
-            r["target"]: dict(
-                holdout=r["operators"]["holdout"],
-                train_cells=r["operators"]["train_cells"],
-                holdout_cells=r["operators"]["holdout_cells"],
-                arms={
-                    arm: {
-                        name: {"locked_profile": m["errors"]["locked_profile"], "free": m["errors"]["free"]}
-                        for name, m in item["cost_models"].items()
-                    }
-                    for arm, item in r["arms"].items()
-                },
-            )
-            for r in (h20, h100)
-        },
     )
 
 
@@ -475,7 +427,7 @@ def run_scenario(a):
 def configure(commands):
     p = commands.add_parser("sxm", help="calibrate and compare exact H20/H100 SXM boards")
     sub = p.add_subparsers(dest="action", required=True)
-    for action in ("plan", "live", "smoke", "fit", "replay", "compare", "counters", "predict"):
+    for action in ("plan", "workload", "live", "smoke", "fit", "replay", "compare", "counters", "predict", "select"):
         c = sub.add_parser(action)
         if action in ("plan", "live", "smoke"):
             c.add_argument("--target", choices=tuple(CATALOG), required=True)
@@ -515,6 +467,12 @@ def configure(commands):
         if action == "compare":
             for name in ("h20", "h100"):
                 c.add_argument("--" + name, type=Path, required=True)
+        if action == "select":
+            c.add_argument("--session", type=Path, nargs=2, action="append", required=True, metavar=("H20","H100"),
+                           help="matched pair of sxm-report.json files; repeat for independent sessions")
+            c.add_argument("--quantile", type=int, choices=(90,99), default=90)
+            c.add_argument("--ttft-ms", type=float, required=True)
+            c.add_argument("--tpot-ms", type=float, required=True)
 
 
 def execute(a):
@@ -524,6 +482,7 @@ def execute(a):
                 dict(
                     sku=CATALOG[a.target],
                     contract=CONTRACT,
+                    workload_sha256=digest(panel_workload()),
                     train_cells=len(cases("train")),
                     holdout_cells=len(cases("holdout")),
                     primitives=dict(Counter(k[0] for k in cases("train"))),
@@ -541,6 +500,8 @@ def execute(a):
                 indent=2,
             )
         )
+    elif a.action == "workload":
+        save_new(a.out, panel_workload())
     elif a.action in ("live", "smoke"):
         if a.action == "live" and (a.require_copy or a.kv != "resident"):
             raise ValueError(
@@ -565,3 +526,6 @@ def execute(a):
         collect(read(a.profile), a.out)
     elif a.action == "compare":
         save_new(a.out, cross_board(read(a.h20), read(a.h100)))
+    elif a.action == "select":
+        save_new(a.out, select_sessions([[read(f) for f in pair] for pair in a.session],
+                                        a.quantile, a.ttft_ms, a.tpot_ms))

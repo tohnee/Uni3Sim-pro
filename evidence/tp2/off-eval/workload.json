@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "requests": [
+    {
+      "id": "a",
+      "prompt_ids": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "output_tokens": 4,
+      "at_ns": 0
+    },
+    {
+      "id": "b",
+      "prompt_ids": [
+        11,
+        20,
+        30,
+        40
+      ],
+      "output_tokens": 4,
+      "at_ns": 0
+    }
+  ]
+}

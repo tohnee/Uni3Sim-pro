@@ -1,0 +1,14 @@
+test_infeasible_pick_abstention_and_best_feasible_utility (tests.test_sxm_selection.SelectionTests.test_infeasible_pick_abstention_and_best_feasible_utility) ... ok
+test_duplicated_test_session_and_changed_cohort_are_rejected (tests.test_sxm_selection.SessionIntegrationTests.test_duplicated_test_session_and_changed_cohort_are_rejected) ... ok
+test_fixture_can_exercise_selection_but_cannot_claim_observed_regret (tests.test_sxm_selection.SessionIntegrationTests.test_fixture_can_exercise_selection_but_cannot_claim_observed_regret) ... ok
+test_three_messages_trace_observed_dispatch_and_control_is_separate (tests.test_sxm_selection.SessionIntegrationTests.test_three_messages_trace_observed_dispatch_and_control_is_separate) ... ok
+test_cluster_entry_points_holdout_replay_and_cross_board_guard (tests.test_sxm_cli.SxmPipelineTests.test_cluster_entry_points_holdout_replay_and_cross_board_guard) ... ok
+test_service_panel_includes_long_mixed_arrivals_and_plan_runs_without_gpu (tests.test_sxm_cli.SxmPipelineTests.test_service_panel_includes_long_mixed_arrivals_and_plan_runs_without_gpu) ... ok
+test_micro_and_hardware_driver_use_same_nccl_configuration (tests.test_tp2_job.JobTests.test_micro_and_hardware_driver_use_same_nccl_configuration) ... ok
+test_plan_uses_two_worker_processes_and_only_switches_intended_backend (tests.test_tp2_job.JobTests.test_plan_uses_two_worker_processes_and_only_switches_intended_backend) ... ok
+test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli (tests.test_tp2_job.JobTests.test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.045s
+
+OK

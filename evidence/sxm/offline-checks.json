@@ -1,0 +1,55 @@
+{
+  "hardware_run_performed": false,
+  "gpu_sessions": {
+    "h20-sxm-141gb": 0,
+    "h100-sxm-80gb": 0
+  },
+  "loopback_http": {
+    "h20-sxm-141gb": {
+      "source_kind": "synthetic_fixture",
+      "requests": 2,
+      "scheduler_steps": 8,
+      "rank_journals": 2,
+      "requests_completed": true
+    },
+    "h100-sxm-80gb": {
+      "source_kind": "synthetic_fixture",
+      "requests": 2,
+      "scheduler_steps": 8,
+      "rank_journals": 2,
+      "requests_completed": true
+    }
+  },
+  "mixed_panel": {
+    "source_kind": "simulation",
+    "price_source": "synthetic_fixture",
+    "backend": "uni3sim.ConformanceBackend",
+    "max_batched_tokens": 128,
+    "scheduled_steps": 52,
+    "mixed_steps": 21,
+    "output_tokens": 128,
+    "first_mixed_batch": [
+      {
+        "id": "r0",
+        "before": 5,
+        "scheduled": 1,
+        "phase": "decode",
+        "generated": 1
+      },
+      {
+        "id": "r1",
+        "before": 17,
+        "scheduled": 1,
+        "phase": "decode",
+        "generated": 1
+      },
+      {
+        "id": "r2",
+        "before": 0,
+        "scheduled": 126,
+        "phase": "prefill",
+        "generated": 0
+      }
+    ]
+  }
+}
