@@ -109,6 +109,16 @@ def verify(archive, output, jobs):
         def read(path):
             return json.loads((project / path).read_text())
 
+        if (project / "uni3sim_pro/glm_model.py").exists():
+            actual, references = [], []
+            for tp in (4, 8):
+                name = f"tp{tp}.json"
+                run(f"GLM text TP{tp} native scheduler and locked schedule",
+                    [*cli, "glm", "smoke", "--world-size", str(tp), "--out", "runs/glm-" + name])
+                actual.append(read("runs/glm-" + name))
+                references.append(read("evidence/glm/" + name))
+            report["glm"] = verify_glm_fixtures(actual, references)
+
         run("multiprocess TP2 journals and paired held-out replay",
             [*cli,"tp2","smoke","--target","h200","--out","runs/accept-tp2"])
         report["tp2"] = verify_tp2_summary(read("runs/accept-tp2/summary.json"),
@@ -217,6 +227,22 @@ def verify(archive, output, jobs):
         )
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(output, flush=True)
+
+
+def verify_glm_fixtures(actual, reference):
+    if (actual != reference or [row["world_size"] for row in actual] != [4, 8]
+        or len({row["workload_sha256"] for row in actual}) != 1
+        or len({row["schedule_sha256"] for row in actual}) != 1):
+        raise ValueError("GLM TP4/8 inputs or archived replay differ")
+    for row in actual:
+        if (row["model"] != "zai-org/GLM-5.3-Flash" or row["modality"] != "text"
+            or row["speculative_tokens"] != 0 or row["hardware_run_performed"]
+            or row["source_kind"] != "synthetic_fixture" or row["first_shape_difference"]["index"] != 0):
+            raise ValueError("GLM fixture contract or batch divergence differs")
+        for branch, count in (("fixed", 6), ("free", 3)):
+            if len(row[branch]["steps"]) != count or row[branch]["scores"]["inferencex"]["output_tokens"] != 5:
+                raise ValueError("GLM scenario no longer reproduces")
+    return dict(world_sizes=[4, 8], fixed_steps=6, free_steps=3, output_tokens=5, gpu_sessions=0)
 
 
 def verify_sxm_fixtures(actual, reference):

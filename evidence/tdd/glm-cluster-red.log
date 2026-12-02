@@ -1,0 +1,40 @@
+test_full_model_h100_four_refuses_before_touching_cuda_or_files (tests.test_glm_cluster.GLMClusterContractTests.test_full_model_h100_four_refuses_before_touching_cuda_or_files) ... FAIL
+test_matrix_separates_micro_support_from_full_snapshot_fit (tests.test_glm_cluster.GLMClusterContractTests.test_matrix_separates_micro_support_from_full_snapshot_fit) ... FAIL
+test_text_only_nonspeculative_hopper_launch_and_opt_in_journal (tests.test_glm_cluster.GLMClusterContractTests.test_text_only_nonspeculative_hopper_launch_and_opt_in_journal) ... FAIL
+
+======================================================================
+FAIL: test_full_model_h100_four_refuses_before_touching_cuda_or_files (tests.test_glm_cluster.GLMClusterContractTests.test_full_model_h100_four_refuses_before_touching_cuda_or_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_cluster.py", line 57, in test_full_model_h100_four_refuses_before_touching_cuda_or_files
+    self.assertIn("386 GB", p.stderr)
+AssertionError: '386 GB' not found in '<project>/.venv/bin/python: No module named uni3sim_pro.glm_probe\n'
+
+======================================================================
+FAIL: test_matrix_separates_micro_support_from_full_snapshot_fit (tests.test_glm_cluster.GLMClusterContractTests.test_matrix_separates_micro_support_from_full_snapshot_fit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_cluster.py", line 30, in test_matrix_separates_micro_support_from_full_snapshot_fit
+    p = self.plan(sku, tp)
+        ^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_glm_cluster.py", line 22, in plan
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 127 != 0 : bash: scripts/glm-cluster.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_text_only_nonspeculative_hopper_launch_and_opt_in_journal (tests.test_glm_cluster.GLMClusterContractTests.test_text_only_nonspeculative_hopper_launch_and_opt_in_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_cluster.py", line 38, in test_text_only_nonspeculative_hopper_launch_and_opt_in_journal
+    p = self.plan("h20-sxm-141gb", 4, {"UNI3SIM_GLM_JOURNAL": ""})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_glm_cluster.py", line 22, in plan
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 127 != 0 : bash: scripts/glm-cluster.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.035s
+
+FAILED (failures=3)

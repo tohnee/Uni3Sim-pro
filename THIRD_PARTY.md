@@ -2,6 +2,7 @@
 
 | 部件 | 固定来源与随包内容 | 许可与用途 |
 |---|---|---|
+| GLM-5.3-Flash 配置 | Z.AI 发布的原始模型配置，固定权重仓库提交 `46a050bec13002ad29ee795c16e61cf4fa3c4a9c`，本地 [config.json](config/glm-5.3-flash.json)。[官方原件](https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json) | Copyright (c) 2026 Z.AI Co., Ltd，随包附 [MIT 许可原文](sources/licenses/GLM-5.3-Flash-LICENSE)。模型权重在集群独立准备。 |
 | vLLM | 0.11.0 提交 `b8b302cde434df8c9289a2b465406b47ebab1c2d`。[官方发行](https://pypi.org/project/vllm/0.11.0/#files) · [源码树](https://github.com/vllm-project/vllm/tree/b8b302cde434df8c9289a2b465406b47ebab1c2d) | 随包保存 PyPI sdist 原件（含 LICENSE 和依赖声明）以及 Linux wheel 相对 sdist 的 6 份 Python 源文件。整 wheel、945 份 Python 文件、27 个调度控制面及 13 个采集文件的验核记录见 [wheel audit](evidence/calibration/wheel-audit.json)。集群安装时由 pip 校验官方 wheel，Qwen 权重由用户所在集群获取。 |
 | Uni³Sim | 提交 `ec4c797f3009f918b21df66555118e39430b8e46` 的浅层源码包和 Git LFS 有效载荷。[上游树](https://github.com/thu-nics/uni3sim/tree/ec4c797f3009f918b21df66555118e39430b8e46) | [上游 Apache 2.0](sources/licenses/Uni3Sim-LICENSE)。树内各第三方子目录保留自己的声明。研究补丁单列在 [patches](patches)。 |
 | ProtoBridge | 上游 gitlink `408d4703a86535dc6d2242a88fa64036b6ea92bd` 的浅层源码包。[固定子模块](https://github.com/Hazuyuki/ProtoBridge/tree/408d4703a86535dc6d2242a88fa64036b6ea92bd) | [项目许可说明](sources/licenses/ProtoBridge-LICENSE)写明大部分为 GPLv2-only。不同文件按自己的声明；附[组件许可](sources/licenses/ProtoBridge-components)。 |

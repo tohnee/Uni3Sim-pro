@@ -1,0 +1,7 @@
+{
+  "requests": [
+    {"id":"a","at_ns":0,"text":"What does a GPU memory controller schedule? Give a short answer.","output_tokens":8},
+    {"id":"b","at_ns":0,"text":"Explain how a router selects experts for each token.","output_tokens":12},
+    {"id":"c","at_ns":2000000,"text":"Summarize the difference between recurrent and latent attention state.","output_tokens":8}
+  ]
+}

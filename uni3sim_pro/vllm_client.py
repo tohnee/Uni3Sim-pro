@@ -10,7 +10,7 @@ from .calibration import MODEL, token_ids
 from .metrics import integer
 
 
-def check_plan(plan, max_len):
+def check_plan(plan, max_len, *, vocab_size=151936):
     seen = set()
     for r in plan["requests"]:
         key = r["id"]
@@ -20,8 +20,8 @@ def check_plan(plan, max_len):
         integer(r["at_ns"], "arrival offset")
         integer(r["output_tokens"], "output tokens", 2)
         ids = token_ids(r["prompt_ids"])
-        if not ids or max(ids) >= 151936 or len(ids) + r["output_tokens"] > max_len:
-            raise ValueError("invalid Qwen prompt or context length")
+        if not ids or max(ids) >= vocab_size or len(ids) + r["output_tokens"] > max_len:
+            raise ValueError("invalid prompt or context length")
     if not seen:
         raise ValueError("empty workload")
 
@@ -90,11 +90,11 @@ def reduce_frames(stream, public_id, prompt_ids, expected):
     )
 
 
-def request_one(port, row, external_id, target_ns, timeout=180):
+def request_one(port, row, external_id, target_ns, timeout=180, *, model=MODEL):
     conn = HTTPConnection("127.0.0.1", port, timeout=timeout)
     body = json.dumps(
         dict(
-            model=MODEL,
+            model=model,
             prompt=row["prompt_ids"],
             temperature=0,
             n=1,
@@ -129,11 +129,11 @@ def request_one(port, row, external_id, target_ns, timeout=180):
         conn.close()
 
 
-def collect_workload(port, plan, run_id):
+def collect_workload(port, plan, run_id, *, model=MODEL):
     with ThreadPoolExecutor(max_workers=len(plan["requests"])) as pool:
         start = monotonic_ns()
         futures = [
-            pool.submit(request_one, port, r, run_id + "-" + r["id"], start + r["at_ns"])
+            pool.submit(request_one, port, r, run_id + "-" + r["id"], start + r["at_ns"], model=model)
             for r in plan["requests"]
         ]
         requests = [future.result() for future in futures]

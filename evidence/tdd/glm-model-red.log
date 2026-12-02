@@ -1,0 +1,59 @@
+test_cpu_kda_recurrent_update_is_causal_and_channel_gated (tests.test_glm_model.GlmModelTests.test_cpu_kda_recurrent_update_is_causal_and_channel_gated) ... FAIL
+test_exact_pinned_topology_and_per_rank_cache (tests.test_glm_model.GlmModelTests.test_exact_pinned_topology_and_per_rank_cache) ... FAIL
+test_route_conservation_replay_invariance_and_observed_skew (tests.test_glm_model.GlmModelTests.test_route_conservation_replay_invariance_and_observed_skew) ... FAIL
+test_router_bias_selects_ids_but_weight_uses_original_sigmoid (tests.test_glm_model.GlmModelTests.test_router_bias_selects_ids_but_weight_uses_original_sigmoid) ... FAIL
+test_sparse_selection_keeps_completed_pools_and_the_causal_tail (tests.test_glm_model.GlmModelTests.test_sparse_selection_keeps_completed_pools_and_the_causal_tail) ... FAIL
+test_sparse_topk_saturates_while_index_work_grows_and_heads_get_sharded (tests.test_glm_model.GlmModelTests.test_sparse_topk_saturates_while_index_work_grows_and_heads_get_sharded) ... FAIL
+
+======================================================================
+FAIL: test_cpu_kda_recurrent_update_is_causal_and_channel_gated (tests.test_glm_model.GlmModelTests.test_cpu_kda_recurrent_update_is_causal_and_channel_gated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_model.py", line 10, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_model"), "GLM text architecture missing")
+AssertionError: unexpectedly None : GLM text architecture missing
+
+======================================================================
+FAIL: test_exact_pinned_topology_and_per_rank_cache (tests.test_glm_model.GlmModelTests.test_exact_pinned_topology_and_per_rank_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_model.py", line 10, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_model"), "GLM text architecture missing")
+AssertionError: unexpectedly None : GLM text architecture missing
+
+======================================================================
+FAIL: test_route_conservation_replay_invariance_and_observed_skew (tests.test_glm_model.GlmModelTests.test_route_conservation_replay_invariance_and_observed_skew)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_model.py", line 10, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_model"), "GLM text architecture missing")
+AssertionError: unexpectedly None : GLM text architecture missing
+
+======================================================================
+FAIL: test_router_bias_selects_ids_but_weight_uses_original_sigmoid (tests.test_glm_model.GlmModelTests.test_router_bias_selects_ids_but_weight_uses_original_sigmoid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_model.py", line 10, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_model"), "GLM text architecture missing")
+AssertionError: unexpectedly None : GLM text architecture missing
+
+======================================================================
+FAIL: test_sparse_selection_keeps_completed_pools_and_the_causal_tail (tests.test_glm_model.GlmModelTests.test_sparse_selection_keeps_completed_pools_and_the_causal_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_model.py", line 10, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_model"), "GLM text architecture missing")
+AssertionError: unexpectedly None : GLM text architecture missing
+
+======================================================================
+FAIL: test_sparse_topk_saturates_while_index_work_grows_and_heads_get_sharded (tests.test_glm_model.GlmModelTests.test_sparse_topk_saturates_while_index_work_grows_and_heads_get_sharded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_model.py", line 10, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_model"), "GLM text architecture missing")
+AssertionError: unexpectedly None : GLM text architecture missing
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=6)

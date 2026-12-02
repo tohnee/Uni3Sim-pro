@@ -1,0 +1,17 @@
+...E.
+======================================================================
+ERROR: test_read_scheduler_positions_from_new_and_cached_rows (tests.test_glm_capture.GLMCaptureTests.test_read_scheduler_positions_from_new_and_cached_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_capture.py", line 51, in test_read_scheduler_positions_from_new_and_cached_rows
+    self.assertEqual(api.members(out)[1]["before"], 8)
+                     ^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/glm_capture.py", line 18, in members
+    if any(out.scheduled_spec_decode_tokens.values()) or out.preempted_req_ids or cached.resumed_req_ids:
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'resumed_req_ids'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.178s
+
+FAILED (errors=1)

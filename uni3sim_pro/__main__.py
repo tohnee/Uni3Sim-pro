@@ -142,11 +142,12 @@ def memrun(a):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     commands=p.add_subparsers(dest="command",required=True)
-    from . import calibration_cli, fabric_cli, sxm_cli, tp2_cli
+    from . import calibration_cli, fabric_cli, glm_cli, sxm_cli, tp2_cli
     calibration_cli.configure(commands)
     fabric_cli.configure(commands)
     tp2_cli.configure(commands)
     sxm_cli.configure(commands)
+    glm_cli.configure(commands)
     sim=commands.add_parser("simulate",help="run the pinned Qwen3-4B CPU simulation")
     sim.add_argument("--upstream",type=Path,default=ROOT/"upstream/uni3sim")
     sim.add_argument("--cap",type=int,default=2)
@@ -183,6 +184,9 @@ def main():
     supply.add_argument("--bytes",type=int,default=8192)
     supply.add_argument("--hot-bytes",type=int,default=0)
     a=p.parse_args()
+    if a.command=="glm":
+        glm_cli.execute(a)
+        return
     if a.command=="sxm":
         sxm_cli.execute(a)
         return

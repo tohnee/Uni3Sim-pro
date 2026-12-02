@@ -1,5 +1,9 @@
 # Uni3Sim-pro
 
+2026-12-03，新增 **GLM-5.3-Flash 纯文本、无投机解码** 的 TP4/TP8 固定回放与自由调度，分别建模 KDA、稀疏 MLA、MoE 专家路由。CPU 已验证四/八进程数值通信及 HTTP 请求到调度回放的完整链路。H20 141GB ×4/×8、H100 80GB ×8 提供完整模型作业，H100 ×4 提供微基准。H20/H100 的实际性能待测。[集群命令与判读](docs/GLM-5.3-Flash校准.md) · [CPU 验证证据](evidence/glm) · [导入实测专家路由](docs/GLM路由导入.md) · [DeepSeek-V4.1-Flash 第二阶段](docs/DeepSeek-V4.1-Flash二阶段.md)
+
+## Qwen3-4B 双卡校准
+
 Uni3Sim-pro 为 Qwen3-4B BF16 服务建立可复现的计算、KV 存储与互连实验。当前版本支持 **NVIDIA H20 SXM5 141GB** 和 **NVIDIA H100 SXM5 80GB** 独立校准。2026-12-03 版为每种卡提供 303 个训练形状和 166 个独立留出形状。混批按每个请求的 Q/KV 长度定价；冷 KV 按 rank 恢复。两卡在相同到达轨迹上比较新旧模型、固定与自由调度、custom AllReduce 开关及无钩子客户端的 SLO 选型损失。当前两种 SKU 的 CUDA 实测会话数均为零。[离线双卡运行与选型验收](docs/离线双卡对照.md) · [两款硬件的校准对象](docs/SXM双平台校准.md) · [公开版本和完整下载包](https://github.com/tohnee/Uni3Sim-pro/releases)
 
 ```bash

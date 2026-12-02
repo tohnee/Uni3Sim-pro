@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "model": "zai-org/GLM-5.3-Flash",
+  "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+  "modality": "text",
+  "speculative_tokens": 0,
+  "source_kind": "external_schedule",
+  "requests": [
+    {
+      "id": "a",
+      "at_ns": 116667,
+      "scheduled_at_ns": 0,
+      "prompt_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "output_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "b",
+      "at_ns": 248375,
+      "scheduled_at_ns": 0,
+      "prompt_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "output_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "c",
+      "at_ns": 2825333,
+      "scheduled_at_ns": 2000000,
+      "prompt_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "output_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 0,
+          "scheduled": 9
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 9,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 10,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 11,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 12,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 13,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 14,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 15,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 16,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 17,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 18,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 19,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 0,
+          "scheduled": 11
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 11,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 12,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 13,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 14,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 15,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 16,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 17,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 0,
+          "scheduled": 9
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 9,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 10,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 11,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 12,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 13,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 14,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 15,
+          "scheduled": 1
+        }
+      ]
+    }
+  ],
+  "world_size": 4
+}

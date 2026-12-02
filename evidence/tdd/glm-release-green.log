@@ -1,0 +1,6 @@
+test_paired_fixture_proves_both_simulated_branches_without_gpu_claims (tests.test_glm_release.ReleaseTests.test_paired_fixture_proves_both_simulated_branches_without_gpu_claims) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

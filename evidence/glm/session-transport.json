@@ -1,0 +1,51 @@
+{
+  "hardware_run_performed": false,
+  "source_kind": "cpu_loopback_http_fixture",
+  "source": "tests.glm_loopback_server",
+  "sessions": {
+    "observed": {
+      "mode": "observed",
+      "model": "zai-org/GLM-5.3-Flash",
+      "world_size": 4,
+      "target": "h20-sxm-141gb",
+      "source_kind": "synthetic_fixture",
+      "hardware_run_performed": false,
+      "scheduler_observed": true,
+      "completed": true,
+      "requests": 3,
+      "output_tokens": 28,
+      "fixed_batches": 28,
+      "free_batches": 13,
+      "first_shape_difference": {
+        "index": 0,
+        "fixed": [
+          [
+            "b",
+            0,
+            9
+          ]
+        ],
+        "free": [
+          [
+            "a",
+            0,
+            11
+          ]
+        ]
+      },
+      "client_comparison": true
+    },
+    "control": {
+      "mode": "control",
+      "model": "zai-org/GLM-5.3-Flash",
+      "world_size": 4,
+      "target": "h20-sxm-141gb",
+      "source_kind": "synthetic_fixture",
+      "hardware_run_performed": false,
+      "scheduler_observed": false,
+      "completed": true,
+      "requests": 3,
+      "output_tokens": 28
+    }
+  }
+}

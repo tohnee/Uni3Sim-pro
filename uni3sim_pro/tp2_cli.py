@@ -53,7 +53,7 @@ def tp2_launch(args, observed=True):
     return cfg
 
 
-def physical_pci(uuids, listing):
+def physical_pci(uuids, listing, *, world_size=2):
     def normalized(uuid):
         return uuid.lower().removeprefix("gpu-")
 
@@ -62,8 +62,8 @@ def physical_pci(uuids, listing):
         uuid, bus = (s.strip() for s in line.split(","))
         inventory[normalized(uuid)] = bus
     buses = [inventory.get(normalized(uuid)) for uuid in uuids]
-    if len(buses) != 2 or None in buses or len(set(buses)) != 2:
-        raise ValueError("require two distinct physical NVIDIA PCI devices, check UUIDs and MIG allocation")
+    if len(buses) != world_size or None in buses or len(set(buses)) != world_size:
+        raise ValueError(f"require {world_size} distinct physical NVIDIA PCI devices, check UUIDs and MIG allocation")
     return buses
 
 

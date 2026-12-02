@@ -1,0 +1,4 @@
+# Dedicated native GLM-5.3-Flash runtime. Linux x86_64, glibc >=2.28, CPython 3.11.
+vllm==0.34.0
+torch==2.14.0
+transformers==5.22.0

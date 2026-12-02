@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "model": "zai-org/GLM-5.3-Flash",
+  "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+  "source_kind": "synthetic_fixture",
+  "modality": "text",
+  "speculative_tokens": 0,
+  "requests": [
+    {
+      "id": "short",
+      "at_ns": 0,
+      "prompt_ids": [
+        46,
+        100,
+        91
+      ],
+      "output_ids": [
+        72,
+        70
+      ]
+    },
+    {
+      "id": "long",
+      "at_ns": 0,
+      "prompt_ids": [
+        200,
+        888,
+        89,
+        99,
+        71
+      ],
+      "output_ids": [
+        82,
+        33,
+        77
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "members": [
+        {
+          "id": "short",
+          "before": 0,
+          "scheduled": 3
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "short",
+          "before": 3,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 0,
+          "scheduled": 4
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 4,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 5,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 6,
+          "scheduled": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+test_client_error_reads_trace_with_same_tp_and_token_ids (tests.test_glm_replay.GlmReplayTests.test_client_error_reads_trace_with_same_tp_and_token_ids) ... ERROR
+test_fixed_world_and_scheduled_origin_preserved (tests.test_glm_replay.GlmReplayTests.test_fixed_world_and_scheduled_origin_preserved) ... FAIL
+
+======================================================================
+ERROR: test_client_error_reads_trace_with_same_tp_and_token_ids (tests.test_glm_replay.GlmReplayTests.test_client_error_reads_trace_with_same_tp_and_token_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 166, in test_client_error_reads_trace_with_same_tp_and_token_ids
+    data = simulate(d,4,client=client)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate() got an unexpected keyword argument 'client'
+
+======================================================================
+FAIL: test_fixed_world_and_scheduled_origin_preserved (tests.test_glm_replay.GlmReplayTests.test_fixed_world_and_scheduled_origin_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 142, in test_fixed_world_and_scheduled_origin_preserved
+    with self.assertRaisesRegex(ValueError, "world"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.417s
+
+FAILED (failures=1, errors=1)

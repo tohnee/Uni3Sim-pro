@@ -1,0 +1,10 @@
+{
+  "mode": "control",
+  "model": "zai-org/GLM-5.3-Flash",
+  "world_size": 4,
+  "target": "h20-sxm-141gb",
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "scheduler_observed": false,
+  "completed": true
+}

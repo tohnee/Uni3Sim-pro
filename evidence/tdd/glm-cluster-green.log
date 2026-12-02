@@ -1,0 +1,9 @@
+test_full_model_h100_four_refuses_before_touching_cuda_or_files (tests.test_glm_cluster.GLMClusterContractTests.test_full_model_h100_four_refuses_before_touching_cuda_or_files) ... ok
+test_matrix_separates_micro_support_from_full_snapshot_fit (tests.test_glm_cluster.GLMClusterContractTests.test_matrix_separates_micro_support_from_full_snapshot_fit) ... ok
+test_remapped_physical_ranks_and_repeated_buses (tests.test_glm_cluster.GLMClusterContractTests.test_remapped_physical_ranks_and_repeated_buses) ... ok
+test_text_only_nonspeculative_hopper_launch_and_opt_in_journal (tests.test_glm_cluster.GLMClusterContractTests.test_text_only_nonspeculative_hopper_launch_and_opt_in_journal) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.468s
+
+OK

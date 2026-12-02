@@ -1,0 +1,32 @@
+test_all_rows_required_without_duplicates_or_impossible_indices (tests.test_glm_routes.RouteExportTests.test_all_rows_required_without_duplicates_or_impossible_indices) ... FAIL
+test_identity_and_both_token_digests_must_match (tests.test_glm_routes.RouteExportTests.test_identity_and_both_token_digests_must_match) ... FAIL
+test_jsonl_to_replay_both_schedules_with_exact_ledger (tests.test_glm_routes.RouteExportTests.test_jsonl_to_replay_both_schedules_with_exact_ledger) ... FAIL
+
+======================================================================
+FAIL: test_all_rows_required_without_duplicates_or_impossible_indices (tests.test_glm_routes.RouteExportTests.test_all_rows_required_without_duplicates_or_impossible_indices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_routes.py", line 16, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_routes"), "missing independent expert route importer")
+AssertionError: unexpectedly None : missing independent expert route importer
+
+======================================================================
+FAIL: test_identity_and_both_token_digests_must_match (tests.test_glm_routes.RouteExportTests.test_identity_and_both_token_digests_must_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_routes.py", line 16, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_routes"), "missing independent expert route importer")
+AssertionError: unexpectedly None : missing independent expert route importer
+
+======================================================================
+FAIL: test_jsonl_to_replay_both_schedules_with_exact_ledger (tests.test_glm_routes.RouteExportTests.test_jsonl_to_replay_both_schedules_with_exact_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_routes.py", line 16, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.glm_routes"), "missing independent expert route importer")
+AssertionError: unexpectedly None : missing independent expert route importer
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

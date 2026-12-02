@@ -1,0 +1,15 @@
+test_remapped_physical_ranks_and_repeated_buses (tests.test_glm_cluster.GLMClusterContractTests.test_remapped_physical_ranks_and_repeated_buses) ... ERROR
+
+======================================================================
+ERROR: test_remapped_physical_ranks_and_repeated_buses (tests.test_glm_cluster.GLMClusterContractTests.test_remapped_physical_ranks_and_repeated_buses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_cluster.py", line 20, in test_remapped_physical_ranks_and_repeated_buses
+    self.assertEqual(physical_pci(uuids, listing, world_size=n), [f"pci{i}" for i in reversed(range(n))])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: physical_pci() got an unexpected keyword argument 'world_size'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.042s
+
+FAILED (errors=1)

@@ -43,7 +43,7 @@ def build(root, destination):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out",type=Path,default=ROOT.parent/"Uni3Sim-pro-2026-12-03-paired.zip")
+    parser.add_argument("--out",type=Path,default=ROOT.parent/"Uni3Sim-pro-2026-12-03-glm-flash.zip")
     out=parser.parse_args().out.resolve()
     build(ROOT,out)
     with out.open("rb") as stream:

@@ -1,0 +1,25 @@
+test_failed_client_terminates_server_group_and_no_success_record (tests.test_glm_session.GlmSessionTests.test_failed_client_terminates_server_group_and_no_success_record) ... FAIL
+test_real_http_loopback_observed_and_control (tests.test_glm_session.GlmSessionTests.test_real_http_loopback_observed_and_control) ... FAIL
+
+======================================================================
+FAIL: test_failed_client_terminates_server_group_and_no_success_record (tests.test_glm_session.GlmSessionTests.test_failed_client_terminates_server_group_and_no_success_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_session.py", line 64, in test_failed_client_terminates_server_group_and_no_success_record
+    self.assertTrue((out/"server.json").exists(),result.stderr)
+AssertionError: False is not true : bash: scripts/glm-session.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_real_http_loopback_observed_and_control (tests.test_glm_session.GlmSessionTests.test_real_http_loopback_observed_and_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_session.py", line 38, in test_real_http_loopback_observed_and_control
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 127 != 0 : bash: scripts/glm-session.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+FAILED (failures=2)

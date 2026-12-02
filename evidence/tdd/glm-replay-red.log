@@ -1,0 +1,55 @@
+test_fixed_order_and_free_chunked_prefill_on_one_cohort (tests.test_glm_replay.GlmReplayTests.test_fixed_order_and_free_chunked_prefill_on_one_cohort) ... ERROR
+test_fixed_start_waits_for_all_arrivals_and_enforces_state_budget (tests.test_glm_replay.GlmReplayTests.test_fixed_start_waits_for_all_arrivals_and_enforces_state_budget) ... ERROR
+test_invalid_fixed_ledger_and_out_of_contract_captures_rejected (tests.test_glm_replay.GlmReplayTests.test_invalid_fixed_ledger_and_out_of_contract_captures_rejected) ... ERROR
+test_no_fixed_schedule_or_silent_hardware_comparison_for_client_only_input (tests.test_glm_replay.GlmReplayTests.test_no_fixed_schedule_or_silent_hardware_comparison_for_client_only_input) ... ERROR
+test_smoke_export_replay_and_input_digests (tests.test_glm_replay.GlmReplayTests.test_smoke_export_replay_and_input_digests) ... FAIL
+
+======================================================================
+ERROR: test_fixed_order_and_free_chunked_prefill_on_one_cohort (tests.test_glm_replay.GlmReplayTests.test_fixed_order_and_free_chunked_prefill_on_one_cohort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 30, in test_fixed_order_and_free_chunked_prefill_on_one_cohort
+    from uni3sim_pro.glm_cli import simulate
+ModuleNotFoundError: No module named 'uni3sim_pro.glm_cli'
+
+======================================================================
+ERROR: test_fixed_start_waits_for_all_arrivals_and_enforces_state_budget (tests.test_glm_replay.GlmReplayTests.test_fixed_start_waits_for_all_arrivals_and_enforces_state_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 74, in test_fixed_start_waits_for_all_arrivals_and_enforces_state_budget
+    from uni3sim_pro.glm_cli import simulate
+ModuleNotFoundError: No module named 'uni3sim_pro.glm_cli'
+
+======================================================================
+ERROR: test_invalid_fixed_ledger_and_out_of_contract_captures_rejected (tests.test_glm_replay.GlmReplayTests.test_invalid_fixed_ledger_and_out_of_contract_captures_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 49, in test_invalid_fixed_ledger_and_out_of_contract_captures_rejected
+    from uni3sim_pro.glm_cli import simulate
+ModuleNotFoundError: No module named 'uni3sim_pro.glm_cli'
+
+======================================================================
+ERROR: test_no_fixed_schedule_or_silent_hardware_comparison_for_client_only_input (tests.test_glm_replay.GlmReplayTests.test_no_fixed_schedule_or_silent_hardware_comparison_for_client_only_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 63, in test_no_fixed_schedule_or_silent_hardware_comparison_for_client_only_input
+    from uni3sim_pro.glm_cli import simulate
+ModuleNotFoundError: No module named 'uni3sim_pro.glm_cli'
+
+======================================================================
+FAIL: test_smoke_export_replay_and_input_digests (tests.test_glm_replay.GlmReplayTests.test_smoke_export_replay_and_input_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_replay.py", line 85, in test_smoke_export_replay_and_input_digests
+    cp=self.run_cli(*cmd,"--world-size","8"); self.assertEqual(cp.returncode,0,cp.stderr)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,fabric,tp2,sxm,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'glm' (choose from 'calibration', 'fabric', 'tp2', 'sxm', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.118s
+
+FAILED (failures=1, errors=4)

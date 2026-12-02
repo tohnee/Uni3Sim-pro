@@ -290,7 +290,7 @@ class StepCosts:
         return self.table[nearest], "nearest", nearest
 
 
-def free_replay(raw, client, costs, backend):
+def free_replay(raw, client, costs, backend, *, price_members=None):
     repo = ROOT / "upstream/uni3sim"
     if not (repo / "src/serving").is_dir():
         raise ValueError("prepare the pinned Uni3Sim checkout first")
@@ -308,7 +308,7 @@ def free_replay(raw, client, costs, backend):
         p["max_seqs"],
         p["kv_blocks"],
         kv_block_size_tokens=p["block_size"],
-        kv_bytes_per_token=147456 // p.get("tensor_parallel", 1),
+        kv_bytes_per_token=p.get("kv_bytes_per_token_per_rank", 147456 // p.get("tensor_parallel", 1)),
         scheduler_pipeline_depth=1,
     )
     if os.environ.get("UNI3SIM_PRO_COLD_RESTORE"):
@@ -373,7 +373,10 @@ def free_replay(raw, client, costs, backend):
             for m in step.schedule.requests
         ]
         shape = signature(members, prompts)
-        duration, method, reference = costs.lookup(shape)
+        if price_members is None:
+            duration, method, reference = costs.lookup(shape)
+        else:
+            duration, method, reference = price_members(members), "analytical_member_cost", shape
         events.append(
             dict(
                 id=step.schedule.step_id,

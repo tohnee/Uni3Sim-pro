@@ -1,0 +1,108 @@
+{
+  "model": "zai-org/GLM-5.3-Flash",
+  "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+  "target": "h20-sxm-141gb",
+  "world_size": 4,
+  "nominal_total_GB": 564,
+  "recipe_budget_GB": 386,
+  "fits_recipe_budget": true,
+  "hardware_run_performed": false,
+  "microbenchmarks": [
+    "kda_recurrence",
+    "pooled_sparse_mla",
+    "moe_router",
+    "expert_mlp_shard",
+    "tp_all_reduce"
+  ],
+  "serve_argv": [
+    "$GLM_PYTHON",
+    "-m",
+    "vllm.entrypoints.cli.main",
+    "serve",
+    "/models/zai-org/GLM-5.3-Flash/snapshots/46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+    "--served-model-name",
+    "zai-org/GLM-5.3-Flash",
+    "--tensor-parallel-size",
+    "4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--language-model-only",
+    "--tokenizer-mode",
+    "auto",
+    "--dtype",
+    "bfloat16",
+    "--kv-cache-dtype",
+    "auto",
+    "--enforce-eager",
+    "--no-async-scheduling",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "4096",
+    "--max-num-batched-tokens",
+    "512",
+    "--max-num-seqs",
+    "4",
+    "--gpu-memory-utilization",
+    "0.90"
+  ],
+  "serve_env": {
+    "VLLM_USE_RUST_FRONTEND": "0",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_NO_USAGE_STATS": "1"
+  },
+  "source_kind": "cpu_reference_gloo",
+  "sample_scope": "isolated eager operator fragments",
+  "dimensions": {
+    "decode_rows": 2,
+    "kv_context_tokens": 65,
+    "local_kda_heads": 16,
+    "kda_head_dim": 8,
+    "local_sparse_heads": 16,
+    "index_heads": 32,
+    "index_dim": 8,
+    "latent_dim": 8,
+    "hidden_dim": 32,
+    "local_expert_intermediate": 32,
+    "experts": 288,
+    "experts_per_token": 8,
+    "gate_dtype": "float32",
+    "kda_recurrence_dtype": "float32",
+    "gemm_dtype": "torch.float32",
+    "tp": 4,
+    "pool": 4,
+    "selected_tokens_max": 2051
+  },
+  "raw_device_ns_by_rank": [
+    {
+      "kda_recurrence": [],
+      "pooled_sparse_mla": [],
+      "moe_router": [],
+      "expert_mlp_shard": [],
+      "tp_all_reduce": []
+    },
+    {
+      "kda_recurrence": [],
+      "pooled_sparse_mla": [],
+      "moe_router": [],
+      "expert_mlp_shard": [],
+      "tp_all_reduce": []
+    },
+    {
+      "kda_recurrence": [],
+      "pooled_sparse_mla": [],
+      "moe_router": [],
+      "expert_mlp_shard": [],
+      "tp_all_reduce": []
+    },
+    {
+      "kda_recurrence": [],
+      "pooled_sparse_mla": [],
+      "moe_router": [],
+      "expert_mlp_shard": [],
+      "tp_all_reduce": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+test_independent_prefixes_and_absorbed_query_scale (tests.glm_torch_checks.GLMReferenceTests.test_independent_prefixes_and_absorbed_query_scale) ... ERROR
+test_kda_recurrence_retains_decayed_state_outside_key_direction (tests.glm_torch_checks.GLMReferenceTests.test_kda_recurrence_retains_decayed_state_outside_key_direction) ... ok
+
+======================================================================
+ERROR: test_independent_prefixes_and_absorbed_query_scale (tests.glm_torch_checks.GLMReferenceTests.test_independent_prefixes_and_absorbed_query_scale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/glm_torch_checks.py", line 9, in test_independent_prefixes_and_absorbed_query_scale
+    from uni3sim_pro.glm_probe import sparse_reference
+ImportError: cannot import name 'sparse_reference' from 'uni3sim_pro.glm_probe' (<project>/uni3sim_pro/glm_probe.py)
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+FAILED (errors=1)

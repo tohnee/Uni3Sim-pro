@@ -1,0 +1,24 @@
+test_teardown_retries_signal_probe_while_group_is_exiting (tests.test_glm_session.GlmSessionTests.test_teardown_retries_signal_probe_while_group_is_exiting) ... ERROR
+
+======================================================================
+ERROR: test_teardown_retries_signal_probe_while_group_is_exiting (tests.test_glm_session.GlmSessionTests.test_teardown_retries_signal_probe_while_group_is_exiting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_session.py", line 97, in test_teardown_retries_signal_probe_while_group_is_exiting
+    stop_group(server)
+  File "<project>/scripts/glm_session.py", line 59, in stop_group
+    os.killpg(pgid, 0)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 1187, in _execute_mock_call
+    raise result
+PermissionError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (errors=1)

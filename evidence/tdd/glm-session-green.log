@@ -1,0 +1,8 @@
+test_failed_client_terminates_server_group_and_no_success_record (tests.test_glm_session.GlmSessionTests.test_failed_client_terminates_server_group_and_no_success_record) ... ok
+test_real_http_loopback_observed_and_control (tests.test_glm_session.GlmSessionTests.test_real_http_loopback_observed_and_control) ... ok
+test_teardown_retries_signal_probe_while_group_is_exiting (tests.test_glm_session.GlmSessionTests.test_teardown_retries_signal_probe_while_group_is_exiting) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.062s
+
+OK

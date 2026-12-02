@@ -1,0 +1,6 @@
+test_remapped_physical_ranks_and_repeated_buses (tests.test_glm_cluster.GLMClusterContractTests.test_remapped_physical_ranks_and_repeated_buses) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+OK

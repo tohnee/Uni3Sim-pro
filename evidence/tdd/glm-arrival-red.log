@@ -1,0 +1,24 @@
+.F...
+======================================================================
+FAIL: test_client_exports_actual_token_ids_and_arrival_offsets (tests.test_glm_capture.GLMCaptureTests.test_client_exports_actual_token_ids_and_arrival_offsets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_capture.py", line 86, in test_client_exports_actual_token_ids_and_arrival_offsets
+    self.assertEqual(cap["workload"]["requests"],[dict(id="a",at_ns=10,scheduled_at_ns=8,prompt_ids=[1,5],output_ids=[7,8,9])])
+AssertionError: Lists differ: [{'id[17 chars]10, 'prompt_ids': [1, 5], 'output_ids': [7, 8, 9]}] != [{'id[17 chars]10, 'scheduled_at_ns': 8, 'prompt_ids': [1, 5][22 chars] 9]}]
+
+First differing element 0:
+{'id'[16 chars]10, 'prompt_ids': [1, 5], 'output_ids': [7, 8, 9]}
+{'id'[16 chars]10, 'scheduled_at_ns': 8, 'prompt_ids': [1, 5][21 chars], 9]}
+
+- [{'at_ns': 10, 'id': 'a', 'output_ids': [7, 8, 9], 'prompt_ids': [1, 5]}]
++ [{'at_ns': 10,
++   'id': 'a',
++   'output_ids': [7, 8, 9],
++   'prompt_ids': [1, 5],
++   'scheduled_at_ns': 8}]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.158s
+
+FAILED (failures=1)

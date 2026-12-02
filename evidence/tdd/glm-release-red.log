@@ -1,0 +1,14 @@
+test_paired_fixture_proves_both_simulated_branches_without_gpu_claims (tests.test_glm_release.ReleaseTests.test_paired_fixture_proves_both_simulated_branches_without_gpu_claims) ... FAIL
+
+======================================================================
+FAIL: test_paired_fixture_proves_both_simulated_branches_without_gpu_claims (tests.test_glm_release.ReleaseTests.test_paired_fixture_proves_both_simulated_branches_without_gpu_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_glm_release.py", line 9, in test_paired_fixture_proves_both_simulated_branches_without_gpu_claims
+    self.assertIsNotNone(verify, "missing GLM archive acceptance")
+AssertionError: unexpectedly None : missing GLM archive acceptance
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

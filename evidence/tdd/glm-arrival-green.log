@@ -1,0 +1,10 @@
+test_cli_dispatch (tests.test_glm_capture.GLMCaptureTests.test_cli_dispatch) ... ok
+test_client_exports_actual_token_ids_and_arrival_offsets (tests.test_glm_capture.GLMCaptureTests.test_client_exports_actual_token_ids_and_arrival_offsets) ... ok
+test_join_checks_progress_and_world_and_refuses_cobatch (tests.test_glm_capture.GLMCaptureTests.test_join_checks_progress_and_world_and_refuses_cobatch) ... ok
+test_read_scheduler_positions_from_new_and_cached_rows (tests.test_glm_capture.GLMCaptureTests.test_read_scheduler_positions_from_new_and_cached_rows) ... ok
+test_text_server_receives_glm_alias_and_accepts_its_vocab (tests.test_glm_capture.GLMCaptureTests.test_text_server_receives_glm_alias_and_accepts_its_vocab) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.237s
+
+OK
