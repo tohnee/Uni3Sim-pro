@@ -1,0 +1,6 @@
+test_only_prompt_tokens_can_be_in_a_preexisting_cold_copy (tests.test_cold_prefix.ColdPrefixTests.test_only_prompt_tokens_can_be_in_a_preexisting_cold_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.233s
+
+OK

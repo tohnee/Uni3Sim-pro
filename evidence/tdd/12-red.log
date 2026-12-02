@@ -1,0 +1,31 @@
+test_fresh_offline_environment_runs_with_a_relocatable_posix_python (tests.test_bootstrap.BootstrapTests.test_fresh_offline_environment_runs_with_a_relocatable_posix_python) ... FAIL
+
+======================================================================
+FAIL: test_fresh_offline_environment_runs_with_a_relocatable_posix_python (tests.test_bootstrap.BootstrapTests.test_fresh_offline_environment_runs_with_a_relocatable_posix_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_bootstrap.py", line 29, in test_fresh_offline_environment_runs_with_a_relocatable_posix_python
+    self.assertEqual(run.returncode, 0, run.stderr[-3000:])
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmpftsvl4i5/project/scripts/bootstrap.py", line 65, in <module>
+    main()
+  File "/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmpftsvl4i5/project/scripts/bootstrap.py", line 51, in main
+    venv.EnvBuilder(with_pip=True).create(folder)
+  File "/Users/tohnee/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/venv/__init__.py", line 77, in create
+    self._setup_pip(context)
+  File "/Users/tohnee/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/venv/__init__.py", line 359, in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+  File "/Users/tohnee/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/venv/__init__.py", line 355, in _call_new_python
+    subprocess.check_output(args, **kwargs)
+  File "/Users/tohnee/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmpftsvl4i5/project/.venv/bin/python3.11', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.932s
+
+FAILED (failures=1)

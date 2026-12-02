@@ -1,0 +1,6 @@
+test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim (tests.test_sxm_release.ReleaseFixtureTests.test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+OK

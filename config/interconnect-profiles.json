@@ -1,0 +1,7 @@
+[
+ {"id":"nvlink-h200","arguments":{"protocolConfig":"configs/protocol_configs/h200-ring-allreduce.cfg","numGpus":8,"dataSize":1048576},"expect":{"numGpus":8,"dataSize":1048576,"protocolModel":"ns3::NcclProtocolModel","topology":"ring"}},
+ {"id":"metaxlink-four-rank","arguments":{"protocolModel":"ns3::McclProtocolModel","fabricType":"MetaXLink","topology":"fullmesh","numGpus":4,"collective":"alltoall","algorithm":"fullmesh","dataSize":16384,"bandwidth":200,"latency":400},"expect":{"numGpus":4,"dataSize":16384,"protocolModel":"ns3::McclProtocolModel","topology":"fullmesh","fabricType":"MetaXLink"}},
+ {"id":"ub-8x8","arguments":{"protocolModel":"ns3::UbProtocolModel","deviceType":"UB_NPU","fabricType":"UB","topology":"2dfullmesh","rackRows":8,"rackCols":8,"numGpus":64,"collective":"alltoall","algorithm":"fullmesh","dataSize":16384,"bandwidth":200,"latency":400},"expect":{"numGpus":64,"dataSize":16384,"protocolModel":"ns3::UbProtocolModel","topology":"2dfullmesh","fabricType":"UB"}},
+ {"id":"nvl72-18-plane","arguments":{"numGpus":72,"topology":"nvl72","nvl72SwitchPlanes":18,"collective":"allreduce","algorithm":"ring","dataSize":16384,"bandwidth":200,"latency":400},"expect":{"numGpus":72,"dataSize":16384,"protocolModel":"ns3::NcclProtocolModel","topology":"nvl72"}},
+ {"id":"ethernet-hierarchical","arguments":{"protocolConfig":"configs/protocol_configs/eth-hierarchical.cfg","numNodes":2,"gpusPerNode":4,"dataSize":16384},"expect":{"numGpus":8,"dataSize":16384,"algorithm":"hierarchical"}}
+]

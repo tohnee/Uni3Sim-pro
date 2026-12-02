@@ -1,0 +1,14 @@
+test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit (tests.test_lfs.LfsTests.test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit) ... FAIL
+
+======================================================================
+FAIL: test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit (tests.test_lfs.LfsTests.test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_lfs.py", line 20, in test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit
+    self.assertTrue(idx.exists(),"missing authenticated LFS inventory")
+AssertionError: False is not true : missing authenticated LFS inventory
+
+----------------------------------------------------------------------
+Ran 1 test in 59.256s
+
+FAILED (failures=1)

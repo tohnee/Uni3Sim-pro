@@ -1,0 +1,60 @@
+test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) ... 
+  test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='duplicate') ... FAIL
+  test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='negative') ... FAIL
+  test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='missing') ... FAIL
+  test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='category') ... FAIL
+  test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='geometry') ... FAIL
+test_relabelled_fixture_cannot_be_fit_as_device_measurement (tests.test_sxm_evidence.EvidenceTests.test_relabelled_fixture_cannot_be_fit_as_device_measurement) ... FAIL
+
+======================================================================
+FAIL: test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='duplicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_evidence.py", line 22, in test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table
+    with self.subTest(field=field),self.assertRaises(ValueError): Bank(x)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='negative')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_evidence.py", line 22, in test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table
+    with self.subTest(field=field),self.assertRaises(ValueError): Bank(x)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_evidence.py", line 22, in test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table
+    with self.subTest(field=field),self.assertRaises(ValueError): Bank(x)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='category')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_evidence.py", line 22, in test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table
+    with self.subTest(field=field),self.assertRaises(ValueError): Bank(x)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) (field='geometry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_evidence.py", line 22, in test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table
+    with self.subTest(field=field),self.assertRaises(ValueError): Bank(x)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_relabelled_fixture_cannot_be_fit_as_device_measurement (tests.test_sxm_evidence.EvidenceTests.test_relabelled_fixture_cannot_be_fit_as_device_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_evidence.py", line 11, in test_relabelled_fixture_cannot_be_fit_as_device_measurement
+    with self.assertRaises(ValueError): fit(a,b)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.019s
+
+FAILED (failures=6)

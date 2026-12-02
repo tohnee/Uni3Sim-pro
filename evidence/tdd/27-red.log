@@ -1,0 +1,41 @@
+test_error_injection_reaches_direct_ring_endpoints (tests.test_packet_backend.PacketTests.test_error_injection_reaches_direct_ring_endpoints) ... FAIL
+test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret (tests.test_fabric_search.SearchTests.test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret) ... ok
+test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network (tests.test_fabric_search.SearchTests.test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network) ... ERROR
+test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully (tests.test_fabric_search.SearchTests.test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully) ... ERROR
+
+======================================================================
+ERROR: test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network (tests.test_fabric_search.SearchTests.test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_search.py", line 23, in test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network
+    self.assertEqual(p["paper_tgs"],2*p["output_tok_s_gpu"])
+                     ~^^^^^^^^^^^^^
+KeyError: 'paper_tgs'
+
+======================================================================
+ERROR: test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully (tests.test_fabric_search.SearchTests.test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_search.py", line 32, in test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully
+    self.assertEqual(self.s.shortlist(rows,.25),[0,2])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/fabric_search.py", line 83, in shortlist
+    by_tgs=sorted(eligible,key=lambda r:(-r["proxy"]["output_tok_s_gpu"],r["id"]))[:k]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/fabric_search.py", line 83, in <lambda>
+    by_tgs=sorted(eligible,key=lambda r:(-r["proxy"]["output_tok_s_gpu"],r["id"]))[:k]
+                                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'output_tok_s_gpu'
+
+======================================================================
+FAIL: test_error_injection_reaches_direct_ring_endpoints (tests.test_packet_backend.PacketTests.test_error_injection_reaches_direct_ring_endpoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_packet_backend.py", line 74, in test_error_injection_reaches_direct_ring_endpoints
+    with self.assertRaises(Unavailable):
+AssertionError: Unavailable not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.134s
+
+FAILED (failures=1, errors=2)

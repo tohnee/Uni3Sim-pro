@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "endpoint": "virtual_engine_zero_delivery",
+  "backend": "conformance",
+  "timing_status": "projected_by_midlayer",
+  "source_artifact": "af1dc8cb41bf4502476e06cb3055a4bffbf9c53578f9bf0617f336617d99ecdb",
+  "window_start_ns": 0,
+  "window_end_ns": 11171983,
+  "allocated_gpus": 2,
+  "output_denominator_gpus": 2,
+  "final_query_id": "b",
+  "requests": [
+    {
+      "id": "a",
+      "scheduled_ns": 0,
+      "issue_ns": 0,
+      "input_tokens": 4,
+      "chunks": [
+        [
+          2805843,
+          1
+        ],
+        [
+          5594524,
+          1
+        ],
+        [
+          8383238,
+          1
+        ],
+        [
+          11171983,
+          1
+        ]
+      ],
+      "steps": [
+        {
+          "step_id": "main:conformance:0",
+          "phase": "prefill",
+          "start_ns": 0,
+          "end_ns": 2805843,
+          "before_tokens": 0,
+          "scheduled_input_tokens": 4,
+          "generated_tokens": 1
+        },
+        {
+          "step_id": "main:conformance:1",
+          "phase": "decode",
+          "start_ns": 2805843,
+          "end_ns": 5594524,
+          "before_tokens": 4,
+          "scheduled_input_tokens": 0,
+          "generated_tokens": 1
+        },
+        {
+          "step_id": "main:conformance:2",
+          "phase": "decode",
+          "start_ns": 5594524,
+          "end_ns": 8383238,
+          "before_tokens": 5,
+          "scheduled_input_tokens": 0,
+          "generated_tokens": 1
+        },
+        {
+          "step_id": "main:conformance:3",
+          "phase": "decode",
+          "start_ns": 8383238,
+          "end_ns": 11171983,
+          "before_tokens": 6,
+          "scheduled_input_tokens": 0,
+          "generated_tokens": 1
+        }
+      ],
+      "status": "ok",
+      "complete_ns": 11171983
+    },
+    {
+      "id": "b",
+      "scheduled_ns": 0,
+      "issue_ns": 0,
+      "input_tokens": 4,
+      "chunks": [
+        [
+          2805843,
+          1
+        ],
+        [
+          5594524,
+          1
+        ],
+        [
+          8383238,
+          1
+        ],
+        [
+          11171983,
+          1
+        ]
+      ],
+      "steps": [
+        {
+          "step_id": "main:conformance:0",
+          "phase": "prefill",
+          "start_ns": 0,
+          "end_ns": 2805843,
+          "before_tokens": 0,
+          "scheduled_input_tokens": 4,
+          "generated_tokens": 1
+        },
+        {
+          "step_id": "main:conformance:1",
+          "phase": "decode",
+          "start_ns": 2805843,
+          "end_ns": 5594524,
+          "before_tokens": 4,
+          "scheduled_input_tokens": 0,
+          "generated_tokens": 1
+        },
+        {
+          "step_id": "main:conformance:2",
+          "phase": "decode",
+          "start_ns": 5594524,
+          "end_ns": 8383238,
+          "before_tokens": 5,
+          "scheduled_input_tokens": 0,
+          "generated_tokens": 1
+        },
+        {
+          "step_id": "main:conformance:3",
+          "phase": "decode",
+          "start_ns": 8383238,
+          "end_ns": 11171983,
+          "before_tokens": 6,
+          "scheduled_input_tokens": 0,
+          "generated_tokens": 1
+        }
+      ],
+      "status": "ok",
+      "complete_ns": 11171983
+    }
+  ]
+}

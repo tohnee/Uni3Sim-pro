@@ -1,0 +1,4 @@
+# Verified on CPython 3.11. New project code and scoring are standard library.
+numpy==2.4.6
+PyYAML==6.0.3
+zstandard==0.25.0

@@ -1,0 +1,31 @@
+EFF
+======================================================================
+ERROR: test_ag_diagnostic_and_error_change_preserve_both_comparators (tests.test_tp2_diagnostics.DiagnosticTests.test_ag_diagnostic_and_error_change_preserve_both_comparators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_diagnostics.py", line 15, in test_ag_diagnostic_and_error_change_preserve_both_comparators
+    ag=next(x for x in answer["reference_messages"] if x["kind"]=="all_gather")
+                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'reference_messages'
+
+======================================================================
+FAIL: test_boot_or_runtime_environment_changed_in_workers_is_rejected (tests.test_tp2_diagnostics.DiagnosticTests.test_boot_or_runtime_environment_changed_in_workers_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_diagnostics.py", line 34, in test_boot_or_runtime_environment_changed_in_workers_is_rejected
+    with self.assertRaisesRegex(ValueError,"NCCL"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_packaged_cluster_script_can_plan_without_slurm_or_cuda (tests.test_tp2_diagnostics.DiagnosticTests.test_packaged_cluster_script_can_plan_without_slurm_or_cuda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_diagnostics.py", line 45, in test_packaged_cluster_script_can_plan_without_slurm_or_cuda
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 127 != 0 : bash: scripts/calibrate-tp2.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.479s
+
+FAILED (failures=2, errors=1)

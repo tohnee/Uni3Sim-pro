@@ -1,0 +1,9 @@
+test_label_server_endpoint_projection_and_use_its_own_denominator_for_errors (tests.test_tp2_metric_views.MetricViews.test_label_server_endpoint_projection_and_use_its_own_denominator_for_errors) ... ok
+test_client_cannot_receive_even_an_intermediate_token_before_engine_release (tests.test_calibration_diagnostics.DiagnosticTests.test_client_cannot_receive_even_an_intermediate_token_before_engine_release) ... ok
+test_observed_token_clock_and_per_request_residuals_survive_empty_choices (tests.test_calibration_diagnostics.DiagnosticTests.test_observed_token_clock_and_per_request_residuals_survive_empty_choices) ... ok
+test_remove_idle_with_arrival_gate_and_telescope_in_each_metric (tests.test_calibration_diagnostics.DiagnosticTests.test_remove_idle_with_arrival_gate_and_telescope_in_each_metric) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.325s
+
+OK

@@ -1,0 +1,7 @@
+test_attributes_each_matching_step_and_preserves_signed_cancellation (tests.test_fabric_attribution.AttributionTests.test_attributes_each_matching_step_and_preserves_signed_cancellation) ... ok
+test_published_plot_uses_paired_candidates_and_retains_opposite_signs (tests.test_fabric_attribution.AttributionTests.test_published_plot_uses_paired_candidates_and_retains_opposite_signs) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.479s
+
+OK

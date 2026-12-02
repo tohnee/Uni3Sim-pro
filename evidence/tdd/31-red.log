@@ -1,0 +1,17 @@
+test_paired_seed_ablation_reports_packet_mechanisms_and_rates (tests.test_fabric_mechanisms.MechanismTests.test_paired_seed_ablation_reports_packet_mechanisms_and_rates) ... FAIL
+
+======================================================================
+FAIL: test_paired_seed_ablation_reports_packet_mechanisms_and_rates (tests.test_fabric_mechanisms.MechanismTests.test_paired_seed_ablation_reports_packet_mechanisms_and_rates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_mechanisms.py", line 12, in test_paired_seed_ablation_reports_packet_mechanisms_and_rates
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py fabric [-h]
+                          {compare,op,timeline,sweep,profiles,anchors} ...
+__main__.py fabric: error: argument fabric_cmd: invalid choice: 'ablation' (choose from 'compare', 'op', 'timeline', 'sweep', 'profiles', 'anchors')
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.149s
+
+FAILED (failures=1)

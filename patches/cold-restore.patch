@@ -1,0 +1,45 @@
+diff --git a/src/serving/schedule/single_pool_engine.py b/src/serving/schedule/single_pool_engine.py
+index 84f09c4..722596b 100644
+--- a/src/serving/schedule/single_pool_engine.py
++++ b/src/serving/schedule/single_pool_engine.py
+@@ -2,6 +2,7 @@
+ 
+ from dataclasses import dataclass
+ import math
++import os
+ from numbers import Real
+ from typing import Callable, Iterable
+ 
+@@ -77,6 +78,16 @@ def run_single_pool_schedule(
+         raise ValueError("synchronous EngineCore worker call requires step execution callback")
+     depth = validate_scheduler_pipeline_depth(
+         scheduler_pipeline_depth, "single-pool scheduler pipeline depth")
++    # Uni3Sim-pro: a cold KV copy can delay device dispatch at the actual
++    # scheduling boundary. With no scenario configured the upstream clock
++    # and dependency graph are unchanged.
++    cold_restore = None
++    if storage_config := os.environ.get("UNI3SIM_PRO_COLD_RESTORE"):
++        if (depth != 1 or timing_mode != "device_only" or submit_step_duration
++                or step_execution_at or tail_drain):
++            raise ValueError("cold KV restore requires a synchronous depth-one device-only run")
++        from uni3sim_pro.integration import ColdRestore
++        cold_restore = ColdRestore(storage_config)
+     # Which in-flight step's device completion releases the oldest output.
+     # "self" follows vLLM 0.18 core.py:492-506, which blocks on the oldest
+     # future, and gpu_model_runner.py:241-253/261, which records that step's
+@@ -324,6 +335,8 @@ def run_single_pool_schedule(
+                     execution_start_s = (None if deferred else max(
+                         virtual_time + scheduler_plan_cpu_s + engine_submit_host_s,
+                         device_ready_s))
++                    if cold_restore is not None:
++                        execution_start_s = cold_restore.ready(step, execution_start_s)
+                     execution_end_s = None if deferred else execution_start_s + duration_s
+                 else:
+                     # WorkerProc.worker_busy_loop runs one execute_model Host
+@@ -462,4 +475,6 @@ def run_single_pool_schedule(
+             raise RuntimeError("single-pool Scheduler made no causal progress")
+         virtual_time = next_time
+ 
++    if cold_restore is not None:
++        cold_restore.finish()
+     return ScheduleTrace(sorted(entries, key=lambda entry: entry.start_time_s))

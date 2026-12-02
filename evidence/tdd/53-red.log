@@ -1,0 +1,14 @@
+test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim (tests.test_sxm_release.ReleaseFixtureTests.test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim) ... ERROR
+
+======================================================================
+ERROR: test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim (tests.test_sxm_release.ReleaseFixtureTests.test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_release.py", line 7, in test_release_evidence_requires_both_heldout_profiles_and_disallows_hardware_claim
+    from scripts.check_interconnect_release import verify_sxm_fixtures
+ImportError: cannot import name 'verify_sxm_fixtures' from 'scripts.check_interconnect_release' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/check_interconnect_release.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+FAILED (errors=1)

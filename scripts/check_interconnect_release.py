@@ -1,0 +1,210 @@
+"""Verify the manifest, rebuild offline, exercise the shipped entry points and repackage."""
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path, PurePosixPath
+from time import monotonic
+from zipfile import ZipFile
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def unpack(archive, directory):
+    root = "Uni3Sim-pro/"
+    with ZipFile(archive) as z:
+        names = z.namelist()
+        if (
+            z.testzip()
+            or len(set(names)) != len(names)
+            or any(
+                not name.startswith(root) or ".." in PurePosixPath(name).parts or "\\" in name
+                for name in names
+            )
+        ):
+            raise ValueError("invalid ZIP paths, duplicate paths or failed CRC")
+        entries = {}
+        for line in z.read(root + "MANIFEST.sha256").decode().splitlines():
+            hashvalue, name = line.split("  ", 1)
+            if name in entries or not re.fullmatch("[0-9a-f]{64}", hashvalue):
+                raise ValueError("invalid manifest digest or duplicate")
+            entries[name] = hashvalue
+        if {root + k for k in entries} | {root + "MANIFEST.sha256"} != set(names):
+            raise ValueError("manifest membership differs from archive")
+        z.extractall(directory)
+    for name, expected in entries.items():
+        if digest(directory / root / name) != expected:
+            raise ValueError(f"digest mismatch for {name}")
+    return len(entries)
+
+
+def verify_tp2_summary(actual, reference):
+    if (actual != reference or actual["source_kind"] != "synthetic_fixture" or actual["hardware_run_performed"]
+            or actual["target"] != "h200" or len(actual["messages"]) != 3
+            or any(actual["arms"][arm]["eval_steps"] != 4 or actual["arms"][arm]["eval_calls"] != 296
+                   for arm in ("on","off"))):
+        raise ValueError("TP2 merged replay, metrics or evidence provenance differs from the shipped fixture")
+    return {"calls_per_eval":296,"steps_per_eval":4,"ranks":2,"hardware_run_performed":False}
+
+
+def verify(archive, output, jobs):
+    wanted, name = (archive.parent / (archive.name + ".sha256")).read_text().strip().split("  ", 1)
+    if name != archive.name or digest(archive) != wanted:
+        raise ValueError("archive SHA-256 mismatch")
+    env = dict(os.environ, PIP_NO_INDEX="1", GIT_ALLOW_PROTOCOL="file", PYTHONDONTWRITEBYTECODE="1")
+    for key in (
+        "PYTHONPATH",
+        "PYTHONHOME",
+        "VIRTUAL_ENV",
+        "UNI3SIM_PRO_FABRIC_CONFIG",
+        "UNI3SIM_PRO_COLD_RESTORE",
+        "PROTOBRIDGE_BINARY",
+    ):
+        env.pop(key, None)
+    report = {
+        "release": name,
+        "sha256": wanted,
+        "bytes": archive.stat().st_size,
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "offline": True,
+        "hardware_run_performed": False,
+        "checks": [],
+    }
+    with tempfile.TemporaryDirectory(prefix="uni3sim-interconnect-accept-") as work:
+        tmp = Path(work)
+        report["manifest_files"] = unpack(archive, tmp)
+        project = tmp / "Uni3Sim-pro"
+
+        def run(label, argv):
+            start = monotonic()
+            print(label, flush=True)
+            cmd = subprocess.run(argv, cwd=project, env=env, capture_output=True, text=True, check=False)
+            if cmd.returncode:
+                raise ValueError(label + " failed\n" + (cmd.stdout + cmd.stderr)[-5000:])
+            report["checks"].append(
+                {"label": label, "seconds": round(monotonic() - start, 3), "exit_code": 0}
+            )
+            return cmd.stdout + cmd.stderr
+
+        py = ".venv/bin/python"
+        cli = [py, "-m", "uni3sim_pro"]
+        run("offline source and environment", [sys.executable, "scripts/bootstrap.py"])
+        run("fresh C++ packet build", [py, "scripts/build_interconnect.py", "--jobs", str(jobs)])
+        log = run("full tests with native packet execution", [py, "-m", "unittest", "discover", "-v"])
+        match = re.search(r"Ran (\d+) tests in [^\n]+\s+OK\s*$", log)
+        if not match:
+            raise ValueError("tests failed or skipped\n" + log[-1000:])
+        report["tests"] = int(match.group(1))
+
+        def read(path):
+            return json.loads((project / path).read_text())
+
+        run("multiprocess TP2 journals and paired held-out replay",
+            [*cli,"tp2","smoke","--target","h200","--out","runs/accept-tp2"])
+        report["tp2"] = verify_tp2_summary(read("runs/accept-tp2/summary.json"),
+                                           read("evidence/tp2/summary.json"))
+        for target in ("h20-sxm-141gb","h100-sxm-80gb"):
+            run(target+" operator holdout, DMA, AllGather and paired replay",
+                ["bash","scripts/calibrate-sxm.slurm","smoke",target,"runs/"+target])
+        run("compare independently fitted SXM profiles",[*cli,"sxm","compare","--h20","runs/h20-sxm-141gb/sxm-report.json",
+            "--h100","runs/h100-sxm-80gb/sxm-report.json","--out","runs/sxm-comparison.json"])
+        report["sxm"]=verify_sxm_fixtures(read("runs/sxm-comparison.json"),read("evidence/sxm/fixture-comparison.json"))
+        run("predict a fresh workload from the SXM operator profile",[*cli,"sxm","predict","--profile",
+            "runs/h100-sxm-80gb/profile.json","--workload","config/qwen-tp2-plan.json","--out","runs/sxm-new.json"])
+        if read("runs/sxm-new.json")["trace"]["endpoint"]!="virtual_engine_zero_delivery":
+            raise ValueError("SXM prediction lost the virtual timing endpoint")
+        run("H20 cluster plan",["bash","scripts/calibrate-tp2.slurm","plan","h20","runs/accept-h20.json"])
+        run("two-worker SSE capture",[*cli,"tp2","transport-smoke","--target","h20","--out","runs/accept-http"])
+        if len(read("runs/accept-http/capture.json")["steps"])!=8:
+            raise ValueError("unexpected TP2 SSE capture")
+
+        run(
+            "native Qwen3-4B TP2",
+            [
+                *cli,
+                "simulate",
+                "--interconnect",
+                "config/interconnect-h200.json",
+                "--network-backend",
+                "packet",
+                "--out",
+                "runs/accept-packet",
+            ],
+        )
+        scores = read("runs/accept-packet/scores.json")
+        if scores != read("evidence/interconnect/qwen-packet/scores.json"):
+            raise ValueError("native scores diverged")
+        graph = read("runs/accept-packet/interconnect.json")
+        if graph["kernel_count"] != 296 or len(graph["shapes"]) != 3:
+            raise ValueError("native communication graph diverged")
+        run("public H200 anchors", [*cli, "fabric", "anchors", "--out", "runs/accept-anchors.json"])
+        report["anchor_ns"] = [r["ns"] for r in read("runs/accept-anchors.json")["rows"]]
+        if report["anchor_ns"] != [38308, 1353580]:
+            raise ValueError("published configuration failed to reproduce")
+        run(
+            "small-grid full packet audit",
+            [
+                *cli,
+                "fabric",
+                "sweep",
+                "--run",
+                "evidence/interconnect/qwen-roofline",
+                "--grid",
+                "config/interconnect-grid-small.json",
+                "--scope",
+                "all",
+                "--out",
+                "runs/accept-grid",
+            ],
+        )
+        grid = read("runs/accept-grid/summary.json")
+        if (
+            grid["best"] != read("evidence/interconnect/sweep-small/summary.json")["best"]
+            or grid["paired_count"] != 12
+        ):
+            raise ValueError("packet candidate selection changed")
+        run("byte-identical source release", [py, "scripts/package.py", "--out", str(tmp / "rebuilt.zip")])
+        if digest(tmp / "rebuilt.zip") != wanted:
+            raise ValueError("repackaged archive differs")
+        report.update(
+            clean_rebuild=True,
+            deterministic_repack=True,
+            kernel_count=graph["kernel_count"],
+            packet_shapes=len(graph["shapes"]),
+            grid_paired_count=grid["paired_count"],
+        )
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(output, flush=True)
+
+
+def verify_sxm_fixtures(actual, reference):
+    targets={"h20-sxm-141gb","h100-sxm-80gb"}
+    if (actual!=reference or actual["source_kind"]!="synthetic_fixture" or actual["hardware_run_performed"]
+        or actual["observed_h100_over_h20"] is not None or set(actual["targets"])!=targets):
+        raise ValueError("SXM offline evidence or source classification differs")
+    for result in actual["targets"].values():
+        if (result["train_cells"],result["holdout_cells"])!=(291,157) or set(result["arms"])!={"on","off"}:
+            raise ValueError("incomplete SXM operator or serving evidence")
+        for arm in result["arms"].values():
+            if set(arm)!={"operators","service_adjusted"} or any(set(m)!={"free","locked_profile"} for m in arm.values()):
+                raise ValueError("missing SXM control or replay branch")
+    return dict(targets=sorted(targets),train_cells=291,holdout_cells=157,hardware_run_performed=False)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--jobs", type=int, default=4)
+    args = parser.parse_args()
+    verify(args.archive.resolve(), args.out or args.archive.with_suffix(".validation.json"), args.jobs)

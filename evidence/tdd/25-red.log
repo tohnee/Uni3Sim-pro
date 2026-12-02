@@ -1,0 +1,44 @@
+test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar (tests.test_fabric_cli.FabricCLITests.test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar) ... FAIL
+test_protocol_matrix_records_executed_middleware_and_topology (tests.test_fabric_cli.FabricCLITests.test_protocol_matrix_records_executed_middleware_and_topology) ... FAIL
+test_sweep_cli_and_published_h200_anchor (tests.test_fabric_cli.FabricCLITests.test_sweep_cli_and_published_h200_anchor) ... FAIL
+
+======================================================================
+FAIL: test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar (tests.test_fabric_cli.FabricCLITests.test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_cli.py", line 21, in test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'fabric' (choose from 'calibration', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+======================================================================
+FAIL: test_protocol_matrix_records_executed_middleware_and_topology (tests.test_fabric_cli.FabricCLITests.test_protocol_matrix_records_executed_middleware_and_topology)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_cli.py", line 62, in test_protocol_matrix_records_executed_middleware_and_topology
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'fabric' (choose from 'calibration', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+======================================================================
+FAIL: test_sweep_cli_and_published_h200_anchor (tests.test_fabric_cli.FabricCLITests.test_sweep_cli_and_published_h200_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_cli.py", line 49, in test_sweep_cli_and_published_h200_anchor
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'fabric' (choose from 'calibration', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.395s
+
+FAILED (failures=3)

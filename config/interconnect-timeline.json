@@ -1,0 +1,12 @@
+{
+  "resources":{"cold-media":{"kind":"memory","medium":"HBF"},"hot-media":{"kind":"memory","medium":"HBM"},
+               "scale-up":{"kind":"fabric"},"gpu":{"kind":"compute"}},
+  "nodes":[
+    {"id":"read-cold-kv","resource":"cold-media","op":"read","addr":0,"bytes":8192},
+    {"id":"transfer-cold-kv","resource":"scale-up","after":["read-cold-kv"],"op":{"kind":"send_recv","algorithm":"direct","ranks":[2,0],"payload_bytes":8192}},
+    {"id":"write-hot-kv","resource":"hot-media","after":["transfer-cold-kv"],"op":"write","addr":0,"bytes":8192},
+    {"id":"pd-handoff","resource":"scale-up","op":{"kind":"send_recv","algorithm":"direct","ranks":[1,0],"payload_bytes":1048576}},
+    {"id":"independent-compute","resource":"gpu","duration_ns":6000},
+    {"id":"decode","resource":"gpu","after":["write-hot-kv","pd-handoff","independent-compute"],"duration_ns":700}
+  ]
+}

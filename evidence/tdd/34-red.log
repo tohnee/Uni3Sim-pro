@@ -1,0 +1,137 @@
+EEEEEEEEEEEEE
+======================================================================
+ERROR: test_h20_keeps_h200_packet_prior_out_of_target_errors (tests.test_tp2_compare.ComparisonTests.test_h20_keeps_h200_packet_prior_out_of_target_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 84, in test_h20_keeps_h200_packet_prior_out_of_target_errors
+    report=self.compare(cap,fixture_micro(cap["off"]["eval"]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='gpu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='topology')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='samples')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='plan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='provenance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='flag')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='runtime')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) (change='runset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 80, in test_incompatible_training_workload_or_micro_is_rejected
+    self.compare(cap,micro)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+======================================================================
+ERROR: test_micro_replacement_on_matching_dispatch_and_independent_train_eval (tests.test_tp2_compare.ComparisonTests.test_micro_replacement_on_matching_dispatch_and_independent_train_eval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 35, in test_micro_replacement_on_matching_dispatch_and_independent_train_eval
+    report=self.compare(cap,micro)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_compare.py", line 29, in compare
+    from uni3sim_pro.tp2_analysis import compare_pair
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_analysis'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.069s
+
+FAILED (errors=13)

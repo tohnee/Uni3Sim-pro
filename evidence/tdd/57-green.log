@@ -1,0 +1,6 @@
+test_window_uses_earliest_device_start_and_latest_device_end (tests.test_sxm_timing.TimingTests.test_window_uses_earliest_device_start_and_latest_device_end) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK

@@ -1,0 +1,14 @@
+test_window_uses_earliest_device_start_and_latest_device_end (tests.test_sxm_timing.TimingTests.test_window_uses_earliest_device_start_and_latest_device_end) ... ERROR
+
+======================================================================
+ERROR: test_window_uses_earliest_device_start_and_latest_device_end (tests.test_sxm_timing.TimingTests.test_window_uses_earliest_device_start_and_latest_device_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_timing.py", line 6, in test_window_uses_earliest_device_start_and_latest_device_end
+    from uni3sim_pro.sxm_probe import elapsed_window_ns
+ImportError: cannot import name 'elapsed_window_ns' from 'uni3sim_pro.sxm_probe' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/sxm_probe.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+FAILED (errors=1)

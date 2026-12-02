@@ -1,0 +1,1625 @@
+{
+  "archive_sha256": "e3fd09b0fa407cf5cf43b7c25bc0576282d8c2e0a5838b80097a313421efb856",
+  "files": [
+    {
+      "path": "kernel_dataset/ascend_910b/flash_attn.json.zst",
+      "oid": "f806577a8281a4a47ffeeacd619fd21e4e435c731a08e76245cd2c79e99c72bf",
+      "bytes": 5881670
+    },
+    {
+      "path": "kernel_dataset/ascend_910b/fused_moe.json.zst",
+      "oid": "2dda3cfe58b6fea67aab886f761c5911290ae0ebc18c8a942fa95e4d5dd19daa",
+      "bytes": 32190777
+    },
+    {
+      "path": "kernel_dataset/ascend_910b/gemm.json.zst",
+      "oid": "fdc5c093a17a20ad6938b8a2abe69759c75d509215d699c555231ec1483a448d",
+      "bytes": 2203359
+    },
+    {
+      "path": "kernel_dataset/ascend_910b/vector.json.zst",
+      "oid": "9a6e0c0cb3a0cd35e6ab1f10db7c728be0e9c4e55a9fd0b0a9d88f163a134a4f",
+      "bytes": 2641157
+    },
+    {
+      "path": "kernel_dataset/metax_c500/flash_attn.json.zst",
+      "oid": "51f8e034a61b7c4f557f33c99f7e8feff3d3e6a78848dc85640db06251785808",
+      "bytes": 391288
+    },
+    {
+      "path": "kernel_dataset/metax_c500/fused_moe.json.zst",
+      "oid": "f6a70d84ea7b2fa1251d30aee249f01c70565314ea204bad7564fe643eda04cb",
+      "bytes": 804945
+    },
+    {
+      "path": "kernel_dataset/metax_c500/gemm.json.zst",
+      "oid": "4063201e49d69fffe0e116438e355abbb5f5e55d0249dc2c57d92b590789b756",
+      "bytes": 202142
+    },
+    {
+      "path": "kernel_dataset/metax_c500/vector.json.zst",
+      "oid": "b7838bc2422e1ad355729276fb157a874f57308280f64b483085b44bac84fd22",
+      "bytes": 170542
+    },
+    {
+      "path": "kernel_dataset/nvidia_a800/flash_attn.json.zst",
+      "oid": "70e772ac3c89e94dc216f8a32a8629bba2a00198f0d7beaea9ab8ca88ac01e40",
+      "bytes": 1555351
+    },
+    {
+      "path": "kernel_dataset/nvidia_a800/fused_moe.json.zst",
+      "oid": "a714dfe1321a5e1baa404d7e6c5b0bfb75fadadba81dc87cab87a92317908b3e",
+      "bytes": 3372328
+    },
+    {
+      "path": "kernel_dataset/nvidia_a800/gemm.json.zst",
+      "oid": "3765ff059e729b44a033f44c1b243f2b6d291e796a85df7b490c7a646f71c6e0",
+      "bytes": 698073
+    },
+    {
+      "path": "kernel_dataset/nvidia_a800/vector.json.zst",
+      "oid": "06783ed70c2f4e64a94433cbcb5c0cee1aba1ad1391188f213a6c44f9c55cd1c",
+      "bytes": 616668
+    },
+    {
+      "path": "kernel_dataset/nvidia_h200/flash_attn.json.zst",
+      "oid": "496a546ffe54f2d1a570bc14ca83b722109fa6ba9447e5f4e2f280815214111c",
+      "bytes": 102396
+    },
+    {
+      "path": "kernel_dataset/nvidia_h200/fused_moe.json.zst",
+      "oid": "41ea630597bb6fed610185f87d63ef663b6424c049bce4cd5200ec0b3b4c2244",
+      "bytes": 150803
+    },
+    {
+      "path": "kernel_dataset/nvidia_h200/gemm.json.zst",
+      "oid": "3781af7033023e3dc24a9756c086604d6bdfa5340586304162447282935c3421",
+      "bytes": 85162
+    },
+    {
+      "path": "kernel_dataset/nvidia_h200/vector.json.zst",
+      "oid": "08aad17edc2c11ee9b97e184c6cdaef8c4679d27e9b58b0e83697d8e9528e051",
+      "bytes": 58302
+    },
+    {
+      "path": "launch_data/ascend_910b/gemm_launch_selection.csv.zst",
+      "oid": "0745a1aaf38edf3620633e5d73fe41c0c47b53a810ffab73411fa91a0be45d56",
+      "bytes": 302472
+    },
+    {
+      "path": "launch_data/ascend_910b/gemm_launch_selection.manifest.json",
+      "oid": "a43e9ef43c07849e646d5b91347bdcdf628c60489a0cb71297c8dfb62f3d2f08",
+      "bytes": 2808
+    },
+    {
+      "path": "launch_data/metax_c500/gemm_launch_selection.csv.zst",
+      "oid": "05b8aa96b455b94cec45b55e66432e523a34655faf1af722848cc466f6462cc8",
+      "bytes": 190346
+    },
+    {
+      "path": "launch_data/metax_c500/gemm_launch_selection.manifest.json",
+      "oid": "4aa82c0d1a8ca765a2e28d149fe1e799d52408e6af040b82559501f442f60f61",
+      "bytes": 2258
+    },
+    {
+      "path": "launch_data/nvidia_a800/gemm_launch_selection.csv.zst",
+      "oid": "1182f52b5e319d1bf61131061b154cfb6008686c656e62e93b710fcd9aec1005",
+      "bytes": 173369
+    },
+    {
+      "path": "launch_data/nvidia_a800/gemm_launch_selection.manifest.json",
+      "oid": "043fe1a6aa0986b3eaa2d91d04f8158eb794147269879f81df1a39afb94bdb99",
+      "bytes": 2365
+    },
+    {
+      "path": "launch_data/nvidia_h200/gemm_launch_selection.csv.zst",
+      "oid": "95d7bec2a3f72b15db5392ea5b4e14ce8669fcde604b8e9014db3b7a14b2fcd4",
+      "bytes": 3085612
+    },
+    {
+      "path": "launch_data/nvidia_h200/gemm_launch_selection.manifest.json",
+      "oid": "ff1c701055d0f8fa1a6b8ef51a175ad0c71da61bde2d4e729c4609f02d9dbd67",
+      "bytes": 4939
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "917589a57128f40a2b209dfaa55bacd76816ef3669a065292373bf486594c676",
+      "bytes": 19596
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps16/manifest.json",
+      "oid": "6bfe834fb73f346460b40fa517694a2fd00c1d477118c0d9ac0d39d40f7b0f7d",
+      "bytes": 12463
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps16/metrics.json",
+      "oid": "390602874cd1d287d236ac9b09366f95aa7da856fe8ec8ae4a0d5576354a310c",
+      "bytes": 24659
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps16/requests.csv",
+      "oid": "e1a9567180b68b087d8ecd6ef736a80573e1d88fa55f7155b46acbf09bd0a699",
+      "bytes": 3552
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "9a25dcb8dc8328ab603f35891b851799f2277d999d9ce65ad82cf826e0ebcbde",
+      "bytes": 95860
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "f36d4dc48c96b009d81b761ae2c16c889ffbc9fb1b3a3e5aedd6d844453aff45",
+      "bytes": 19826
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps4/manifest.json",
+      "oid": "06e4f3179fbb8e2afeaa0552ffb082d47fe5d3578a879f69809b5d1d68e66d02",
+      "bytes": 12457
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps4/metrics.json",
+      "oid": "a58e386ed6a77330e001b456c5e39b25cab03476dd075bd1b7c75c89b856be92",
+      "bytes": 24637
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps4/requests.csv",
+      "oid": "0d04743be5067e3f94175de9b035810e120f00996e7c8d0fe3400d63381a7dd6",
+      "bytes": 3585
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "60d7f445e2d0bf7c50f5ed7bfd9ed63bc27d2fca93c0f20ef1d59989d36c26bf",
+      "bytes": 152304
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "740c32ee63b1156fb47d26bed7504b3e899663972cd75c06dc4576194652e122",
+      "bytes": 19818
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps64/manifest.json",
+      "oid": "c6a98f527abea02f596178d12106eb2e0e0d13f3f95cc1d2163f88882791d7cc",
+      "bytes": 12463
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps64/metrics.json",
+      "oid": "d11fc79aa9e17470d8e09052cec7bebe9af652cfb5b4cbe51d3a73e58420fe4b",
+      "bytes": 24643
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps64/requests.csv",
+      "oid": "0dff5120f50c920dde9007adfd17911a3cbc6e892e52db4f695173bcad6961b6",
+      "bytes": 3576
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/llama-3.1-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "9797a39fcb9fdb17ba803c83d83cd16925f0ff6964ae2aa386dd4b17a6d03ecc",
+      "bytes": 81124
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps1/alignment_steps.json.zst",
+      "oid": "3ceea2c76cf10e23800711f9f37f0f46dac51303235523c050c5e99e5ae415b0",
+      "bytes": 87783
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps1/manifest.json",
+      "oid": "1a81fbd71157fb9511e2fa55f496ea6bcb49bbf6d42b01563e5769b5f23800e5",
+      "bytes": 13906
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps1/metrics.json",
+      "oid": "d37d35b213f830d91017c93b59e72ce43ceb78f2c7c23b97164b4a5010d70347",
+      "bytes": 24630
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps1/requests.csv",
+      "oid": "40df4f1c8f75dceb8e0d5dd3cc4811b94d2d7d6ad8209360d67bf81d7d86da60",
+      "bytes": 3539
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps1/scheduler_steps.jsonl.zst",
+      "oid": "3bfd882c2473052c392bd8699f9027460b3121c4e6abf32accd206ba95abc92e",
+      "bytes": 442898
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps16/alignment_steps.json.zst",
+      "oid": "7e0d409e84ad1c119312dda34af82e425bc1bc4f544ec0cfe922ffb8f85dcae2",
+      "bytes": 95225
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps16/manifest.json",
+      "oid": "e28d551fcc66165f8d19a6c5598226cf09fa007665f751faf7f06ecd24b4999d",
+      "bytes": 15936
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps16/metrics.json",
+      "oid": "751faff59d346dd783fc7d7c643d301764a1b5690108d987ede4fa52974d8937",
+      "bytes": 24637
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps16/requests.csv",
+      "oid": "9d85b8132fb2af4193e98dfc1fc2c5eff08c8c1ea29fd072011df36aeb251068",
+      "bytes": 3549
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps16/scheduler_steps.jsonl.zst",
+      "oid": "a0a5381f298be6f1735408ba5026ab46e4f7082dac78f4c82541ef0ba000afc5",
+      "bytes": 93007
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps4/alignment_steps.json.zst",
+      "oid": "1d3bf68d98d74810ae1947aea0733203518b1ceeffa7b895ef50d7bc9f1b714a",
+      "bytes": 89822
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps4/manifest.json",
+      "oid": "865aa77d8fd56bd9bd7646ebb8580c6a9411244231fa022e2b390fd2a6a4a7ea",
+      "bytes": 13906
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps4/metrics.json",
+      "oid": "f7262b8d7f6c173eda82f72241100a9873abf2859ff207a71a807b9e053c2aab",
+      "bytes": 24662
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps4/requests.csv",
+      "oid": "aa5fc1f066df4dd55ce724024ce69fa0b718b531546e604bf2c941462012601d",
+      "bytes": 3573
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-30b-a3b/tp2_ep2_qps4/scheduler_steps.jsonl.zst",
+      "oid": "8db99c410608e1f6386edb4b4153a1d114f80bc5e312ffd49fc912a1fe40d3ed",
+      "bytes": 133363
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps1/alignment_steps.json.zst",
+      "oid": "639fcc9c9482f087ac2f55cdd6d1dc2b22b7129929b6f2cb8ca563eabb757bd7",
+      "bytes": 40802
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps1/manifest.json",
+      "oid": "72a9ba6346c694134da5c3c11497cbd2b54dc65265853626e5fe8f9e7b251f31",
+      "bytes": 13898
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps1/metrics.json",
+      "oid": "290f46e5bf9a1c488240a3bef61152e3a78db7b85161fcea9712ca0e39a632f0",
+      "bytes": 24677
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps1/requests.csv",
+      "oid": "39194b424727480c34242eaedf92dcd8ad8e545d3991409cd89b3419635b0b55",
+      "bytes": 3541
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps1/scheduler_steps.jsonl.zst",
+      "oid": "32905c34c149112e5a9b61e8cb6caa396416ecff59ca28f0516e9b6d7201681e",
+      "bytes": 247166
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps16/alignment_steps.json.zst",
+      "oid": "cd2611aeba9e8a9e45902a2a9c861030d18d8e6f53acc15b336e3980ec9342e0",
+      "bytes": 43314
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps16/manifest.json",
+      "oid": "aedba88221ae45aaac7e5d70114866c73c0fb17ce3885eb08e5daf4590d6f862",
+      "bytes": 13904
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps16/metrics.json",
+      "oid": "89ddde15776bcf62ca481d5e57a19af023ab5ccfe0206419cc737cce5c6fe9cf",
+      "bytes": 24618
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps16/requests.csv",
+      "oid": "767f19f655fb0e2453ee964ff9edaa87c1c413fe6f7916cc64a6d7b36a87a6ef",
+      "bytes": 3562
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "6d8d0db84474b827b756c90a4410d8eec856c17549b25126c7cc4bcfa4a61d96",
+      "bytes": 89628
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps4/alignment_steps.json.zst",
+      "oid": "43efcb75e229b69d73aa23b559fe8cdb041228e9fc51ca08803b7228188cbf95",
+      "bytes": 41494
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps4/manifest.json",
+      "oid": "30763e73a8b398c42173dc7021b01bfa63801403397d5837f23d6f71877d92af",
+      "bytes": 13898
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps4/metrics.json",
+      "oid": "0c5ea2c24183a0f3622d3efad4b889f24a8d656375f54e89ce0618a6fb50df16",
+      "bytes": 24675
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps4/requests.csv",
+      "oid": "5ba78e4289f254ac23ed5bb668cdff67da97eaab95f2013a94b0c3ac3ecce250",
+      "bytes": 3593
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-32b/tp2_ep1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "92856fcc15b051940734f06c3d708c6c8f1d8739371bc7c3841d30e2280a0c12",
+      "bytes": 117827
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "2e43493dd348984f94c0c21f7eeb2918098f95a1a54115ac6a46e75198517d1e",
+      "bytes": 14928
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps16/manifest.json",
+      "oid": "b3018e3e51810554b21d697453e90e9119956445735031f471eb09528ed1e1e1",
+      "bytes": 12767
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps16/metrics.json",
+      "oid": "3e68bc3572777477fd6d7bdd2674ea98c1e198417d6189738d22bc97dab3b162",
+      "bytes": 24637
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps16/requests.csv",
+      "oid": "fcd3a78294381b34d0d4fe4f8ef5940c6728c2a9c02b70aa5db1f3c7b95c3286",
+      "bytes": 3549
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "81ea68e31462fd651481a2b1b2e1ec265dfbdf52c7a7f18fc5e8742b5936369a",
+      "bytes": 107226
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "959fa724538dce9022bdbfd88d8b2ee8ca53cc07a15a97fd1d01d5fefa23b3db",
+      "bytes": 14966
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps4/manifest.json",
+      "oid": "fd9cc7ae7b852f6864abe8b5c7771b54f5629cf0795c65b517004bef4aa2515a",
+      "bytes": 12448
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps4/metrics.json",
+      "oid": "c5199e3d6c08b707e7ba0fedfa28e819cba66d11d3142860293c5e30b2944a70",
+      "bytes": 24660
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps4/requests.csv",
+      "oid": "824776cc47ebd607ea29f8617aa3c6d5042159b958ed6212b5655f9ff4886ded",
+      "bytes": 3583
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "f2bc2cb35baa1ce0086dff51057ef445121226ac4b78ff267b85dca47f699c62",
+      "bytes": 201079
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "548afe79dbedc43767bbfc1ce076751232ccaacaf95382fbf5c55283a0f405b5",
+      "bytes": 15086
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps64/manifest.json",
+      "oid": "0e8ecf14da358649863dfe68b0c7f46a79cd9320f1763df9ae7283b8ecd8ef7c",
+      "bytes": 12454
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps64/metrics.json",
+      "oid": "ababaf2814cf291c1cc96a3b86ddffa4eb8cf938e75f03b7a919ddf70356885e",
+      "bytes": 24674
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps64/requests.csv",
+      "oid": "55263c04da46f3d1db8ab4b254684d9f137166d0cfc63816006f7052ba7b029b",
+      "bytes": 3568
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-4b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "ea0df1fad7cd8a731457238849c1ee4762fa7bbd3fee39217c12de3d07cade0a",
+      "bytes": 83971
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "fa7f2fd27cf8b60ccce53cb5306d22c2d210220cb05de14b52d26d24f6794a07",
+      "bytes": 14707
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps16/manifest.json",
+      "oid": "1c8fa39d14d2767827859b384c18fb0a41d0b46d19e58195025d90cd98ad5832",
+      "bytes": 12454
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps16/metrics.json",
+      "oid": "8cf6765d1f3147103ebb822a941e47df28b44ec89b70e50fe12c8dc8f3d223c0",
+      "bytes": 24639
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps16/requests.csv",
+      "oid": "6bb4fd4e9273afafa5c1ba9092afc76aa9502b1f97701b81b2f0490cb015047a",
+      "bytes": 3548
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "33b5e7a22e6e179fc8211c931c42fb7b420a450646bce16e29b8039b0f48d4bd",
+      "bytes": 100817
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "05394a7a42922697d8978fb8ab9ae4ed9c992d2bf9282499de734b3044bf4996",
+      "bytes": 14872
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps4/manifest.json",
+      "oid": "7dc19b1974d42da0ca322bc29d6dbcda28bd5c05a391d73236849716068b36b1",
+      "bytes": 12476
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps4/metrics.json",
+      "oid": "4afce1115ee01e5415fb23df4dcee5979a935f1872efc27d1f8ebcc25aff8c76",
+      "bytes": 24644
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps4/requests.csv",
+      "oid": "c8435b5c1194470e7a27b667cb80a8566f455c2bf6b905c00a5e76dd88204acf",
+      "bytes": 3578
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "0ef89f6a225533168abbe2d3363ef0e2ee6941dec0103a6003b8e94c20028339",
+      "bytes": 165145
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "5bcaa87747bf8e711e568b9a6270d6746a5c288cbf01ac59c4663ff09965ae88",
+      "bytes": 15058
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps64/manifest.json",
+      "oid": "0961f18bd40eb6592e60f661aa8d053fa9a9868a97198128bae9b3343c10ebec",
+      "bytes": 12454
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps64/metrics.json",
+      "oid": "92787bba082fe119d5cd051e02a2bfd0125627a47b7c8d57e98fc6db3fcaf324",
+      "bytes": 24652
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps64/requests.csv",
+      "oid": "eec8a6c221a85a10dd465f148eae1e608216a9145cae924b2448f59532b402dc",
+      "bytes": 3569
+    },
+    {
+      "path": "serving_dataset/sharegpt/ascend_910b/qwen3-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "bd31982dbe4a922b45a5920ab3a6f9be0076672ad880c4889f25f9a6d23fe622",
+      "bytes": 85539
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "70392db5969ce09c3d78128d8d601cf2c9bed92fea68e828628e47bfcb844a63",
+      "bytes": 19716
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps16/manifest.json",
+      "oid": "c94928c318755953eda71ab9fda3339c71339f834be90e64f6e320b46690e398",
+      "bytes": 11228
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps16/metrics.json",
+      "oid": "e4799b8009242d724383e9ee716d2592c297b89781aaad14376c46df394d0cb0",
+      "bytes": 24630
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps16/requests.csv",
+      "oid": "b8ee108bee796bbcb85848478c26b1848af12312ca8adf68f326463a08e35358",
+      "bytes": 3536
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "7a1ced2f38fd73b25169b8e27443554690b884f1df535e62719b03dd34313b7c",
+      "bytes": 98086
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "68a7ba90b2eb5a8e88acd679a1f79afaaa9ae3efa931ad064a7b73e2a61d97e7",
+      "bytes": 20108
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps4/manifest.json",
+      "oid": "d14261ebaf953de92bedbe0c6a8ec4a4c3c73effc7f19c4eec2f628c6d3dd92f",
+      "bytes": 11222
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps4/metrics.json",
+      "oid": "6c8a3a50cf0ee6b0bccd39fd02a0580d7c47acee2b53734743090a7251460b7b",
+      "bytes": 24626
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps4/requests.csv",
+      "oid": "97179945527a1c0b844e0cf5fbf5f5ea013e8d83ec5c5cc5e6de88e6a0894c79",
+      "bytes": 3574
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "fc2bdb0f1a66046955d07486131a389db8d130ce2696927cb44152d73aa5292b",
+      "bytes": 168498
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "b2a8eb8b5cf592d3ebae7337b8fe6290b8dee9025fcd3d11919f6ff0b6ae69f3",
+      "bytes": 20096
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps64/manifest.json",
+      "oid": "a002f7f57fc59bfabff31ef887b9d55fbd8828ca2f08c2d4a925fe49729c2daf",
+      "bytes": 11228
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps64/metrics.json",
+      "oid": "14f51999ae6f5e04c2c64468ffec1ccd32b43905a6c88598120d901d6ca1b57c",
+      "bytes": 24611
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps64/requests.csv",
+      "oid": "347003764edb947d4d3ae8c9f68e020ae352634c30bac54d32b0f9c805068021",
+      "bytes": 3573
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/llama-3.1-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "fc46fdce3d38d25a51fe8734cea69ffd5e0c3d3df2b192312f5a4f2e1cdbc9c9",
+      "bytes": 81314
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps1/alignment_steps.json.zst",
+      "oid": "e967e0e3f1d89cf032e85bb212a1a53346133daf023eedf162edc77f5c81697a",
+      "bytes": 73715
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps1/manifest.json",
+      "oid": "d910f89f578a50987dc5dd090d51e3c4f101c318a23e979e0162c888846c4769",
+      "bytes": 13581
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps1/metrics.json",
+      "oid": "895179f10e532ad71b5ac5df942931b8e26556f911a0741f156388fa57ebf03a",
+      "bytes": 24631
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps1/requests.csv",
+      "oid": "40118da97ce1b779918bc652f8f424c39ec0a046d3ee1f6d2f145e09826b2056",
+      "bytes": 3549
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps1/scheduler_steps.jsonl.zst",
+      "oid": "a69e5706c7600613344b39d5dc31394a7b6f6bdc730a0ad72e92101b878b1ab3",
+      "bytes": 442854
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps16/alignment_steps.json.zst",
+      "oid": "0729b4622cd4957e15b3804adcfb4f01a3e08992eee0637a34e6156bf0795f19",
+      "bytes": 74040
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps16/manifest.json",
+      "oid": "1f3ba41e5421db87221d0db74b78bd333041a7b766f415175121b7de48afe2e3",
+      "bytes": 13587
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps16/metrics.json",
+      "oid": "0f58c9f39c5e2e6b3baf10b58e2f34bc798662a98311244e9bea1f4195faa986",
+      "bytes": 24629
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps16/requests.csv",
+      "oid": "456f4c2e6cb47e6bb72176d511ce3330e118e9f06ad9514e559e3bc18899ce99",
+      "bytes": 3548
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps16/scheduler_steps.jsonl.zst",
+      "oid": "d8aac7ee55afef99d3d5e78990846e96f9b227b352c1a37e4e535fa200192ceb",
+      "bytes": 95696
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps4/alignment_steps.json.zst",
+      "oid": "0af320b320169b0be9b90d4017cafc22290179338a623b4647d82e72ba8a47ee",
+      "bytes": 75251
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps4/manifest.json",
+      "oid": "c3bc6c49bde794b954f9373767494ce1d7f7fffa5956c8fc0d2d924e4cdb159f",
+      "bytes": 13581
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps4/metrics.json",
+      "oid": "eaf15f0c1a5a9e25413979a172f33e917d9baa855603ba510ff596088c5ad2e9",
+      "bytes": 24647
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps4/requests.csv",
+      "oid": "c8278bef33571ac27186e39b35358431b1ce9a0c6d12f9706468ff066b794c3b",
+      "bytes": 3590
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-30b-a3b/tp2_ep2_qps4/scheduler_steps.jsonl.zst",
+      "oid": "831a7baf04adfaf7cdb4cc87dcf4e4101498ded63ba2e47e002f5bd150e35d4f",
+      "bytes": 141076
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps1/alignment_steps.json.zst",
+      "oid": "d2a02b89dde796c343f98f8b2fd0f62b4f035a5a7d9d557a09d6394a53767527",
+      "bytes": 33626
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps1/manifest.json",
+      "oid": "806c9afd037cf54c8bda70e2301bb72b1e1f097fc3d37a70ae10405e45b6cabd",
+      "bytes": 14465
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps1/metrics.json",
+      "oid": "37d4f594ad63d531a152f4198db20c94dcd8d810a50c8983b302714b9f16171e",
+      "bytes": 24638
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps1/requests.csv",
+      "oid": "aa7fbe2074b888b241974d3e1e03d3a9e1695eb14a0383bdc2bc1a210579eb63",
+      "bytes": 3550
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps1/scheduler_steps.jsonl.zst",
+      "oid": "c1e8d76428d340dc8c64a2c3ba8888ee129e8dc4c9d3ce91e5954af4f3f22b3d",
+      "bytes": 281395
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps16/alignment_steps.json.zst",
+      "oid": "9e2a0e70b5f365a72f35689be9865a51b1a5d4d23f1c206f3cca1eab7042658e",
+      "bytes": 33485
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps16/manifest.json",
+      "oid": "bcd5866df6a6d739160abc1dc0dbdfe07449d8a2e74b1b893e3425f03c7246cb",
+      "bytes": 14470
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps16/metrics.json",
+      "oid": "c5bc40001f4c49c6ab6a548ab7dc2251be2ab8eae30dfe865a9aec341834c51c",
+      "bytes": 24587
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps16/requests.csv",
+      "oid": "5e0563025ccf00ad63035eb4f3fa8d3f33eb166eb7b8609a4da7bd3d63c8b2f9",
+      "bytes": 3552
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "9d5e96f627985aa063783386383160cf83798278832c66ec703ef4748cdadbff",
+      "bytes": 88525
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps4/alignment_steps.json.zst",
+      "oid": "eaccde1be3ee27b764d24cdbb9a7822bef5c0924c9b8ae8b98121e1614a3e5c9",
+      "bytes": 33985
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps4/manifest.json",
+      "oid": "8f9dc4f73c66bb9699e3f49578a42764a353b2c3681a2c10d2d302cbaa504c59",
+      "bytes": 14464
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps4/metrics.json",
+      "oid": "a389b4bb06b4ec1945b9dfb3835d2a82b4b8bb3f8fab06794609c16a9ce32558",
+      "bytes": 24650
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps4/requests.csv",
+      "oid": "a009cc37188f2a2a875142e61841fa0fb5ea40f021dcb9e34f0c7deee51b4cc2",
+      "bytes": 3572
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-32b/tp2_ep1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "98ac7819fd2957eb8860b73afb1f4c39613ea8cddd71315d623b86d56df8ecd6",
+      "bytes": 123267
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "cce5c607338d37d71e1ffaa2cbdf3eeaf2b11a9b0100b16a420af45bdb37e96e",
+      "bytes": 18962
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps16/manifest.json",
+      "oid": "28b3d105f235d6041b37f26b83a95884e26e919f1bbbbfabbd822ecdc06918e0",
+      "bytes": 11936
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps16/metrics.json",
+      "oid": "4c5035734e21a478f9a7c095c9cb9a2142e7ee0f970dd5f63dd892365d457844",
+      "bytes": 24615
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps16/requests.csv",
+      "oid": "b46c43c9b4ed46094c58b0287840d0c8ecc5dcda1f5467ef58d5f45f99a74c1c",
+      "bytes": 3539
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "2992fafd5b818cf5b3e17f0b78a5ed4a729850f1eae1e3aa79552ddf8443e489",
+      "bytes": 105605
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "1b2263f1f51db47988e7ec42dcae5058b8165ed5e2ee7565f7346145b021a8d4",
+      "bytes": 18857
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps4/manifest.json",
+      "oid": "5c44b0a768cc6ad605fca8032cd0f562d0a23538676a08425e71136de0e1364f",
+      "bytes": 11931
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps4/metrics.json",
+      "oid": "dfa88a7f26c17d2929b319d92cd8edb3382d441631623dce915fc8a8eb323e2e",
+      "bytes": 24666
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps4/requests.csv",
+      "oid": "9dfd5e3e38820ab8c85c7af8c31da5e98279ea6f51be99322c40e2429c2f0121",
+      "bytes": 3583
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "dadc1c7dcbe0beb11a75662d294be18cacb043ba2da4ca6d8e7fdf17675f72a7",
+      "bytes": 208771
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "dafc371c49892bbc854b971ba88832c147c837684606f05b00465d1d44ff431b",
+      "bytes": 18689
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps64/manifest.json",
+      "oid": "0a190b89904c90bc60c6214b0bd73c4a071215d16be603c582e964cc447aca9c",
+      "bytes": 11936
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps64/metrics.json",
+      "oid": "634ad32ed7e9ab1e421b90d1fe23637e2c923fdfaab2a8339ecb712405ddd2de",
+      "bytes": 24629
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps64/requests.csv",
+      "oid": "30813fb171f16fee141941ef6b5b0a4faaa10da4b92ee857b92cdca0e0966308",
+      "bytes": 3570
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-4b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "b0acdc2a641cdd12176e3829f2ca814963ab9bef3c3fda062e7370311def69e6",
+      "bytes": 82762
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "1f22b69a0c10dc900454bc83815bcded8c3578f592c92d284a0f1eac00649191",
+      "bytes": 18716
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps16/manifest.json",
+      "oid": "0fe521084248bfc43b1f8449cdae4e42c221b06accd86c9d5cb1004f1a74805f",
+      "bytes": 11936
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps16/metrics.json",
+      "oid": "437721e94855a079d3ad9e9327123b9633e903e9a3483b9971242b298347263e",
+      "bytes": 24645
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps16/requests.csv",
+      "oid": "274a5847c3acad60db631146d4b14c4b4de225d2890ba5938aefa3892d0bff71",
+      "bytes": 3533
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "4fd22a9e964bb39bdcba5a7fba238d2b9dc5571c925b6824fc735de9427366c9",
+      "bytes": 99175
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "62caa6d730eded78933ad3f7bc2b6ded2232caf7776e121bab649691a1d10c1b",
+      "bytes": 18453
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps4/manifest.json",
+      "oid": "d2d488924a09615fc9bfa9d3bd7bb3155cdc3875d18bd2ddacbb288d73a39a25",
+      "bytes": 11931
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps4/metrics.json",
+      "oid": "a685777bc11ae21fca62de8b07fa742bf276206ac2298fa447a414f865037b4e",
+      "bytes": 24630
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps4/requests.csv",
+      "oid": "a149f8658ae6849fc5656a6978d2448a41300cbfa3659ddeab12f03fe760ec4e",
+      "bytes": 3585
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "0e7f54fb90712856d29dabf14572eb21d7f342bcd63de2865e8ca190555c2328",
+      "bytes": 170175
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "31e0f8469de3c00dce66dd92e2c3a118919314ab2f68956f6fd9e8840ea7b098",
+      "bytes": 18798
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps64/manifest.json",
+      "oid": "17a78a73b34bbf278e89b8cfb07a07b1e10baefbdd6e67b7c9f53e5628f115b5",
+      "bytes": 11936
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps64/metrics.json",
+      "oid": "ee5b17f8a965de4009f43bf60e21fa6e1470e551f12af88de93056309bc8a0a7",
+      "bytes": 24597
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps64/requests.csv",
+      "oid": "b120160c69cbc358cb1003b6fb80fdf00485830fa04712b6e991a2e9e8cdffb5",
+      "bytes": 3571
+    },
+    {
+      "path": "serving_dataset/sharegpt/metax_c500/qwen3-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "06497e14a172a81c4235739adff952244797a844194d0c3f3818ed98b1ce565a",
+      "bytes": 83894
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "4977f40943b6d0ede88caacbb31dd3d2bf83f89411011ea8b9e7100143739aeb",
+      "bytes": 13802
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps16/manifest.json",
+      "oid": "1686d478121c659619589a5be317f2612913f1164782f91b07a7402a2be9e267",
+      "bytes": 11317
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps16/metrics.json",
+      "oid": "8d2e8756ecc7f8ce693e180e01fcba52cb5020e3ea6b94cd5f89cb8ac62e2035",
+      "bytes": 24626
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps16/requests.csv",
+      "oid": "f85c5db9b6e568906fd119d406f1be91c135afed551b4b0c00d5fdb1932a04eb",
+      "bytes": 3534
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "fed8b7e1471659579f62b5fc0668bff2a491d701f9190fd2cddb15e9ff002457",
+      "bytes": 123055
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "4c67333b2418567762bb55d4ae88f08ffdc3ef8ca73a2733ee48e3160922c50f",
+      "bytes": 13652
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps4/manifest.json",
+      "oid": "e989ce85781e29e8936210d3bd344dc5e3a0f93e55f21f7437b2452b8e3fec81",
+      "bytes": 11316
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps4/metrics.json",
+      "oid": "18110b117dbf7067c24bb667a4d7ff7e5f06b6a6f47bdf74962a5e32edbd77fb",
+      "bytes": 24661
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps4/requests.csv",
+      "oid": "11bec2ddf6f24cc9cf62ab937fafde1973029998d8e19c303ea0e8490403a727",
+      "bytes": 3582
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "a0ed85e1843c62329b9b4ea697bf61c28c31ee6b71dbd6f2065a82ab8526b78a",
+      "bytes": 249101
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "a294450035ab2842197a36493032893bc9589b77d7867a471039c9163e7900ad",
+      "bytes": 13585
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps64/manifest.json",
+      "oid": "04aea1c0dd274a1a1c2e7b1b4c5e094fa87187f98a03bcc2b57f5b9d411a6d74",
+      "bytes": 11317
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps64/metrics.json",
+      "oid": "41fc994518cccaff3aeeb6ba5ff0d558fb7427c47df674a0d40fb8f059cefc8c",
+      "bytes": 24613
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps64/requests.csv",
+      "oid": "6e626cda89cc4a59ad75291d345354085089f97680873c9150947dc5acc26d3a",
+      "bytes": 3578
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/llama-3.1-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "d8c76ceeeab2164cee8f7a2e24c815c31031eca88fb3584275a578671c9daa7d",
+      "bytes": 98441
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps1/alignment_steps.json.zst",
+      "oid": "27bc37900c55e76571804fb97be3d5806d57a90eb43fa54cebb2023dfaa503ef",
+      "bytes": 98833
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps1/manifest.json",
+      "oid": "695c0b02b2103074a721e8b528fade211c669800148cc577e6725816dccd1c82",
+      "bytes": 11799
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps1/metrics.json",
+      "oid": "f1cc12194bc2b7aee2b9e6b699b303c5d542599f3d3802b0d857912d92df3b64",
+      "bytes": 24639
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps1/requests.csv",
+      "oid": "8eaf4091a0efa100c7c4c572a0285da61f720230bd284bccc82145f36c8982d1",
+      "bytes": 3560
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps1/scheduler_steps.jsonl.zst",
+      "oid": "e8cf7ca887661caa418a9f5c6441ef9d39708eef2189f3ae0fdcd6ff1c554ddb",
+      "bytes": 974273
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps16/alignment_steps.json.zst",
+      "oid": "2c45eb2f80d98ff240281d582a89dc1009d76c891270f8f3f05e158cc0aca45b",
+      "bytes": 98186
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps16/manifest.json",
+      "oid": "ec0c50cbd7ab1a92bc805426b9d23aa47c7a2a4aa6ff0f40adb6c855d4d2acd0",
+      "bytes": 11798
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps16/metrics.json",
+      "oid": "c6e32d2dba8e871e1425d04f1c12484aed302b335573f09356b3f17b9ef85591",
+      "bytes": 24633
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps16/requests.csv",
+      "oid": "9d0d1f1d11c7fb39df2d386e6559f16354c13d97d3606aeb316a98bfa63e1148",
+      "bytes": 3559
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps16/scheduler_steps.jsonl.zst",
+      "oid": "73874c7819177aef8158139102e8bf295a6c78b257db75cc6a0d34bb99076d47",
+      "bytes": 147418
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps4/alignment_steps.json.zst",
+      "oid": "0e0c1751c028f6eb8beb093c48ef9b8a878914bafa503faec84269276aa35ae4",
+      "bytes": 96576
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps4/manifest.json",
+      "oid": "dbc0d5ded946b179b81014322d0196872c677acb07a97521c68cda1224eefa06",
+      "bytes": 11796
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps4/metrics.json",
+      "oid": "f70827f4990857b2c36c4804a057645fd601cb6599f2a0a080e1e7464bb70443",
+      "bytes": 24603
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps4/requests.csv",
+      "oid": "8169e75193f4c2209bad0548d620d52e7872e347fb6a5a43a9277ae207a2733c",
+      "bytes": 3580
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-30b-a3b/tp2_ep2_qps4/scheduler_steps.jsonl.zst",
+      "oid": "944604d8b0cd58665c2143397c9adef93a80775326f01cb1e300c06005e7c7ac",
+      "bytes": 245039
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps1/alignment_steps.json.zst",
+      "oid": "739ec05dd8f49481954a409ede112279672987099262c8c48c7baee98a1ac087",
+      "bytes": 43396
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps1/manifest.json",
+      "oid": "81e349a1461ebe4e9206bbc3e88b5a691631a5b5c26878ceee9b26e4b548c560",
+      "bytes": 11789
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps1/metrics.json",
+      "oid": "6b31d885983dd7f03a26a5a3d8c4040de12f46027e144f5e62b8910df843590d",
+      "bytes": 24655
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps1/requests.csv",
+      "oid": "1f2f9123f8360a69eaeb5de8bb170826389d954728b78719c54075cac60d4239",
+      "bytes": 3551
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps1/scheduler_steps.jsonl.zst",
+      "oid": "86345ea80377984f5d07b937662724d3ecadef62867d7c3dbac36e0d4e60fc59",
+      "bytes": 507637
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps16/alignment_steps.json.zst",
+      "oid": "41611199969f30099eb7f39126f62de400d831efe8021dfaec47fcc21b9de3bd",
+      "bytes": 45297
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps16/manifest.json",
+      "oid": "07971c775bd035416c8c79be47fce2da555f0edf4def4827896350b35b60fccb",
+      "bytes": 11790
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps16/metrics.json",
+      "oid": "60ea59ea0085ca57e329cbfbb304f099e51de9b58597e08868f1664e79436af1",
+      "bytes": 24617
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps16/requests.csv",
+      "oid": "c7e7b56a2b13d738f249b3563370abc4ed3b823ff5b9dcb9f1a70b65f0d5cee7",
+      "bytes": 3548
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "6062393f87446e835da7d2da03da4983ccacec3dbcc80c891b522f7c82a5bb71",
+      "bytes": 130511
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps4/alignment_steps.json.zst",
+      "oid": "d891e71b64775686f5c5f5dcd012ef928321212d979c388d64fb5fdefec1573c",
+      "bytes": 44318
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps4/manifest.json",
+      "oid": "4aff99ee15ecd7d65c9047df49258f3a90d627984d89c069a5d1492639e54b1c",
+      "bytes": 11788
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps4/metrics.json",
+      "oid": "bf26121f1c8ef054caa54c206e14336ccc5aeed6632e90840f8b2503fd7f2338",
+      "bytes": 24615
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps4/requests.csv",
+      "oid": "d076ae4209284a622fe8eff8b8db0e8a82f4a246d81d1324ad94637fbdeb1f73",
+      "bytes": 3582
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-32b/tp2_ep1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "3a26a8499a735e14e4b46e48ba079df6c0b1eba9c64053fb65f121e79794ab45",
+      "bytes": 199149
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "fc1f32d6bb18bba6b5aa3471e5b400190a17fe37a298b6ed56ef25eb57aea409",
+      "bytes": 17312
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps16/manifest.json",
+      "oid": "897e2ab4df15ce58c3004f4053435f0ca378b54178627fa33cf3d681e4ad7064",
+      "bytes": 11310
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps16/metrics.json",
+      "oid": "6f5ee038ae22a6af7eb59b2324141c1dbae92d3d4f9bc932fdc8258925b0eea9",
+      "bytes": 24654
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps16/requests.csv",
+      "oid": "ab02b9d540e9fd6d35d8fb612a2df32a5868f4bbe19696c103b32ec3139b78a4",
+      "bytes": 3568
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "c72c5a439f961dfef0066b2e22568a39bb57b2bb3098819882ce358d52b1dfaf",
+      "bytes": 143966
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "c374616ce3df94a25c96a8fb5775a8e5a8ceb0ff95e28d0e1b9ee0ff8a5f4b43",
+      "bytes": 17343
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps4/manifest.json",
+      "oid": "2c02237b38e5c3293cbca801596d394b7219fe0ea29c3e7efad7cfd7bd2977bd",
+      "bytes": 11309
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps4/metrics.json",
+      "oid": "3cba40629537d9ec0fdecec75048dbcdbc4cb7c89f3e85f9f1463600f24f1982",
+      "bytes": 24562
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps4/requests.csv",
+      "oid": "639df2b6aa0675df84a61f787fc2757506d5525eb2f7dc4d7e0badedca475d0f",
+      "bytes": 3588
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "a335bb35a4a6bf7cc5e9135b97db93250ef05c9511fe45fd054eec52131291d3",
+      "bytes": 325181
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "04cd7c0ab9799fecf3a4fbf3b66490795db42988edbad35e2eff64cf8d8453cc",
+      "bytes": 17354
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps64/manifest.json",
+      "oid": "3bd54143711b552b3f2064fd7bbfa19e512f37e92fb070d0d32ae0ca3e86ae99",
+      "bytes": 11310
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps64/metrics.json",
+      "oid": "db4ca4ffef2acbeb5c3acaa5c9898cd875cefe08325cadebeb3f5de5692428d2",
+      "bytes": 24656
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps64/requests.csv",
+      "oid": "e169977d6b55bc410d2be544f028b99d767fd5980c72f708954e53903747a563",
+      "bytes": 3579
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-4b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "25bf61829f609d0e7240a1566bee64663c8db51f20584f0be23f117f96891ff3",
+      "bytes": 104450
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "3d1d7ddcdeb5cc0a363153822c5c697f8f74e86c34e77e275d07bfc15efa25b1",
+      "bytes": 16860
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps16/manifest.json",
+      "oid": "4fcfe2df71377cf62d2852a0cceb836023370351aec2e865861514b6f789b317",
+      "bytes": 11310
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps16/metrics.json",
+      "oid": "010b8216403ad8e81bd5f9d0602c34b6cb099f7a3a3899f3be04b1ce5333156d",
+      "bytes": 24620
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps16/requests.csv",
+      "oid": "aefc90b259581b642ef1ff8f692c0dae11e6c82dd2f394b12bff7585771d7cc8",
+      "bytes": 3556
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "5ebd5ae465df659202625be40bc104a1b08db326cd5c2781c3298a638bd32430",
+      "bytes": 129239
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "8f889df04705cbf6e86f558a2552f0b11152e46a14c9d15ac7da76e0516ec730",
+      "bytes": 16849
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps4/manifest.json",
+      "oid": "4a636a2f3d3bfc2726b6bf1bb1bcabb353d51555b139c03388181b8e28bac2b2",
+      "bytes": 11347
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps4/metrics.json",
+      "oid": "4eabf2552c8c5f1432bfce7eaaf910c9e771039b2c1f436bc7dd707b4dc232f2",
+      "bytes": 24646
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps4/requests.csv",
+      "oid": "a42ae9abb7cc196040213b27636eb480214cd9bc8a3361fbc1ac5f825193d47d",
+      "bytes": 3576
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "749acf6c5a089e2209bc9a5f096ec50f145785fe0a8d5b9c86af50615efb2a9d",
+      "bytes": 243203
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "1e45b78ec7068846b282590237513a0224b906cd377f21ab9aedbfa2bdb8bca0",
+      "bytes": 16743
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps64/manifest.json",
+      "oid": "3b3a128b2ac0b8cad681fe1124404965b048d3187be336fdcca65e45506dd104",
+      "bytes": 11309
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps64/metrics.json",
+      "oid": "186505784035f9169ea2047b356125786eba524a657377535e6faa77f0b016d7",
+      "bytes": 24606
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps64/requests.csv",
+      "oid": "cb36b79edf5b2ff22c8c91f3eaf2557b9c66dc680a3c7f63edba7f769731b780",
+      "bytes": 3571
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_a800/qwen3-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "1a8a04865718cebbd8478bd80d85b4541e8c3581691a66a78b59722ecc2ef889",
+      "bytes": 100462
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "fbf9ad751dd3d7705e285b41efa21285fde3a0eedb07406dc4faa52133757934",
+      "bytes": 16088
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps16/manifest.json",
+      "oid": "7077fb2cc1b220e478b4031c3686a6d15d1a5ec10dbff8e91b2c7e63bc78b60d",
+      "bytes": 10703
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps16/metrics.json",
+      "oid": "e39ea6cf14bb174ccab17161497f5df84083de4b114178db2f23c924a28d0791",
+      "bytes": 24587
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps16/requests.csv",
+      "oid": "f85c5db9b6e568906fd119d406f1be91c135afed551b4b0c00d5fdb1932a04eb",
+      "bytes": 3534
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "0fcf46f997aae0683a026cdbd46b2fc8ef4ef6964f39af0de329fe729f3b353f",
+      "bytes": 148813
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "681c8cd3d981a47873d96fc96106adb920c255db7a19e3ec52ddf195f2bcb245",
+      "bytes": 15613
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps4/manifest.json",
+      "oid": "6ef93a13239188ccbeaca7bd9ffaeb77dfd7b4b7b56afc1949031e09bf5be6af",
+      "bytes": 10707
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps4/metrics.json",
+      "oid": "b9cc0972152984c8fb83b9fdf644bd94ec51315484361afda31723be817aae1f",
+      "bytes": 24626
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps4/requests.csv",
+      "oid": "11bec2ddf6f24cc9cf62ab937fafde1973029998d8e19c303ea0e8490403a727",
+      "bytes": 3582
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "70737519ad14e1024b0fc3e40c90b2db721d01de784c0ad9e5b1442c84825f1d",
+      "bytes": 429792
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "25133400e1146b647bf29decd9dabc18d4c8b8725c3bf9578cc55693fd3d61e3",
+      "bytes": 16111
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps64/manifest.json",
+      "oid": "5c902b65ef78fb37bbd2833ff3e2acbb1f8313697ea4937b791fe58834b3d029",
+      "bytes": 10699
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps64/metrics.json",
+      "oid": "15e96e4d62b0351a0902ecfe0521aa3a76df73c89a59c0d786fe1c67e5755b23",
+      "bytes": 24604
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps64/requests.csv",
+      "oid": "6e626cda89cc4a59ad75291d345354085089f97680873c9150947dc5acc26d3a",
+      "bytes": 3578
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/llama-3.1-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "592d7a9a0491fb814f6f76aefda726062662adf8df28ca12c4ab189f473ab943",
+      "bytes": 93001
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps1/alignment_steps.json.zst",
+      "oid": "6c4e06b308abc2c664cc7e754e4dd19ec6fbacf4eaeb30cf1d1df2c19308b43d",
+      "bytes": 87322
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps1/manifest.json",
+      "oid": "4e558269c7c8993b8a5cb5788eec0f7cb59ced1a60cb0c97149186785b69f3cb",
+      "bytes": 11201
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps1/metrics.json",
+      "oid": "1da27a7fdf5462a54b4218223b21bceb55cc34386179d17eb917b6ed846c9426",
+      "bytes": 24626
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps1/requests.csv",
+      "oid": "8eaf4091a0efa100c7c4c572a0285da61f720230bd284bccc82145f36c8982d1",
+      "bytes": 3560
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps1/scheduler_steps.jsonl.zst",
+      "oid": "cb0d8a229c85dc52ae92b38f6b8cf4155241f446c7c06bd3f2372858e156cdfc",
+      "bytes": 1191228
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps16/alignment_steps.json.zst",
+      "oid": "e5c4a8e2b3e9dc32eded673f78e0025403fc277d244ed8dc4c992587f4ab9c1e",
+      "bytes": 84525
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps16/manifest.json",
+      "oid": "94c5f64de07bc0d87415186be311e36103dfaa287f48f4ec76a229a160526e9c",
+      "bytes": 11194
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps16/metrics.json",
+      "oid": "dd452e81a8524fba30e0a9074937a3f6879fbbcd875287b19aa0febfa37fed92",
+      "bytes": 24631
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps16/requests.csv",
+      "oid": "9d0d1f1d11c7fb39df2d386e6559f16354c13d97d3606aeb316a98bfa63e1148",
+      "bytes": 3559
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps16/scheduler_steps.jsonl.zst",
+      "oid": "4ccb59d7f19265a04ecc184da0a78b91d73b88336c83bbc38e2935fb31925520",
+      "bytes": 124181
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps4/alignment_steps.json.zst",
+      "oid": "c94e5e1e51fda3fa9c09ba324155fd1b5800ab02f83e565540a35c1df8e72f9e",
+      "bytes": 88402
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps4/manifest.json",
+      "oid": "836b92a533e5c7a3c0aea8ce04a01bb8c0ab998873bf7a2ba623c6ea1b18ae37",
+      "bytes": 11194
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps4/metrics.json",
+      "oid": "7ace2f79e712d61ba2b35c39015fffdc1bb02060cf2b67446c2dd45fd317e406",
+      "bytes": 24597
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps4/requests.csv",
+      "oid": "8169e75193f4c2209bad0548d620d52e7872e347fb6a5a43a9277ae207a2733c",
+      "bytes": 3580
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-30b-a3b/tp2_ep2_qps4/scheduler_steps.jsonl.zst",
+      "oid": "77063e9bfea646fff23f63cd80bb2a55c349a94c11becebfbb4441ffaf5197b9",
+      "bytes": 360138
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps1/alignment_steps.json.zst",
+      "oid": "0ddea48971b98ab867bcac44a81af3ab2d6010f6039c3e48f5d3e1b10773c64a",
+      "bytes": 43847
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps1/manifest.json",
+      "oid": "33576b6905a7e3c966ff4ea255aaeb37c663005e15c801bb8e49c90daefe2544",
+      "bytes": 11185
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps1/metrics.json",
+      "oid": "feeb356b5acf082b45c2e738c663e91cc49e4f44c5819c410e4d5dc0dc6f6d6d",
+      "bytes": 24678
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps1/requests.csv",
+      "oid": "1f2f9123f8360a69eaeb5de8bb170826389d954728b78719c54075cac60d4239",
+      "bytes": 3551
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps1/scheduler_steps.jsonl.zst",
+      "oid": "58239c4794087273842d5edc726bfc0b214dab6585b35b3f39f0f3bb539b20e2",
+      "bytes": 716051
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps16/alignment_steps.json.zst",
+      "oid": "fca8e494a6540add98d678c852359bce76ce3d44e11920a141e9500ba729a261",
+      "bytes": 44777
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps16/manifest.json",
+      "oid": "ee0ebc1dc7ae2e3557e24b99b9109fbe326efac64b2faed136bffcc648abcea4",
+      "bytes": 11182
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps16/metrics.json",
+      "oid": "c4ca2aa082276e3abfc3af7ae237fc65801bc998508bea6fd618f6385aa4d274",
+      "bytes": 24638
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps16/requests.csv",
+      "oid": "c7e7b56a2b13d738f249b3563370abc4ed3b823ff5b9dcb9f1a70b65f0d5cee7",
+      "bytes": 3548
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "34fd5b843b918644c5c9902b6d2730b86b5bff5095b526f552b540a2837b92c4",
+      "bytes": 109363
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps4/alignment_steps.json.zst",
+      "oid": "09d7d378eae3c9eb6900a0f0b5d1fa374d02d5f88b8135fb40ef0f32303ea88f",
+      "bytes": 45488
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps4/manifest.json",
+      "oid": "3f58ba8467062d64605a770fc1ce9c04c2b30ff53caf0286c967f64f52bb5d96",
+      "bytes": 11180
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps4/metrics.json",
+      "oid": "72256b1f6e89b4eb9d070ea50fcfa001d655aacc26ac728b4079c2e3c16863b0",
+      "bytes": 24669
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps4/requests.csv",
+      "oid": "d076ae4209284a622fe8eff8b8db0e8a82f4a246d81d1324ad94637fbdeb1f73",
+      "bytes": 3582
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-32b/tp2_ep1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "a064fe77de8e47ff1da1296b77c148fbf5d34df583f75886b8e89702e66e273a",
+      "bytes": 219354
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "171bb818a7238a34cc768b8fb44a0e70461552804065fdf6de05cd2d9e4c493f",
+      "bytes": 18874
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps16/manifest.json",
+      "oid": "609857f83e7a5e4dae67f07d0af04170859175ce73be7a904f2804bac37c7b3b",
+      "bytes": 10692
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps16/metrics.json",
+      "oid": "983cf637b620ccbaef55bb37213561bd8ce913f3d7409357794f07e561b62ce5",
+      "bytes": 24648
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps16/requests.csv",
+      "oid": "ab02b9d540e9fd6d35d8fb612a2df32a5868f4bbe19696c103b32ec3139b78a4",
+      "bytes": 3568
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "707ff147f1412c4ce8a28021a748a0d733cf67f73c72345369832d8f159327e3",
+      "bytes": 175530
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "9b9dad9818a22d6a99466c6be1693e5934151d7be08e421270f3c2f314757178",
+      "bytes": 17583
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps4/manifest.json",
+      "oid": "babd708ad764e125e8eebfcce1103c1e3362ee6fed43b05f189df31185d2470a",
+      "bytes": 10694
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps4/metrics.json",
+      "oid": "9ea43975a5be78937be74f4d0ded8fe0c39895e669735966da10b1c2ba1befbe",
+      "bytes": 24681
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps4/requests.csv",
+      "oid": "639df2b6aa0675df84a61f787fc2757506d5525eb2f7dc4d7e0badedca475d0f",
+      "bytes": 3588
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "1f5f923e2406ca8269396a096a7e09dc39c62b09836ae410b92644c2a4450c96",
+      "bytes": 550661
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "8848ecf1b37bf9f0ae13f08c4ad96a18d9d8437b93e5e8f5e4eb5ab4fc39333a",
+      "bytes": 18695
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps64/manifest.json",
+      "oid": "3490ed2f3013d3c94f9c90933cf35f83b5009d7e49db965e9d4159f765c38834",
+      "bytes": 10688
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps64/metrics.json",
+      "oid": "51f69690d0d0fcc373ce41f4897971af0629d1ca7342fc99b0dda63309c4bfe2",
+      "bytes": 24612
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps64/requests.csv",
+      "oid": "e169977d6b55bc410d2be544f028b99d767fd5980c72f708954e53903747a563",
+      "bytes": 3579
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-4b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "73076933bcf7dcaeacb61dce9e6b66846bb2f83decb92e0045d1297c166a2614",
+      "bytes": 97755
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps16/alignment_steps.json.zst",
+      "oid": "067158ceee10734ec492a91160bd621e4fc56f4d4eeab6ad64e69909291c6ef0",
+      "bytes": 18059
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps16/manifest.json",
+      "oid": "c709d3cc0c836875634fdc8ff8164b6e89187ea9c91f5390ba04010eec9d4884",
+      "bytes": 10693
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps16/metrics.json",
+      "oid": "a0f0eb8a6f852ef8dfb7b5e6b2f4b986a11a4e2f89063d8c047073f029b90376",
+      "bytes": 24611
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps16/requests.csv",
+      "oid": "aefc90b259581b642ef1ff8f692c0dae11e6c82dd2f394b12bff7585771d7cc8",
+      "bytes": 3556
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps16/scheduler_steps.jsonl.zst",
+      "oid": "07cb2a3efe556726975afc82d5664004d483a8ceff62bd55f0466b7689b5dda4",
+      "bytes": 144878
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps4/alignment_steps.json.zst",
+      "oid": "dde5ecc78d5d9a4a412015f108dd618f42e9d0cb591ae0bd41b90d11489ff0a4",
+      "bytes": 16411
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps4/manifest.json",
+      "oid": "1ac352ac328732898f4d4084dccde64fc93e4e316c03786f51c526471ce18512",
+      "bytes": 10691
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps4/metrics.json",
+      "oid": "229fefa25c1c19f6f4da29b15f27dee178e91ab0ef4ca46043c88491d81d67d1",
+      "bytes": 24620
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps4/requests.csv",
+      "oid": "a42ae9abb7cc196040213b27636eb480214cd9bc8a3361fbc1ac5f825193d47d",
+      "bytes": 3576
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps4/scheduler_steps.jsonl.zst",
+      "oid": "a61b6c8b523d430fe316e34c7690d2f20ef0d11dd52642ebeee07f0a2b95a03c",
+      "bytes": 400346
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps64/alignment_steps.json.zst",
+      "oid": "8eece38006d09e74b43cabf8a52dd9a1a5b205407802fdf8f946392049dde04a",
+      "bytes": 18323
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps64/manifest.json",
+      "oid": "33bc3c7516c3ee3395317fb3d8ae0eb40625b029532ab35f39c35d6778d0e49b",
+      "bytes": 10691
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps64/metrics.json",
+      "oid": "bc0943eceb81d3d39b796b96502d549a32d8612aad9bd3793cec7fd83fe53018",
+      "bytes": 24596
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps64/requests.csv",
+      "oid": "cb36b79edf5b2ff22c8c91f3eaf2557b9c66dc680a3c7f63edba7f769731b780",
+      "bytes": 3571
+    },
+    {
+      "path": "serving_dataset/sharegpt/nvidia_h200/qwen3-8b/tp1_qps64/scheduler_steps.jsonl.zst",
+      "oid": "79abe052e0f9d97b20cfe4c37feef523ea010fbf1c37895ba785a8069bdd3937",
+      "bytes": 97133
+    }
+  ]
+}

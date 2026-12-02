@@ -1,0 +1,7 @@
+test_free_scheduler_consumes_exact_observed_ids_even_with_resident_cache (tests.test_calibration_cohort.CohortTests.test_free_scheduler_consumes_exact_observed_ids_even_with_resident_cache) ... ok
+test_no_gpu_context_is_retained_by_clocked_http_client_process (tests.test_calibration_cohort.CohortTests.test_no_gpu_context_is_retained_by_clocked_http_client_process) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.591s
+
+OK

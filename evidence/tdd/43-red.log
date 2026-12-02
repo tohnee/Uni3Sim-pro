@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_label_server_endpoint_projection_and_use_its_own_denominator_for_errors (tests.test_tp2_metric_views.MetricViews.test_label_server_endpoint_projection_and_use_its_own_denominator_for_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_metric_views.py", line 12, in test_label_server_endpoint_projection_and_use_its_own_denominator_for_errors
+    self.assertEqual(on["metric_endpoints"]["mlperf-server"],"SSE and virtual engine projection")
+                     ~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'metric_endpoints'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.293s
+
+FAILED (errors=1)

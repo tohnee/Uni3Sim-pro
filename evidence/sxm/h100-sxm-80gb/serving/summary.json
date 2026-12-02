@@ -1,0 +1,707 @@
+{
+  "target": "h100-sxm-80gb",
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "arms": {
+    "on": {
+      "eval_steps": 4,
+      "eval_calls": 296,
+      "branches": {
+        "client": {
+          "p90_ttft_ns": 607130.0,
+          "p90_tpot_ns": 523100.0,
+          "p99_ttft_ns": 610703.0,
+          "p99_tpot_ns": 523100.0,
+          "output_tok_s": 3648.9691662105456,
+          "output_tok_s_per_allocated_gpu": 1824.4845831052728
+        },
+        "locked_profile": {
+          "p90_ttft_ns": 540300.0,
+          "p90_tpot_ns": 466300.0,
+          "p99_ttft_ns": 543900.0,
+          "p99_tpot_ns": 466300.0,
+          "output_tok_s": 4116.920543433512,
+          "output_tok_s_per_allocated_gpu": 2058.460271716756
+        },
+        "free": {
+          "p90_ttft_ns": 827170.0,
+          "p90_tpot_ns": 454300.0,
+          "p99_ttft_ns": 864457.0,
+          "p99_tpot_ns": 454300.0,
+          "output_tok_s": 3521.901826986573,
+          "output_tok_s_per_allocated_gpu": 1760.9509134932864
+        }
+      },
+      "errors": {
+        "locked_profile": {
+          "p90_ttft_ns": {
+            "signed": -66830.0,
+            "percent": -11.007527218223444
+          },
+          "p90_tpot_ns": {
+            "signed": -56800.0,
+            "percent": -10.85834448480214
+          },
+          "p99_ttft_ns": {
+            "signed": -66803.0,
+            "percent": -10.938705066128707
+          },
+          "p99_tpot_ns": {
+            "signed": -56800.0,
+            "percent": -10.85834448480214
+          },
+          "output_tok_s": {
+            "signed": 467.95137722296613,
+            "percent": 12.824207492795386
+          }
+        },
+        "free": {
+          "p90_ttft_ns": {
+            "signed": 220040.0,
+            "percent": 36.24264984434964
+          },
+          "p90_tpot_ns": {
+            "signed": -68800.0,
+            "percent": -13.152360925253298
+          },
+          "p99_ttft_ns": {
+            "signed": 253754.0,
+            "percent": 41.55113041855042
+          },
+          "p99_tpot_ns": {
+            "signed": -68800.0,
+            "percent": -13.152360925253298
+          },
+          "output_tok_s": {
+            "signed": -127.0673392239728,
+            "percent": -3.4822804314329745
+          }
+        }
+      },
+      "coverage": {
+        "locked": {
+          "exact": 4
+        },
+        "free": {
+          "nearest": 5
+        }
+      },
+      "dispatch_counts": {
+        "service_only:custom": 288,
+        "micro:pynccl": 4,
+        "micro:torch_nccl": 4
+      },
+      "eval_dispatch": {
+        "actual_custom_calls": 288,
+        "unresolved_calls": 0
+      },
+      "free_minus_locked_no_idle": {
+        "p90_ttft_ns": 336870.0,
+        "p90_tpot_ns": 0.0,
+        "p99_ttft_ns": 370557.0,
+        "p99_tpot_ns": 0.0,
+        "output_tok_s": -785.6579404052
+      },
+      "first_shape_difference": {
+        "index": 0,
+        "fixed": [
+          [
+            "cmpl-eval-on-a-0",
+            0,
+            4
+          ],
+          [
+            "cmpl-eval-on-b-0",
+            0,
+            4
+          ]
+        ],
+        "free": [
+          [
+            "cmpl-eval-on-a-0",
+            0,
+            4
+          ]
+        ]
+      },
+      "missing_service_reference_shapes": [],
+      "collectives": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 303872,
+          "output_bytes": 607744,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "torch_nccl",
+          "input_shape": [
+            2,
+            75968
+          ],
+          "output_shape": [
+            2,
+            151936
+          ],
+          "dim": 1,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 4,
+          "wrapper_rankmax_p50_ns": 20700.0,
+          "inner_rankmax_p50_ns": 18200.0,
+          "inner_per_rank_p50_ns": [
+            18100.0,
+            18200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 2500.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 26250,
+          "service_inner_minus_micro_pct": 1074.1935483870968,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "output_bytes": 10240,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "custom",
+          "input_shape": [
+            2,
+            2560
+          ],
+          "output_shape": [
+            2,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 216,
+          "wrapper_rankmax_p50_ns": 3900.0,
+          "inner_rankmax_p50_ns": 3200.0,
+          "inner_per_rank_p50_ns": [
+            3100.0,
+            3200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25894,
+          "service_inner_minus_micro_pct": null,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "output_bytes": 10240,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            2,
+            2560
+          ],
+          "output_shape": [
+            2,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 3,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25894,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40960,
+          "output_bytes": 40960,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "custom",
+          "input_shape": [
+            8,
+            2560
+          ],
+          "output_shape": [
+            8,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 72,
+          "wrapper_rankmax_p50_ns": 3900.0,
+          "inner_rankmax_p50_ns": 3200.0,
+          "inner_per_rank_p50_ns": [
+            3100.0,
+            3200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25954,
+          "service_inner_minus_micro_pct": null,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40960,
+          "output_bytes": 40960,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            8,
+            2560
+          ],
+          "output_shape": [
+            8,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 1,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25954,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        }
+      ]
+    },
+    "off": {
+      "eval_steps": 4,
+      "eval_calls": 296,
+      "branches": {
+        "client": {
+          "p90_ttft_ns": 700730.0,
+          "p90_tpot_ns": 616700.0,
+          "p99_ttft_ns": 704303.0,
+          "p99_tpot_ns": 616700.0,
+          "output_tok_s": 3116.7212092878294,
+          "output_tok_s_per_allocated_gpu": 1558.3606046439147
+        },
+        "locked_profile": {
+          "p90_ttft_ns": 428700.0,
+          "p90_tpot_ns": 354700.0,
+          "p99_ttft_ns": 432300.0,
+          "p99_tpot_ns": 354700.0,
+          "output_tok_s": 5344.735435595938,
+          "output_tok_s_per_allocated_gpu": 2672.367717797969
+        },
+        "free": {
+          "p90_ttft_ns": 615130.0,
+          "p90_tpot_ns": 342700.0,
+          "p99_ttft_ns": 642373.0,
+          "p99_tpot_ns": 342700.0,
+          "output_tok_s": 4668.806536329151,
+          "output_tok_s_per_allocated_gpu": 2334.4032681645754
+        }
+      },
+      "errors": {
+        "locked_profile": {
+          "p90_ttft_ns": {
+            "signed": -272030.0,
+            "percent": -38.82094387281835
+          },
+          "p90_tpot_ns": {
+            "signed": -262000.0,
+            "percent": -42.48419004378142
+          },
+          "p99_ttft_ns": {
+            "signed": -272003.0,
+            "percent": -38.62016774030496
+          },
+          "p99_tpot_ns": {
+            "signed": -262000.0,
+            "percent": -42.48419004378142
+          },
+          "output_tok_s": {
+            "signed": 2228.0142263081084,
+            "percent": 71.48583645109565
+          }
+        },
+        "free": {
+          "p90_ttft_ns": {
+            "signed": -85600.0,
+            "percent": -12.215832060850827
+          },
+          "p90_tpot_ns": {
+            "signed": -274000.0,
+            "percent": -44.43003080914545
+          },
+          "p99_ttft_ns": {
+            "signed": -61930.0,
+            "percent": -8.793090473844353
+          },
+          "p99_tpot_ns": {
+            "signed": -274000.0,
+            "percent": -44.43003080914545
+          },
+          "output_tok_s": {
+            "signed": 1552.0853270413213,
+            "percent": 49.79865771812079
+          }
+        }
+      },
+      "coverage": {
+        "locked": {
+          "exact": 4
+        },
+        "free": {
+          "nearest": 5
+        }
+      },
+      "dispatch_counts": {
+        "micro:pynccl": 292,
+        "micro:torch_nccl": 4
+      },
+      "eval_dispatch": {
+        "actual_custom_calls": 0,
+        "unresolved_calls": 0
+      },
+      "free_minus_locked_no_idle": {
+        "p90_ttft_ns": 236430.0,
+        "p90_tpot_ns": 0.0,
+        "p99_ttft_ns": 260073.0,
+        "p99_tpot_ns": 0.0,
+        "output_tok_s": -1001.7350003876054
+      },
+      "first_shape_difference": {
+        "index": 0,
+        "fixed": [
+          [
+            "cmpl-eval-off-a-0",
+            0,
+            4
+          ],
+          [
+            "cmpl-eval-off-b-0",
+            0,
+            4
+          ]
+        ],
+        "free": [
+          [
+            "cmpl-eval-off-a-0",
+            0,
+            4
+          ]
+        ]
+      },
+      "missing_service_reference_shapes": [],
+      "collectives": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 303872,
+          "output_bytes": 607744,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "torch_nccl",
+          "input_shape": [
+            2,
+            75968
+          ],
+          "output_shape": [
+            2,
+            151936
+          ],
+          "dim": 1,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 4,
+          "wrapper_rankmax_p50_ns": 20700.0,
+          "inner_rankmax_p50_ns": 18200.0,
+          "inner_per_rank_p50_ns": [
+            18100.0,
+            18200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 2500.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 26250,
+          "service_inner_minus_micro_pct": 1074.1935483870968,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "output_bytes": 10240,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            2,
+            2560
+          ],
+          "output_shape": [
+            2,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 219,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25894,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40960,
+          "output_bytes": 40960,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            8,
+            2560
+          ],
+          "output_shape": [
+            8,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 73,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25954,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "kind": "all_reduce",
+      "per_rank_input_bytes": 40960,
+      "per_rank_output_bytes": 40960,
+      "packet_h200_ns": 25954,
+      "surrogate_h200_ns": 25966,
+      "surrogate_minus_packet_ns": 12,
+      "micro_rankmax": {
+        "n": 3,
+        "p50_ns": 1550,
+        "p95_ns": 1600,
+        "min_ns": 1500,
+        "max_ns": 1600
+      },
+      "target_packet_minus_micro_pct": null
+    },
+    {
+      "kind": "all_gather",
+      "per_rank_input_bytes": 303872,
+      "per_rank_output_bytes": 607744,
+      "packet_h200_ns": 26250,
+      "surrogate_h200_ns": 27855,
+      "surrogate_minus_packet_ns": 1605,
+      "micro_rankmax": {
+        "n": 3,
+        "p50_ns": 1550,
+        "p95_ns": 1600,
+        "min_ns": 1500,
+        "max_ns": 1600
+      },
+      "target_packet_minus_micro_pct": null
+    },
+    {
+      "kind": "all_reduce",
+      "per_rank_input_bytes": 10240,
+      "per_rank_output_bytes": 10240,
+      "packet_h200_ns": 25894,
+      "surrogate_h200_ns": 25842,
+      "surrogate_minus_packet_ns": -52,
+      "micro_rankmax": {
+        "n": 3,
+        "p50_ns": 1550,
+        "p95_ns": 1600,
+        "min_ns": 1500,
+        "max_ns": 1600
+      },
+      "target_packet_minus_micro_pct": null
+    }
+  ],
+  "error_change_on_minus_off_pp": {
+    "locked_host": {
+      "p90_ttft_ns": -0.22067055003738356,
+      "p90_tpot_ns": 0.0,
+      "p99_ttft_ns": -0.21767899607922359,
+      "p99_tpot_ns": 0.0,
+      "output_tok_s": 0.14913002272408926
+    },
+    "locked_gpu": {
+      "p90_ttft_ns": -0.8807021054831976,
+      "p90_tpot_ns": -0.8704391877178059,
+      "p99_ttft_ns": -0.870520131976126,
+      "p99_tpot_ns": -0.8704391877178059,
+      "output_tok_s": 1.0693248707303784
+    },
+    "locked_profile": {
+      "p90_ttft_ns": 27.813416654594903,
+      "p90_tpot_ns": 31.62584555897928,
+      "p99_ttft_ns": 27.681462674176252,
+      "p99_tpot_ns": 31.62584555897928,
+      "output_tok_s": -58.66162895830026
+    },
+    "locked_no_idle": {
+      "p90_ttft_ns": 26.713364062185214,
+      "p90_tpot_ns": 31.277669883892152,
+      "p99_ttft_ns": 26.59339411434808,
+      "p99_tpot_ns": 31.277669883892152,
+      "output_tok_s": -63.89064978018558
+    },
+    "free": {
+      "p90_ttft_ns": 48.45848190520047,
+      "p90_tpot_ns": 31.277669883892152,
+      "p99_ttft_ns": 50.34422089239477,
+      "p99_tpot_ns": 31.277669883892152,
+      "output_tok_s": -53.28093814955377
+    }
+  },
+  "on_minus_off": {
+    "client": {
+      "p90_ttft_ns": -93600.0,
+      "p90_tpot_ns": -93600.0,
+      "p99_ttft_ns": -93600.0,
+      "p99_tpot_ns": -93600.0,
+      "output_tok_s": 532.2479569227162
+    },
+    "locked_host": {
+      "p90_ttft_ns": -93600.0,
+      "p90_tpot_ns": -93600.0,
+      "p99_ttft_ns": -93600.0,
+      "p99_tpot_ns": -93600.0,
+      "output_tok_s": 542.2909917239213
+    },
+    "locked_gpu": {
+      "p90_ttft_ns": -93600.0,
+      "p90_tpot_ns": -93600.0,
+      "p99_ttft_ns": -93600.0,
+      "p99_tpot_ns": -93600.0,
+      "output_tok_s": 602.4365468903525
+    },
+    "locked_profile": {
+      "p90_ttft_ns": 111600.0,
+      "p90_tpot_ns": 111600.0,
+      "p99_ttft_ns": 111600.0,
+      "p99_tpot_ns": 111600.0,
+      "output_tok_s": -1227.814892162426
+    },
+    "locked_no_idle": {
+      "p90_ttft_ns": 111600.0,
+      "p90_tpot_ns": 111600.0,
+      "p99_ttft_ns": 111600.0,
+      "p99_tpot_ns": 111600.0,
+      "output_tok_s": -1362.9817693249834
+    },
+    "free": {
+      "p90_ttft_ns": 212040.0,
+      "p90_tpot_ns": 111600.0,
+      "p99_ttft_ns": 222084.0,
+      "p99_tpot_ns": 111600.0,
+      "output_tok_s": -1146.904709342578
+    }
+  },
+  "paired_requests": {
+    "a": {
+      "on": {
+        "request_id": "cmpl-eval-on-a-0",
+        "issue_offset_ns": 0,
+        "output_ids": [
+          1000,
+          1001,
+          1002,
+          1003
+        ]
+      },
+      "off": {
+        "request_id": "cmpl-eval-off-a-0",
+        "issue_offset_ns": 0,
+        "output_ids": [
+          1000,
+          1001,
+          1002,
+          1003
+        ]
+      },
+      "same_output_ids": true
+    },
+    "b": {
+      "on": {
+        "request_id": "cmpl-eval-on-b-0",
+        "issue_offset_ns": 40000,
+        "output_ids": [
+          1004,
+          1005,
+          1006,
+          1007
+        ]
+      },
+      "off": {
+        "request_id": "cmpl-eval-off-b-0",
+        "issue_offset_ns": 40000,
+        "output_ids": [
+          1004,
+          1005,
+          1006,
+          1007
+        ]
+      },
+      "same_output_ids": true
+    }
+  }
+}

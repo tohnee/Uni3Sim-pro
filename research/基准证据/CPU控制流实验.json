@@ -1,0 +1,71 @@
+{
+  "observed_on": "2026-12-01 Asia/Shanghai",
+  "host": "macOS arm64, Python 3.11.7",
+  "main_commit": "ec4c797f3009f918b21df66555118e39430b8e46",
+  "protobridge_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+  "upstream_manifest": "configs/evaluation/experiments/cpu_qwen3_conformance_example.json",
+  "entrypoint": "scripts.evaluation.serving.simulation_runner_entrypoint via materialize_cpu_simulation_plan",
+  "wrapper_observation": "Linux experiment wrapper requires /proc/<pid>/stat. Both inner CLI runs exited 0 on macOS. No native scheduler, GPU timing validation, or LFS truth data used.",
+  "runs": [
+    {
+      "max_requests": 2,
+      "exit_code": 0,
+      "status": "executed",
+      "upstream_artifact_sha256": "5135a6965c231f35f473feb21bc80136b48f3bbb2b0d51a34c9f0d79e2926088",
+      "original_result_json_sha256": "102e457690a24d1350c242c4b3f00225762ad92db861d5764bf7edaab83162d6",
+      "tracked_changes": 0,
+      "timing_status": "unsupported_a800_analytical_launch",
+      "steps": 4,
+      "kernel_calls": 2052,
+      "transfers": 0,
+      "simulator_compute_wall_s": 2.6268793749623,
+      "request_metrics": {
+        "a": {
+          "first_schedule_start_s": 0.0,
+          "latency_s": 0.0180643745344959,
+          "tpot_s": 0.00450756529120954,
+          "ttft_s": 0.004541678660867282
+        },
+        "b": {
+          "first_schedule_start_s": 0.0,
+          "latency_s": 0.0180643745344959,
+          "tpot_s": 0.00450756529120954,
+          "ttft_s": 0.004541678660867282
+        }
+      },
+      "output_tok_s_virtual": 442.86061411775563,
+      "all_tok_s_virtual": 885.7212282355113,
+      "slo_status": "unavailable_no_slo_contract"
+    },
+    {
+      "max_requests": 1,
+      "exit_code": 0,
+      "status": "executed",
+      "upstream_artifact_sha256": "92bc4d4fcbc3c7ece30dfb807f5ad4732db4888e4efce12ca109f6bf47bf0a44",
+      "original_result_json_sha256": "b1db2a198b60bd6a6fea31aa86eb5c51f25250bbe21d6d6643becf8631a6cb49",
+      "tracked_changes": 0,
+      "timing_status": "unsupported_a800_analytical_launch",
+      "steps": 8,
+      "kernel_calls": 3672,
+      "transfers": 0,
+      "simulator_compute_wall_s": 3.795558708254248,
+      "request_metrics": {
+        "a": {
+          "first_schedule_start_s": 0.0,
+          "latency_s": 0.01801703676672633,
+          "tpot_s": 0.004499892079002221,
+          "ttft_s": 0.004517360529719666
+        },
+        "b": {
+          "first_schedule_start_s": 0.01801703676672633,
+          "latency_s": 0.03603407353345266,
+          "tpot_s": 0.004499892079002221,
+          "ttft_s": 0.022534397296445994
+        }
+      },
+      "output_tok_s_virtual": 222.0120906556153,
+      "all_tok_s_virtual": 444.0241813112306,
+      "slo_status": "unavailable_no_slo_contract"
+    }
+  ]
+}

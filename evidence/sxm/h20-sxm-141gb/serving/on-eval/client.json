@@ -1,0 +1,90 @@
+{
+  "window_start_ns": 9000000000,
+  "window_end_ns": 9002192400,
+  "requests": [
+    {
+      "id": "cmpl-eval-on-a-0",
+      "prompt_ids": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "prompt_tokens": 4,
+      "output_tokens": 4,
+      "issue_ns": 9000000000,
+      "scheduled_ns": 9000000000,
+      "chunks": [
+        [
+          9000611100,
+          [
+            1000
+          ]
+        ],
+        [
+          9001134200,
+          [
+            1001
+          ]
+        ],
+        [
+          9001657300,
+          [
+            1002
+          ]
+        ],
+        [
+          9002180400,
+          [
+            1003
+          ]
+        ]
+      ],
+      "first_choice_ns": 9000611100,
+      "last_choice_ns": 9002180400,
+      "complete_ns": 9002187400
+    },
+    {
+      "id": "cmpl-eval-on-b-0",
+      "prompt_ids": [
+        11,
+        20,
+        30,
+        40
+      ],
+      "prompt_tokens": 4,
+      "output_tokens": 4,
+      "issue_ns": 9000040000,
+      "scheduled_ns": 9000000000,
+      "chunks": [
+        [
+          9000611400,
+          [
+            1004
+          ]
+        ],
+        [
+          9001134500,
+          [
+            1005
+          ]
+        ],
+        [
+          9001657600,
+          [
+            1006
+          ]
+        ],
+        [
+          9002180700,
+          [
+            1007
+          ]
+        ]
+      ],
+      "first_choice_ns": 9000611400,
+      "last_choice_ns": 9002180700,
+      "complete_ns": 9002187700
+    }
+  ]
+}

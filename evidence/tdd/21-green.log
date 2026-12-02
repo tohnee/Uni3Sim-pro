@@ -1,0 +1,8 @@
+test_baseline_and_protocol_aware_estimator_use_units_and_actual_upstream (tests.test_fabric.FabricTests.test_baseline_and_protocol_aware_estimator_use_units_and_actual_upstream) ... ok
+test_native_message_contract_conserves_per_rank_and_remote_bytes (tests.test_fabric.FabricTests.test_native_message_contract_conserves_per_rank_and_remote_bytes) ... ok
+test_read_prices_two_dependent_legs_and_one_remote_memory_service (tests.test_fabric.FabricTests.test_read_prices_two_dependent_legs_and_one_remote_memory_service) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.107s
+
+OK

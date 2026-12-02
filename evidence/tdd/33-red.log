@@ -1,0 +1,136 @@
+EEEEEEEEEEEEE
+======================================================================
+ERROR: test_critical_rank_does_not_compare_absolute_cuda_clocks (tests.test_tp2_merge.MergeTests.test_critical_rank_does_not_compare_absolute_cuda_clocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 13, in test_critical_rank_does_not_compare_absolute_cuda_clocks
+    raw=self.merge(w,s,r[::-1])
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+======================================================================
+ERROR: test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) (case=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 39, in test_incomplete_or_incompatible_rank_records_cannot_produce_scores
+    self.merge(w,s,r)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_merge.py", line 7, in merge
+    from uni3sim_pro.tp2_merge import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.tp2_merge'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.020s
+
+FAILED (errors=13)

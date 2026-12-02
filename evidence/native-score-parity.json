@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "inferencex": {
+    "output_tok_s": 222.01208778113738,
+    "p90_ttft_ns": 20732693.400000002,
+    "p99_ttft_ns": 22354226.640000004,
+    "p90_tpot_ns": 4499892.299999999,
+    "p99_tpot_ns": 4499892.329999999
+  },
+  "loadgen": {
+    "output_tok_s": 222.01,
+    "p99_ttft_ns": 22534397,
+    "p99_tpot_ns": 4499892
+  },
+  "qualification": "fixed virtual timestamps; native metric functions, no SUT accuracy or compliant run"
+}

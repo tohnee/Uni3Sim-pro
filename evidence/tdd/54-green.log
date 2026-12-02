@@ -1,0 +1,7 @@
+test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table (tests.test_sxm_evidence.EvidenceTests.test_loaded_profile_cannot_have_an_incomplete_or_nonpositive_price_table) ... ok
+test_relabelled_fixture_cannot_be_fit_as_device_measurement (tests.test_sxm_evidence.EvidenceTests.test_relabelled_fixture_cannot_be_fit_as_device_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK

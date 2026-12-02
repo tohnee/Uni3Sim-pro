@@ -1,0 +1,10 @@
+test_cpu_torchrun_uses_the_same_collective_calls_as_cuda_worker (tests.test_sxm_kernels.KernelTests.test_cpu_torchrun_uses_the_same_collective_calls_as_cuda_worker) ... ok
+test_qwen_final_norm_covers_all_scheduled_tokens_before_logits_selection (tests.test_sxm_kernels.KernelTests.test_qwen_final_norm_covers_all_scheduled_tokens_before_logits_selection) ... ok
+test_fit_uses_only_training_and_validates_rank_sample_identity (tests.test_sxm_model.SxmModelTests.test_fit_uses_only_training_and_validates_rank_sample_identity) ... ok
+test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank (tests.test_sxm_model.SxmModelTests.test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank) ... ok
+test_qwen_shapes_kv_geometry_and_disjoint_workloads (tests.test_sxm_model.SxmModelTests.test_qwen_shapes_kv_geometry_and_disjoint_workloads) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.080s
+
+OK

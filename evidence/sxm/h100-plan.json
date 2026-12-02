@@ -1,0 +1,102 @@
+{
+  "sku": {
+    "family": "h100",
+    "name": "NVIDIA H100 SXM5 80GB",
+    "form_factor": "SXM5",
+    "memory": "HBM3",
+    "nominal_gb": 80,
+    "pci_device_id": "0x233010de",
+    "compute_capability": [
+      9,
+      0
+    ],
+    "vendor_bandwidth_tb_s": 3.35,
+    "sources": [
+      "https://docs.nvidia.com/ai-enterprise/release-4/latest/infra-software/vgpu/features.html",
+      "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html",
+      "https://download.nvidia.com/XFree86/Linux-x86_64/595.84/README/supportedchips.html"
+    ]
+  },
+  "contract": "qwen3-4b-bf16-tp2-sxm-v1",
+  "train_cells": 291,
+  "holdout_cells": 157,
+  "primitives": {
+    "qkv": 13,
+    "o": 13,
+    "gate_up": 13,
+    "down": 13,
+    "lm_head": 8,
+    "rms": 13,
+    "add_rms": 13,
+    "q_norm": 13,
+    "k_norm": 13,
+    "rope": 13,
+    "kv_write": 13,
+    "swiglu": 13,
+    "ar": 13,
+    "ag": 8,
+    "ag_gemm": 8,
+    "prefill": 36,
+    "decode": 24,
+    "extend": 18,
+    "mixed": 12,
+    "h2d": 3,
+    "d2h": 3,
+    "duplex": 3,
+    "d2h_gemm": 3,
+    "peer_duplex": 3,
+    "cache_copy": 3,
+    "stream_copy": 3
+  },
+  "service_panel": [
+    {
+      "id": "r0",
+      "input": 4,
+      "output": 24,
+      "at_ns": 0
+    },
+    {
+      "id": "r1",
+      "input": 16,
+      "output": 12,
+      "at_ns": 0
+    },
+    {
+      "id": "r2",
+      "input": 128,
+      "output": 16,
+      "at_ns": 1000000
+    },
+    {
+      "id": "r3",
+      "input": 512,
+      "output": 12,
+      "at_ns": 2000000
+    },
+    {
+      "id": "r4",
+      "input": 2048,
+      "output": 8,
+      "at_ns": 4000000
+    },
+    {
+      "id": "r5",
+      "input": 32,
+      "output": 24,
+      "at_ns": 8000000
+    },
+    {
+      "id": "r6",
+      "input": 384,
+      "output": 12,
+      "at_ns": 16000000
+    },
+    {
+      "id": "r7",
+      "input": 12,
+      "output": 20,
+      "at_ns": 25000000
+    }
+  ],
+  "hardware_run_performed": false
+}

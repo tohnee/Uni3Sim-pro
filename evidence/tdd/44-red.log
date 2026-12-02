@@ -1,0 +1,22 @@
+FE
+======================================================================
+ERROR: test_noncontiguous_input_keeps_its_measured_cost_and_records_layout (tests.test_tp2_layout.LayoutTests.test_noncontiguous_input_keeps_its_measured_cost_and_records_layout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_layout.py", line 30, in test_noncontiguous_input_keeps_its_measured_cost_and_records_layout
+    self.assertEqual(ag["dim"],1)
+                     ~~^^^^^^^
+KeyError: 'dim'
+
+======================================================================
+FAIL: test_different_axis_or_transposed_output_cannot_match_a_logits_gather (tests.test_tp2_layout.LayoutTests.test_different_axis_or_transposed_output_cannot_match_a_logits_gather)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_layout.py", line 17, in test_different_axis_or_transposed_output_cannot_match_a_logits_gather
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.292s
+
+FAILED (failures=1, errors=1)

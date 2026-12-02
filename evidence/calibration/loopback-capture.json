@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "kind": "synthetic_fixture",
+  "run_id": "uni3d25980355bd94d2e8fe01a2b70afaa92",
+  "clock_id": "local-fixture-clock",
+  "profile": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "vllm": "0.11.0",
+    "gpu": "fixture",
+    "dtype": "bfloat16",
+    "kv_mode": "resident",
+    "max_seqs": 2,
+    "max_batched_tokens": 64,
+    "max_model_len": 128,
+    "kv_blocks": 64,
+    "block_size": 16,
+    "torch": "fixture",
+    "cuda": "fixture",
+    "driver": "fixture",
+    "attention": "FLASH_ATTN"
+  },
+  "steps": [
+    {
+      "id": 2,
+      "start_ns": 3851516334487791,
+      "release_ns": 3851516335009875,
+      "runner_start_ns": 3851516334487791,
+      "runner_end_ns": 3851516335009875,
+      "gpu_start_ns": 3851516334487791,
+      "gpu_end_ns": 3851516335009875,
+      "gpu_ns": 522084,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 0,
+          "scheduled": 48,
+          "ids": [
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start_ns": 3851516335089208,
+      "release_ns": 3851516335545125,
+      "runner_start_ns": 3851516335089208,
+      "runner_end_ns": 3851516335545125,
+      "gpu_start_ns": 3851516335089208,
+      "gpu_end_ns": 3851516335545125,
+      "gpu_ns": 455917,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 48,
+          "scheduled": 1,
+          "ids": [
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start_ns": 3851516335594375,
+      "release_ns": 3851516336049708,
+      "runner_start_ns": 3851516335594375,
+      "runner_end_ns": 3851516336049708,
+      "gpu_start_ns": 3851516335594375,
+      "gpu_end_ns": 3851516336049708,
+      "gpu_ns": 455333,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 49,
+          "scheduled": 1,
+          "ids": [
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start_ns": 3851516336094041,
+      "release_ns": 3851516336549041,
+      "runner_start_ns": 3851516336094041,
+      "runner_end_ns": 3851516336549041,
+      "gpu_start_ns": 3851516336094041,
+      "gpu_end_ns": 3851516336549041,
+      "gpu_ns": 455000,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 50,
+          "scheduled": 1,
+          "ids": [
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start_ns": 3851516336671291,
+      "release_ns": 3851516337126041,
+      "runner_start_ns": 3851516336671291,
+      "runner_end_ns": 3851516337126041,
+      "gpu_start_ns": 3851516336671291,
+      "gpu_end_ns": 3851516337126041,
+      "gpu_ns": 454750,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 0,
+          "scheduled": 32,
+          "ids": [
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start_ns": 3851516337181750,
+      "release_ns": 3851516337635916,
+      "runner_start_ns": 3851516337181750,
+      "runner_end_ns": 3851516337635916,
+      "gpu_start_ns": 3851516337181750,
+      "gpu_end_ns": 3851516337635916,
+      "gpu_ns": 454166,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 32,
+          "scheduled": 1,
+          "ids": [
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start_ns": 3851516337678625,
+      "release_ns": 3851516338150000,
+      "runner_start_ns": 3851516337678625,
+      "runner_end_ns": 3851516338150000,
+      "gpu_start_ns": 3851516337678625,
+      "gpu_end_ns": 3851516338150000,
+      "gpu_ns": 471375,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 33,
+          "scheduled": 1,
+          "ids": [
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start_ns": 3851516338214583,
+      "release_ns": 3851516338673791,
+      "runner_start_ns": 3851516338214583,
+      "runner_end_ns": 3851516338673791,
+      "gpu_start_ns": 3851516338214583,
+      "gpu_end_ns": 3851516338673791,
+      "gpu_ns": 459208,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 34,
+          "scheduled": 1,
+          "ids": [
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start_ns": 3851516367796833,
+      "release_ns": 3851516368141833,
+      "runner_start_ns": 3851516367796833,
+      "runner_end_ns": 3851516368141833,
+      "gpu_start_ns": 3851516367796833,
+      "gpu_end_ns": 3851516368141833,
+      "gpu_ns": 345000,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 0,
+          "scheduled": 32,
+          "ids": [
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start_ns": 3851516368223625,
+      "release_ns": 3851516368684916,
+      "runner_start_ns": 3851516368223625,
+      "runner_end_ns": 3851516368684916,
+      "gpu_start_ns": 3851516368223625,
+      "gpu_end_ns": 3851516368684916,
+      "gpu_ns": 461291,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 32,
+          "scheduled": 1,
+          "ids": [
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start_ns": 3851516368742416,
+      "release_ns": 3851516369200416,
+      "runner_start_ns": 3851516368742416,
+      "runner_end_ns": 3851516369200416,
+      "gpu_start_ns": 3851516368742416,
+      "gpu_end_ns": 3851516369200416,
+      "gpu_ns": 458000,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 33,
+          "scheduled": 1,
+          "ids": [
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start_ns": 3851516369280666,
+      "release_ns": 3851516369734083,
+      "runner_start_ns": 3851516369280666,
+      "runner_end_ns": 3851516369734083,
+      "gpu_start_ns": 3851516369280666,
+      "gpu_end_ns": 3851516369734083,
+      "gpu_ns": 453417,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 34,
+          "scheduled": 1,
+          "ids": [
+            83
+          ]
+        }
+      ]
+    }
+  ],
+  "copies": [],
+  "window_start_ns": 3851516331804125,
+  "window_end_ns": 3851516370002458,
+  "requests": [
+    {
+      "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+      "chunks": [
+        [
+          3851516337285916,
+          [
+            80
+          ]
+        ],
+        [
+          3851516337775375,
+          [
+            81
+          ]
+        ],
+        [
+          3851516338314958,
+          [
+            82
+          ]
+        ],
+        [
+          3851516339198250,
+          [
+            83
+          ]
+        ]
+      ],
+      "first_choice_ns": 3851516337285916,
+      "last_choice_ns": 3851516339198250,
+      "complete_ns": 3851516339218083,
+      "output_tokens": 4,
+      "prompt_tokens": 32,
+      "prompt_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032
+      ],
+      "scheduled_ns": 3851516331804125,
+      "issue_ns": 3851516332020583
+    },
+    {
+      "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+      "chunks": [
+        [
+          3851516335186125,
+          [
+            80
+          ]
+        ],
+        [
+          3851516335705833,
+          [
+            81
+          ]
+        ],
+        [
+          3851516336175166,
+          [
+            82
+          ]
+        ],
+        [
+          3851516336760208,
+          [
+            83
+          ]
+        ]
+      ],
+      "first_choice_ns": 3851516335186125,
+      "last_choice_ns": 3851516336760208,
+      "complete_ns": 3851516336769125,
+      "output_tokens": 4,
+      "prompt_tokens": 48,
+      "prompt_ids": [
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040,
+        2041,
+        2042,
+        2043,
+        2044,
+        2045,
+        2046,
+        2047,
+        2048,
+        2049,
+        2050,
+        2051,
+        2052,
+        2053,
+        2054,
+        2055,
+        2056,
+        2057,
+        2058,
+        2059,
+        2060,
+        2061,
+        2062,
+        2063,
+        2064,
+        2065,
+        2066,
+        2067,
+        2068,
+        2069,
+        2070,
+        2071,
+        2072,
+        2073,
+        2074,
+        2075,
+        2076,
+        2077
+      ],
+      "scheduled_ns": 3851516332054125,
+      "issue_ns": 3851516332268708
+    },
+    {
+      "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+      "chunks": [
+        [
+          3851516368301416,
+          [
+            80
+          ]
+        ],
+        [
+          3851516368835625,
+          [
+            81
+          ]
+        ],
+        [
+          3851516369357166,
+          [
+            82
+          ]
+        ],
+        [
+          3851516369907958,
+          [
+            83
+          ]
+        ]
+      ],
+      "first_choice_ns": 3851516368301416,
+      "last_choice_ns": 3851516369907958,
+      "complete_ns": 3851516369921541,
+      "output_tokens": 4,
+      "prompt_tokens": 32,
+      "prompt_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032
+      ],
+      "scheduled_ns": 3851516356804125,
+      "issue_ns": 3851516364442500
+    }
+  ]
+}

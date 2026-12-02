@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "candidate": "surrogate",
+  "reference": "packet",
+  "metrics": {
+    "ttft_ns": {
+      "candidate": 2805843.0,
+      "reference": 2803362.0,
+      "signed_pct": 0.088500878587916
+    },
+    "tpot_ns": {
+      "candidate": 2788713.3333333335,
+      "reference": 2790904.3333333335,
+      "signed_pct": -0.07850501981854219
+    },
+    "output_tok_s_gpu": {
+      "candidate": 358.0384968362376,
+      "reference": 357.90740488051483,
+      "signed_pct": 0.03662733822635822
+    }
+  },
+  "steps": [
+    {
+      "id": "main:conformance:0",
+      "step_delta_ns": 2481,
+      "network_delta_ns": 2481,
+      "residual_delta_ns": 0,
+      "shapes": {
+        "all_reduce/ring/0,1/40960": {
+          "count": 73,
+          "per_call_delta_ns": 12,
+          "contribution_ns": 876
+        },
+        "all_gather/ring/0,1/303872": {
+          "count": 1,
+          "per_call_delta_ns": 1605,
+          "contribution_ns": 1605
+        }
+      },
+      "shape_rounding_ns": 0
+    },
+    {
+      "id": "main:conformance:1",
+      "step_delta_ns": -2191,
+      "network_delta_ns": -2191,
+      "residual_delta_ns": 0,
+      "shapes": {
+        "all_reduce/ring/0,1/10240": {
+          "count": 73,
+          "per_call_delta_ns": -52,
+          "contribution_ns": -3796
+        },
+        "all_gather/ring/0,1/303872": {
+          "count": 1,
+          "per_call_delta_ns": 1605,
+          "contribution_ns": 1605
+        }
+      },
+      "shape_rounding_ns": 0
+    },
+    {
+      "id": "main:conformance:2",
+      "step_delta_ns": -2191,
+      "network_delta_ns": -2191,
+      "residual_delta_ns": 0,
+      "shapes": {
+        "all_reduce/ring/0,1/10240": {
+          "count": 73,
+          "per_call_delta_ns": -52,
+          "contribution_ns": -3796
+        },
+        "all_gather/ring/0,1/303872": {
+          "count": 1,
+          "per_call_delta_ns": 1605,
+          "contribution_ns": 1605
+        }
+      },
+      "shape_rounding_ns": 0
+    },
+    {
+      "id": "main:conformance:3",
+      "step_delta_ns": -2191,
+      "network_delta_ns": -2191,
+      "residual_delta_ns": 0,
+      "shapes": {
+        "all_reduce/ring/0,1/10240": {
+          "count": 73,
+          "per_call_delta_ns": -52,
+          "contribution_ns": -3796
+        },
+        "all_gather/ring/0,1/303872": {
+          "count": 1,
+          "per_call_delta_ns": 1605,
+          "contribution_ns": 1605
+        }
+      },
+      "shape_rounding_ns": 0
+    }
+  ],
+  "workload_sha256": "a0170b858523e9d6ab72f138d9c66fb31cd08e3dca7afc84f4f70700be37d156",
+  "hardware_measured_locally": false
+}

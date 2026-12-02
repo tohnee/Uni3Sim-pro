@@ -1,0 +1,265 @@
+{
+  "packet_timeout_s": 30,
+  "seed": 1,
+  "binary_sha256": "ef254fbf2e23c8db525021f9a8b4f894d18214fec8efa085dbaa9d9926adb5b9",
+  "candidates": [
+    {
+      "id": 6259,
+      "design": {
+        "lane_gbps": 800,
+        "lanes": 2,
+        "link_ns": 800,
+        "credits": 64,
+        "ber": 0.001,
+        "fec": "rs528",
+        "retry": "sack",
+        "retry_entries": 32,
+        "remote_service_ns": 0,
+        "topology": "auto",
+        "background_gbps": 0
+      },
+      "trials": [
+        {
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "wall_s": 0.037939250003546476,
+          "state": "complete",
+          "ns": 275867,
+          "counters": {
+            "endpointTxPackets": 8,
+            "endpointRxPackets": 210,
+            "switchTxPackets": 0,
+            "switchRxPackets": 0,
+            "switchDroppedPackets": 0,
+            "switchUnknownPortDrops": 0,
+            "switchLinkErrorDrops": 0,
+            "switchTtlDrops": 0,
+            "switchVoqDrops": 0,
+            "switchRouteUnavailableDrops": 0,
+            "retransmittedPackets": 188,
+            "retryBufferOverflows": 0,
+            "retryBufferPeak": 3,
+            "retryBufferCurrent": 1,
+            "retryMisses": 0,
+            "retrySourceReloads": 0,
+            "retrySourceReloadBytes": 0,
+            "retrySourceServiceNs": 0,
+            "permanentLosses": 0,
+            "fecNoError": 0,
+            "fecCorrectable": 8,
+            "fecUncorrectable": 188,
+            "bgP2pEnabled": "false"
+          }
+        },
+        {
+          "shape_id": "all_gather/ring/0,1/303872",
+          "wall_s": 30.006981999613345,
+          "state": "unavailable",
+          "reason": "native packet wall-time budget exceeded"
+        },
+        {
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "wall_s": 0.02534012496471405,
+          "state": "complete",
+          "ns": 52734,
+          "counters": {
+            "endpointTxPackets": 8,
+            "endpointRxPackets": 55,
+            "switchTxPackets": 0,
+            "switchRxPackets": 0,
+            "switchDroppedPackets": 0,
+            "switchUnknownPortDrops": 0,
+            "switchLinkErrorDrops": 0,
+            "switchTtlDrops": 0,
+            "switchVoqDrops": 0,
+            "switchRouteUnavailableDrops": 0,
+            "retransmittedPackets": 33,
+            "retryBufferOverflows": 0,
+            "retryBufferPeak": 3,
+            "retryBufferCurrent": 1,
+            "retryMisses": 0,
+            "retrySourceReloads": 0,
+            "retrySourceReloadBytes": 0,
+            "retrySourceServiceNs": 0,
+            "permanentLosses": 0,
+            "fecNoError": 0,
+            "fecCorrectable": 8,
+            "fecUncorrectable": 33,
+            "bgP2pEnabled": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": 28546,
+      "design": {
+        "lane_gbps": 400,
+        "lanes": 32,
+        "link_ns": 100,
+        "credits": 32,
+        "ber": 0.001,
+        "fec": "none",
+        "retry": "gobackn",
+        "retry_entries": 32,
+        "remote_service_ns": 0,
+        "topology": "auto",
+        "background_gbps": 0
+      },
+      "trials": [
+        {
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "wall_s": 1.0008359579369426,
+          "state": "complete",
+          "ns": 1835428,
+          "counters": {
+            "endpointTxPackets": 128,
+            "endpointRxPackets": 165627,
+            "switchTxPackets": 0,
+            "switchRxPackets": 0,
+            "switchDroppedPackets": 0,
+            "switchUnknownPortDrops": 0,
+            "switchLinkErrorDrops": 0,
+            "switchTtlDrops": 0,
+            "switchVoqDrops": 0,
+            "switchRouteUnavailableDrops": 0,
+            "retransmittedPackets": 163987,
+            "retryBufferOverflows": 0,
+            "retryBufferPeak": 32,
+            "retryBufferCurrent": 1,
+            "retryMisses": 118290,
+            "retrySourceReloads": 0,
+            "retrySourceReloadBytes": 0,
+            "retrySourceServiceNs": 0,
+            "permanentLosses": 0,
+            "fecNoError": 0,
+            "fecCorrectable": 0,
+            "fecUncorrectable": 0,
+            "bgP2pEnabled": "false"
+          }
+        },
+        {
+          "shape_id": "all_gather/ring/0,1/303872",
+          "wall_s": 30.013530250173062,
+          "state": "unavailable",
+          "reason": "native packet wall-time budget exceeded"
+        },
+        {
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "wall_s": 0.09014008287340403,
+          "state": "complete",
+          "ns": 126375,
+          "counters": {
+            "endpointTxPackets": 128,
+            "endpointRxPackets": 19200,
+            "switchTxPackets": 0,
+            "switchRxPackets": 0,
+            "switchDroppedPackets": 0,
+            "switchUnknownPortDrops": 0,
+            "switchLinkErrorDrops": 0,
+            "switchTtlDrops": 0,
+            "switchVoqDrops": 0,
+            "switchRouteUnavailableDrops": 0,
+            "retransmittedPackets": 16496,
+            "retryBufferOverflows": 0,
+            "retryBufferPeak": 32,
+            "retryBufferCurrent": 1,
+            "retryMisses": 11950,
+            "retrySourceReloads": 0,
+            "retrySourceReloadBytes": 0,
+            "retrySourceServiceNs": 0,
+            "permanentLosses": 0,
+            "fecNoError": 0,
+            "fecCorrectable": 0,
+            "fecUncorrectable": 0,
+            "bgP2pEnabled": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": 36791,
+      "design": {
+        "lane_gbps": 800,
+        "lanes": 64,
+        "link_ns": 50,
+        "credits": 32,
+        "ber": 0.001,
+        "fec": "rs528",
+        "retry": "gobackn",
+        "retry_entries": 128,
+        "remote_service_ns": 0,
+        "topology": "auto",
+        "background_gbps": 0
+      },
+      "trials": [
+        {
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "wall_s": 0.0659545841626823,
+          "state": "complete",
+          "ns": 30650,
+          "counters": {
+            "endpointTxPackets": 256,
+            "endpointRxPackets": 3612,
+            "switchTxPackets": 0,
+            "switchRxPackets": 0,
+            "switchDroppedPackets": 0,
+            "switchUnknownPortDrops": 0,
+            "switchLinkErrorDrops": 0,
+            "switchTtlDrops": 0,
+            "switchVoqDrops": 0,
+            "switchRouteUnavailableDrops": 0,
+            "retransmittedPackets": 1488,
+            "retryBufferOverflows": 0,
+            "retryBufferPeak": 32,
+            "retryBufferCurrent": 19,
+            "retryMisses": 103,
+            "retrySourceReloads": 0,
+            "retrySourceReloadBytes": 0,
+            "retrySourceServiceNs": 0,
+            "permanentLosses": 0,
+            "fecNoError": 8,
+            "fecCorrectable": 1200,
+            "fecUncorrectable": 223,
+            "bgP2pEnabled": "false"
+          }
+        },
+        {
+          "shape_id": "all_gather/ring/0,1/303872",
+          "wall_s": 30.0073381671682,
+          "state": "unavailable",
+          "reason": "native packet wall-time budget exceeded"
+        },
+        {
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "wall_s": 0.051279999781399965,
+          "state": "complete",
+          "ns": 30650,
+          "counters": {
+            "endpointTxPackets": 256,
+            "endpointRxPackets": 3612,
+            "switchTxPackets": 0,
+            "switchRxPackets": 0,
+            "switchDroppedPackets": 0,
+            "switchUnknownPortDrops": 0,
+            "switchLinkErrorDrops": 0,
+            "switchTtlDrops": 0,
+            "switchVoqDrops": 0,
+            "switchRouteUnavailableDrops": 0,
+            "retransmittedPackets": 1488,
+            "retryBufferOverflows": 0,
+            "retryBufferPeak": 32,
+            "retryBufferCurrent": 19,
+            "retryMisses": 103,
+            "retrySourceReloads": 0,
+            "retrySourceReloadBytes": 0,
+            "retrySourceServiceNs": 0,
+            "permanentLosses": 0,
+            "fecNoError": 8,
+            "fecCorrectable": 1200,
+            "fecUncorrectable": 223,
+            "bgP2pEnabled": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

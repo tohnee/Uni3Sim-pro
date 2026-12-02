@@ -1,0 +1,2290 @@
+{
+  "schema": 1,
+  "source_kind": "synthetic_fixture",
+  "run_id": "uni3d25980355bd94d2e8fe01a2b70afaa92",
+  "training_run_id": "uni3d25980355bd94d2e8fe01a2b70afaa92",
+  "fit": "same_run_diagnostic",
+  "profile": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "vllm": "0.11.0",
+    "gpu": "fixture",
+    "dtype": "bfloat16",
+    "kv_mode": "resident",
+    "max_seqs": 2,
+    "max_batched_tokens": 64,
+    "max_model_len": 128,
+    "kv_blocks": 64,
+    "block_size": 16,
+    "torch": "fixture",
+    "cuda": "fixture",
+    "driver": "fixture",
+    "attention": "FLASH_ATTN"
+  },
+  "free_backend": "uni3sim.ConformanceBackend",
+  "branches": {
+    "client": {
+      "profile": "inferencex",
+      "endpoint": "client",
+      "official_result": false,
+      "duration_ns": 38198333,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 112,
+      "output_tokens": 12,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 78.53745868962397,
+      "output_tok_s": 314.1498347584959,
+      "total_tok_s": 3246.214959171124,
+      "output_tok_s_per_allocated_gpu": 314.1498347584959,
+      "output_tok_s_per_source_gpu": 314.1498347584959,
+      "per_request": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "output_tokens": 4,
+          "ttft_ns": 5265333,
+          "tpot_ns": 637444.6666666666,
+          "last_chunk_ns": 7394125,
+          "complete_ns": 7413958
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "output_tokens": 4,
+          "ttft_ns": 2917417,
+          "tpot_ns": 524694.3333333334,
+          "last_chunk_ns": 4956083,
+          "complete_ns": 4965000
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "output_tokens": 4,
+          "ttft_ns": 3858916,
+          "tpot_ns": 535514.0,
+          "last_chunk_ns": 38103833,
+          "complete_ns": 38117416
+        }
+      ],
+      "p90_ttft_ns": 4984049.6,
+      "p90_tpot_ns": 617058.5333333333,
+      "p99_ttft_ns": 5237204.66,
+      "p99_tpot_ns": 635406.0533333333,
+      "p90_interactivity_tok_s": 1620.5918012316065
+    },
+    "locked_host": {
+      "profile": "inferencex",
+      "endpoint": "virtual_engine_zero_delivery",
+      "official_result": false,
+      "duration_ns": 37929958,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 112,
+      "output_tokens": 12,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 79.09315375461264,
+      "output_tok_s": 316.3726150184506,
+      "total_tok_s": 3269.1836885239895,
+      "output_tok_s_per_allocated_gpu": 316.3726150184506,
+      "output_tok_s_per_source_gpu": 316.3726150184506,
+      "per_request": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "output_tokens": 4,
+          "ttft_ns": 5105458,
+          "tpot_ns": 515916.6666666667,
+          "last_chunk_ns": 6869666,
+          "complete_ns": 6869666
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "output_tokens": 4,
+          "ttft_ns": 2741167,
+          "tpot_ns": 513055.3333333333,
+          "last_chunk_ns": 4744916,
+          "complete_ns": 4744916
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "output_tokens": 4,
+          "ttft_ns": 3699333,
+          "tpot_ns": 530750.0,
+          "last_chunk_ns": 37929958,
+          "complete_ns": 37929958
+        }
+      ],
+      "p90_ttft_ns": 4824233.0,
+      "p90_tpot_ns": 527783.3333333334,
+      "p99_ttft_ns": 5077335.5,
+      "p99_tpot_ns": 530453.3333333334,
+      "p90_interactivity_tok_s": 1894.716897716866
+    },
+    "locked_gpu": {
+      "profile": "inferencex",
+      "endpoint": "virtual_engine_zero_delivery",
+      "official_result": false,
+      "duration_ns": 37929958,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 112,
+      "output_tokens": 12,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 79.09315375461264,
+      "output_tok_s": 316.3726150184506,
+      "total_tok_s": 3269.1836885239895,
+      "output_tok_s_per_allocated_gpu": 316.3726150184506,
+      "output_tok_s_per_source_gpu": 316.3726150184506,
+      "per_request": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "output_tokens": 4,
+          "ttft_ns": 5105458,
+          "tpot_ns": 515916.6666666667,
+          "last_chunk_ns": 6869666,
+          "complete_ns": 6869666
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "output_tokens": 4,
+          "ttft_ns": 2741167,
+          "tpot_ns": 513055.3333333333,
+          "last_chunk_ns": 4744916,
+          "complete_ns": 4744916
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "output_tokens": 4,
+          "ttft_ns": 3699333,
+          "tpot_ns": 530750.0,
+          "last_chunk_ns": 37929958,
+          "complete_ns": 37929958
+        }
+      ],
+      "p90_ttft_ns": 4824233.0,
+      "p90_tpot_ns": 527783.3333333334,
+      "p99_ttft_ns": 5077335.5,
+      "p99_tpot_ns": 530453.3333333334,
+      "p90_interactivity_tok_s": 1894.716897716866
+    },
+    "locked_profile": {
+      "profile": "inferencex",
+      "endpoint": "virtual_engine_zero_delivery",
+      "official_result": false,
+      "duration_ns": 37990853,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 112,
+      "output_tokens": 12,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 78.96637645909135,
+      "output_tok_s": 315.8655058363654,
+      "total_tok_s": 3263.943560309109,
+      "output_tok_s_per_allocated_gpu": 315.8655058363654,
+      "output_tok_s_per_source_gpu": 315.8655058363654,
+      "per_request": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "output_tokens": 4,
+          "ttft_ns": 5050583,
+          "tpot_ns": 513909.6666666667,
+          "last_chunk_ns": 6808770,
+          "complete_ns": 6808770
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "output_tokens": 4,
+          "ttft_ns": 2741167,
+          "tpot_ns": 513055.3333333333,
+          "last_chunk_ns": 4744916,
+          "complete_ns": 4744916
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "output_tokens": 4,
+          "ttft_ns": 3754208,
+          "tpot_ns": 532756.6666666666,
+          "last_chunk_ns": 37990853,
+          "complete_ns": 37990853
+        }
+      ],
+      "p90_ttft_ns": 4791308.0,
+      "p90_tpot_ns": 528987.2666666666,
+      "p99_ttft_ns": 5024655.5,
+      "p99_tpot_ns": 532379.7266666667,
+      "p90_interactivity_tok_s": 1890.4046713663809
+    },
+    "locked_no_idle": {
+      "profile": "inferencex",
+      "endpoint": "virtual_engine_zero_delivery",
+      "official_result": false,
+      "duration_ns": 34416978,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 112,
+      "output_tokens": 12,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 87.1662817113112,
+      "output_tok_s": 348.6651268452448,
+      "total_tok_s": 3602.872977400863,
+      "output_tok_s_per_allocated_gpu": 348.6651268452448,
+      "output_tok_s_per_source_gpu": 348.6651268452448,
+      "per_request": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "output_tokens": 4,
+          "ttft_ns": 2536334,
+          "tpot_ns": 459576.0,
+          "last_chunk_ns": 4131520,
+          "complete_ns": 4131520
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "output_tokens": 4,
+          "ttft_ns": 522084,
+          "tpot_ns": 455416.6666666667,
+          "last_chunk_ns": 2352917,
+          "complete_ns": 2352917
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "output_tokens": 4,
+          "ttft_ns": 399875,
+          "tpot_ns": 459576.0,
+          "last_chunk_ns": 34416978,
+          "complete_ns": 34416978
+        }
+      ],
+      "p90_ttft_ns": 2133484.0,
+      "p90_tpot_ns": 459576.0,
+      "p99_ttft_ns": 2496049.0,
+      "p99_tpot_ns": 459576.0,
+      "p90_interactivity_tok_s": 2175.9186728636832
+    },
+    "free": {
+      "profile": "inferencex",
+      "endpoint": "virtual_engine_zero_delivery",
+      "official_result": false,
+      "duration_ns": 34416978,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 112,
+      "output_tokens": 12,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 87.1662817113112,
+      "output_tok_s": 348.6651268452448,
+      "total_tok_s": 3602.872977400863,
+      "output_tok_s_per_allocated_gpu": 348.6651268452448,
+      "output_tok_s_per_source_gpu": 348.6651268452448,
+      "per_request": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "output_tokens": 4,
+          "ttft_ns": 399875,
+          "tpot_ns": 477361.3333333333,
+          "last_chunk_ns": 2048417,
+          "complete_ns": 2048417
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "output_tokens": 4,
+          "ttft_ns": 673834,
+          "tpot_ns": 455000.0,
+          "last_chunk_ns": 2503417,
+          "complete_ns": 2503417
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "output_tokens": 4,
+          "ttft_ns": 399875,
+          "tpot_ns": 459576.0,
+          "last_chunk_ns": 34416978,
+          "complete_ns": 34416978
+        }
+      ],
+      "p90_ttft_ns": 619042.2,
+      "p90_tpot_ns": 473804.26666666666,
+      "p99_ttft_ns": 668354.8200000001,
+      "p99_tpot_ns": 477005.62666666665,
+      "p90_interactivity_tok_s": 2110.5761816693926
+    }
+  },
+  "errors": {
+    "locked_host": {
+      "p90_ttft_ns": {
+        "signed": -159816.59999999963,
+        "percent": -3.2065611867104944
+      },
+      "p90_tpot_ns": {
+        "signed": -89275.19999999995,
+        "percent": -14.467865717331186
+      },
+      "p99_ttft_ns": {
+        "signed": -159869.16000000015,
+        "percent": -3.0525665957075687
+      },
+      "p99_tpot_ns": {
+        "signed": -104952.71999999997,
+        "percent": -16.517425266791072
+      },
+      "output_tok_s": {
+        "signed": 2.222780259954675,
+        "percent": 0.7075541712964603
+      }
+    },
+    "locked_gpu": {
+      "p90_ttft_ns": {
+        "signed": -159816.59999999963,
+        "percent": -3.2065611867104944
+      },
+      "p90_tpot_ns": {
+        "signed": -89275.19999999995,
+        "percent": -14.467865717331186
+      },
+      "p99_ttft_ns": {
+        "signed": -159869.16000000015,
+        "percent": -3.0525665957075687
+      },
+      "p99_tpot_ns": {
+        "signed": -104952.71999999997,
+        "percent": -16.517425266791072
+      },
+      "output_tok_s": {
+        "signed": 2.222780259954675,
+        "percent": 0.7075541712964603
+      }
+    },
+    "locked_profile": {
+      "p90_ttft_ns": {
+        "signed": -192741.59999999963,
+        "percent": -3.8671685771345383
+      },
+      "p90_tpot_ns": {
+        "signed": -88071.26666666672,
+        "percent": -14.272757268408256
+      },
+      "p99_ttft_ns": {
+        "signed": -212549.16000000015,
+        "percent": -4.058446705804316
+      },
+      "p99_tpot_ns": {
+        "signed": -103026.32666666666,
+        "percent": -16.214250104510597
+      },
+      "output_tok_s": {
+        "signed": 1.7156710778695015,
+        "percent": 0.5461314595910679
+      }
+    },
+    "locked_no_idle": {
+      "p90_ttft_ns": {
+        "signed": -2850565.5999999996,
+        "percent": -57.193764684845824
+      },
+      "p90_tpot_ns": {
+        "signed": -157482.53333333333,
+        "percent": -25.521490235718318
+      },
+      "p99_ttft_ns": {
+        "signed": -2741155.66,
+        "percent": -52.34005233623999
+      },
+      "p99_tpot_ns": {
+        "signed": -175830.05333333334,
+        "percent": -27.672077156163493
+      },
+      "output_tok_s": {
+        "signed": 34.5152920867489,
+        "percent": 10.986888506015827
+      }
+    },
+    "free": {
+      "p90_ttft_ns": {
+        "signed": -4365007.399999999,
+        "percent": -87.57953371892607
+      },
+      "p90_tpot_ns": {
+        "signed": -143254.26666666666,
+        "percent": -23.215669005144623
+      },
+      "p99_ttft_ns": {
+        "signed": -4568849.84,
+        "percent": -87.23832915859354
+      },
+      "p99_tpot_ns": {
+        "signed": -158400.4266666667,
+        "percent": -24.92900812570163
+      },
+      "output_tok_s": {
+        "signed": 34.5152920867489,
+        "percent": 10.986888506015827
+      }
+    }
+  },
+  "delta_components": {
+    "engine_to_client": {
+      "p90_ttft_ns": -159816.59999999963,
+      "p90_tpot_ns": -89275.19999999995,
+      "p99_ttft_ns": -159869.16000000015,
+      "p99_tpot_ns": -104952.71999999997,
+      "output_tok_s": 2.222780259954675
+    },
+    "step_host_vs_gpu": {
+      "p90_ttft_ns": 0.0,
+      "p90_tpot_ns": 0.0,
+      "p99_ttft_ns": 0.0,
+      "p99_tpot_ns": 0.0,
+      "output_tok_s": 0.0
+    },
+    "cost_fit": {
+      "p90_ttft_ns": -32925.0,
+      "p90_tpot_ns": 1203.9333333332324,
+      "p99_ttft_ns": -52680.0,
+      "p99_tpot_ns": 1926.3933333333116,
+      "output_tok_s": -0.5071091820851734
+    },
+    "remove_observed_idle": {
+      "p90_ttft_ns": -2657824.0,
+      "p90_tpot_ns": -69411.2666666666,
+      "p99_ttft_ns": -2528606.5,
+      "p99_tpot_ns": -72803.72666666668,
+      "output_tok_s": 32.7996210088794
+    },
+    "free_batch_policy": {
+      "p90_ttft_ns": -1514441.8,
+      "p90_tpot_ns": 14228.266666666663,
+      "p99_ttft_ns": -1827694.18,
+      "p99_tpot_ns": 17429.62666666665,
+      "output_tok_s": 0.0
+    }
+  },
+  "replay_input_sha256": "97dd8066c47c3b868611da47cb561145bc36ea893a1d6ce8a03eacc1c1295714",
+  "first_shape_difference": {
+    "index": 0,
+    "fixed": [
+      [
+        "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+        0,
+        48
+      ]
+    ],
+    "free": [
+      [
+        "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+        0,
+        32
+      ]
+    ]
+  },
+  "request_diagnostics": {
+    "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0": {
+      "issue_ns": 216458,
+      "client_first_token_ns": 5481791,
+      "client_last_token_ns": 7394125,
+      "client_first_choice_ns": 5481791,
+      "client_last_choice_ns": 7394125,
+      "client_done_ns": 7413958,
+      "client_token_ttft_ns": 5265333,
+      "client_token_tpot_ns": 637444.6666666666,
+      "branch_errors": {
+        "locked_host": {
+          "ttft_ns": -159875,
+          "tpot_ns": -121527.99999999994
+        },
+        "locked_gpu": {
+          "ttft_ns": -159875,
+          "tpot_ns": -121527.99999999994
+        },
+        "locked_profile": {
+          "ttft_ns": -214750,
+          "tpot_ns": -123534.99999999994
+        },
+        "locked_no_idle": {
+          "ttft_ns": -2728999,
+          "tpot_ns": -177868.66666666663
+        },
+        "free": {
+          "ttft_ns": -4865458,
+          "tpot_ns": -160083.3333333333
+        }
+      }
+    },
+    "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0": {
+      "issue_ns": 464583,
+      "client_first_token_ns": 3382000,
+      "client_last_token_ns": 4956083,
+      "client_first_choice_ns": 3382000,
+      "client_last_choice_ns": 4956083,
+      "client_done_ns": 4965000,
+      "client_token_ttft_ns": 2917417,
+      "client_token_tpot_ns": 524694.3333333334,
+      "branch_errors": {
+        "locked_host": {
+          "ttft_ns": -176250,
+          "tpot_ns": -11639.000000000058
+        },
+        "locked_gpu": {
+          "ttft_ns": -176250,
+          "tpot_ns": -11639.000000000058
+        },
+        "locked_profile": {
+          "ttft_ns": -176250,
+          "tpot_ns": -11639.000000000058
+        },
+        "locked_no_idle": {
+          "ttft_ns": -2395333,
+          "tpot_ns": -69277.66666666669
+        },
+        "free": {
+          "ttft_ns": -2243583,
+          "tpot_ns": -69694.33333333337
+        }
+      }
+    },
+    "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0": {
+      "issue_ns": 32638375,
+      "client_first_token_ns": 36497291,
+      "client_last_token_ns": 38103833,
+      "client_first_choice_ns": 36497291,
+      "client_last_choice_ns": 38103833,
+      "client_done_ns": 38117416,
+      "client_token_ttft_ns": 3858916,
+      "client_token_tpot_ns": 535514.0,
+      "branch_errors": {
+        "locked_host": {
+          "ttft_ns": -159583,
+          "tpot_ns": -4764.0
+        },
+        "locked_gpu": {
+          "ttft_ns": -159583,
+          "tpot_ns": -4764.0
+        },
+        "locked_profile": {
+          "ttft_ns": -104708,
+          "tpot_ns": -2757.333333333372
+        },
+        "locked_no_idle": {
+          "ttft_ns": -3459041,
+          "tpot_ns": -75938.0
+        },
+        "free": {
+          "ttft_ns": -3459041,
+          "tpot_ns": -75938.0
+        }
+      }
+    }
+  },
+  "observed_steps": [
+    {
+      "id": 2,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 0,
+          "scheduled": 48,
+          "ids": [
+            80
+          ]
+        }
+      ],
+      "host_ns": 522084,
+      "runner_host_ns": 522084,
+      "gpu_ns": 522084,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 522084,
+      "fit_error_ns": 0,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "p",
+          0,
+          48
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 48,
+          "scheduled": 1,
+          "ids": [
+            81
+          ]
+        }
+      ],
+      "host_ns": 455917,
+      "runner_host_ns": 455917,
+      "gpu_ns": 455917,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 455917,
+      "fit_error_ns": 0,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          48,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 49,
+          "scheduled": 1,
+          "ids": [
+            82
+          ]
+        }
+      ],
+      "host_ns": 455333,
+      "runner_host_ns": 455333,
+      "gpu_ns": 455333,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 455333,
+      "fit_error_ns": 0,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          49,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 50,
+          "scheduled": 1,
+          "ids": [
+            83
+          ]
+        }
+      ],
+      "host_ns": 455000,
+      "runner_host_ns": 455000,
+      "gpu_ns": 455000,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 455000,
+      "fit_error_ns": 0,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          50,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 0,
+          "scheduled": 32,
+          "ids": [
+            80
+          ]
+        }
+      ],
+      "host_ns": 454750,
+      "runner_host_ns": 454750,
+      "gpu_ns": 454750,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 399875,
+      "fit_error_ns": -54875,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "p",
+          0,
+          32
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 32,
+          "scheduled": 1,
+          "ids": [
+            81
+          ]
+        }
+      ],
+      "host_ns": 454166,
+      "runner_host_ns": 454166,
+      "gpu_ns": 454166,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 457728,
+      "fit_error_ns": 3562,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          32,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 33,
+          "scheduled": 1,
+          "ids": [
+            82
+          ]
+        }
+      ],
+      "host_ns": 471375,
+      "runner_host_ns": 471375,
+      "gpu_ns": 471375,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 464688,
+      "fit_error_ns": -6687,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          33,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 34,
+          "scheduled": 1,
+          "ids": [
+            83
+          ]
+        }
+      ],
+      "host_ns": 459208,
+      "runner_host_ns": 459208,
+      "gpu_ns": 459208,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 456312,
+      "fit_error_ns": -2896,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          34,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 0,
+          "scheduled": 32,
+          "ids": [
+            80
+          ]
+        }
+      ],
+      "host_ns": 345000,
+      "runner_host_ns": 345000,
+      "gpu_ns": 345000,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 399875,
+      "fit_error_ns": 54875,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "p",
+          0,
+          32
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 32,
+          "scheduled": 1,
+          "ids": [
+            81
+          ]
+        }
+      ],
+      "host_ns": 461291,
+      "runner_host_ns": 461291,
+      "gpu_ns": 461291,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 457728,
+      "fit_error_ns": -3563,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          32,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 33,
+          "scheduled": 1,
+          "ids": [
+            82
+          ]
+        }
+      ],
+      "host_ns": 458000,
+      "runner_host_ns": 458000,
+      "gpu_ns": 458000,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 464688,
+      "fit_error_ns": 6688,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          33,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 34,
+          "scheduled": 1,
+          "ids": [
+            83
+          ]
+        }
+      ],
+      "host_ns": 453417,
+      "runner_host_ns": 453417,
+      "gpu_ns": 453417,
+      "host_minus_gpu_ns": 0,
+      "predicted_ns": 456312,
+      "fit_error_ns": 2895,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          34,
+          1
+        ]
+      ]
+    }
+  ],
+  "first_batch_difference": {
+    "index": 0,
+    "left": {
+      "id": "2",
+      "start": 2683666,
+      "end": 3205750,
+      "members": [
+        [
+          "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "prefill",
+          1
+        ]
+      ]
+    },
+    "right": {
+      "id": "main:conformance:0",
+      "start": 216458,
+      "end": 616333,
+      "members": [
+        [
+          "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "prefill",
+          1
+        ]
+      ]
+    }
+  },
+  "coverage": {
+    "locked": {
+      "exact": 12
+    },
+    "free": {
+      "exact": 6,
+      "nearest": 3
+    }
+  },
+  "free_steps": [
+    {
+      "id": "main:conformance:0",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 0,
+          "scheduled": 32,
+          "phase": "prefill",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 399875,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "p",
+          0,
+          32
+        ]
+      ],
+      "start_ns": 216458,
+      "end_ns": 616333
+    },
+    {
+      "id": "main:conformance:1",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 32,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 0,
+          "scheduled": 48,
+          "phase": "prefill",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 522084,
+      "match": "nearest",
+      "reference_shape": [
+        [
+          "p",
+          0,
+          48
+        ]
+      ],
+      "start_ns": 616333,
+      "end_ns": 1138417
+    },
+    {
+      "id": "main:conformance:2",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 33,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 48,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 455000,
+      "match": "nearest",
+      "reference_shape": [
+        [
+          "d",
+          50,
+          1
+        ]
+      ],
+      "start_ns": 1138417,
+      "end_ns": 1593417
+    },
+    {
+      "id": "main:conformance:3",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "before": 34,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 49,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 455000,
+      "match": "nearest",
+      "reference_shape": [
+        [
+          "d",
+          50,
+          1
+        ]
+      ],
+      "start_ns": 1593417,
+      "end_ns": 2048417
+    },
+    {
+      "id": "main:conformance:4",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "before": 50,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 455000,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          50,
+          1
+        ]
+      ],
+      "start_ns": 2048417,
+      "end_ns": 2503417
+    },
+    {
+      "id": "main:conformance:5",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 0,
+          "scheduled": 32,
+          "phase": "prefill",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 399875,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "p",
+          0,
+          32
+        ]
+      ],
+      "start_ns": 32638375,
+      "end_ns": 33038250
+    },
+    {
+      "id": "main:conformance:6",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 32,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 457728,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          32,
+          1
+        ]
+      ],
+      "start_ns": 33038250,
+      "end_ns": 33495978
+    },
+    {
+      "id": "main:conformance:7",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 33,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 464688,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          33,
+          1
+        ]
+      ],
+      "start_ns": 33495978,
+      "end_ns": 33960666
+    },
+    {
+      "id": "main:conformance:8",
+      "members": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "before": 34,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "cost_ns": 456312,
+      "match": "exact",
+      "reference_shape": [
+        [
+          "d",
+          34,
+          1
+        ]
+      ],
+      "start_ns": 33960666,
+      "end_ns": 34416978
+    }
+  ],
+  "kv": {
+    "bytes": {
+      "H2D": 0,
+      "D2H": 0
+    },
+    "jobs": [],
+    "transfer_union_ns": 0,
+    "overlap_with_runner_ns": 0
+  },
+  "traces": {
+    "client": {
+      "schema": 1,
+      "endpoint": "client",
+      "allocated_gpus": 1,
+      "output_denominator_gpus": 1,
+      "window_start_ns": 0,
+      "window_end_ns": 38198333,
+      "requests": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "scheduled_ns": 0,
+          "issue_ns": 216458,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              5481791,
+              1
+            ],
+            [
+              5971250,
+              1
+            ],
+            [
+              6510833,
+              1
+            ],
+            [
+              7394125,
+              1
+            ]
+          ],
+          "infx_first_choice_ns": 5481791,
+          "infx_last_choice_ns": 7394125,
+          "complete_ns": 7413958,
+          "status": "ok"
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "scheduled_ns": 250000,
+          "issue_ns": 464583,
+          "input_tokens": 48,
+          "chunks": [
+            [
+              3382000,
+              1
+            ],
+            [
+              3901708,
+              1
+            ],
+            [
+              4371041,
+              1
+            ],
+            [
+              4956083,
+              1
+            ]
+          ],
+          "infx_first_choice_ns": 3382000,
+          "infx_last_choice_ns": 4956083,
+          "complete_ns": 4965000,
+          "status": "ok"
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "scheduled_ns": 25000000,
+          "issue_ns": 32638375,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              36497291,
+              1
+            ],
+            [
+              37031500,
+              1
+            ],
+            [
+              37553041,
+              1
+            ],
+            [
+              38103833,
+              1
+            ]
+          ],
+          "infx_first_choice_ns": 36497291,
+          "infx_last_choice_ns": 38103833,
+          "complete_ns": 38117416,
+          "status": "ok"
+        }
+      ],
+      "final_query_id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0"
+    },
+    "locked_host": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 1,
+      "output_denominator_gpus": 1,
+      "window_start_ns": 0,
+      "window_end_ns": 37929958,
+      "requests": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "scheduled_ns": 0,
+          "issue_ns": 216458,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              5321916,
+              1
+            ],
+            [
+              5831791,
+              1
+            ],
+            [
+              6345875,
+              1
+            ],
+            [
+              6869666,
+              1
+            ]
+          ],
+          "complete_ns": 6869666,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "6",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 4867166,
+              "end_ns": 5321916
+            },
+            {
+              "step_id": "7",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 5377625,
+              "end_ns": 5831791
+            },
+            {
+              "step_id": "8",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 5874500,
+              "end_ns": 6345875
+            },
+            {
+              "step_id": "9",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 6410458,
+              "end_ns": 6869666
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "scheduled_ns": 250000,
+          "issue_ns": 464583,
+          "input_tokens": 48,
+          "chunks": [
+            [
+              3205750,
+              1
+            ],
+            [
+              3741000,
+              1
+            ],
+            [
+              4245583,
+              1
+            ],
+            [
+              4744916,
+              1
+            ]
+          ],
+          "complete_ns": 4744916,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "2",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 48,
+              "generated_tokens": 1,
+              "start_ns": 2683666,
+              "end_ns": 3205750
+            },
+            {
+              "step_id": "3",
+              "phase": "decode",
+              "before_tokens": 48,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3285083,
+              "end_ns": 3741000
+            },
+            {
+              "step_id": "4",
+              "phase": "decode",
+              "before_tokens": 49,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3790250,
+              "end_ns": 4245583
+            },
+            {
+              "step_id": "5",
+              "phase": "decode",
+              "before_tokens": 50,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 4289916,
+              "end_ns": 4744916
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "scheduled_ns": 25000000,
+          "issue_ns": 32638375,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              36337708,
+              1
+            ],
+            [
+              36880791,
+              1
+            ],
+            [
+              37396291,
+              1
+            ],
+            [
+              37929958,
+              1
+            ]
+          ],
+          "complete_ns": 37929958,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "10",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 35992708,
+              "end_ns": 36337708
+            },
+            {
+              "step_id": "11",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 36419500,
+              "end_ns": 36880791
+            },
+            {
+              "step_id": "12",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 36938291,
+              "end_ns": 37396291
+            },
+            {
+              "step_id": "13",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 37476541,
+              "end_ns": 37929958
+            }
+          ]
+        }
+      ],
+      "final_query_id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0"
+    },
+    "locked_gpu": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 1,
+      "output_denominator_gpus": 1,
+      "window_start_ns": 0,
+      "window_end_ns": 37929958,
+      "requests": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "scheduled_ns": 0,
+          "issue_ns": 216458,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              5321916,
+              1
+            ],
+            [
+              5831791,
+              1
+            ],
+            [
+              6345875,
+              1
+            ],
+            [
+              6869666,
+              1
+            ]
+          ],
+          "complete_ns": 6869666,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "6",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 4867166,
+              "end_ns": 5321916
+            },
+            {
+              "step_id": "7",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 5377625,
+              "end_ns": 5831791
+            },
+            {
+              "step_id": "8",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 5874500,
+              "end_ns": 6345875
+            },
+            {
+              "step_id": "9",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 6410458,
+              "end_ns": 6869666
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "scheduled_ns": 250000,
+          "issue_ns": 464583,
+          "input_tokens": 48,
+          "chunks": [
+            [
+              3205750,
+              1
+            ],
+            [
+              3741000,
+              1
+            ],
+            [
+              4245583,
+              1
+            ],
+            [
+              4744916,
+              1
+            ]
+          ],
+          "complete_ns": 4744916,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "2",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 48,
+              "generated_tokens": 1,
+              "start_ns": 2683666,
+              "end_ns": 3205750
+            },
+            {
+              "step_id": "3",
+              "phase": "decode",
+              "before_tokens": 48,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3285083,
+              "end_ns": 3741000
+            },
+            {
+              "step_id": "4",
+              "phase": "decode",
+              "before_tokens": 49,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3790250,
+              "end_ns": 4245583
+            },
+            {
+              "step_id": "5",
+              "phase": "decode",
+              "before_tokens": 50,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 4289916,
+              "end_ns": 4744916
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "scheduled_ns": 25000000,
+          "issue_ns": 32638375,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              36337708,
+              1
+            ],
+            [
+              36880791,
+              1
+            ],
+            [
+              37396291,
+              1
+            ],
+            [
+              37929958,
+              1
+            ]
+          ],
+          "complete_ns": 37929958,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "10",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 35992708,
+              "end_ns": 36337708
+            },
+            {
+              "step_id": "11",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 36419500,
+              "end_ns": 36880791
+            },
+            {
+              "step_id": "12",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 36938291,
+              "end_ns": 37396291
+            },
+            {
+              "step_id": "13",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 37476541,
+              "end_ns": 37929958
+            }
+          ]
+        }
+      ],
+      "final_query_id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+      "replay_mode": "batch_membership_locked"
+    },
+    "locked_profile": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 1,
+      "output_denominator_gpus": 1,
+      "window_start_ns": 0,
+      "window_end_ns": 37990853,
+      "requests": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "scheduled_ns": 0,
+          "issue_ns": 216458,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              5267041,
+              1
+            ],
+            [
+              5780478,
+              1
+            ],
+            [
+              6287875,
+              1
+            ],
+            [
+              6808770,
+              1
+            ]
+          ],
+          "complete_ns": 6808770,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "6",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 4867166,
+              "end_ns": 5267041
+            },
+            {
+              "step_id": "7",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 5322750,
+              "end_ns": 5780478
+            },
+            {
+              "step_id": "8",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 5823187,
+              "end_ns": 6287875
+            },
+            {
+              "step_id": "9",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 6352458,
+              "end_ns": 6808770
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "scheduled_ns": 250000,
+          "issue_ns": 464583,
+          "input_tokens": 48,
+          "chunks": [
+            [
+              3205750,
+              1
+            ],
+            [
+              3741000,
+              1
+            ],
+            [
+              4245583,
+              1
+            ],
+            [
+              4744916,
+              1
+            ]
+          ],
+          "complete_ns": 4744916,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "2",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 48,
+              "generated_tokens": 1,
+              "start_ns": 2683666,
+              "end_ns": 3205750
+            },
+            {
+              "step_id": "3",
+              "phase": "decode",
+              "before_tokens": 48,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3285083,
+              "end_ns": 3741000
+            },
+            {
+              "step_id": "4",
+              "phase": "decode",
+              "before_tokens": 49,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3790250,
+              "end_ns": 4245583
+            },
+            {
+              "step_id": "5",
+              "phase": "decode",
+              "before_tokens": 50,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 4289916,
+              "end_ns": 4744916
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "scheduled_ns": 25000000,
+          "issue_ns": 32638375,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              36392583,
+              1
+            ],
+            [
+              36932103,
+              1
+            ],
+            [
+              37454291,
+              1
+            ],
+            [
+              37990853,
+              1
+            ]
+          ],
+          "complete_ns": 37990853,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "10",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 35992708,
+              "end_ns": 36392583
+            },
+            {
+              "step_id": "11",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 36474375,
+              "end_ns": 36932103
+            },
+            {
+              "step_id": "12",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 36989603,
+              "end_ns": 37454291
+            },
+            {
+              "step_id": "13",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 37534541,
+              "end_ns": 37990853
+            }
+          ]
+        }
+      ],
+      "final_query_id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+      "replay_mode": "batch_membership_locked"
+    },
+    "locked_no_idle": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 1,
+      "output_denominator_gpus": 1,
+      "window_start_ns": 0,
+      "window_end_ns": 34416978,
+      "requests": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "scheduled_ns": 0,
+          "issue_ns": 216458,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              2752792,
+              1
+            ],
+            [
+              3210520,
+              1
+            ],
+            [
+              3675208,
+              1
+            ],
+            [
+              4131520,
+              1
+            ]
+          ],
+          "complete_ns": 4131520,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "6",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 2352917,
+              "end_ns": 2752792
+            },
+            {
+              "step_id": "7",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 2752792,
+              "end_ns": 3210520
+            },
+            {
+              "step_id": "8",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3210520,
+              "end_ns": 3675208
+            },
+            {
+              "step_id": "9",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 3675208,
+              "end_ns": 4131520
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "scheduled_ns": 250000,
+          "issue_ns": 464583,
+          "input_tokens": 48,
+          "chunks": [
+            [
+              986667,
+              1
+            ],
+            [
+              1442584,
+              1
+            ],
+            [
+              1897917,
+              1
+            ],
+            [
+              2352917,
+              1
+            ]
+          ],
+          "complete_ns": 2352917,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "2",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 48,
+              "generated_tokens": 1,
+              "start_ns": 464583,
+              "end_ns": 986667
+            },
+            {
+              "step_id": "3",
+              "phase": "decode",
+              "before_tokens": 48,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 986667,
+              "end_ns": 1442584
+            },
+            {
+              "step_id": "4",
+              "phase": "decode",
+              "before_tokens": 49,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 1442584,
+              "end_ns": 1897917
+            },
+            {
+              "step_id": "5",
+              "phase": "decode",
+              "before_tokens": 50,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 1897917,
+              "end_ns": 2352917
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "scheduled_ns": 25000000,
+          "issue_ns": 32638375,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              33038250,
+              1
+            ],
+            [
+              33495978,
+              1
+            ],
+            [
+              33960666,
+              1
+            ],
+            [
+              34416978,
+              1
+            ]
+          ],
+          "complete_ns": 34416978,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "10",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 32638375,
+              "end_ns": 33038250
+            },
+            {
+              "step_id": "11",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33038250,
+              "end_ns": 33495978
+            },
+            {
+              "step_id": "12",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33495978,
+              "end_ns": 33960666
+            },
+            {
+              "step_id": "13",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33960666,
+              "end_ns": 34416978
+            }
+          ]
+        }
+      ],
+      "final_query_id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+      "replay_mode": "batch_membership_locked"
+    },
+    "free": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 1,
+      "output_denominator_gpus": 1,
+      "window_start_ns": 0,
+      "window_end_ns": 34416978,
+      "requests": [
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-a-0",
+          "scheduled_ns": 0,
+          "issue_ns": 216458,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              616333,
+              1
+            ],
+            [
+              1138417,
+              1
+            ],
+            [
+              1593417,
+              1
+            ],
+            [
+              2048417,
+              1
+            ]
+          ],
+          "complete_ns": 2048417,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "main:conformance:0",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 216458,
+              "end_ns": 616333
+            },
+            {
+              "step_id": "main:conformance:1",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 616333,
+              "end_ns": 1138417
+            },
+            {
+              "step_id": "main:conformance:2",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 1138417,
+              "end_ns": 1593417
+            },
+            {
+              "step_id": "main:conformance:3",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 1593417,
+              "end_ns": 2048417
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-b-0",
+          "scheduled_ns": 250000,
+          "issue_ns": 464583,
+          "input_tokens": 48,
+          "chunks": [
+            [
+              1138417,
+              1
+            ],
+            [
+              1593417,
+              1
+            ],
+            [
+              2048417,
+              1
+            ],
+            [
+              2503417,
+              1
+            ]
+          ],
+          "complete_ns": 2503417,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "main:conformance:1",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 48,
+              "generated_tokens": 1,
+              "start_ns": 616333,
+              "end_ns": 1138417
+            },
+            {
+              "step_id": "main:conformance:2",
+              "phase": "decode",
+              "before_tokens": 48,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 1138417,
+              "end_ns": 1593417
+            },
+            {
+              "step_id": "main:conformance:3",
+              "phase": "decode",
+              "before_tokens": 49,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 1593417,
+              "end_ns": 2048417
+            },
+            {
+              "step_id": "main:conformance:4",
+              "phase": "decode",
+              "before_tokens": 50,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 2048417,
+              "end_ns": 2503417
+            }
+          ]
+        },
+        {
+          "id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0",
+          "scheduled_ns": 25000000,
+          "issue_ns": 32638375,
+          "input_tokens": 32,
+          "chunks": [
+            [
+              33038250,
+              1
+            ],
+            [
+              33495978,
+              1
+            ],
+            [
+              33960666,
+              1
+            ],
+            [
+              34416978,
+              1
+            ]
+          ],
+          "complete_ns": 34416978,
+          "status": "ok",
+          "steps": [
+            {
+              "step_id": "main:conformance:5",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 32,
+              "generated_tokens": 1,
+              "start_ns": 32638375,
+              "end_ns": 33038250
+            },
+            {
+              "step_id": "main:conformance:6",
+              "phase": "decode",
+              "before_tokens": 32,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33038250,
+              "end_ns": 33495978
+            },
+            {
+              "step_id": "main:conformance:7",
+              "phase": "decode",
+              "before_tokens": 33,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33495978,
+              "end_ns": 33960666
+            },
+            {
+              "step_id": "main:conformance:8",
+              "phase": "decode",
+              "before_tokens": 34,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33960666,
+              "end_ns": 34416978
+            }
+          ]
+        }
+      ],
+      "final_query_id": "cmpl-uni3d25980355bd94d2e8fe01a2b70afaa92-c-0"
+    }
+  }
+}

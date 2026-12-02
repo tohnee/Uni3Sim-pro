@@ -1,0 +1,41 @@
+test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step (tests.test_calibration.CalibrationTests.test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step) ... FAIL
+test_corrupt_or_incomplete_capture_is_rejected_before_scoring (tests.test_calibration.CalibrationTests.test_corrupt_or_incomplete_capture_is_rejected_before_scoring) ... FAIL
+test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback (tests.test_calibration.CalibrationTests.test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback) ... FAIL
+test_separate_training_changes_future_batch_admission_without_using_evaluation_times (tests.test_calibration.CalibrationTests.test_separate_training_changes_future_batch_admission_without_using_evaluation_times) ... FAIL
+
+======================================================================
+FAIL: test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step (tests.test_calibration.CalibrationTests.test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration.py", line 36, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.calibration"),
+AssertionError: unexpectedly None : missing common-clock calibration and native replay
+
+======================================================================
+FAIL: test_corrupt_or_incomplete_capture_is_rejected_before_scoring (tests.test_calibration.CalibrationTests.test_corrupt_or_incomplete_capture_is_rejected_before_scoring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration.py", line 36, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.calibration"),
+AssertionError: unexpectedly None : missing common-clock calibration and native replay
+
+======================================================================
+FAIL: test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback (tests.test_calibration.CalibrationTests.test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration.py", line 36, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.calibration"),
+AssertionError: unexpectedly None : missing common-clock calibration and native replay
+
+======================================================================
+FAIL: test_separate_training_changes_future_batch_admission_without_using_evaluation_times (tests.test_calibration.CalibrationTests.test_separate_training_changes_future_batch_admission_without_using_evaluation_times)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration.py", line 36, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.calibration"),
+AssertionError: unexpectedly None : missing common-clock calibration and native replay
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

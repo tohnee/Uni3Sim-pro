@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "method": "locked_synchronous_batch_serial_network",
+  "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+  "template_sha256": "a6469d4dd5856d95c50b18157632d1707536f6a231d127775273c2f6e1e67a1b",
+  "trace_sha256": "0c193cff1470d0aa9d848983b4860239177f597287caf68f1de357cc118412ca",
+  "candidate_count": 38880,
+  "proxy_unavailable": 2430,
+  "top_fraction": 0.15,
+  "shortlist_size": 5506,
+  "packet_scope": "top",
+  "packet_budget": 12,
+  "packet_attempted": 24,
+  "holdout_requested": 12,
+  "holdout_attempted": 12,
+  "packet_unavailable": 2,
+  "paired_count": 22,
+  "exhaustive_packet_coverage": false,
+  "seed": 1,
+  "proxy_wall_s": 11.097862209193408,
+  "packet_wall_s": 14.401795708108693,
+  "best": {
+    "tpot_ns": {
+      "proxy_id": 37009,
+      "packet_audited_id": 37008
+    },
+    "paper_tgs": {
+      "proxy_id": 37009,
+      "packet_audited_id": 37008
+    }
+  },
+  "regret_vs_finite_packet_set_pct": null,
+  "paired_mape_pct": {
+    "ttft_ns": 0.4880425674710416,
+    "tpot_ns": 0.5903761084410445,
+    "paper_tgs": 0.5703829110936834,
+    "output_tok_s_gpu": 0.5703829110936834
+  },
+  "ordering": {
+    "tpot_ns": {
+      "comparable_pairs": 228,
+      "concordant_pairs": 198,
+      "agreement_fraction": 0.868421052631579
+    },
+    "paper_tgs": {
+      "comparable_pairs": 228,
+      "concordant_pairs": 198,
+      "agreement_fraction": 0.868421052631579
+    }
+  }
+}

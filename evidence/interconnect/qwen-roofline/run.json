@@ -1,0 +1,26 @@
+{
+  "model": "Qwen3-4B",
+  "dtype": "bf16",
+  "cpu_backend": "conformance",
+  "timing_status": "projected_by_midlayer",
+  "steps": 4,
+  "kernel_calls": 4416,
+  "max_requests": 2,
+  "workload_sha256": "a0170b858523e9d6ab72f138d9c66fb31cd08e3dca7afc84f4f70700be37d156",
+  "source_commits": {
+    "uni3sim": "ec4c797f3009f918b21df66555118e39430b8e46",
+    "protobridge": "408d4703a86535dc6d2242a88fa64036b6ea92bd"
+  },
+  "patch_sha256": "fa0eb3b1b0793cfd33caf7b3532d182c0d3ca41e9047f06a06b5fc327cd0132c",
+  "mode": "free_scheduler",
+  "storage": null,
+  "topology": null,
+  "policy": null,
+  "cold_tokens": null,
+  "catalog_sha256": null,
+  "source_artifact": "13aee1673b3073295acd8f5e0e80d75d6989d53d58431e4aeede5d0bc7c9f1ec",
+  "interconnect_backend": "roofline",
+  "hardware": "nvidia_h200",
+  "tensor_parallel": 2,
+  "interconnect_patch_sha256": "60c96321c79fdacd7361c4fe57576b293d1dfdcd42dccd4a4da574a13eb67500"
+}

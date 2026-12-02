@@ -1,0 +1,77 @@
+[
+  {
+    "file": "papers/A Survey of LLM Inference Systems.pdf",
+    "sha256": "3471859ed84c8f6b49a67bb1740d7584a1fe026d47cc1c2dbd2cb3f49584494b",
+    "bytes": 3014813
+  },
+  {
+    "file": "papers/AI-Infra-Book.pdf",
+    "sha256": "9d99413a0bf7a8447466a2342c35ea37c1e1324f9e504880711ad9252df99ed0",
+    "bytes": 8314765
+  },
+  {
+    "file": "papers/DeepSeek v4.1 flash 推理优化： MoE 通信挪出计算 SM：解码快 1.pdf",
+    "sha256": "bf714253504d3f90845488b108ac2d6971061303d5b64a7a45acc1be009ba1bf",
+    "bytes": 6446287
+  },
+  {
+    "file": "papers/Inference Engineering.pdf",
+    "sha256": "b297183c38ffc7ffa30100e1aab0af3b1c20b49778939ee976522fe39ac0df89",
+    "bytes": 24145990
+  },
+  {
+    "file": "papers/LLM Inference Scheduling- A Survey of Techniques, Frameworks, and Trade-offs.pdf",
+    "sha256": "cf03007c671cee7b5bec0adc96c020def27575b01e0e5fb8e0c8538ade03e65a",
+    "bytes": 814433
+  },
+  {
+    "file": "papers/PD分离场景中PD实例比例的计算方法.pdf",
+    "sha256": "72dc2cfcc8d311cf5eed118757694e2bd72446c6eab979b753bac263ac26458e",
+    "bytes": 1301363
+  },
+  {
+    "file": "papers/SCBENCH- A KV CACHE-CENTRIC ANALYSIS OF LONG-CONTEXT METHODS.pdf",
+    "sha256": "085b54deb75316b456424e62ecd5ffccd578ed7ab1c9023c1171666957fe9473",
+    "bytes": 1219108
+  },
+  {
+    "file": "papers/SCBench A KV Cache-Centric Analysis of Long-Context Methods.pdf",
+    "sha256": "28d7f28513103f50df30ddc22e4a869b540ab69884de0480206307ea1ee02404",
+    "bytes": 3426403
+  },
+  {
+    "file": "papers/SGLang 峰会：推理引擎的技术路线与未来.pdf",
+    "sha256": "14c653dff263e18f7e6b123944d3d5fd36c84894d0350e363a1fe736b57842ba",
+    "bytes": 4641522
+  },
+  {
+    "file": "papers/SLO-Aware Compute Resource Allocation for Prefill-Decode Disaggregated LLM Inference .pdf",
+    "sha256": "b0154913928cd45b73a508e9d4372a7653403838cc62e1ca50d82a3ff55602c6",
+    "bytes": 1365676
+  },
+  {
+    "file": "papers/When_Kernel_Meets_System_Chip-to-System_Modeling_across_AI_Hardware_for_LLM_Serving.pdf",
+    "sha256": "fd4c1e65402fe4de39258ff4b14e4d59f780a19efcf3885b44123e91528085b5",
+    "bytes": 457096
+  },
+  {
+    "file": "papers/nsdi26-xiang-servegen.pdf",
+    "sha256": "03ff6b9c1c99995f99ab4496296a69939f9fe9e64ec02880cda6999ec67b2dbc",
+    "bytes": 5746979
+  },
+  {
+    "file": "papers/zero2Agent-绿皮书-Agent面试500问.pdf",
+    "sha256": "a684f6bdec0e1ff1aa653f46e86852dc8103450aeac977ccc4f47f9893d109d4",
+    "bytes": 4648885
+  },
+  {
+    "file": "papers/大模型推理调度综述分享.pdf",
+    "sha256": "183478e654b1120241829ea716e7b37a862dd12a2506fe30cbd40529462ad1ff",
+    "bytes": 1904300
+  },
+  {
+    "file": "papers/面向生产环境大语言模型服务的负载特征刻画与生成.pdf",
+    "sha256": "265711b6b5a77853a8ddade8f67e5d9f4da371a62513e95d3c2916bb11cb7bee",
+    "bytes": 1220646
+  }
+]

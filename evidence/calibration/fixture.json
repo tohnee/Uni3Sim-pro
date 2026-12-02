@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "synthetic_fixture",
+  "run_id": "fixture-a",
+  "clock_id": "fixture-clock",
+  "profile": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "vllm": "0.11.0",
+    "gpu": "fixture",
+    "dtype": "bfloat16",
+    "kv_mode": "resident",
+    "max_seqs": 2,
+    "max_batched_tokens": 64,
+    "max_model_len": 128,
+    "kv_blocks": 64,
+    "block_size": 16,
+    "torch": "fixture",
+    "cuda": "fixture",
+    "driver": "fixture",
+    "attention": "FLASH_ATTN"
+  },
+  "window_start_ns": 9000000000,
+  "window_end_ns": 9012000000,
+  "requests": [
+    {
+      "id": "a",
+      "scheduled_ns": 9000000000,
+      "issue_ns": 9000000000,
+      "complete_ns": 9007000000,
+      "prompt_ids": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "output_tokens": 2,
+      "prompt_tokens": 4,
+      "chunks": [
+        [
+          9004500000,
+          [
+            101
+          ]
+        ],
+        [
+          9006500000,
+          [
+            111
+          ]
+        ]
+      ],
+      "first_choice_ns": 9004500000,
+      "last_choice_ns": 9006500000
+    },
+    {
+      "id": "b",
+      "scheduled_ns": 9000000000,
+      "issue_ns": 9000000000,
+      "complete_ns": 9012000000,
+      "prompt_ids": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "output_tokens": 2,
+      "prompt_tokens": 4,
+      "chunks": [
+        [
+          9009500000,
+          [
+            102
+          ]
+        ],
+        [
+          9011500000,
+          [
+            112
+          ]
+        ]
+      ],
+      "first_choice_ns": 9009500000,
+      "last_choice_ns": 9011500000
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "start_ns": 9001000000,
+      "release_ns": 9004000000,
+      "runner_start_ns": 9001000100,
+      "runner_end_ns": 9003999900,
+      "gpu_ns": 2000000,
+      "gpu_start_ns": 1000000,
+      "gpu_end_ns": 3000000,
+      "members": [
+        {
+          "id": "a",
+          "before": 0,
+          "scheduled": 4,
+          "ids": [
+            101
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start_ns": 9004000000,
+      "release_ns": 9006000000,
+      "runner_start_ns": 9004000100,
+      "runner_end_ns": 9005999900,
+      "gpu_ns": 1000000,
+      "gpu_start_ns": 4000000,
+      "gpu_end_ns": 5000000,
+      "members": [
+        {
+          "id": "a",
+          "before": 4,
+          "scheduled": 1,
+          "ids": [
+            111
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start_ns": 9006000000,
+      "release_ns": 9009000000,
+      "runner_start_ns": 9006000100,
+      "runner_end_ns": 9008999900,
+      "gpu_ns": 2000000,
+      "gpu_start_ns": 6000000,
+      "gpu_end_ns": 8000000,
+      "members": [
+        {
+          "id": "b",
+          "before": 0,
+          "scheduled": 4,
+          "ids": [
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start_ns": 9009000000,
+      "release_ns": 9011000000,
+      "runner_start_ns": 9009000100,
+      "runner_end_ns": 9010999900,
+      "gpu_ns": 1000000,
+      "gpu_start_ns": 9000000,
+      "gpu_end_ns": 10000000,
+      "members": [
+        {
+          "id": "b",
+          "before": 4,
+          "scheduled": 1,
+          "ids": [
+            112
+          ]
+        }
+      ]
+    }
+  ],
+  "copies": []
+}

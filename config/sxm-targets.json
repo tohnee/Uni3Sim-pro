@@ -1,0 +1,16 @@
+{
+  "h20-sxm-141gb": {
+    "family":"h20","name":"NVIDIA H20 SXM5 141GB","form_factor":"SXM5","memory":"HBM3e","nominal_gb":141,
+    "pci_device_id":"0x232c10de","compute_capability":[9,0],"vendor_bandwidth_tb_s":null,
+    "sources":["https://docs.nvidia.com/ai-enterprise/release-4/latest/infra-software/vgpu/features.html",
+              "https://docs.nvidia.com/590trd1-trusted-computing-solutions-release-notes.pdf",
+              "https://download.nvidia.com/XFree86/Linux-x86_64/595.84/README/supportedchips.html"]
+  },
+  "h100-sxm-80gb": {
+    "family":"h100","name":"NVIDIA H100 SXM5 80GB","form_factor":"SXM5","memory":"HBM3","nominal_gb":80,
+    "pci_device_id":"0x233010de","compute_capability":[9,0],"vendor_bandwidth_tb_s":3.35,
+    "sources":["https://docs.nvidia.com/ai-enterprise/release-4/latest/infra-software/vgpu/features.html",
+              "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html",
+              "https://download.nvidia.com/XFree86/Linux-x86_64/595.84/README/supportedchips.html"]
+  }
+}

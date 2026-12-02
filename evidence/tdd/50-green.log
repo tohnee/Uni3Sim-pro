@@ -1,0 +1,6 @@
+test_weighted_l2_hits_sum_over_kernels_and_base_units_fail_closed (tests.test_sxm_counters.CounterTests.test_weighted_l2_hits_sum_over_kernels_and_base_units_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+OK

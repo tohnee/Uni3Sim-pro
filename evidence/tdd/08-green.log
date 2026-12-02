@@ -1,0 +1,10 @@
+test_disagreed_token_count_and_illegal_callback_clock_are_rejected (tests.test_client_events.ClientEventsTests.test_disagreed_token_count_and_illegal_callback_clock_are_rejected) ... ok
+test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability (tests.test_client_events.ClientEventsTests.test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability) ... ok
+test_firsttokencomplete_and_final_count_suffice_for_server (tests.test_client_events.ClientEventsTests.test_firsttokencomplete_and_final_count_suffice_for_server) ... ok
+test_offline_accepts_samplecomplete_count_without_first_token_callback (tests.test_client_events.ClientEventsTests.test_offline_accepts_samplecomplete_count_without_first_token_callback) ... ok
+test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps (tests.test_client_events.ClientEventsTests.test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

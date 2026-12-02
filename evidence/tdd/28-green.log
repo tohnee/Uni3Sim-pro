@@ -1,0 +1,6 @@
+test_attributes_each_matching_step_and_preserves_signed_cancellation (tests.test_fabric_attribution.AttributionTests.test_attributes_each_matching_step_and_preserves_signed_cancellation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.217s
+
+OK

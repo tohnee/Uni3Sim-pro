@@ -1,0 +1,6747 @@
+{
+  "schema": 1,
+  "contract": "qwen3-4b-bf16-tp2-sxm-v1",
+  "target": "h100-sxm-80gb",
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "train_id": "train-h100-sxm-80gb",
+  "holdout_id": "holdout-h100-sxm-80gb",
+  "machine": {
+    "target": "h100-sxm-80gb",
+    "devices": [
+      {
+        "rank": 0,
+        "name": "fixture NVIDIA H100 80GB HBM3",
+        "uuid": "fixture-h100-sxm-80gb-0",
+        "memory_bytes": 84825604096,
+        "device": 0
+      },
+      {
+        "rank": 1,
+        "name": "fixture NVIDIA H100 80GB HBM3",
+        "uuid": "fixture-h100-sxm-80gb-1",
+        "memory_bytes": 84825604096,
+        "device": 1
+      }
+    ],
+    "architecture": [
+      {
+        "rank": 0,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "pci_device_id": "0x233010de",
+        "pci_bus_id": "fixture-bus-0"
+      },
+      {
+        "rank": 1,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "pci_device_id": "0x233010de",
+        "pci_bus_id": "fixture-bus-1"
+      }
+    ],
+    "driver": "fixture",
+    "torch": "fixture",
+    "cuda": "fixture",
+    "nccl": [
+      2,
+      27,
+      3
+    ],
+    "nccl_env": {
+      "NCCL_ALGO": "Ring"
+    },
+    "topology": "fixture node with two ranks",
+    "peer_access": [
+      true,
+      true
+    ],
+    "host_boot_id": "fixture-clock"
+  },
+  "runtime": {
+    "vllm": "0.11.0",
+    "attention": "fixture"
+  },
+  "training_cells": [
+    {
+      "case": [
+        "add_rms",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1226,
+        1287
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1226,
+        1287
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1226,
+        1287
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1226,
+        1287
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1226,
+        1288
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1227,
+        1288
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1227,
+        1289
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1229,
+        1290
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1231,
+        1293
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1236,
+        1298
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1246,
+        1309
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1267,
+        1330
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "add_rms",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1308,
+        1373
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        802,
+        842
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        802,
+        842
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        802,
+        842
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        802,
+        842
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        802,
+        842
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        803,
+        843
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        803,
+        843
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        805,
+        845
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1276
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1276
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1276
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1276
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1277
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1277
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1217,
+        1278
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ag_gemm",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1218,
+        1279
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        811,
+        851
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        811,
+        851
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        811,
+        851
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        811,
+        851
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        811,
+        852
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        811,
+        852
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        812,
+        853
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        813,
+        854
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        816,
+        857
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        821,
+        862
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        831,
+        873
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        852,
+        894
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "ar",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        893,
+        937
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "cache_copy",
+        65536,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        2783,
+        2922
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "cache_copy",
+        262144,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        6715,
+        7051
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "cache_copy",
+        1048576,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        22444,
+        23566
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "d2h",
+        1179648,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        24438,
+        25660
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "d2h",
+        4718592,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        95217,
+        99978
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "d2h",
+        18874368,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        378333,
+        397249
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "d2h_gemm",
+        1179648,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        24852,
+        26094
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "d2h_gemm",
+        4718592,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        95631,
+        100412
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "d2h_gemm",
+        18874368,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        378746,
+        397683
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        2,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        2,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        4,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        4,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        8,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        8,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1189
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1188
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        16,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1189
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        16,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1133,
+        1189
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1132,
+        1189
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        32,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1133,
+        1189
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        32,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1134,
+        1191
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1134,
+        1191
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        128,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1137,
+        1193
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        128,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1142,
+        1199
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1142,
+        1199
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        512,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1152,
+        1210
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        512,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1173,
+        1231
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1173,
+        1231
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        2048,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1214,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "decode",
+        2048,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1295,
+        1360
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        995,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        995,
+        1045
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        997,
+        1046
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        999,
+        1049
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1004,
+        1054
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1014,
+        1065
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1035,
+        1087
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "down",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1076,
+        1130
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "duplex",
+        1179648,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        24761,
+        25999
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "duplex",
+        4718592,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        95540,
+        100317
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "duplex",
+        18874368,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        378656,
+        397588
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        32,
+        1,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1171,
+        1229
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        32,
+        1,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1199,
+        1259
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        32,
+        2,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1171,
+        1230
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        32,
+        2,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1200,
+        1260
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        32,
+        4,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1173,
+        1231
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        32,
+        4,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1201,
+        1261
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        128,
+        1,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1173,
+        1231
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        128,
+        1,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1201,
+        1261
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        128,
+        2,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1175,
+        1234
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        128,
+        2,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1204,
+        1264
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        128,
+        4,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1180,
+        1239
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        128,
+        4,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1209,
+        1269
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        512,
+        1,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1180,
+        1239
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        512,
+        1,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1209,
+        1269
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        512,
+        2,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1190,
+        1250
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        512,
+        2,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1219,
+        1280
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        512,
+        4,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1211,
+        1271
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "extend",
+        512,
+        4,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1240,
+        1302
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1235,
+        1296
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1235,
+        1296
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1235,
+        1297
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1235,
+        1297
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1235,
+        1297
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1235,
+        1297
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1236,
+        1298
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1237,
+        1299
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1240,
+        1302
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1245,
+        1307
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1255,
+        1318
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1276,
+        1339
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "gate_up",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1317,
+        1382
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "h2d",
+        1179648,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        24438,
+        25660
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "h2d",
+        4718592,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        95217,
+        99978
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "h2d",
+        18874368,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        378333,
+        397249
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1159,
+        1217
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1159,
+        1217
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1159,
+        1217
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1159,
+        1217
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1159,
+        1217
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1159,
+        1217
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1160,
+        1218
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1161,
+        1219
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1169,
+        1227
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1179,
+        1238
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1200,
+        1260
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "k_norm",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1241,
+        1303
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1342,
+        1409
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1342,
+        1409
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1342,
+        1409
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1342,
+        1409
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1342,
+        1409
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1343,
+        1410
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1343,
+        1410
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1345,
+        1412
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1347,
+        1414
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1352,
+        1420
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1362,
+        1431
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1383,
+        1452
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "kv_write",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1424,
+        1495
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1213,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1213,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1213,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1213,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1214,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1214,
+        1274
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1214,
+        1275
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "lm_head",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1216,
+        1276
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        32,
+        2,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1081,
+        1135
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        32,
+        2,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1110,
+        1165
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        32,
+        4,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1082,
+        1136
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        32,
+        4,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1111,
+        1166
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        128,
+        2,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1085,
+        1139
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        128,
+        2,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1114,
+        1169
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        128,
+        4,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1090,
+        1144
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        128,
+        4,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1119,
+        1174
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        512,
+        2,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1100,
+        1155
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        512,
+        2,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1129,
+        1185
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        512,
+        4,
+        4
+      ],
+      "gpu_p50_by_rank_ns": [
+        1121,
+        1176
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "mixed",
+        512,
+        4,
+        16
+      ],
+      "gpu_p50_by_rank_ns": [
+        1149,
+        1207
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        731,
+        767
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        731,
+        767
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        731,
+        767
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        731,
+        767
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        731,
+        768
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        731,
+        768
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        732,
+        769
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        733,
+        770
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        736,
+        773
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        741,
+        778
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        751,
+        789
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        772,
+        810
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "o",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        813,
+        853
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "peer_duplex",
+        1179648,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        25180,
+        26439
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "peer_duplex",
+        4718592,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        95959,
+        100756
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "peer_duplex",
+        18874368,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        379074,
+        398028
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        2,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        2,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        4,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        4,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        8,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        8,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1243,
+        1305
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1242,
+        1304
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        16,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1243,
+        1305
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        16,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1243,
+        1305
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1243,
+        1305
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        32,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1243,
+        1305
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        32,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1245,
+        1307
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1243,
+        1305
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        64,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1245,
+        1307
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        64,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1247,
+        1309
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1245,
+        1307
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        128,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1247,
+        1309
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        128,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1252,
+        1315
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1247,
+        1309
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        256,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1252,
+        1315
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        256,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1262,
+        1326
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1252,
+        1315
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        512,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1262,
+        1326
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        512,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1283,
+        1347
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1262,
+        1326
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        1024,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1283,
+        1347
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        1024,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1324,
+        1390
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1283,
+        1347
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        2048,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1324,
+        1390
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        2048,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1406,
+        1476
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1324,
+        1390
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        4096,
+        2,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1406,
+        1476
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "prefill",
+        4096,
+        4,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1570,
+        1648
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1164,
+        1222
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1165,
+        1223
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1166,
+        1224
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1169,
+        1227
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1174,
+        1232
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1184,
+        1243
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1205,
+        1265
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "q_norm",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1246,
+        1308
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        912,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        912,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        912,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        913,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        913,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        913,
+        959
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        914,
+        959
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        915,
+        961
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        918,
+        963
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        923,
+        969
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        933,
+        979
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        953,
+        1001
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "qkv",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        912,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        912,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        912,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        913,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        913,
+        958
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        913,
+        959
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        914,
+        959
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        915,
+        961
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        918,
+        963
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        923,
+        969
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        933,
+        979
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        953,
+        1001
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rms",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1044
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        992,
+        1042
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        992,
+        1042
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        992,
+        1042
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        993,
+        1042
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        993,
+        1042
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        993,
+        1043
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        994,
+        1043
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        995,
+        1045
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        998,
+        1047
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1003,
+        1053
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1013,
+        1063
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1033,
+        1085
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "rope",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1074,
+        1128
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "stream_copy",
+        134217728,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        2685949,
+        2820246
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "stream_copy",
+        268435456,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        5370303,
+        5638818
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "stream_copy",
+        536870912,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        10739012,
+        11275963
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        1,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1176,
+        1234
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        2,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1176,
+        1234
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        4,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1176,
+        1234
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        8,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1176,
+        1234
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        16,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1176,
+        1235
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        32,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1176,
+        1235
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        64,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1177,
+        1236
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        128,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1178,
+        1237
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        256,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1181,
+        1240
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        512,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1186,
+        1245
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        1024,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1196,
+        1256
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        2048,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1217,
+        1277
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    },
+    {
+      "case": [
+        "swiglu",
+        4096,
+        1,
+        0
+      ],
+      "gpu_p50_by_rank_ns": [
+        1258,
+        1320
+      ],
+      "host_submit_p50_by_rank_ns": [
+        85,
+        85
+      ]
+    }
+  ],
+  "holdout": {
+    "add_rms": {
+      "n_cases": 7,
+      "mape_pct": 0.043960056251227515,
+      "bias_pct": 0.043960056251227515
+    },
+    "ag": {
+      "n_cases": 3,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "ag_gemm": {
+      "n_cases": 3,
+      "mape_pct": 0.05220569042025577,
+      "bias_pct": -3.700743415417189e-15
+    },
+    "ar": {
+      "n_cases": 7,
+      "mape_pct": 0.06615120205181972,
+      "bias_pct": 0.06615120205181972
+    },
+    "cache_copy": {
+      "n_cases": 2,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "d2h": {
+      "n_cases": 2,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "d2h_gemm": {
+      "n_cases": 2,
+      "mape_pct": 0.00025062279765397655,
+      "bias_pct": -0.00025062279765397655
+    },
+    "decode": {
+      "n_cases": 9,
+      "mape_pct": 0.04664624759495892,
+      "bias_pct": 0.009297948578515205
+    },
+    "down": {
+      "n_cases": 7,
+      "mape_pct": 0.013670539986329213,
+      "bias_pct": -0.013670539986329213
+    },
+    "duplex": {
+      "n_cases": 2,
+      "mape_pct": 0.0002507421969055734,
+      "bias_pct": -0.0002507421969055734
+    },
+    "extend": {
+      "n_cases": 12,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "gate_up": {
+      "n_cases": 7,
+      "mape_pct": 0.05415477106320367,
+      "bias_pct": -0.032125913259477876
+    },
+    "h2d": {
+      "n_cases": 2,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "k_norm": {
+      "n_cases": 7,
+      "mape_pct": 0.034438156457336104,
+      "bias_pct": -0.012134152888695507
+    },
+    "kv_write": {
+      "n_cases": 7,
+      "mape_pct": 0.0199388130284068,
+      "bias_pct": 0.0199388130284068
+    },
+    "lm_head": {
+      "n_cases": 3,
+      "mape_pct": 0.02614379084967163,
+      "bias_pct": -0.02614379084967163
+    },
+    "mixed": {
+      "n_cases": 8,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "o": {
+      "n_cases": 7,
+      "mape_pct": 0.07327859271086178,
+      "bias_pct": 0.07327859271086178
+    },
+    "peer_duplex": {
+      "n_cases": 2,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "prefill": {
+      "n_cases": 21,
+      "mape_pct": 0.01408411473649113,
+      "bias_pct": -0.01408411473649113
+    },
+    "q_norm": {
+      "n_cases": 7,
+      "mape_pct": 0.011680878402055481,
+      "bias_pct": -0.011680878402055481
+    },
+    "qkv": {
+      "n_cases": 7,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "rms": {
+      "n_cases": 7,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "rope": {
+      "n_cases": 7,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "stream_copy": {
+      "n_cases": 2,
+      "mape_pct": 0.0,
+      "bias_pct": 0.0
+    },
+    "swiglu": {
+      "n_cases": 7,
+      "mape_pct": 0.04540745888200431,
+      "bias_pct": -0.02227269890513948
+    }
+  },
+  "holdout_cells": [
+    {
+      "case": [
+        "add_rms",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1287,
+      "observed_rankmax_p50_ns": 1287,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "add_rms",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1288,
+      "observed_rankmax_p50_ns": 1287,
+      "signed_pct": 0.07770007770007137
+    },
+    {
+      "case": [
+        "add_rms",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1288,
+      "observed_rankmax_p50_ns": 1288,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "add_rms",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1292,
+      "observed_rankmax_p50_ns": 1291,
+      "signed_pct": 0.07745933384972759
+    },
+    {
+      "case": [
+        "add_rms",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1304,
+      "observed_rankmax_p50_ns": 1303,
+      "signed_pct": 0.07674597083653367
+    },
+    {
+      "case": [
+        "add_rms",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1320,
+      "observed_rankmax_p50_ns": 1319,
+      "signed_pct": 0.07581501137225999
+    },
+    {
+      "case": [
+        "add_rms",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1352,
+      "observed_rankmax_p50_ns": 1352,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ag",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 842,
+      "observed_rankmax_p50_ns": 842,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ag",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 842,
+      "observed_rankmax_p50_ns": 842,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ag",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 843,
+      "observed_rankmax_p50_ns": 843,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ag_gemm",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1276,
+      "observed_rankmax_p50_ns": 1276,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ag_gemm",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1276,
+      "observed_rankmax_p50_ns": 1277,
+      "signed_pct": -0.0783085356303892
+    },
+    {
+      "case": [
+        "ag_gemm",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1278,
+      "observed_rankmax_p50_ns": 1277,
+      "signed_pct": 0.0783085356303781
+    },
+    {
+      "case": [
+        "ar",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 851,
+      "observed_rankmax_p50_ns": 851,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ar",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 852,
+      "observed_rankmax_p50_ns": 851,
+      "signed_pct": 0.1175088131609936
+    },
+    {
+      "case": [
+        "ar",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 852,
+      "observed_rankmax_p50_ns": 852,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "ar",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 856,
+      "observed_rankmax_p50_ns": 855,
+      "signed_pct": 0.11695906432749315
+    },
+    {
+      "case": [
+        "ar",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 868,
+      "observed_rankmax_p50_ns": 867,
+      "signed_pct": 0.11534025374855261
+    },
+    {
+      "case": [
+        "ar",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 884,
+      "observed_rankmax_p50_ns": 883,
+      "signed_pct": 0.11325028312569874
+    },
+    {
+      "case": [
+        "ar",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 916,
+      "observed_rankmax_p50_ns": 916,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "cache_copy",
+        131072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 4298,
+      "observed_rankmax_p50_ns": 4298,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "cache_copy",
+        524288,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 12556,
+      "observed_rankmax_p50_ns": 12556,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "d2h",
+        2359296,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 50433,
+      "observed_rankmax_p50_ns": 50433,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "d2h",
+        9437184,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 199068,
+      "observed_rankmax_p50_ns": 199068,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "d2h_gemm",
+        2359296,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 50867,
+      "observed_rankmax_p50_ns": 50867,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "d2h_gemm",
+        9437184,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 199502,
+      "observed_rankmax_p50_ns": 199503,
+      "signed_pct": -0.0005012455953079531
+    },
+    {
+      "case": [
+        "decode",
+        6,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1188,
+      "observed_rankmax_p50_ns": 1188,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "decode",
+        6,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1188,
+      "observed_rankmax_p50_ns": 1188,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "decode",
+        6,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1188,
+      "observed_rankmax_p50_ns": 1189,
+      "signed_pct": -0.0841042893187538
+    },
+    {
+      "case": [
+        "decode",
+        64,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1190,
+      "observed_rankmax_p50_ns": 1189,
+      "signed_pct": 0.0841042893187538
+    },
+    {
+      "case": [
+        "decode",
+        64,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1190,
+      "observed_rankmax_p50_ns": 1191,
+      "signed_pct": -0.08396305625524292
+    },
+    {
+      "case": [
+        "decode",
+        64,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1194,
+      "observed_rankmax_p50_ns": 1193,
+      "signed_pct": 0.08382229673093988
+    },
+    {
+      "case": [
+        "decode",
+        256,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1194,
+      "observed_rankmax_p50_ns": 1193,
+      "signed_pct": 0.08382229673093988
+    },
+    {
+      "case": [
+        "decode",
+        256,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1199,
+      "observed_rankmax_p50_ns": 1199,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "decode",
+        256,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1210,
+      "observed_rankmax_p50_ns": 1210,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "down",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1044,
+      "observed_rankmax_p50_ns": 1044,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "down",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1044,
+      "observed_rankmax_p50_ns": 1044,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "down",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1044,
+      "observed_rankmax_p50_ns": 1045,
+      "signed_pct": -0.0956937799043045
+    },
+    {
+      "case": [
+        "down",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1048,
+      "observed_rankmax_p50_ns": 1048,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "down",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1060,
+      "observed_rankmax_p50_ns": 1060,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "down",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1076,
+      "observed_rankmax_p50_ns": 1076,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "down",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1108,
+      "observed_rankmax_p50_ns": 1108,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "duplex",
+        2359296,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 50772,
+      "observed_rankmax_p50_ns": 50772,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "duplex",
+        9437184,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 199407,
+      "observed_rankmax_p50_ns": 199408,
+      "signed_pct": -0.0005014843938111468
+    },
+    {
+      "case": [
+        "extend",
+        64,
+        1,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1230,
+      "observed_rankmax_p50_ns": 1230,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        64,
+        1,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1260,
+      "observed_rankmax_p50_ns": 1260,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        64,
+        2,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1231,
+      "observed_rankmax_p50_ns": 1231,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        64,
+        2,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1261,
+      "observed_rankmax_p50_ns": 1261,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        64,
+        4,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1234,
+      "observed_rankmax_p50_ns": 1234,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        64,
+        4,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1264,
+      "observed_rankmax_p50_ns": 1264,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        256,
+        1,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1234,
+      "observed_rankmax_p50_ns": 1234,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        256,
+        1,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1264,
+      "observed_rankmax_p50_ns": 1264,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        256,
+        2,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1239,
+      "observed_rankmax_p50_ns": 1239,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        256,
+        2,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1269,
+      "observed_rankmax_p50_ns": 1269,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        256,
+        4,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1250,
+      "observed_rankmax_p50_ns": 1250,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "extend",
+        256,
+        4,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1280,
+      "observed_rankmax_p50_ns": 1280,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "gate_up",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1296,
+      "observed_rankmax_p50_ns": 1297,
+      "signed_pct": -0.07710100231302919
+    },
+    {
+      "case": [
+        "gate_up",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1297,
+      "observed_rankmax_p50_ns": 1297,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "gate_up",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1298,
+      "observed_rankmax_p50_ns": 1297,
+      "signed_pct": 0.07710100231304029
+    },
+    {
+      "case": [
+        "gate_up",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1300,
+      "observed_rankmax_p50_ns": 1300,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "gate_up",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1312,
+      "observed_rankmax_p50_ns": 1313,
+      "signed_pct": -0.07616146230007281
+    },
+    {
+      "case": [
+        "gate_up",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1328,
+      "observed_rankmax_p50_ns": 1329,
+      "signed_pct": -0.07524454477050302
+    },
+    {
+      "case": [
+        "gate_up",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1360,
+      "observed_rankmax_p50_ns": 1361,
+      "signed_pct": -0.07347538574578039
+    },
+    {
+      "case": [
+        "h2d",
+        2359296,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 50433,
+      "observed_rankmax_p50_ns": 50433,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "h2d",
+        9437184,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 199068,
+      "observed_rankmax_p50_ns": 199068,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "k_norm",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1217,
+      "observed_rankmax_p50_ns": 1217,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "k_norm",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1217,
+      "observed_rankmax_p50_ns": 1217,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "k_norm",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1218,
+      "observed_rankmax_p50_ns": 1218,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "k_norm",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1220,
+      "observed_rankmax_p50_ns": 1221,
+      "signed_pct": -0.08190008190007703
+    },
+    {
+      "case": [
+        "k_norm",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1232,
+      "observed_rankmax_p50_ns": 1233,
+      "signed_pct": -0.08110300081103361
+    },
+    {
+      "case": [
+        "k_norm",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1249,
+      "observed_rankmax_p50_ns": 1249,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "k_norm",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1282,
+      "observed_rankmax_p50_ns": 1281,
+      "signed_pct": 0.07806401249024209
+    },
+    {
+      "case": [
+        "kv_write",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1409,
+      "observed_rankmax_p50_ns": 1409,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "kv_write",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1409,
+      "observed_rankmax_p50_ns": 1409,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "kv_write",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1410,
+      "observed_rankmax_p50_ns": 1410,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "kv_write",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1413,
+      "observed_rankmax_p50_ns": 1413,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "kv_write",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1426,
+      "observed_rankmax_p50_ns": 1425,
+      "signed_pct": 0.070175438596487
+    },
+    {
+      "case": [
+        "kv_write",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1442,
+      "observed_rankmax_p50_ns": 1441,
+      "signed_pct": 0.0693962526023606
+    },
+    {
+      "case": [
+        "kv_write",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1474,
+      "observed_rankmax_p50_ns": 1474,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "lm_head",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1274,
+      "observed_rankmax_p50_ns": 1274,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "lm_head",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1274,
+      "observed_rankmax_p50_ns": 1274,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "lm_head",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1274,
+      "observed_rankmax_p50_ns": 1275,
+      "signed_pct": -0.07843137254901489
+    },
+    {
+      "case": [
+        "mixed",
+        64,
+        2,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1136,
+      "observed_rankmax_p50_ns": 1136,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        64,
+        2,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1166,
+      "observed_rankmax_p50_ns": 1166,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        64,
+        4,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1139,
+      "observed_rankmax_p50_ns": 1139,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        64,
+        4,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1169,
+      "observed_rankmax_p50_ns": 1169,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        256,
+        2,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1144,
+      "observed_rankmax_p50_ns": 1144,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        256,
+        2,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1174,
+      "observed_rankmax_p50_ns": 1174,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        256,
+        4,
+        4
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1155,
+      "observed_rankmax_p50_ns": 1155,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "mixed",
+        256,
+        4,
+        16
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1185,
+      "observed_rankmax_p50_ns": 1185,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "o",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 767,
+      "observed_rankmax_p50_ns": 767,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "o",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 768,
+      "observed_rankmax_p50_ns": 767,
+      "signed_pct": 0.1303780964797996
+    },
+    {
+      "case": [
+        "o",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 768,
+      "observed_rankmax_p50_ns": 768,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "o",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 772,
+      "observed_rankmax_p50_ns": 771,
+      "signed_pct": 0.12970168612191912
+    },
+    {
+      "case": [
+        "o",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 784,
+      "observed_rankmax_p50_ns": 783,
+      "signed_pct": 0.12771392081736277
+    },
+    {
+      "case": [
+        "o",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 800,
+      "observed_rankmax_p50_ns": 799,
+      "signed_pct": 0.12515644555695093
+    },
+    {
+      "case": [
+        "o",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 832,
+      "observed_rankmax_p50_ns": 832,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "peer_duplex",
+        2359296,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 51211,
+      "observed_rankmax_p50_ns": 51211,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "peer_duplex",
+        9437184,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 199847,
+      "observed_rankmax_p50_ns": 199847,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1304,
+      "observed_rankmax_p50_ns": 1304,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        3,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1304,
+      "observed_rankmax_p50_ns": 1304,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        3,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1304,
+      "observed_rankmax_p50_ns": 1304,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1304,
+      "observed_rankmax_p50_ns": 1304,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        12,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1304,
+      "observed_rankmax_p50_ns": 1305,
+      "signed_pct": -0.07662835249042654
+    },
+    {
+      "case": [
+        "prefill",
+        12,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1305,
+      "observed_rankmax_p50_ns": 1305,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1305,
+      "observed_rankmax_p50_ns": 1305,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        48,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1306,
+      "observed_rankmax_p50_ns": 1306,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        48,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1308,
+      "observed_rankmax_p50_ns": 1308,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1308,
+      "observed_rankmax_p50_ns": 1308,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        192,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1312,
+      "observed_rankmax_p50_ns": 1312,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        192,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1320,
+      "observed_rankmax_p50_ns": 1320,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1320,
+      "observed_rankmax_p50_ns": 1320,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        768,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1336,
+      "observed_rankmax_p50_ns": 1336,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        768,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1368,
+      "observed_rankmax_p50_ns": 1369,
+      "signed_pct": -0.07304601899196239
+    },
+    {
+      "case": [
+        "prefill",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1336,
+      "observed_rankmax_p50_ns": 1336,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        1536,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1368,
+      "observed_rankmax_p50_ns": 1369,
+      "signed_pct": -0.07304601899196239
+    },
+    {
+      "case": [
+        "prefill",
+        1536,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1433,
+      "observed_rankmax_p50_ns": 1433,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1368,
+      "observed_rankmax_p50_ns": 1369,
+      "signed_pct": -0.07304601899196239
+    },
+    {
+      "case": [
+        "prefill",
+        3072,
+        2,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1433,
+      "observed_rankmax_p50_ns": 1433,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "prefill",
+        3072,
+        4,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1562,
+      "observed_rankmax_p50_ns": 1562,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "q_norm",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1222,
+      "observed_rankmax_p50_ns": 1222,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "q_norm",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1222,
+      "observed_rankmax_p50_ns": 1222,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "q_norm",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1222,
+      "observed_rankmax_p50_ns": 1223,
+      "signed_pct": -0.08176614881438837
+    },
+    {
+      "case": [
+        "q_norm",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1226,
+      "observed_rankmax_p50_ns": 1226,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "q_norm",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1238,
+      "observed_rankmax_p50_ns": 1238,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "q_norm",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1254,
+      "observed_rankmax_p50_ns": 1254,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "q_norm",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1286,
+      "observed_rankmax_p50_ns": 1286,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 958,
+      "observed_rankmax_p50_ns": 958,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 958,
+      "observed_rankmax_p50_ns": 958,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 959,
+      "observed_rankmax_p50_ns": 959,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 962,
+      "observed_rankmax_p50_ns": 962,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 974,
+      "observed_rankmax_p50_ns": 974,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 990,
+      "observed_rankmax_p50_ns": 990,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "qkv",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1022,
+      "observed_rankmax_p50_ns": 1022,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 958,
+      "observed_rankmax_p50_ns": 958,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 958,
+      "observed_rankmax_p50_ns": 958,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 959,
+      "observed_rankmax_p50_ns": 959,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 962,
+      "observed_rankmax_p50_ns": 962,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 974,
+      "observed_rankmax_p50_ns": 974,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 990,
+      "observed_rankmax_p50_ns": 990,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rms",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1022,
+      "observed_rankmax_p50_ns": 1022,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1042,
+      "observed_rankmax_p50_ns": 1042,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1042,
+      "observed_rankmax_p50_ns": 1042,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1043,
+      "observed_rankmax_p50_ns": 1043,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1046,
+      "observed_rankmax_p50_ns": 1046,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1058,
+      "observed_rankmax_p50_ns": 1058,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1074,
+      "observed_rankmax_p50_ns": 1074,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "rope",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1106,
+      "observed_rankmax_p50_ns": 1106,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "stream_copy",
+        201326592,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 4229532,
+      "observed_rankmax_p50_ns": 4229532,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "stream_copy",
+        402653184,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 8457390,
+      "observed_rankmax_p50_ns": 8457390,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "swiglu",
+        3,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1234,
+      "observed_rankmax_p50_ns": 1234,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "swiglu",
+        12,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1234,
+      "observed_rankmax_p50_ns": 1235,
+      "signed_pct": -0.08097165991902688
+    },
+    {
+      "case": [
+        "swiglu",
+        48,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1236,
+      "observed_rankmax_p50_ns": 1235,
+      "signed_pct": 0.08097165991902688
+    },
+    {
+      "case": [
+        "swiglu",
+        192,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1238,
+      "observed_rankmax_p50_ns": 1238,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "swiglu",
+        768,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1250,
+      "observed_rankmax_p50_ns": 1250,
+      "signed_pct": 0.0
+    },
+    {
+      "case": [
+        "swiglu",
+        1536,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1266,
+      "observed_rankmax_p50_ns": 1267,
+      "signed_pct": -0.07892659826361781
+    },
+    {
+      "case": [
+        "swiglu",
+        3072,
+        1,
+        0
+      ],
+      "method": "interpolate",
+      "predicted_rankmax_ns": 1298,
+      "observed_rankmax_p50_ns": 1299,
+      "signed_pct": -0.07698229407235857
+    }
+  ]
+}

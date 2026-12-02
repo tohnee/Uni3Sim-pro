@@ -1,0 +1,11 @@
+test_cluster_eviction_plan_installs_real_connector_on_both_ranks (tests.test_tp2_offload.TPOffloadTests.test_cluster_eviction_plan_installs_real_connector_on_both_ranks) ... ok
+test_only_rank_local_clocks_overlap_and_shard_traffic_joins (tests.test_tp2_offload.TPOffloadTests.test_only_rank_local_clocks_overlap_and_shard_traffic_joins) ... ok
+test_observe_actual_successful_dispatch_and_wire_interval (tests.test_tp2_hooks.ObserverTests.test_observe_actual_successful_dispatch_and_wire_interval) ... ok
+test_scheduler_tags_survive_mp_pickle_and_seal_once (tests.test_tp2_hooks.ObserverTests.test_scheduler_tags_survive_mp_pickle_and_seal_once) ... ok
+test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path (tests.test_vllm_hooks.HooksTests.test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path) ... ok
+test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source (tests.test_vllm_hooks.HooksTests.test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.885s
+
+OK

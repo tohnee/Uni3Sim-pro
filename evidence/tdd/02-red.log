@@ -1,0 +1,27 @@
+test_failed_attempts_are_reported_and_not_counted_as_success (tests.test_metrics.MetricsTests.test_failed_attempts_are_reported_and_not_counted_as_success) ... ok
+test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators (tests.test_metrics.MetricsTests.test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators) ... FAIL
+test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot (tests.test_metrics.MetricsTests.test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot) ... ok
+test_offline_uses_largest_sample_latency_and_has_no_latency_score (tests.test_metrics.MetricsTests.test_offline_uses_largest_sample_latency_and_has_no_latency_score) ... ok
+test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count (tests.test_metrics.MetricsTests.test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count) ... ok
+test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts (tests.test_metrics.MetricsTests.test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts) ... FAIL
+
+======================================================================
+FAIL: test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators (tests.test_metrics.MetricsTests.test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 29, in test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators
+    self.assertAlmostEqual(result["per_request"][0]["tpot_ns"], 560 / 3)
+AssertionError: 220.0 != 186.66666666666666 within 7 places (33.33333333333334 difference)
+
+======================================================================
+FAIL: test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts (tests.test_metrics.MetricsTests.test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 70, in test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts
+    self.assertEqual(result["failed_count"], 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=2)

@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_managed_http_stream_merges_engine_and_two_independent_workers (tests.test_tp2_transport.TransportTests.test_managed_http_stream_merges_engine_and_two_independent_workers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_transport.py", line 17, in test_managed_http_stream_merges_engine_and_two_independent_workers
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 2 != 0 : usage: __main__.py tp2 [-h]
+                       {inventory,plan,capture,control,live,smoke,merge,compare}
+                       ...
+__main__.py tp2: error: argument action: invalid choice: 'transport-smoke' (choose from 'inventory', 'plan', 'capture', 'control', 'live', 'smoke', 'merge', 'compare')
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.083s
+
+FAILED (failures=1)

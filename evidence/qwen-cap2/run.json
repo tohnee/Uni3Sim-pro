@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3-4B",
+  "dtype": "bf16",
+  "cpu_backend": "conformance",
+  "timing_status": "unsupported_a800_analytical_launch",
+  "steps": 4,
+  "kernel_calls": 2052,
+  "max_requests": 2,
+  "workload_sha256": "a0170b858523e9d6ab72f138d9c66fb31cd08e3dca7afc84f4f70700be37d156",
+  "source_commits": {
+    "uni3sim": "ec4c797f3009f918b21df66555118e39430b8e46",
+    "protobridge": "408d4703a86535dc6d2242a88fa64036b6ea92bd"
+  },
+  "patch_sha256": "fa0eb3b1b0793cfd33caf7b3532d182c0d3ca41e9047f06a06b5fc327cd0132c",
+  "mode": "free_scheduler",
+  "storage": null,
+  "topology": null,
+  "policy": null,
+  "cold_tokens": null,
+  "catalog_sha256": null,
+  "source_artifact": "5135a6965c231f35f473feb21bc80136b48f3bbb2b0d51a34c9f0d79e2926088"
+}

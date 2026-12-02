@@ -1,0 +1,14 @@
+test_tampered_member_cannot_pass_crc_only_verification (tests.test_interconnect_release.ReleaseAcceptanceTests.test_tampered_member_cannot_pass_crc_only_verification) ... ERROR
+
+======================================================================
+ERROR: test_tampered_member_cannot_pass_crc_only_verification (tests.test_interconnect_release.ReleaseAcceptanceTests.test_tampered_member_cannot_pass_crc_only_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_interconnect_release.py", line 9, in test_tampered_member_cannot_pass_crc_only_verification
+    from scripts.check_interconnect_release import unpack
+ModuleNotFoundError: No module named 'scripts.check_interconnect_release'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

@@ -1,0 +1,29 @@
+EEF
+======================================================================
+ERROR: test_allocator_records_reservation_separately_from_kv_traffic (tests.test_tp2_hardware_contract.HardwareContracts.test_allocator_records_reservation_separately_from_kv_traffic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_hardware_contract.py", line 20, in test_allocator_records_reservation_separately_from_kv_traffic
+    from uni3sim_pro.tp2_hooks import allocator_geometry
+ImportError: cannot import name 'allocator_geometry' from 'uni3sim_pro.tp2_hooks' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/tp2_hooks.py)
+
+======================================================================
+ERROR: test_physical_pci_binding_rejects_mig_or_two_slices_of_one_device (tests.test_tp2_hardware_contract.HardwareContracts.test_physical_pci_binding_rejects_mig_or_two_slices_of_one_device)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_hardware_contract.py", line 12, in test_physical_pci_binding_rejects_mig_or_two_slices_of_one_device
+    from uni3sim_pro.tp2_cli import physical_pci
+ImportError: cannot import name 'physical_pci' from 'uni3sim_pro.tp2_cli' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/tp2_cli.py)
+
+======================================================================
+FAIL: test_pynccl_core_excludes_out_of_place_allocation (tests.test_tp2_hardware_contract.HardwareContracts.test_pynccl_core_excludes_out_of_place_allocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_hardware_contract.py", line 62, in test_pynccl_core_excludes_out_of_place_allocation
+    self.assertEqual(op["core_end_ns"]-op["core_begin_ns"],2000)
+AssertionError: 2600 != 2000
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+FAILED (failures=1, errors=2)

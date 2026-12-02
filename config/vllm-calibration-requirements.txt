@@ -1,0 +1,7 @@
+# CPython 3.11, Linux x86_64, NVIDIA. Pip verifies the full vLLM wheel.
+vllm @ https://files.pythonhosted.org/packages/47/33/d19e0763c34392ec956534536fa837c060495bfff31ed83452135ea7608d/vllm-0.11.0-cp38-abi3-manylinux1_x86_64.whl#sha256=3861c75ff2b12e24f6d179ff5c084d791b42ded8675d76c8706697c79f68cd62
+torch==2.8.0
+transformers==4.57.1
+numpy==2.2.6
+PyYAML==6.0.3
+zstandard==0.25.0

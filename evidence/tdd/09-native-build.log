@@ -1,0 +1,6 @@
+test_official_calculators_match_both_virtual_qwen_requests (tests.test_upstream_scores.UpstreamScoreTests.test_official_calculators_match_both_virtual_qwen_requests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 26.389s
+
+OK

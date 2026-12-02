@@ -1,0 +1,18 @@
+{
+  "repetitions":5,
+  "operations":{
+    "decode-buffer":{"kind":"all_reduce","algorithm":"ring","ranks":[0,1],"payload_bytes":40960},
+    "ring-1MiB":{"kind":"all_reduce","algorithm":"ring","ranks":[0,1,2,3,4,5,6,7],"payload_bytes":1048576},
+    "switched-64KiB":{"kind":"all_reduce","algorithm":"ring","ranks":[0,1,2,3],"payload_bytes":65536}
+  },
+  "cases":[
+    {"id":"clean","operation":"decode-buffer","fabric":{"lanes":2}},
+    {"id":"sack","operation":"decode-buffer","fabric":{"lanes":2,"ber":1e-5,"retry":"sack"}},
+    {"id":"gobackn","operation":"decode-buffer","fabric":{"lanes":2,"ber":1e-5,"retry":"gobackn"}},
+    {"id":"rs544-sack","operation":"decode-buffer","fabric":{"lanes":2,"ber":1e-5,"fec":"rs544","retry":"sack"}},
+    {"id":"credit32","operation":"ring-1MiB","fabric":{"credits":32}},
+    {"id":"credit256","operation":"ring-1MiB","fabric":{"credits":256}},
+    {"id":"idle-switch","operation":"switched-64KiB","fabric":{"topology":"switched"}},
+    {"id":"40Gbps-background","operation":"switched-64KiB","fabric":{"topology":"switched","background_gbps":40}}
+  ]
+}

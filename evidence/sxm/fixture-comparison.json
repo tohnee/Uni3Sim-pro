@@ -1,0 +1,699 @@
+{
+  "schema": 1,
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "cohort_sha256": "fb8f6a642b7ec5f487f661eb98748b5bbe5daf4bc7e26f1b94a558f7f5abfef9",
+  "service_contract": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "vllm": "0.11.0",
+    "dtype": "bfloat16",
+    "tensor_parallel": 2,
+    "kv_mode": "resident",
+    "attention": "FLASH_ATTN",
+    "max_seqs": 2,
+    "max_batched_tokens": 64,
+    "max_model_len": 128,
+    "kv_blocks": 64,
+    "block_size": 16,
+    "prefix_caching": false
+  },
+  "runtime_differences": {},
+  "paired_requests": {
+    "on": {
+      "a": {
+        "same_output": true,
+        "issue_h100_minus_h20_ns": 0
+      },
+      "b": {
+        "same_output": true,
+        "issue_h100_minus_h20_ns": 0
+      }
+    },
+    "off": {
+      "a": {
+        "same_output": true,
+        "issue_h100_minus_h20_ns": 0
+      },
+      "b": {
+        "same_output": true,
+        "issue_h100_minus_h20_ns": 0
+      }
+    }
+  },
+  "observed_h100_over_h20": null,
+  "targets": {
+    "h20-sxm-141gb": {
+      "holdout": {
+        "add_rms": {
+          "n_cases": 7,
+          "mape_pct": 0.017432881147370707,
+          "bias_pct": -0.017432881147370707
+        },
+        "ag": {
+          "n_cases": 3,
+          "mape_pct": 0.03165558721114348,
+          "bias_pct": 0.03165558721114348
+        },
+        "ag_gemm": {
+          "n_cases": 3,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "ar": {
+          "n_cases": 7,
+          "mape_pct": 0.026777440445605434,
+          "bias_pct": -0.026777440445605434
+        },
+        "cache_copy": {
+          "n_cases": 2,
+          "mape_pct": 0.009305788200258958,
+          "bias_pct": -0.009305788200258958
+        },
+        "d2h": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "d2h_gemm": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "decode": {
+          "n_cases": 9,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "down": {
+          "n_cases": 7,
+          "mape_pct": 0.010946907498632363,
+          "bias_pct": 0.010946907498632363
+        },
+        "duplex": {
+          "n_cases": 2,
+          "mape_pct": 0.0007878482289225275,
+          "bias_pct": 0.0007878482289225275
+        },
+        "extend": {
+          "n_cases": 12,
+          "mape_pct": 0.04270725479829651,
+          "bias_pct": -6.739302192230549e-06
+        },
+        "gate_up": {
+          "n_cases": 7,
+          "mape_pct": 0.008812902088657053,
+          "bias_pct": 0.008812902088657053
+        },
+        "h2d": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "k_norm": {
+          "n_cases": 7,
+          "mape_pct": 0.01851932421869889,
+          "bias_pct": 0.00021603877896149624
+        },
+        "kv_write": {
+          "n_cases": 7,
+          "mape_pct": 0.015691859109164978,
+          "bias_pct": 0.015691859109164978
+        },
+        "lm_head": {
+          "n_cases": 3,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "mixed": {
+          "n_cases": 8,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "o": {
+          "n_cases": 7,
+          "mape_pct": 0.028892163723624544,
+          "bias_pct": -0.028892163723624544
+        },
+        "peer_duplex": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "prefill": {
+          "n_cases": 21,
+          "mape_pct": 0.011664205522872385,
+          "bias_pct": -0.011664205522872385
+        },
+        "q_norm": {
+          "n_cases": 7,
+          "mape_pct": 0.018351064346999735,
+          "bias_pct": -0.018351064346999735
+        },
+        "qkv": {
+          "n_cases": 7,
+          "mape_pct": 0.011548677676406374,
+          "bias_pct": 0.011548677676406374
+        },
+        "rms": {
+          "n_cases": 7,
+          "mape_pct": 0.011548677676406374,
+          "bias_pct": 0.011548677676406374
+        },
+        "rope": {
+          "n_cases": 7,
+          "mape_pct": 0.021293221533615268,
+          "bias_pct": 0.0006341987053943525
+        },
+        "stream_copy": {
+          "n_cases": 2,
+          "mape_pct": 9.457311117566647e-06,
+          "bias_pct": -9.457311117566647e-06
+        },
+        "swiglu": {
+          "n_cases": 7,
+          "mape_pct": 0.02739885165698532,
+          "bias_pct": -0.00892992562503414
+        }
+      },
+      "train_cells": 291,
+      "holdout_cells": 157,
+      "arms": {
+        "on": {
+          "operators": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 193335.0,
+                "percent": 31.8440861100588
+              },
+              "p90_tpot_ns": {
+                "signed": 198073.0,
+                "percent": 37.865226534123494
+              },
+              "p99_ttft_ns": {
+                "signed": 193362.0,
+                "percent": 31.66219913771506
+              },
+              "p99_tpot_ns": {
+                "signed": 198073.0,
+                "percent": 37.865226534123494
+              },
+              "output_tok_s": {
+                "signed": -953.5368458206781,
+                "percent": -26.131677259715683
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 707347.8999999999,
+                "percent": 116.50682720339958
+              },
+              "p90_tpot_ns": {
+                "signed": 185992.59999999998,
+                "percent": 35.555840183521305
+              },
+              "p99_ttft_ns": {
+                "signed": 763783.3900000001,
+                "percent": 125.06625806652336
+              },
+              "p99_tpot_ns": {
+                "signed": 186064.95999999996,
+                "percent": 35.56967310265723
+              },
+              "output_tok_s": {
+                "signed": -1394.6053519058746,
+                "percent": -38.21915966898049
+              }
+            }
+          },
+          "service_adjusted": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47430.0,
+                "percent": -7.812165434091545
+              },
+              "p90_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -7.149684572739438
+              },
+              "p99_ttft_ns": {
+                "signed": -47403.0,
+                "percent": -7.762038175676229
+              },
+              "p99_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -7.149684572739438
+              },
+              "output_tok_s": {
+                "signed": 309.8590206461449,
+                "percent": 8.491686460807601
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 263600.1,
+                "percent": 43.417406486255
+              },
+              "p90_tpot_ns": {
+                "signed": 19030.166666666744,
+                "percent": 3.6379595998215914
+              },
+              "p99_ttft_ns": {
+                "signed": 321794.91000000003,
+                "percent": 52.69253794397605
+              },
+              "p99_tpot_ns": {
+                "signed": 33225.716666666674,
+                "percent": 6.351695023258779
+              },
+              "output_tok_s": {
+                "signed": 20.949201042772984,
+                "percent": 0.5741128545771936
+              }
+            }
+          }
+        },
+        "off": {
+          "operators": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 99735.0,
+                "percent": 14.23301414239436
+              },
+              "p90_tpot_ns": {
+                "signed": 104473.0,
+                "percent": 16.940651856656398
+              },
+              "p99_ttft_ns": {
+                "signed": 99762.0,
+                "percent": 14.164642206550306
+              },
+              "p99_tpot_ns": {
+                "signed": 104473.0,
+                "percent": 16.940651856656398
+              },
+              "output_tok_s": {
+                "signed": -421.2888888979619,
+                "percent": -13.517054000291106
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 613747.8999999999,
+                "percent": 87.5869307721947
+              },
+              "p90_tpot_ns": {
+                "signed": 92392.59999999998,
+                "percent": 14.981773958164421
+              },
+              "p99_ttft_ns": {
+                "signed": 670183.3900000001,
+                "percent": 95.15554952910894
+              },
+              "p99_tpot_ns": {
+                "signed": 92464.95999999996,
+                "percent": 14.993507377979563
+              },
+              "output_tok_s": {
+                "signed": -862.3573949831584,
+                "percent": -27.668737018034637
+              }
+            }
+          },
+          "service_adjusted": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47430.0,
+                "percent": -6.768655544931714
+              },
+              "p90_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -6.06453705205124
+              },
+              "p99_ttft_ns": {
+                "signed": -47403.0,
+                "percent": -6.730483896845533
+              },
+              "p99_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -6.06453705205124
+              },
+              "output_tok_s": {
+                "signed": 223.2921507656106,
+                "percent": 7.1643286573146145
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 170000.09999999998,
+                "percent": 24.260428410372036
+              },
+              "p90_tpot_ns": {
+                "signed": -12169.833333333256,
+                "percent": -1.97337981730716
+              },
+              "p99_ttft_ns": {
+                "signed": 228194.91000000003,
+                "percent": 32.40010478444647
+              },
+              "p99_tpot_ns": {
+                "signed": 2025.7166666666744,
+                "percent": 0.3284768390897802
+              },
+              "output_tok_s": {
+                "signed": 262.9630859529416,
+                "percent": 8.43717061280013
+              }
+            }
+          }
+        }
+      }
+    },
+    "h100-sxm-80gb": {
+      "holdout": {
+        "add_rms": {
+          "n_cases": 7,
+          "mape_pct": 0.043960056251227515,
+          "bias_pct": 0.043960056251227515
+        },
+        "ag": {
+          "n_cases": 3,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "ag_gemm": {
+          "n_cases": 3,
+          "mape_pct": 0.05220569042025577,
+          "bias_pct": -3.700743415417189e-15
+        },
+        "ar": {
+          "n_cases": 7,
+          "mape_pct": 0.06615120205181972,
+          "bias_pct": 0.06615120205181972
+        },
+        "cache_copy": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "d2h": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "d2h_gemm": {
+          "n_cases": 2,
+          "mape_pct": 0.00025062279765397655,
+          "bias_pct": -0.00025062279765397655
+        },
+        "decode": {
+          "n_cases": 9,
+          "mape_pct": 0.04664624759495892,
+          "bias_pct": 0.009297948578515205
+        },
+        "down": {
+          "n_cases": 7,
+          "mape_pct": 0.013670539986329213,
+          "bias_pct": -0.013670539986329213
+        },
+        "duplex": {
+          "n_cases": 2,
+          "mape_pct": 0.0002507421969055734,
+          "bias_pct": -0.0002507421969055734
+        },
+        "extend": {
+          "n_cases": 12,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "gate_up": {
+          "n_cases": 7,
+          "mape_pct": 0.05415477106320367,
+          "bias_pct": -0.032125913259477876
+        },
+        "h2d": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "k_norm": {
+          "n_cases": 7,
+          "mape_pct": 0.034438156457336104,
+          "bias_pct": -0.012134152888695507
+        },
+        "kv_write": {
+          "n_cases": 7,
+          "mape_pct": 0.0199388130284068,
+          "bias_pct": 0.0199388130284068
+        },
+        "lm_head": {
+          "n_cases": 3,
+          "mape_pct": 0.02614379084967163,
+          "bias_pct": -0.02614379084967163
+        },
+        "mixed": {
+          "n_cases": 8,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "o": {
+          "n_cases": 7,
+          "mape_pct": 0.07327859271086178,
+          "bias_pct": 0.07327859271086178
+        },
+        "peer_duplex": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "prefill": {
+          "n_cases": 21,
+          "mape_pct": 0.01408411473649113,
+          "bias_pct": -0.01408411473649113
+        },
+        "q_norm": {
+          "n_cases": 7,
+          "mape_pct": 0.011680878402055481,
+          "bias_pct": -0.011680878402055481
+        },
+        "qkv": {
+          "n_cases": 7,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "rms": {
+          "n_cases": 7,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "rope": {
+          "n_cases": 7,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "stream_copy": {
+          "n_cases": 2,
+          "mape_pct": 0.0,
+          "bias_pct": 0.0
+        },
+        "swiglu": {
+          "n_cases": 7,
+          "mape_pct": 0.04540745888200431,
+          "bias_pct": -0.02227269890513948
+        }
+      },
+      "train_cells": 291,
+      "holdout_cells": 157,
+      "arms": {
+        "on": {
+          "operators": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": 50515.0,
+                "percent": 8.320293841516644
+              },
+              "p90_tpot_ns": {
+                "signed": 56333.0,
+                "percent": 10.76906901166125
+              },
+              "p99_ttft_ns": {
+                "signed": 50542.0,
+                "percent": 8.27603597820872
+              },
+              "p99_tpot_ns": {
+                "signed": 56333.0,
+                "percent": 10.76906901166125
+              },
+              "output_tok_s": {
+                "signed": -315.55805328457745,
+                "percent": -8.647868450263845
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 437519.9,
+                "percent": 72.0636272297531
+              },
+              "p90_tpot_ns": {
+                "signed": 44270.59999999998,
+                "percent": 8.463123685719744
+              },
+              "p99_ttft_ns": {
+                "signed": 481247.39000000013,
+                "percent": 78.80219844998308
+              },
+              "p99_tpot_ns": {
+                "signed": 44326.76000000001,
+                "percent": 8.473859682661061
+              },
+              "output_tok_s": {
+                "signed": -831.5766981571351,
+                "percent": -22.789359412996287
+              }
+            }
+          },
+          "service_adjusted": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47430.0,
+                "percent": -7.812165434091545
+              },
+              "p90_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -7.149684572739438
+              },
+              "p99_ttft_ns": {
+                "signed": -47403.0,
+                "percent": -7.762038175676229
+              },
+              "p99_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -7.149684572739438
+              },
+              "output_tok_s": {
+                "signed": 309.8590206461449,
+                "percent": 8.491686460807601
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 121022.1000000001,
+                "percent": 19.933473885329352
+              },
+              "p90_tpot_ns": {
+                "signed": -23792.13333333336,
+                "percent": -4.548295418339392
+              },
+              "p99_ttft_ns": {
+                "signed": 166527.80999999994,
+                "percent": 27.268215482812423
+              },
+              "p99_tpot_ns": {
+                "signed": -13353.513333333365,
+                "percent": -2.5527649270375385
+              },
+              "output_tok_s": {
+                "signed": 336.18811549374686,
+                "percent": 9.213235305106133
+              }
+            }
+          }
+        },
+        "off": {
+          "operators": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -43085.0,
+                "percent": -6.14858790118876
+              },
+              "p90_tpot_ns": {
+                "signed": -37267.0,
+                "percent": -6.042970650235122
+              },
+              "p99_ttft_ns": {
+                "signed": -43058.0,
+                "percent": -6.113561918662848
+              },
+              "p99_tpot_ns": {
+                "signed": -37267.0,
+                "percent": -6.042970650235122
+              },
+              "output_tok_s": {
+                "signed": 216.68990363813873,
+                "percent": 6.95249555822968
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 343919.9,
+                "percent": 49.080230616642645
+              },
+              "p90_tpot_ns": {
+                "signed": -49329.40000000002,
+                "percent": -7.998929787579053
+              },
+              "p99_ttft_ns": {
+                "signed": 387647.39000000013,
+                "percent": 55.0398606849609
+              },
+              "p99_tpot_ns": {
+                "signed": -49273.23999999999,
+                "percent": -7.9898232527971444
+              },
+              "output_tok_s": {
+                "signed": -299.3287412344189,
+                "percent": -9.60396266250633
+              }
+            }
+          },
+          "service_adjusted": {
+            "locked_profile": {
+              "p90_ttft_ns": {
+                "signed": -47430.0,
+                "percent": -6.768655544931714
+              },
+              "p90_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -6.06453705205124
+              },
+              "p99_ttft_ns": {
+                "signed": -47403.0,
+                "percent": -6.730483896845533
+              },
+              "p99_tpot_ns": {
+                "signed": -37400.0,
+                "percent": -6.06453705205124
+              },
+              "output_tok_s": {
+                "signed": 223.2921507656106,
+                "percent": 7.1643286573146145
+              }
+            },
+            "free": {
+              "p90_ttft_ns": {
+                "signed": 27422.100000000093,
+                "percent": 3.9133617798581612
+              },
+              "p90_tpot_ns": {
+                "signed": -54992.1333333333,
+                "percent": -8.917161234527859
+              },
+              "p99_ttft_ns": {
+                "signed": 72927.80999999994,
+                "percent": 10.354607320996779
+              },
+              "p99_tpot_ns": {
+                "signed": -44553.51333333331,
+                "percent": -7.224503540349165
+              },
+              "output_tok_s": {
+                "signed": 528.5086201746494,
+                "percent": 16.957199078303624
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

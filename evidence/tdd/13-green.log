@@ -1,0 +1,9 @@
+test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step (tests.test_calibration.CalibrationTests.test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step) ... ok
+test_corrupt_or_incomplete_capture_is_rejected_before_scoring (tests.test_calibration.CalibrationTests.test_corrupt_or_incomplete_capture_is_rejected_before_scoring) ... ok
+test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback (tests.test_calibration.CalibrationTests.test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback) ... ok
+test_separate_training_changes_future_batch_admission_without_using_evaluation_times (tests.test_calibration.CalibrationTests.test_separate_training_changes_future_batch_admission_without_using_evaluation_times) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.050s
+
+OK

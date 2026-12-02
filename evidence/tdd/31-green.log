@@ -1,0 +1,6 @@
+test_paired_seed_ablation_reports_packet_mechanisms_and_rates (tests.test_fabric_mechanisms.MechanismTests.test_paired_seed_ablation_reports_packet_mechanisms_and_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.334s
+
+OK

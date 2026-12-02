@@ -1,0 +1,41 @@
+test_actual_collectives_and_design_parameters_reach_the_native_injectors (tests.test_packet_backend.PacketTests.test_actual_collectives_and_design_parameters_reach_the_native_injectors) ... FAIL
+test_competing_traffic_and_explicit_topology_reach_both_models (tests.test_packet_backend.PacketTests.test_competing_traffic_and_explicit_topology_reach_both_models) ... FAIL
+test_incomplete_or_ambiguous_native_run_is_never_scored (tests.test_packet_backend.PacketTests.test_incomplete_or_ambiguous_native_run_is_never_scored) ... FAIL
+test_real_switched_stencil_enforces_read_response_and_exact_service_delay (tests.test_packet_backend.PacketTests.test_real_switched_stencil_enforces_read_response_and_exact_service_delay) ... FAIL
+
+======================================================================
+FAIL: test_actual_collectives_and_design_parameters_reach_the_native_injectors (tests.test_packet_backend.PacketTests.test_actual_collectives_and_design_parameters_reach_the_native_injectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_packet_backend.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.packet"),"missing native packet execution")
+AssertionError: unexpectedly None : missing native packet execution
+
+======================================================================
+FAIL: test_competing_traffic_and_explicit_topology_reach_both_models (tests.test_packet_backend.PacketTests.test_competing_traffic_and_explicit_topology_reach_both_models)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_packet_backend.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.packet"),"missing native packet execution")
+AssertionError: unexpectedly None : missing native packet execution
+
+======================================================================
+FAIL: test_incomplete_or_ambiguous_native_run_is_never_scored (tests.test_packet_backend.PacketTests.test_incomplete_or_ambiguous_native_run_is_never_scored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_packet_backend.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.packet"),"missing native packet execution")
+AssertionError: unexpectedly None : missing native packet execution
+
+======================================================================
+FAIL: test_real_switched_stencil_enforces_read_response_and_exact_service_delay (tests.test_packet_backend.PacketTests.test_real_switched_stencil_enforces_read_response_and_exact_service_delay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_packet_backend.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.packet"),"missing native packet execution")
+AssertionError: unexpectedly None : missing native packet execution
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

@@ -1,0 +1,9 @@
+test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret (tests.test_fabric_search.SearchTests.test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret) ... ok
+test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network (tests.test_fabric_search.SearchTests.test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network) ... ok
+test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage (tests.test_fabric_search.SearchTests.test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage) ... ok
+test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully (tests.test_fabric_search.SearchTests.test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.127s
+
+OK

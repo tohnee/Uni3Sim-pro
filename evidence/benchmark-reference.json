@@ -1,0 +1,23 @@
+{
+  "mlperf": {
+    "CoreWeave/Server": {
+      "output_tok_s": 56121.33,
+      "p99_ttft_ns": 805524387,
+      "p99_tpot_ns": 63345952
+    },
+    "Lambda/Offline": {
+      "output_tok_s": 65511.9,
+      "p99_ttft_ns": null,
+      "p99_tpot_ns": null
+    },
+    "Lambda/Server": {
+      "output_tok_s": 58195.83,
+      "p99_ttft_ns": 740516100,
+      "p99_tpot_ns": 50795965
+    }
+  },
+  "inferencex_rows": 16,
+  "raw_api_rows_verified": 16,
+  "dated_responses": 5,
+  "pd_system_per_gpu": 104.94322133883476
+}

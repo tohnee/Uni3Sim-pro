@@ -1,0 +1,15 @@
+{
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "target_label": "h20",
+  "worker_processes": 2,
+  "requests": 2,
+  "scheduler_steps": 8,
+  "rank_steps": 16,
+  "received_token_ids": [
+    4,
+    4
+  ],
+  "run_id": "uni32edb4c961cff4e859b6fd70b3dcd901f",
+  "reproduce": "python -m uni3sim_pro tp2 transport-smoke --target h20 --out runs/http-new"
+}

@@ -1,0 +1,13 @@
+E
+======================================================================
+ERROR: test_release_fixture_comparison_checks_source_kind_and_every_metric (tests.test_tp2_release.ReleaseTests.test_release_fixture_comparison_checks_source_kind_and_every_metric)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_release.py", line 9, in test_release_fixture_comparison_checks_source_kind_and_every_metric
+    from scripts.check_interconnect_release import verify_tp2_summary
+ImportError: cannot import name 'verify_tp2_summary' from 'scripts.check_interconnect_release' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/check_interconnect_release.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (errors=1)

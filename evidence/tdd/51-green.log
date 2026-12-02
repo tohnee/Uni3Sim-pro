@@ -1,0 +1,6 @@
+test_new_arrivals_can_be_priced_without_any_service_capture (tests.test_sxm_predict.PredictTests.test_new_arrivals_can_be_priced_without_any_service_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.390s
+
+OK

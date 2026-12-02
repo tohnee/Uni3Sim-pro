@@ -1,0 +1,10 @@
+test_paged_geometry_supports_mixed_long_and_cached_requests (tests.test_sxm_probe.ProbeTests.test_paged_geometry_supports_mixed_long_and_cached_requests) ... ok
+test_same_rank_overlap_and_traffic_accounting (tests.test_sxm_probe.ProbeTests.test_same_rank_overlap_and_traffic_accounting) ... ok
+test_fit_uses_only_training_and_validates_rank_sample_identity (tests.test_sxm_model.SxmModelTests.test_fit_uses_only_training_and_validates_rank_sample_identity) ... ok
+test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank (tests.test_sxm_model.SxmModelTests.test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank) ... ok
+test_qwen_shapes_kv_geometry_and_disjoint_workloads (tests.test_sxm_model.SxmModelTests.test_qwen_shapes_kv_geometry_and_disjoint_workloads) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.082s
+
+OK

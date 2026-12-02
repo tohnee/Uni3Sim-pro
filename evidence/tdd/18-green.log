@@ -1,0 +1,14 @@
+test_batch_script_smoke_from_spooled_location_and_protects_existing_results (tests.test_calibration_job.ClusterJobTests.test_batch_script_smoke_from_spooled_location_and_protects_existing_results) ... ok
+test_client_only_control_quantifies_observer_cost_for_same_workload_and_device (tests.test_calibration_job.ClusterJobTests.test_client_only_control_quantifies_observer_cost_for_same_workload_and_device) ... ok
+test_offload_job_invokes_control_two_captures_and_held_out_native_report (tests.test_calibration_job.ClusterJobTests.test_offload_job_invokes_control_two_captures_and_held_out_native_report) ... ok
+test_cluster_plan_uses_official_server_revision_executor_and_native_connector (tests.test_calibration_cli.WorkflowTests.test_cluster_plan_uses_official_server_revision_executor_and_native_connector) ... ok
+test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed (tests.test_calibration_cli.WorkflowTests.test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed) ... ok
+test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture (tests.test_calibration_cli.WorkflowTests.test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture) ... ok
+test_client_cannot_receive_even_an_intermediate_token_before_engine_release (tests.test_calibration_diagnostics.DiagnosticTests.test_client_cannot_receive_even_an_intermediate_token_before_engine_release) ... ok
+test_observed_token_clock_and_per_request_residuals_survive_empty_choices (tests.test_calibration_diagnostics.DiagnosticTests.test_observed_token_clock_and_per_request_residuals_survive_empty_choices) ... ok
+test_remove_idle_with_arrival_gate_and_telescope_in_each_metric (tests.test_calibration_diagnostics.DiagnosticTests.test_remove_idle_with_arrival_gate_and_telescope_in_each_metric) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.727s
+
+OK

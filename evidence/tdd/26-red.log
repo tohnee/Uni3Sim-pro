@@ -1,0 +1,24 @@
+test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout (tests.test_interconnect_acceptance.AcceptanceTests.test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout) ... FAIL
+test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions (tests.test_interconnect_acceptance.AcceptanceTests.test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions) ... FAIL
+
+======================================================================
+FAIL: test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout (tests.test_interconnect_acceptance.AcceptanceTests.test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_interconnect_acceptance.py", line 14, in test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout
+    with self.assertRaises(Unavailable):native_input(Operation("all_reduce","ring",(0,1),4096),Fabric(lanes=128))
+AssertionError: Unavailable not raised
+
+======================================================================
+FAIL: test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions (tests.test_interconnect_acceptance.AcceptanceTests.test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_interconnect_acceptance.py", line 31, in test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/measure_collectives.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.032s
+
+FAILED (failures=2)

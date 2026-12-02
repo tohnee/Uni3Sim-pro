@@ -1,0 +1,7 @@
+test_release_fixture_comparison_checks_source_kind_and_every_metric (tests.test_tp2_release.ReleaseTests.test_release_fixture_comparison_checks_source_kind_and_every_metric) ... ok
+test_exact_wheel_dispatch_and_last_dim_logits_layout_through_observer (tests.test_tp2_wheel.WheelContracts.test_exact_wheel_dispatch_and_last_dim_logits_layout_through_observer) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.584s
+
+OK

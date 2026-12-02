@@ -1,0 +1,8 @@
+test_h20_keeps_h200_packet_prior_out_of_target_errors (tests.test_tp2_compare.ComparisonTests.test_h20_keeps_h200_packet_prior_out_of_target_errors) ... ok
+test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) ... ok
+test_micro_replacement_on_matching_dispatch_and_independent_train_eval (tests.test_tp2_compare.ComparisonTests.test_micro_replacement_on_matching_dispatch_and_independent_train_eval) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.618s
+
+OK

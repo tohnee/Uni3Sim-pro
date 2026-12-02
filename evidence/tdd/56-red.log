@@ -1,0 +1,14 @@
+test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions (tests.test_sxm_job.JobTests.test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions) ... ERROR
+
+======================================================================
+ERROR: test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions (tests.test_sxm_job.JobTests.test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_job.py", line 6, in test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions
+    from uni3sim_pro.sxm_cli import diagnostic_commands
+ImportError: cannot import name 'diagnostic_commands' from 'uni3sim_pro.sxm_cli' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/sxm_cli.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (errors=1)

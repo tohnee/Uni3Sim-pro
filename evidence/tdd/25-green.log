@@ -1,0 +1,8 @@
+test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar (tests.test_fabric_cli.FabricCLITests.test_operation_and_timeline_share_idempotent_geometry_and_resource_calendar) ... ok
+test_protocol_matrix_records_executed_middleware_and_topology (tests.test_fabric_cli.FabricCLITests.test_protocol_matrix_records_executed_middleware_and_topology) ... ok
+test_sweep_cli_and_published_h200_anchor (tests.test_fabric_cli.FabricCLITests.test_sweep_cli_and_published_h200_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.910s
+
+OK

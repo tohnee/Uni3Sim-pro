@@ -1,0 +1,12 @@
+test_client_cannot_receive_even_an_intermediate_token_before_engine_release (tests.test_calibration_diagnostics.DiagnosticTests.test_client_cannot_receive_even_an_intermediate_token_before_engine_release) ... ok
+test_observed_token_clock_and_per_request_residuals_survive_empty_choices (tests.test_calibration_diagnostics.DiagnosticTests.test_observed_token_clock_and_per_request_residuals_survive_empty_choices) ... ok
+test_remove_idle_with_arrival_gate_and_telescope_in_each_metric (tests.test_calibration_diagnostics.DiagnosticTests.test_remove_idle_with_arrival_gate_and_telescope_in_each_metric) ... ok
+test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step (tests.test_calibration.CalibrationTests.test_copy_overlap_is_measured_on_device_axis_and_never_summed_into_step) ... ok
+test_corrupt_or_incomplete_capture_is_rejected_before_scoring (tests.test_calibration.CalibrationTests.test_corrupt_or_incomplete_capture_is_rejected_before_scoring) ... ok
+test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback (tests.test_calibration.CalibrationTests.test_free_uses_native_scheduler_same_arrivals_and_calibrated_step_feedback) ... ok
+test_separate_training_changes_future_batch_admission_without_using_evaluation_times (tests.test_calibration.CalibrationTests.test_separate_training_changes_future_batch_admission_without_using_evaluation_times) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.983s
+
+OK

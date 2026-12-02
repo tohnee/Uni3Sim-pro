@@ -1,0 +1,13 @@
+test_ag_diagnostic_and_error_change_preserve_both_comparators (tests.test_tp2_diagnostics.DiagnosticTests.test_ag_diagnostic_and_error_change_preserve_both_comparators) ... ok
+test_boot_or_runtime_environment_changed_in_workers_is_rejected (tests.test_tp2_diagnostics.DiagnosticTests.test_boot_or_runtime_environment_changed_in_workers_is_rejected) ... ok
+test_packaged_cluster_script_can_plan_without_slurm_or_cuda (tests.test_tp2_diagnostics.DiagnosticTests.test_packaged_cluster_script_can_plan_without_slurm_or_cuda) ... ok
+test_micro_and_hardware_driver_use_same_nccl_configuration (tests.test_tp2_job.JobTests.test_micro_and_hardware_driver_use_same_nccl_configuration) ... ok
+test_plan_uses_two_worker_processes_and_only_switches_intended_backend (tests.test_tp2_job.JobTests.test_plan_uses_two_worker_processes_and_only_switches_intended_backend) ... ok
+test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli (tests.test_tp2_job.JobTests.test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli) ... ok
+test_critical_rank_does_not_compare_absolute_cuda_clocks (tests.test_tp2_merge.MergeTests.test_critical_rank_does_not_compare_absolute_cuda_clocks) ... ok
+test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.666s
+
+OK

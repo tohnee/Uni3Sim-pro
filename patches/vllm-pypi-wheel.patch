@@ -1,0 +1,56 @@
+diff --git a/src/serving/backend/vllm.py b/src/serving/backend/vllm.py
+index bb7bcd5..c83bcf8 100644
+--- a/src/serving/backend/vllm.py
++++ b/src/serving/backend/vllm.py
+@@ -1076,9 +1076,12 @@ class VLLMBackend:
+         scheduler_config: VLLMSchedulerConfig,
+         *,
+         in_process: bool = False,
++        pypi_wheel: bool = False,
+     ) -> "VLLMBackend":
+         if type(in_process) is not bool:
+             raise TypeError("vLLM in_process must be boolean")
++        if pypi_wheel and not in_process:
++            raise ValueError("the PyPI wheel calibration adapter requires the in-process scheduler")
+         _validate_native_scheduler_scope(config, scheduler_config)
+         from src.serving.backend.vllm_scheduler_process import (
+             VLLMSchedulerProcess,
+@@ -1096,7 +1099,7 @@ class VLLMBackend:
+             _verify_no_accelerator_access,
+             _verify_pinned_vllm_source,
+         )
+-        _, version, package_manifest = _verify_pinned_vllm_source()
++        _, version, package_manifest = _verify_pinned_vllm_source(pypi_wheel=pypi_wheel)
+         os.environ["HF_HUB_OFFLINE"] = "1"
+         os.environ["TRANSFORMERS_OFFLINE"] = "1"
+         os.environ["VLLM_NO_USAGE_STATS"] = "1"
+diff --git a/src/serving/backend/vllm_scheduler_process.py b/src/serving/backend/vllm_scheduler_process.py
+index 8b2d545..6f6438d 100644
+--- a/src/serving/backend/vllm_scheduler_process.py
++++ b/src/serving/backend/vllm_scheduler_process.py
+@@ -762,7 +762,7 @@ def _package_python_manifest(package_root: Path) -> tuple[int, str]:
+     return len(source_paths), manifest.hexdigest()
+ 
+ 
+-def _verify_pinned_vllm_source() -> tuple[Path, str, str]:
++def _verify_pinned_vllm_source(*, pypi_wheel: bool = False) -> tuple[Path, str, str]:
+     version = importlib.metadata.version("vllm")
+     if version != VLLM_SCHEDULER_VERSION:
+         raise RuntimeError(
+@@ -783,10 +783,14 @@ def _verify_pinned_vllm_source() -> tuple[Path, str, str]:
+             "installed vLLM Python source count differs from the audited "
+             f"wheel: expected {_PINNED_PACKAGE_PYTHON_FILE_COUNT}, "
+             f"got {package_file_count}")
+-    if package_manifest != _PINNED_PACKAGE_PYTHON_MANIFEST_SHA256:
++    # CPython ABI3, manylinux1 x86_64 PyPI v0.11.0. The full wheel and its
++    # individual Python members are audited in Uni3Sim-pro's wheel-audit.json.
++    expected_manifest = ("bbdb44417f74916986eb0ab4e24998bb6a222c6c2ef57db8a662d77bb14d7aea"
++                         if pypi_wheel else _PINNED_PACKAGE_PYTHON_MANIFEST_SHA256)
++    if package_manifest != expected_manifest:
+         raise RuntimeError(
+             "installed vLLM Python source manifest differs from the audited "
+-            f"wheel: expected {_PINNED_PACKAGE_PYTHON_MANIFEST_SHA256}, "
++            f"wheel: expected {expected_manifest}, "
+             f"got {package_manifest}")
+     for relative_path, expected_hash in _PINNED_SOURCE_HASHES:
+         source_path = package_root / relative_path

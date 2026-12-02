@@ -1,0 +1,37 @@
+test_cluster_plan_uses_official_server_revision_executor_and_native_connector (tests.test_calibration_cli.WorkflowTests.test_cluster_plan_uses_official_server_revision_executor_and_native_connector) ... FAIL
+test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed (tests.test_calibration_cli.WorkflowTests.test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed) ... FAIL
+test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture (tests.test_calibration_cli.WorkflowTests.test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture) ... FAIL
+
+======================================================================
+FAIL: test_cluster_plan_uses_official_server_revision_executor_and_native_connector (tests.test_calibration_cli.WorkflowTests.test_cluster_plan_uses_official_server_revision_executor_and_native_connector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_cli.py", line 20, in test_cluster_plan_uses_official_server_revision_executor_and_native_connector
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'calibration' (choose from 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+======================================================================
+FAIL: test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed (tests.test_calibration_cli.WorkflowTests.test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_cli.py", line 56, in test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed
+    self.assertIn("H2D",p.stderr)
+AssertionError: 'H2D' not found in "usage: __main__.py [-h]\n                   {simulate,replay,locked,compare,memory,supply,reference}\n                   ...\n__main__.py: error: argument command: invalid choice: 'calibration' (choose from 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')\n"
+
+======================================================================
+FAIL: test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture (tests.test_calibration_cli.WorkflowTests.test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_cli.py", line 38, in test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture
+    self.assertEqual(p.returncode,0,p.stderr[-2500:])
+AssertionError: 127 != 0 : bash: scripts/calibrate-vllm.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.204s
+
+FAILED (failures=3)

@@ -1,0 +1,7 @@
+test_observe_actual_successful_dispatch_and_wire_interval (tests.test_tp2_hooks.ObserverTests.test_observe_actual_successful_dispatch_and_wire_interval) ... ok
+test_scheduler_tags_survive_mp_pickle_and_seal_once (tests.test_tp2_hooks.ObserverTests.test_scheduler_tags_survive_mp_pickle_and_seal_once) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+OK

@@ -1,0 +1,52 @@
+test_hydration_leaves_only_the_research_patch_in_source_provenance (tests.test_integrity.IntegrityTests.test_hydration_leaves_only_the_research_patch_in_source_provenance) ... FAIL
+test_prepare_registers_native_submodule_so_git_can_manage_it (tests.test_integrity.IntegrityTests.test_prepare_registers_native_submodule_so_git_can_manage_it) ... FAIL
+test_request_cannot_emit_after_its_claimed_completion (tests.test_integrity.IntegrityTests.test_request_cannot_emit_after_its_claimed_completion) ... FAIL
+test_step_cannot_start_before_request_arrival (tests.test_integrity.IntegrityTests.test_step_cannot_start_before_request_arrival) ... FAIL
+
+======================================================================
+FAIL: test_hydration_leaves_only_the_research_patch_in_source_provenance (tests.test_integrity.IntegrityTests.test_hydration_leaves_only_the_research_patch_in_source_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_integrity.py", line 34, in test_hydration_leaves_only_the_research_patch_in_source_provenance
+    self.assertEqual(changes,[" M src/serving/schedule/single_pool_engine.py"])
+AssertionError: Lists differ: [' M kernel_dataset/ascend_910b/flash_attn.jso[26225 chars].py'] != [' M src/serving/schedule/single_pool_engine.py']
+
+First differing element 0:
+' M kernel_dataset/ascend_910b/flash_attn.json.zst'
+' M src/serving/schedule/single_pool_engine.py'
+
+First list contains 324 additional elements.
+First extra element 1:
+' M kernel_dataset/ascend_910b/fused_moe.json.zst'
+
+Diff is 28267 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_prepare_registers_native_submodule_so_git_can_manage_it (tests.test_integrity.IntegrityTests.test_prepare_registers_native_submodule_so_git_can_manage_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_integrity.py", line 25, in test_prepare_registers_native_submodule_so_git_can_manage_it
+    self.assertTrue(result.startswith(" 408d4703"),result)
+AssertionError: False is not true : -408d4703a86535dc6d2242a88fa64036b6ea92bd third_party/protobridge
+
+
+======================================================================
+FAIL: test_request_cannot_emit_after_its_claimed_completion (tests.test_integrity.IntegrityTests.test_request_cannot_emit_after_its_claimed_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_integrity.py", line 13, in test_request_cannot_emit_after_its_claimed_completion
+    with self.assertRaises(ValueError): extract(d,{'x':(4,4)})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_step_cannot_start_before_request_arrival (tests.test_integrity.IntegrityTests.test_step_cannot_start_before_request_arrival)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_integrity.py", line 18, in test_step_cannot_start_before_request_arrival
+    with self.assertRaises(ValueError): extract(d,{'x':(4,4)})
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.003s
+
+FAILED (failures=4)

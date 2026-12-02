@@ -1,0 +1,10 @@
+test_four_activate_window_limits_fifth_bank_on_same_dram_rank (tests.test_physics.PhysicsTests.test_four_activate_window_limits_fifth_bank_on_same_dram_rank) ... ok
+test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight (tests.test_physics.PhysicsTests.test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight) ... ok
+test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels (tests.test_distribution.DistributionTests.test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels) ... ok
+test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state (tests.test_distribution.DistributionTests.test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state) ... ok
+test_native_api_observations_supply_the_measured_rate_and_latency_fields (tests.test_snapshots.SnapshotTests.test_native_api_observations_supply_the_measured_rate_and_latency_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.511s
+
+OK

@@ -1,0 +1,14 @@
+test_new_arrivals_can_be_priced_without_any_service_capture (tests.test_sxm_predict.PredictTests.test_new_arrivals_can_be_priced_without_any_service_capture) ... ERROR
+
+======================================================================
+ERROR: test_new_arrivals_can_be_priced_without_any_service_capture (tests.test_sxm_predict.PredictTests.test_new_arrivals_can_be_priced_without_any_service_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_predict.py", line 9, in test_new_arrivals_can_be_priced_without_any_service_capture
+    from uni3sim_pro.sxm_cli import predict
+ImportError: cannot import name 'predict' from 'uni3sim_pro.sxm_cli' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/sxm_cli.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+FAILED (errors=1)

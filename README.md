@@ -1,0 +1,111 @@
+# Uni3Sim-pro
+
+Uni3Sim-pro 为 Qwen3-4B BF16 服务建立可复现的计算、KV 存储与互连实验。当前版本支持 **NVIDIA H20 SXM5 141GB** 和 **NVIDIA H100 SXM5 80GB** 独立校准。在每种卡上采两 rank 的 291 个训练形状与 157 个留出形状，生成该节点的算子价格，驱动 Uni³Sim 单池调度、固定回放和新负载预测。版本日期为 2026-12-02，两种 SKU 的硬件结果待采。[双平台校准、证据与命令](docs/SXM双平台校准.md) · [公开版本和完整下载包](https://github.com/tohnee/Uni3Sim-pro/releases)
+
+```bash
+python3.11 scripts/bootstrap.py
+bash scripts/calibrate-sxm.slurm smoke h20-sxm-141gb runs/cpu-h20
+bash scripts/calibrate-sxm.slurm smoke h100-sxm-80gb runs/cpu-h100
+.venv/bin/python -m uni3sim_pro sxm compare --h20 runs/cpu-h20/sxm-report.json --h100 runs/cpu-h100/sxm-report.json --out runs/cpu-pair.json
+```
+
+集群准备好手册中的 GPU 环境和模型后，在相应两卡队列依次执行。可在有 Nsight Compute 权限时追加 `--with-counters`。
+
+```bash
+sbatch --wait --partition="$H20_PARTITION" scripts/calibrate-sxm.slurm live h20-sxm-141gb runs/h20-01 --with-offload
+sbatch --wait --partition="$H100_PARTITION" scripts/calibrate-sxm.slurm live h100-sxm-80gb runs/h100-01 --with-offload
+```
+
+## 既有 TP2、存储与包级实验
+
+面向 LLM serving 的调度、存储与互连研究原型，版本日期 2026-12-02。固定版本的 Uni³Sim 在 CPU 上执行 Qwen3-4B 的原生模型图，输出逐请求事件与 InferenceX、MLPerf 口径的指标。工程包含冷 KV 升迁、vLLM 单卡采集、H200 TP2 通信替换与超节点包级仿真。
+
+基础 TP2 实验包括三种参考通信消息、动态形状补测和 custom AllReduce 成对实验。已验证两进程 rank 日志、HTTP 流式 token、固定回放与自由调度。按模块给出的完成度、测量缺口和下一步见[架构、存储和互连审计](docs/架构存储互连审计.md)。Linux GPU 环境安装、留出实验及输出字段见[TP2 校准与 H20 迁移](docs/TP2校准与H20迁移.md)。
+
+```bash
+python3.11 scripts/bootstrap.py
+bash scripts/calibrate-tp2.slurm smoke h200 runs/tp2-fixture
+.venv/bin/python -m uni3sim_pro tp2 transport-smoke --target h20 --out runs/tp2-http
+bash scripts/calibrate-tp2.slurm plan h20 runs/h20-plan.json
+# 准备好手册中的 GPU 环境和固定权重后，在 H20 队列提交
+sbatch scripts/calibrate-tp2.slurm live h20 runs/h20-pair-01
+```
+
+此前的互连实现包含消息级误差归因、38,880 个设计点的代理搜索及候选复核。单卡 A800 的历史实验及原始研究资料仍可独立复现。[互连实验](docs/互连实现与系统评估.md) · [调度与存储实验](docs/验证结果.md) · [研究设计](research/Uni3Sim-评估与研究方案.md)
+
+## Qwen3-4B TP2 与 ProtoBridge 互连
+
+在解压后的工程根目录运行。构建要求 CMake ≥3.20 和 C++ 编译器。若环境尚无 CMake，安装依赖的命令见[互连复现说明](docs/互连实现与系统评估.md)。
+
+```bash
+python3.11 scripts/bootstrap.py
+export PATH="$PWD/.venv/bin:$PATH"
+python scripts/build_interconnect.py --jobs 6
+python -m uni3sim_pro simulate --interconnect config/interconnect-h200.json --network-backend packet --out runs/qwen-tp2
+python -m uni3sim_pro fabric sweep --run evidence/interconnect/qwen-roofline --grid config/interconnect-grid-small.json --scope all --out runs/fabric-small
+```
+
+## vLLM 单卡校准
+
+本版增加 Qwen3-4B BF16 的 vLLM 0.11.0 采集器。它将客户端首末 token、调度器批次、CUDA 计算流计时和 CPU↔GPU KV 搬运按请求及步骤关联。报告使用同一条轨迹比较固定批次与自由调度，输出逐请求误差、P90/P99、吞吐差值、首个分歧 batch 和校准形状覆盖率。macOS 上已跑通本地 HTTP 采集、Uni³Sim 回放及测试，Linux NVIDIA 真机数据待采。集群依赖、实验设计和已知边界见[单卡校准手册](docs/vLLM-单卡校准.md)，可直接检查[可手算轨迹的报告](evidence/calibration/fixture-report.json)和[本地采集样例](evidence/calibration/loopback-capture.json)。
+
+```bash
+python3.11 scripts/bootstrap.py
+bash scripts/calibrate-vllm.slurm smoke runs/first-smoke
+```
+
+## 从源码启动复现实验
+
+在解压出的 `Uni3Sim-pro` 目录运行。需要 CPython 3.11、Git、Git LFS、C 编译器，以及用于 LoadGen 复核的 C++17 编译器。随包提供 macOS 14+ arm64 和 Linux x86_64（glibc 2.27+）的 Python wheels；本次执行环境为 macOS arm64。所有下列实验使用本地文件。
+
+```bash
+python3.11 scripts/bootstrap.py
+.venv/bin/python -m uni3sim_pro simulate --cap 2 --out runs/cap2
+.venv/bin/python -m uni3sim_pro simulate --cap 1 --out runs/cap1 --keep-raw
+.venv/bin/python -m uni3sim_pro simulate --cap 1 --storage HBF --policy once --out runs/hbf-once
+.venv/bin/python -m uni3sim_pro simulate --cap 1 --storage HBF --policy each-decode --out runs/hbf-each
+.venv/bin/python -m unittest discover -v
+```
+
+bootstrap 校验并恢复两个锁定的 Git 树、324 个 LFS 路径，登记子模块，构建上游的 `lru_sim.so`，应用小范围调度补丁。Git LFS 在非标准路径时可传 `--git-lfs /absolute/path/to/git-lfs`。其他平台可在自行验证的 Python 3.11 环境中安装 [requirements.txt](requirements.txt)，再执行 `python scripts/prepare.py`。四条 simulate 命令的输出路径必须是新目录，便于保留前次实验。
+
+每个运行目录有 `trace.json`（请求、各步、输出 chunk）、`scores.json`（三套计量）、`workload.json` 和 `run.json`（提交、模型、计时状态、步数和内核调用数）。带存储的运行还写入介质参数及逐笔读写日志。加 `--keep-raw` 可保留 `upstream-result/` 下的 Uni³Sim 原始产物。
+
+## 定位调度与计量差异
+
+以下命令直接使用随包实验，可在新运行完成前执行。原始基准对照会编译随包 LoadGen 源文件，调用其计量路径。
+
+```bash
+.venv/bin/python -m uni3sim_pro replay --trace evidence/qwen-cap1/trace.json --out runs/rescore.json
+.venv/bin/python -m uni3sim_pro compare --left evidence/qwen-cap2/trace.json --right evidence/qwen-cap1/trace.json --out runs/difference.json
+.venv/bin/python -m uni3sim_pro locked --trace evidence/qwen-cap2/trace.json --costs config/locked-costs.json --out runs/locked.json
+.venv/bin/python -m uni3sim_pro replay --trace runs/locked.json --out runs/locked-scores.json
+.venv/bin/python scripts/check_upstream_scores.py --trace evidence/qwen-cap1/trace.json --out runs/native-parity.json
+.venv/bin/python -m uni3sim_pro reference --out runs/public-reference.json
+```
+
+自由调度重建批成员，固定回放保留批成员和 token 序列，仅替换指定步的耗时。真实引擎或客户端可生成相同的纳秒级 trace，显式区分发出请求、首个 choices、最后 choices、LoadGen 首 token 回调与最终完成。[接口、分位数和吞吐分母](docs/设计与计量.md)
+
+## 运行存储事务
+
+```bash
+.venv/bin/python -m uni3sim_pro memory --medium HBF --input config/read-trace.json --out runs/hbf-reads.json
+.venv/bin/python -m uni3sim_pro supply --medium HBF --mode joint --topology cascade --bytes 8192 --hot-bytes 4096 --out runs/joint.json
+```
+
+可选介质名见[八类配置](config/media.json)。`memory` 可给定地址、时间、大小与操作。`supply` 支持直接读取、升迁至 HBM、从 DDR backing 恢复及热冷字节联合供给，支持 peer/cascade。原生调度集成的受测模式是单池、深度 1 的冷 KV 升迁。每个参数的物理含义、案例基线、适用域和器件验证路径见[存储模型](docs/存储模型.md)。
+
+## 工程索引
+
+| 路径 | 内容 |
+|---|---|
+| [uni3sim_pro](uni3sim_pro) · [patches](patches) | 逐请求调度回放、基准评分、设备与多层存储实现，以及进入上游调度循环的补丁 |
+| [scripts](scripts) · [tests](tests) · [config](config) | 准备源码、启动真实上游 CLI、原生评分差分、构建下载包、TDD 测试、设备和实验配置 |
+| [sources](sources) · [wheels](wheels) | 两个固定提交的 Git 对象包、去重的 LFS 有效载荷、版本/散列锁、两种平台的依赖及原始评分代码。bootstrap 后可在 `upstream/uni3sim/` 编辑源码，在 `third_party/protobridge/` 检查对应子模块 |
+| [evidence](evidence) | 四次 Qwen 原生运行的请求轨迹与分数、存储事务、官方基准复核、固定回放、官网 HBFrame 微轨迹，以及[红绿测试过程](evidence/tdd) |
+| [研究方案](research/Uni3Sim-评估与研究方案.md) · [校订后的调研文章](research/Uni3Sim-技术调研校订版.md) | 公开证据、原文逐项修订、竞争基线、误差归因、分阶段研究与拟议论文验收条件 |
+| [research/原始附件](research/原始附件) · [论文清单](research/papers.json) | 用户压缩包原文和 6 份图件的逐字节副本，以及给定目录 15 个 PDF 的原件、大小和 SHA-256 |
+| [research/基准证据](research/基准证据) · [原始 API](research/inferencex-api) · [原始日志](research/official-logs) | InferenceX 的 16 行数据、5 份有日期的 API 响应、MLPerf 的 3 个正式案例、历史 CPU 对照与图 |
+| [互连实现与系统评估](docs/互连实现与系统评估.md) · [运行证据](evidence/interconnect) · [第三方来源](THIRD_PARTY.md) | 原生包级后端、白盒代理、H200 TP2、跨协议执行、介质共享链路与两阶段选型 |
+
+本地修改后用 `python3.11 scripts/package.py --out ../Uni3Sim-pro-local.zip` 重新封装已纳入工程的文件。如在上游工作树改代码，应先将差异纳入 `patches/`，同步准备脚本和测试，或更新源码包及锁。下载包根部的 `MANIFEST.sha256` 列出每份发布文件；在解压后的项目根目录可执行 `shasum -a 256 -c MANIFEST.sha256`。旁置的 `.zip.sha256` 校验整个压缩包。

@@ -1,0 +1,16 @@
+test_attributes_each_matching_step_and_preserves_signed_cancellation (tests.test_fabric_attribution.AttributionTests.test_attributes_each_matching_step_and_preserves_signed_cancellation) ... FAIL
+
+======================================================================
+FAIL: test_attributes_each_matching_step_and_preserves_signed_cancellation (tests.test_fabric_attribution.AttributionTests.test_attributes_each_matching_step_and_preserves_signed_cancellation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_attribution.py", line 15, in test_attributes_each_matching_step_and_preserves_signed_cancellation
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py fabric [-h] {op,timeline,sweep,profiles,anchors} ...
+__main__.py fabric: error: argument fabric_cmd: invalid choice: 'compare' (choose from 'op', 'timeline', 'sweep', 'profiles', 'anchors')
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+test_allocator_records_reservation_separately_from_kv_traffic (tests.test_tp2_hardware_contract.HardwareContracts.test_allocator_records_reservation_separately_from_kv_traffic) ... ok
+test_physical_pci_binding_rejects_mig_or_two_slices_of_one_device (tests.test_tp2_hardware_contract.HardwareContracts.test_physical_pci_binding_rejects_mig_or_two_slices_of_one_device) ... ok
+test_pynccl_core_excludes_out_of_place_allocation (tests.test_tp2_hardware_contract.HardwareContracts.test_pynccl_core_excludes_out_of_place_allocation) ... ok
+test_critical_rank_does_not_compare_absolute_cuda_clocks (tests.test_tp2_merge.MergeTests.test_critical_rank_does_not_compare_absolute_cuda_clocks) ... ok
+test_incomplete_or_incompatible_rank_records_cannot_produce_scores (tests.test_tp2_merge.MergeTests.test_incomplete_or_incompatible_rank_records_cannot_produce_scores) ... ok
+test_observe_actual_successful_dispatch_and_wire_interval (tests.test_tp2_hooks.ObserverTests.test_observe_actual_successful_dispatch_and_wire_interval) ... ok
+test_scheduler_tags_survive_mp_pickle_and_seal_once (tests.test_tp2_hooks.ObserverTests.test_scheduler_tags_survive_mp_pickle_and_seal_once) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+OK

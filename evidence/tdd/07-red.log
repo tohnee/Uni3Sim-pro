@@ -1,0 +1,50 @@
+test_four_activate_window_limits_fifth_bank_on_same_dram_rank (tests.test_physics.PhysicsTests.test_four_activate_window_limits_fifth_bank_on_same_dram_rank) ... FAIL
+test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight (tests.test_physics.PhysicsTests.test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight) ... FAIL
+test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels (tests.test_distribution.DistributionTests.test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels) ... FAIL
+test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state (tests.test_distribution.DistributionTests.test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state) ... FAIL
+test_native_api_observations_supply_the_measured_rate_and_latency_fields (tests.test_snapshots.SnapshotTests.test_native_api_observations_supply_the_measured_rate_and_latency_fields) ... FAIL
+
+======================================================================
+FAIL: test_four_activate_window_limits_fifth_bank_on_same_dram_rank (tests.test_physics.PhysicsTests.test_four_activate_window_limits_fifth_bank_on_same_dram_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_physics.py", line 13, in test_four_activate_window_limits_fifth_bank_on_same_dram_rank
+    self.assertGreaterEqual(reads[4]["end_ns"]-reads[0]["end_ns"],40)
+AssertionError: 16 not greater than or equal to 40
+
+======================================================================
+FAIL: test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight (tests.test_physics.PhysicsTests.test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_physics.py", line 24, in test_full_duplex_hbf_can_send_write_to_another_channel_bank_while_read_is_in_flight
+    self.assertLess(write["end_ns"],read["end_ns"])
+AssertionError: 1000240 not less than 1000020
+
+======================================================================
+FAIL: test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels (tests.test_distribution.DistributionTests.test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_distribution.py", line 29, in test_bootstrap_finds_an_installed_git_lfs_and_selects_compatible_offline_wheels
+    self.assertIsNotNone(importlib.util.find_spec("scripts.bootstrap"),"missing bootstrap")
+AssertionError: unexpectedly None : missing bootstrap
+
+======================================================================
+FAIL: test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state (tests.test_distribution.DistributionTests.test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_distribution.py", line 11, in test_release_is_reproducible_lists_hashes_and_excludes_checkout_and_private_state
+    self.assertIsNotNone(importlib.util.find_spec("scripts.package"),"missing project packager")
+AssertionError: unexpectedly None : missing project packager
+
+======================================================================
+FAIL: test_native_api_observations_supply_the_measured_rate_and_latency_fields (tests.test_snapshots.SnapshotTests.test_native_api_observations_supply_the_measured_rate_and_latency_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_snapshots.py", line 9, in test_native_api_observations_supply_the_measured_rate_and_latency_fields
+    self.assertEqual(r.get("raw_api_rows_verified"),16)
+AssertionError: None != 16
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.312s
+
+FAILED (failures=5)

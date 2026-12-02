@@ -1,0 +1,96 @@
+{
+  "source": "https://github.com/thu-nics/uni3sim-website/blob/91c3ed45a53d2e4d23cab2de24f2814977adc187/data/hbframe-tier.js",
+  "source_sha256": "abed5dbf27b920664deca2c5803952a928fe180c9cd10dddb0987afedc472716",
+  "case_schema": "hbframe-memory-tier-case-v2",
+  "provenance": "author simulation microtraces, not hardware measurements",
+  "rows": [
+    {
+      "id": "direct",
+      "topology": "h2p",
+      "backend": "analytical",
+      "config": "config/host/unified/h2p_s3_basic_l1e.json",
+      "config_sha256": "58e8867641f31e1a264e03d4fe2c82424da6a011788dcc271743e9e21e13e865",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 4003726
+    },
+    {
+      "id": "promote",
+      "topology": "h2p",
+      "backend": "analytical",
+      "config": "config/host/unified/h2p_s3_basic_l1e.json",
+      "config_sha256": "58e8867641f31e1a264e03d4fe2c82424da6a011788dcc271743e9e21e13e865",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 4211835
+    },
+    {
+      "id": "restore",
+      "topology": "h2p",
+      "backend": "analytical",
+      "config": "config/host/unified/h2p_s3_basic_l1e.json",
+      "config_sha256": "58e8867641f31e1a264e03d4fe2c82424da6a011788dcc271743e9e21e13e865",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 10416184
+    },
+    {
+      "id": "striped",
+      "topology": "h2p",
+      "backend": "analytical",
+      "config": "config/host/unified/h2p_s3_striped_l1e.json",
+      "config_sha256": "9eb27d9ce13f33c02ad54b4214f087e485d28e749a07d69091a4edb8db2d0e6a",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 4003726
+    },
+    {
+      "id": "direct",
+      "topology": "h2c",
+      "backend": "analytical",
+      "config": "config/host/unified/h2c_s3_basic_l1e.json",
+      "config_sha256": "f8be81c96e9ce2a2bc1fe4e807cb20cfa3cc3041935499447573c8d070466043",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 4003726
+    },
+    {
+      "id": "promote",
+      "topology": "h2c",
+      "backend": "analytical",
+      "config": "config/host/unified/h2c_s3_basic_l1e.json",
+      "config_sha256": "f8be81c96e9ce2a2bc1fe4e807cb20cfa3cc3041935499447573c8d070466043",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 4207781
+    },
+    {
+      "id": "restore",
+      "topology": "h2c",
+      "backend": "analytical",
+      "config": "config/host/unified/h2c_s3_basic_l1e.json",
+      "config_sha256": "f8be81c96e9ce2a2bc1fe4e807cb20cfa3cc3041935499447573c8d070466043",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 10412130
+    },
+    {
+      "id": "striped",
+      "topology": "h2c",
+      "backend": "analytical",
+      "config": "config/host/unified/h2c_s3_striped_l1e.json",
+      "config_sha256": "9b1645fdadb583716d3c9c8f1f9df1ed3e9538ab3c0f15f719bdd77f8bcd3847",
+      "block_bytes": 12288,
+      "block_tokens": 16,
+      "layers": 3,
+      "duration_ps": 4205918
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+test_failed_attempts_are_reported_and_not_counted_as_success (tests.test_metrics.MetricsTests.test_failed_attempts_are_reported_and_not_counted_as_success) ... ok
+test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators (tests.test_metrics.MetricsTests.test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators) ... ok
+test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot (tests.test_metrics.MetricsTests.test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot) ... ok
+test_offline_uses_largest_sample_latency_and_has_no_latency_score (tests.test_metrics.MetricsTests.test_offline_uses_largest_sample_latency_and_has_no_latency_score) ... ok
+test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count (tests.test_metrics.MetricsTests.test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count) ... ok
+test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts (tests.test_metrics.MetricsTests.test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts) ... ok
+test_builds_ordered_request_steps_and_preserves_bundled_output (tests.test_replay.ReplayTests.test_builds_ordered_request_steps_and_preserves_bundled_output) ... ok
+test_rejects_missing_output_or_unmatched_step_or_ambiguous_pd_endpoint (tests.test_replay.ReplayTests.test_rejects_missing_output_or_unmatched_step_or_ambiguous_pd_endpoint) ... ok
+test_banks_serve_simultaneous_sram_reads_while_same_bank_queues (tests.test_storage.DeviceTests.test_banks_serve_simultaneous_sram_reads_while_same_bank_queues) ... ok
+test_dram_open_row_conflict_refresh_and_lpddr_wake (tests.test_storage.DeviceTests.test_dram_open_row_conflict_refresh_and_lpddr_wake) ... ok
+test_eight_media_serve_reads_with_accounted_bytes_on_their_own_geometry (tests.test_storage.DeviceTests.test_eight_media_serve_reads_with_accounted_bytes_on_their_own_geometry) ... ok
+test_hbf_host_adapter_splits_crossing_read_and_preserves_each_page (tests.test_storage.DeviceTests.test_hbf_host_adapter_splits_crossing_read_and_preserves_each_page) ... ok
+test_hbf_partial_reads_two_page_cache_and_host_write_constraints (tests.test_storage.DeviceTests.test_hbf_partial_reads_two_page_cache_and_host_write_constraints) ... ok
+test_invalid_parameters_and_backward_submission_are_rejected (tests.test_storage.DeviceTests.test_invalid_parameters_and_backward_submission_are_rejected) ... ok
+test_raw_nand_requires_erase_before_programming_same_page (tests.test_storage.DeviceTests.test_raw_nand_requires_erase_before_programming_same_page) ... ok
+test_ssd_qd_one_waits_for_previous_command_and_programs_more_than_host_writes (tests.test_storage.DeviceTests.test_ssd_qd_one_waits_for_previous_command_and_programs_more_than_host_writes) ... ok
+test_stack_package_bandwidth_process_energy_and_die_geometry_change_observables (tests.test_storage.DeviceTests.test_stack_package_bandwidth_process_energy_and_die_geometry_change_observables) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.022s
+
+OK

@@ -1,0 +1,63 @@
+test_disagreed_token_count_and_illegal_callback_clock_are_rejected (tests.test_client_events.ClientEventsTests.test_disagreed_token_count_and_illegal_callback_clock_are_rejected) ... FAIL
+test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability (tests.test_client_events.ClientEventsTests.test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability) ... FAIL
+test_firsttokencomplete_and_final_count_suffice_for_server (tests.test_client_events.ClientEventsTests.test_firsttokencomplete_and_final_count_suffice_for_server) ... ERROR
+test_offline_accepts_samplecomplete_count_without_first_token_callback (tests.test_client_events.ClientEventsTests.test_offline_accepts_samplecomplete_count_without_first_token_callback) ... ERROR
+test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps (tests.test_client_events.ClientEventsTests.test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps) ... FAIL
+
+======================================================================
+ERROR: test_firsttokencomplete_and_final_count_suffice_for_server (tests.test_client_events.ClientEventsTests.test_firsttokencomplete_and_final_count_suffice_for_server)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_client_events.py", line 26, in test_firsttokencomplete_and_final_count_suffice_for_server
+    self.assertEqual(score(d,"mlperf-server")["per_request"][0]["tpot_ns"],216)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/metrics.py", line 71, in score
+    raise ValueError(f"{key}: LoadGen token mode requires >1 output tokens")
+ValueError: a: LoadGen token mode requires >1 output tokens
+
+======================================================================
+ERROR: test_offline_accepts_samplecomplete_count_without_first_token_callback (tests.test_client_events.ClientEventsTests.test_offline_accepts_samplecomplete_count_without_first_token_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_client_events.py", line 20, in test_offline_accepts_samplecomplete_count_without_first_token_callback
+    self.assertEqual(score(d,"mlperf-offline")["output_tok_s"],10000000)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/metrics.py", line 71, in score
+    raise ValueError(f"{key}: LoadGen token mode requires >1 output tokens")
+ValueError: a: LoadGen token mode requires >1 output tokens
+
+======================================================================
+FAIL: test_disagreed_token_count_and_illegal_callback_clock_are_rejected (tests.test_client_events.ClientEventsTests.test_disagreed_token_count_and_illegal_callback_clock_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_client_events.py", line 41, in test_disagreed_token_count_and_illegal_callback_clock_are_rejected
+    with self.assertRaises(ValueError): score(d,"mlperf-server")
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability (tests.test_client_events.ClientEventsTests.test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_client_events.py", line 33, in test_empty_inferencex_percentile_sentinel_is_separate_from_sample_availability
+    self.assertEqual(result["p90_tpot_ns"],0)
+AssertionError: None != 0
+
+======================================================================
+FAIL: test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps (tests.test_client_events.ClientEventsTests.test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_client_events.py", line 13, in test_sse_choices_and_loadgen_callbacks_can_have_different_timestamps
+    self.assertEqual((inf["ttft_ns"],inf["tpot_ns"]),(80,210))
+AssertionError: Tuples differ: (100, 186.66666666666666) != (80, 210)
+
+First differing element 0:
+100
+80
+
+- (100, 186.66666666666666)
++ (80, 210)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=3, errors=2)

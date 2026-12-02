@@ -1,0 +1,34 @@
+test_client_cannot_receive_even_an_intermediate_token_before_engine_release (tests.test_calibration_diagnostics.DiagnosticTests.test_client_cannot_receive_even_an_intermediate_token_before_engine_release) ... FAIL
+test_observed_token_clock_and_per_request_residuals_survive_empty_choices (tests.test_calibration_diagnostics.DiagnosticTests.test_observed_token_clock_and_per_request_residuals_survive_empty_choices) ... ERROR
+test_remove_idle_with_arrival_gate_and_telescope_in_each_metric (tests.test_calibration_diagnostics.DiagnosticTests.test_remove_idle_with_arrival_gate_and_telescope_in_each_metric) ... ERROR
+
+======================================================================
+ERROR: test_observed_token_clock_and_per_request_residuals_survive_empty_choices (tests.test_calibration_diagnostics.DiagnosticTests.test_observed_token_clock_and_per_request_residuals_survive_empty_choices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_diagnostics.py", line 14, in test_observed_token_clock_and_per_request_residuals_survive_empty_choices
+    first = result["request_diagnostics"]["a"]
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'request_diagnostics'
+
+======================================================================
+ERROR: test_remove_idle_with_arrival_gate_and_telescope_in_each_metric (tests.test_calibration_diagnostics.DiagnosticTests.test_remove_idle_with_arrival_gate_and_telescope_in_each_metric)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_diagnostics.py", line 36, in test_remove_idle_with_arrival_gate_and_telescope_in_each_metric
+    no_idle = result["branches"]["locked_no_idle"]
+              ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'locked_no_idle'
+
+======================================================================
+FAIL: test_client_cannot_receive_even_an_intermediate_token_before_engine_release (tests.test_calibration_diagnostics.DiagnosticTests.test_client_cannot_receive_even_an_intermediate_token_before_engine_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_diagnostics.py", line 26, in test_client_cannot_receive_even_an_intermediate_token_before_engine_release
+    with self.assertRaisesRegex(ValueError, "before scheduler release"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.943s
+
+FAILED (failures=1, errors=2)

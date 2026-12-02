@@ -1,0 +1,6 @@
+test_managed_http_stream_merges_engine_and_two_independent_workers (tests.test_tp2_transport.TransportTests.test_managed_http_stream_merges_engine_and_two_independent_workers) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.340s
+
+OK

@@ -1,0 +1,6 @@
+test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions (tests.test_sxm_job.JobTests.test_diagnostic_job_stays_on_same_allocation_and_requires_both_copy_directions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+OK

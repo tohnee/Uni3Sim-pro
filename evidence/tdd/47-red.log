@@ -1,0 +1,23 @@
+test_paged_geometry_supports_mixed_long_and_cached_requests (tests.test_sxm_probe.ProbeTests.test_paged_geometry_supports_mixed_long_and_cached_requests) ... ERROR
+test_same_rank_overlap_and_traffic_accounting (tests.test_sxm_probe.ProbeTests.test_same_rank_overlap_and_traffic_accounting) ... ERROR
+
+======================================================================
+ERROR: test_paged_geometry_supports_mixed_long_and_cached_requests (tests.test_sxm_probe.ProbeTests.test_paged_geometry_supports_mixed_long_and_cached_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_probe.py", line 6, in test_paged_geometry_supports_mixed_long_and_cached_requests
+    from uni3sim_pro.sxm_probe import attention_layout
+ModuleNotFoundError: No module named 'uni3sim_pro.sxm_probe'
+
+======================================================================
+ERROR: test_same_rank_overlap_and_traffic_accounting (tests.test_sxm_probe.ProbeTests.test_same_rank_overlap_and_traffic_accounting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_probe.py", line 15, in test_same_rank_overlap_and_traffic_accounting
+    from uni3sim_pro.sxm_probe import movement, overlap
+ModuleNotFoundError: No module named 'uni3sim_pro.sxm_probe'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)

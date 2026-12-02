@@ -1,0 +1,10 @@
+test_live_capture_requires_observed_attention_backend (tests.test_calibration_runtime.RuntimeContractTests.test_live_capture_requires_observed_attention_backend) ... ok
+test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once (tests.test_calibration_runtime.RuntimeContractTests.test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once) ... ok
+test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte (tests.test_calibration_runtime.RuntimeContractTests.test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte) ... ok
+test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path (tests.test_vllm_hooks.HooksTests.test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path) ... ok
+test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source (tests.test_vllm_hooks.HooksTests.test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.299s
+
+OK

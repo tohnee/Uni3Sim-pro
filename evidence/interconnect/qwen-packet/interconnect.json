@@ -1,0 +1,4015 @@
+{
+  "schema": 1,
+  "backend": "packet",
+  "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+  "design": {
+    "lane_gbps": 170,
+    "lanes": 18,
+    "link_ns": 400,
+    "credits": 64,
+    "ber": 0,
+    "fec": "none",
+    "retry": "none",
+    "retry_entries": 1000,
+    "remote_service_ns": 0,
+    "topology": "auto",
+    "background_gbps": 0
+  },
+  "seed": 1,
+  "hardware": "nvidia_h200",
+  "tensor_parallel": 2,
+  "shapes": [
+    {
+      "shape_id": "all_reduce/ring/0,1/40960",
+      "operation": {
+        "kind": "all_reduce",
+        "algorithm": "ring",
+        "ranks": [
+          0,
+          1
+        ],
+        "payload_bytes": 40960
+      },
+      "native_bytes": 40960,
+      "logical_tx_bytes": 81920,
+      "original_roofline_ns": 3981,
+      "packet": {
+        "ns": 25954,
+        "wall_ns": 22852792,
+        "raw": {
+          "status": "complete",
+          "rdmaSubmission": "startup",
+          "p2pIterations": 1,
+          "rdmaInitiator": "gpu",
+          "rdmaDataPath": "gpudirect",
+          "pcieModel": "bandwidth",
+          "topology": "ring",
+          "collective": "allreduce",
+          "algorithm": "ring",
+          "protocolModel": "ns3::NcclProtocolModel",
+          "transactionModel": "enabled",
+          "fabricType": "NVLink",
+          "deviceType": "GPU",
+          "numGpus": 2,
+          "dataSize": 40960,
+          "bandwidthGbps": 170,
+          "latencyNs": 400,
+          "opticalInterSwitchLinks": 0,
+          "operationalOpticalInterSwitchLinks": 0,
+          "operationalOpticalBerMin": 0,
+          "operationalOpticalBerMax": 0,
+          "failedOpticalLink": "-1",
+          "failureAwareRouting": 0,
+          "failedOpticalLinkDescription": "",
+          "failedOpticalLinkBer": 0,
+          "failureRoutesComplete": 1,
+          "failureUnreachableGpuPairs": 0,
+          "startupDelayNs": 0,
+          "startupLLNs": 15000,
+          "startupLL128Ns": 25000,
+          "startupSIMPLENs": 46000,
+          "startupNVLSNs": 23000,
+          "llThreshold": 8192,
+          "ll128Threshold": 2097152,
+          "simTimeUs": "26.0",
+          "simTimeNs": 25954,
+          "reorderEvents": 2,
+          "reorderMaxOccupancy": 0,
+          "endpointTxPackets": 72,
+          "endpointRxPackets": 108,
+          "switchTxPackets": 0,
+          "switchRxPackets": 0,
+          "switchDroppedPackets": 0,
+          "switchUnknownPortDrops": 0,
+          "switchLinkErrorDrops": 0,
+          "switchTtlDrops": 0,
+          "switchVoqDrops": 0,
+          "switchRouteUnavailableDrops": 0,
+          "pfcPausesSent": 0,
+          "pfcResumesSent": 0,
+          "pfcHeadroomDrops": 0,
+          "retransmittedPackets": 0,
+          "retryBufferOverflows": 0,
+          "retryBufferPeak": 0,
+          "retryBufferCurrent": 0,
+          "retryMisses": 0,
+          "retrySourceReloads": 0,
+          "retrySourceReloadBytes": 0,
+          "retrySourceServiceNs": 0,
+          "permanentLosses": 0,
+          "fecNoError": 0,
+          "fecCorrectable": 0,
+          "fecUncorrectable": 0,
+          "bgP2pEnabled": "false",
+          "rttccEnabled": "false",
+          "ecnMarkedPackets": 0,
+          "cnpPacketsSent": 0,
+          "cnpPacketsReceived": 0,
+          "randTrafficEnabled": "false"
+        },
+        "counters": {
+          "endpointTxPackets": 72,
+          "endpointRxPackets": 108,
+          "switchTxPackets": 0,
+          "switchRxPackets": 0,
+          "switchDroppedPackets": 0,
+          "switchUnknownPortDrops": 0,
+          "switchLinkErrorDrops": 0,
+          "switchTtlDrops": 0,
+          "switchVoqDrops": 0,
+          "switchRouteUnavailableDrops": 0,
+          "retransmittedPackets": 0,
+          "retryBufferOverflows": 0,
+          "retryBufferPeak": 0,
+          "retryBufferCurrent": 0,
+          "retryMisses": 0,
+          "retrySourceReloads": 0,
+          "retrySourceReloadBytes": 0,
+          "retrySourceServiceNs": 0,
+          "permanentLosses": 0,
+          "fecNoError": 0,
+          "fecCorrectable": 0,
+          "fecUncorrectable": 0,
+          "bgP2pEnabled": "false"
+        },
+        "seed": 1,
+        "rank_map": [
+          0,
+          1
+        ],
+        "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+        "binary_sha256": "ef254fbf2e23c8db525021f9a8b4f894d18214fec8efa085dbaa9d9926adb5b9",
+        "config": "[stack]\nprofile = configs/protocol_profiles/h200-ll128.profile\nbandwidthGbps = 170\nnumLanes = 18\nlinksPerGpu = 18\nlatencyNs = 400\nvcCredits = 64\nberIntraNodeElectrical = 0\nberIntraRackElectrical = 0\nberInterRackOptical = 0\nfecEnabled = 0\nfecN = 544\nfecK = 514\nfecT = 15\nllrEnabled = 0\nllrMode = gobackn\n\n[op]\ncollective = allreduce\nalgorithm = ring\ntopology = ring\n",
+        "arguments": [
+          "--numGpus=2",
+          "--dataSize=40960",
+          "--topology=ring",
+          "--vcCredits=64",
+          "--llrBufferSize=1000",
+          "--llrMode=gobackn",
+          "--fecEnabled=0",
+          "--ber=0",
+          "--RngRun=1"
+        ],
+        "effective_config": "CONFIG: ber=0 berTiers=[intraNodeE=0,intraRackE=0,interRackE=0,interRackO=0] plr=0 errMode=independent fec=544/514/15 fecScope=all interSwitchMedium=electrical llr=off vcCredits=64 llrBuf=1000 llrReload=4800GB/s+300ns"
+      },
+      "ns": 25954
+    },
+    {
+      "shape_id": "all_gather/ring/0,1/303872",
+      "operation": {
+        "kind": "all_gather",
+        "algorithm": "ring",
+        "ranks": [
+          0,
+          1
+        ],
+        "payload_bytes": 303872
+      },
+      "native_bytes": 607744,
+      "logical_tx_bytes": 607744,
+      "original_roofline_ns": 675,
+      "packet": {
+        "ns": 26250,
+        "wall_ns": 24496083,
+        "raw": {
+          "status": "complete",
+          "rdmaSubmission": "startup",
+          "p2pIterations": 1,
+          "rdmaInitiator": "gpu",
+          "rdmaDataPath": "gpudirect",
+          "pcieModel": "bandwidth",
+          "topology": "ring",
+          "collective": "allgather",
+          "algorithm": "ring",
+          "protocolModel": "ns3::NcclProtocolModel",
+          "transactionModel": "enabled",
+          "fabricType": "NVLink",
+          "deviceType": "GPU",
+          "numGpus": 2,
+          "dataSize": 607744,
+          "bandwidthGbps": 170,
+          "latencyNs": 400,
+          "opticalInterSwitchLinks": 0,
+          "operationalOpticalInterSwitchLinks": 0,
+          "operationalOpticalBerMin": 0,
+          "operationalOpticalBerMax": 0,
+          "failedOpticalLink": "-1",
+          "failureAwareRouting": 0,
+          "failedOpticalLinkDescription": "",
+          "failedOpticalLinkBer": 0,
+          "failureRoutesComplete": 1,
+          "failureUnreachableGpuPairs": 0,
+          "startupDelayNs": 0,
+          "startupLLNs": 15000,
+          "startupLL128Ns": 25000,
+          "startupSIMPLENs": 46000,
+          "startupNVLSNs": 23000,
+          "llThreshold": 8192,
+          "ll128Threshold": 2097152,
+          "simTimeUs": "26.2",
+          "simTimeNs": 26250,
+          "reorderEvents": 2,
+          "reorderMaxOccupancy": 0,
+          "endpointTxPackets": 36,
+          "endpointRxPackets": 36,
+          "switchTxPackets": 0,
+          "switchRxPackets": 0,
+          "switchDroppedPackets": 0,
+          "switchUnknownPortDrops": 0,
+          "switchLinkErrorDrops": 0,
+          "switchTtlDrops": 0,
+          "switchVoqDrops": 0,
+          "switchRouteUnavailableDrops": 0,
+          "pfcPausesSent": 0,
+          "pfcResumesSent": 0,
+          "pfcHeadroomDrops": 0,
+          "retransmittedPackets": 0,
+          "retryBufferOverflows": 0,
+          "retryBufferPeak": 0,
+          "retryBufferCurrent": 0,
+          "retryMisses": 0,
+          "retrySourceReloads": 0,
+          "retrySourceReloadBytes": 0,
+          "retrySourceServiceNs": 0,
+          "permanentLosses": 0,
+          "fecNoError": 0,
+          "fecCorrectable": 0,
+          "fecUncorrectable": 0,
+          "bgP2pEnabled": "false",
+          "rttccEnabled": "false",
+          "ecnMarkedPackets": 0,
+          "cnpPacketsSent": 0,
+          "cnpPacketsReceived": 0,
+          "randTrafficEnabled": "false"
+        },
+        "counters": {
+          "endpointTxPackets": 36,
+          "endpointRxPackets": 36,
+          "switchTxPackets": 0,
+          "switchRxPackets": 0,
+          "switchDroppedPackets": 0,
+          "switchUnknownPortDrops": 0,
+          "switchLinkErrorDrops": 0,
+          "switchTtlDrops": 0,
+          "switchVoqDrops": 0,
+          "switchRouteUnavailableDrops": 0,
+          "retransmittedPackets": 0,
+          "retryBufferOverflows": 0,
+          "retryBufferPeak": 0,
+          "retryBufferCurrent": 0,
+          "retryMisses": 0,
+          "retrySourceReloads": 0,
+          "retrySourceReloadBytes": 0,
+          "retrySourceServiceNs": 0,
+          "permanentLosses": 0,
+          "fecNoError": 0,
+          "fecCorrectable": 0,
+          "fecUncorrectable": 0,
+          "bgP2pEnabled": "false"
+        },
+        "seed": 1,
+        "rank_map": [
+          0,
+          1
+        ],
+        "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+        "binary_sha256": "ef254fbf2e23c8db525021f9a8b4f894d18214fec8efa085dbaa9d9926adb5b9",
+        "config": "[stack]\nprofile = configs/protocol_profiles/h200-ll128.profile\nbandwidthGbps = 170\nnumLanes = 18\nlinksPerGpu = 18\nlatencyNs = 400\nvcCredits = 64\nberIntraNodeElectrical = 0\nberIntraRackElectrical = 0\nberInterRackOptical = 0\nfecEnabled = 0\nfecN = 544\nfecK = 514\nfecT = 15\nllrEnabled = 0\nllrMode = gobackn\n\n[op]\ncollective = allgather\nalgorithm = ring\ntopology = ring\n",
+        "arguments": [
+          "--numGpus=2",
+          "--dataSize=607744",
+          "--topology=ring",
+          "--vcCredits=64",
+          "--llrBufferSize=1000",
+          "--llrMode=gobackn",
+          "--fecEnabled=0",
+          "--ber=0",
+          "--RngRun=1"
+        ],
+        "effective_config": "CONFIG: ber=0 berTiers=[intraNodeE=0,intraRackE=0,interRackE=0,interRackO=0] plr=0 errMode=independent fec=544/514/15 fecScope=all interSwitchMedium=electrical llr=off vcCredits=64 llrBuf=1000 llrReload=4800GB/s+300ns"
+      },
+      "ns": 26250
+    },
+    {
+      "shape_id": "all_reduce/ring/0,1/10240",
+      "operation": {
+        "kind": "all_reduce",
+        "algorithm": "ring",
+        "ranks": [
+          0,
+          1
+        ],
+        "payload_bytes": 10240
+      },
+      "native_bytes": 10240,
+      "logical_tx_bytes": 20480,
+      "original_roofline_ns": 3944,
+      "packet": {
+        "ns": 25894,
+        "wall_ns": 21685000,
+        "raw": {
+          "status": "complete",
+          "rdmaSubmission": "startup",
+          "p2pIterations": 1,
+          "rdmaInitiator": "gpu",
+          "rdmaDataPath": "gpudirect",
+          "pcieModel": "bandwidth",
+          "topology": "ring",
+          "collective": "allreduce",
+          "algorithm": "ring",
+          "protocolModel": "ns3::NcclProtocolModel",
+          "transactionModel": "enabled",
+          "fabricType": "NVLink",
+          "deviceType": "GPU",
+          "numGpus": 2,
+          "dataSize": 10240,
+          "bandwidthGbps": 170,
+          "latencyNs": 400,
+          "opticalInterSwitchLinks": 0,
+          "operationalOpticalInterSwitchLinks": 0,
+          "operationalOpticalBerMin": 0,
+          "operationalOpticalBerMax": 0,
+          "failedOpticalLink": "-1",
+          "failureAwareRouting": 0,
+          "failedOpticalLinkDescription": "",
+          "failedOpticalLinkBer": 0,
+          "failureRoutesComplete": 1,
+          "failureUnreachableGpuPairs": 0,
+          "startupDelayNs": 0,
+          "startupLLNs": 15000,
+          "startupLL128Ns": 25000,
+          "startupSIMPLENs": 46000,
+          "startupNVLSNs": 23000,
+          "llThreshold": 8192,
+          "ll128Threshold": 2097152,
+          "simTimeUs": "25.9",
+          "simTimeNs": 25894,
+          "reorderEvents": 2,
+          "reorderMaxOccupancy": 0,
+          "endpointTxPackets": 72,
+          "endpointRxPackets": 108,
+          "switchTxPackets": 0,
+          "switchRxPackets": 0,
+          "switchDroppedPackets": 0,
+          "switchUnknownPortDrops": 0,
+          "switchLinkErrorDrops": 0,
+          "switchTtlDrops": 0,
+          "switchVoqDrops": 0,
+          "switchRouteUnavailableDrops": 0,
+          "pfcPausesSent": 0,
+          "pfcResumesSent": 0,
+          "pfcHeadroomDrops": 0,
+          "retransmittedPackets": 0,
+          "retryBufferOverflows": 0,
+          "retryBufferPeak": 0,
+          "retryBufferCurrent": 0,
+          "retryMisses": 0,
+          "retrySourceReloads": 0,
+          "retrySourceReloadBytes": 0,
+          "retrySourceServiceNs": 0,
+          "permanentLosses": 0,
+          "fecNoError": 0,
+          "fecCorrectable": 0,
+          "fecUncorrectable": 0,
+          "bgP2pEnabled": "false",
+          "rttccEnabled": "false",
+          "ecnMarkedPackets": 0,
+          "cnpPacketsSent": 0,
+          "cnpPacketsReceived": 0,
+          "randTrafficEnabled": "false"
+        },
+        "counters": {
+          "endpointTxPackets": 72,
+          "endpointRxPackets": 108,
+          "switchTxPackets": 0,
+          "switchRxPackets": 0,
+          "switchDroppedPackets": 0,
+          "switchUnknownPortDrops": 0,
+          "switchLinkErrorDrops": 0,
+          "switchTtlDrops": 0,
+          "switchVoqDrops": 0,
+          "switchRouteUnavailableDrops": 0,
+          "retransmittedPackets": 0,
+          "retryBufferOverflows": 0,
+          "retryBufferPeak": 0,
+          "retryBufferCurrent": 0,
+          "retryMisses": 0,
+          "retrySourceReloads": 0,
+          "retrySourceReloadBytes": 0,
+          "retrySourceServiceNs": 0,
+          "permanentLosses": 0,
+          "fecNoError": 0,
+          "fecCorrectable": 0,
+          "fecUncorrectable": 0,
+          "bgP2pEnabled": "false"
+        },
+        "seed": 1,
+        "rank_map": [
+          0,
+          1
+        ],
+        "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+        "binary_sha256": "ef254fbf2e23c8db525021f9a8b4f894d18214fec8efa085dbaa9d9926adb5b9",
+        "config": "[stack]\nprofile = configs/protocol_profiles/h200-ll128.profile\nbandwidthGbps = 170\nnumLanes = 18\nlinksPerGpu = 18\nlatencyNs = 400\nvcCredits = 64\nberIntraNodeElectrical = 0\nberIntraRackElectrical = 0\nberInterRackOptical = 0\nfecEnabled = 0\nfecN = 544\nfecK = 514\nfecT = 15\nllrEnabled = 0\nllrMode = gobackn\n\n[op]\ncollective = allreduce\nalgorithm = ring\ntopology = ring\n",
+        "arguments": [
+          "--numGpus=2",
+          "--dataSize=10240",
+          "--topology=ring",
+          "--vcCredits=64",
+          "--llrBufferSize=1000",
+          "--llrMode=gobackn",
+          "--fecEnabled=0",
+          "--ber=0",
+          "--RngRun=1"
+        ],
+        "effective_config": "CONFIG: ber=0 berTiers=[intraNodeE=0,intraRackE=0,interRackE=0,interRackO=0] plr=0 errMode=independent fec=544/514/15 fecScope=all interSwitchMedium=electrical llr=off vcCredits=64 llrBuf=1000 llrReload=4800GB/s+300ns"
+      },
+      "ns": 25894
+    }
+  ],
+  "steps": [
+    {
+      "id": "main:conformance:0",
+      "calls": [
+        {
+          "id": "main:conformance:0:embedding:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 35,
+          "end_ns": 25989,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-0:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 31795,
+          "end_ns": 57749,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-0:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 74072,
+          "end_ns": 100026,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-1:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 105849,
+          "end_ns": 131803,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-1:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 148126,
+          "end_ns": 174080,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-2:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 179903,
+          "end_ns": 205857,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-2:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 222180,
+          "end_ns": 248134,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-3:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 253957,
+          "end_ns": 279911,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-3:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 296234,
+          "end_ns": 322188,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-4:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 328011,
+          "end_ns": 353965,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-4:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 370287,
+          "end_ns": 396241,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-5:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 402065,
+          "end_ns": 428019,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-5:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 444341,
+          "end_ns": 470295,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-6:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 476119,
+          "end_ns": 502073,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-6:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 518395,
+          "end_ns": 544349,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-7:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 550173,
+          "end_ns": 576127,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-7:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 592449,
+          "end_ns": 618403,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-8:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 624227,
+          "end_ns": 650181,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-8:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 666503,
+          "end_ns": 692457,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-9:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 698281,
+          "end_ns": 724235,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-9:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 740557,
+          "end_ns": 766511,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-10:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 772334,
+          "end_ns": 798288,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-10:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 814611,
+          "end_ns": 840565,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-11:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 846388,
+          "end_ns": 872342,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-11:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 888665,
+          "end_ns": 914619,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-12:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 920442,
+          "end_ns": 946396,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-12:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 962719,
+          "end_ns": 988673,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-13:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 994496,
+          "end_ns": 1020450,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-13:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1036773,
+          "end_ns": 1062727,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-14:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1068550,
+          "end_ns": 1094504,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-14:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1110827,
+          "end_ns": 1136781,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-15:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1142604,
+          "end_ns": 1168558,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-15:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1184881,
+          "end_ns": 1210835,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-16:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1216658,
+          "end_ns": 1242612,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-16:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1258935,
+          "end_ns": 1284889,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-17:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1290712,
+          "end_ns": 1316666,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-17:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1332989,
+          "end_ns": 1358943,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-18:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1364766,
+          "end_ns": 1390720,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-18:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1407043,
+          "end_ns": 1432997,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-19:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1438820,
+          "end_ns": 1464774,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-19:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1481096,
+          "end_ns": 1507050,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-20:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1512874,
+          "end_ns": 1538828,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-20:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1555150,
+          "end_ns": 1581104,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-21:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1586928,
+          "end_ns": 1612882,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-21:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1629204,
+          "end_ns": 1655158,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-22:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1660982,
+          "end_ns": 1686936,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-22:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1703258,
+          "end_ns": 1729212,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-23:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1735036,
+          "end_ns": 1760990,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-23:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1777312,
+          "end_ns": 1803266,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-24:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1809090,
+          "end_ns": 1835044,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-24:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1851366,
+          "end_ns": 1877320,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-25:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1883143,
+          "end_ns": 1909097,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-25:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1925420,
+          "end_ns": 1951374,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-26:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1957197,
+          "end_ns": 1983151,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-26:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 1999474,
+          "end_ns": 2025428,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-27:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2031251,
+          "end_ns": 2057205,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-27:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2073528,
+          "end_ns": 2099482,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-28:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2105305,
+          "end_ns": 2131259,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-28:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2147582,
+          "end_ns": 2173536,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-29:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2179359,
+          "end_ns": 2205313,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-29:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2221636,
+          "end_ns": 2247590,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-30:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2253413,
+          "end_ns": 2279367,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-30:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2295690,
+          "end_ns": 2321644,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-31:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2327467,
+          "end_ns": 2353421,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-31:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2369744,
+          "end_ns": 2395698,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-32:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2401521,
+          "end_ns": 2427475,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-32:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2443798,
+          "end_ns": 2469752,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-33:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2475575,
+          "end_ns": 2501529,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-33:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2517852,
+          "end_ns": 2543806,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-34:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2549629,
+          "end_ns": 2575583,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-34:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2591905,
+          "end_ns": 2617859,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-35:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2623683,
+          "end_ns": 2649637,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:layer-35:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/40960",
+          "ns": 25954,
+          "start_ns": 2665959,
+          "end_ns": 2691913,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:0:lm-head:all-gather",
+          "shape_id": "all_gather/ring/0,1/303872",
+          "ns": 26250,
+          "start_ns": 2776191,
+          "end_ns": 2802441,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        }
+      ],
+      "network_ns": 1920892,
+      "duration_ns": 2803362
+    },
+    {
+      "id": "main:conformance:1",
+      "calls": [
+        {
+          "id": "main:conformance:1:embedding:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 9,
+          "end_ns": 25903,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-0:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 31613,
+          "end_ns": 57507,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-0:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 73714,
+          "end_ns": 99608,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-1:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 105323,
+          "end_ns": 131217,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-1:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 147424,
+          "end_ns": 173318,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-2:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 179033,
+          "end_ns": 204927,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-2:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 221134,
+          "end_ns": 247028,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-3:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 252743,
+          "end_ns": 278637,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-3:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 294844,
+          "end_ns": 320738,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-4:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 326452,
+          "end_ns": 352346,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-4:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 368553,
+          "end_ns": 394447,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-5:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 400162,
+          "end_ns": 426056,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-5:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 442263,
+          "end_ns": 468157,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-6:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 473872,
+          "end_ns": 499766,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-6:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 515973,
+          "end_ns": 541867,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-7:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 547582,
+          "end_ns": 573476,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-7:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 589683,
+          "end_ns": 615577,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-8:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 621291,
+          "end_ns": 647185,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-8:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 663392,
+          "end_ns": 689286,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-9:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 695001,
+          "end_ns": 720895,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-9:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 737102,
+          "end_ns": 762996,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-10:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 768711,
+          "end_ns": 794605,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-10:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 810812,
+          "end_ns": 836706,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-11:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 842421,
+          "end_ns": 868315,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-11:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 884522,
+          "end_ns": 910416,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-12:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 916131,
+          "end_ns": 942025,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-12:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 958232,
+          "end_ns": 984126,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-13:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 989840,
+          "end_ns": 1015734,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-13:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1031941,
+          "end_ns": 1057835,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-14:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1063550,
+          "end_ns": 1089444,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-14:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1105651,
+          "end_ns": 1131545,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-15:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1137260,
+          "end_ns": 1163154,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-15:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1179361,
+          "end_ns": 1205255,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-16:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1210970,
+          "end_ns": 1236864,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-16:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1253071,
+          "end_ns": 1278965,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-17:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1284679,
+          "end_ns": 1310573,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-17:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1326780,
+          "end_ns": 1352674,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-18:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1358389,
+          "end_ns": 1384283,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-18:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1400490,
+          "end_ns": 1426384,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-19:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1432099,
+          "end_ns": 1457993,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-19:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1474200,
+          "end_ns": 1500094,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-20:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1505809,
+          "end_ns": 1531703,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-20:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1547910,
+          "end_ns": 1573804,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-21:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1579519,
+          "end_ns": 1605413,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-21:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1621619,
+          "end_ns": 1647513,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-22:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1653228,
+          "end_ns": 1679122,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-22:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1695329,
+          "end_ns": 1721223,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-23:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1726938,
+          "end_ns": 1752832,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-23:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1769039,
+          "end_ns": 1794933,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-24:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1800648,
+          "end_ns": 1826542,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-24:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1842749,
+          "end_ns": 1868643,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-25:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1874358,
+          "end_ns": 1900252,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-25:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1916459,
+          "end_ns": 1942353,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-26:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1948067,
+          "end_ns": 1973961,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-26:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1990168,
+          "end_ns": 2016062,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-27:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2021777,
+          "end_ns": 2047671,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-27:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2063878,
+          "end_ns": 2089772,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-28:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2095487,
+          "end_ns": 2121381,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-28:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2137588,
+          "end_ns": 2163482,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-29:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2169197,
+          "end_ns": 2195091,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-29:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2211298,
+          "end_ns": 2237192,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-30:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2242907,
+          "end_ns": 2268801,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-30:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2285007,
+          "end_ns": 2310901,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-31:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2316616,
+          "end_ns": 2342510,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-31:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2358717,
+          "end_ns": 2384611,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-32:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2390326,
+          "end_ns": 2416220,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-32:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2432427,
+          "end_ns": 2458321,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-33:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2464036,
+          "end_ns": 2489930,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-33:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2506137,
+          "end_ns": 2532031,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-34:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2537746,
+          "end_ns": 2563640,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-34:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2579847,
+          "end_ns": 2605741,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-35:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2611455,
+          "end_ns": 2637349,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:layer-35:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2653556,
+          "end_ns": 2679450,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:1:lm-head:all-gather",
+          "shape_id": "all_gather/ring/0,1/303872",
+          "ns": 26250,
+          "start_ns": 2763702,
+          "end_ns": 2789952,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        }
+      ],
+      "network_ns": 1916512,
+      "duration_ns": 2790872
+    },
+    {
+      "id": "main:conformance:2",
+      "calls": [
+        {
+          "id": "main:conformance:2:embedding:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 9,
+          "end_ns": 25903,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-0:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 31614,
+          "end_ns": 57508,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-0:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 73715,
+          "end_ns": 99609,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-1:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 105325,
+          "end_ns": 131219,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-1:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 147426,
+          "end_ns": 173320,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-2:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 179035,
+          "end_ns": 204929,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-2:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 221136,
+          "end_ns": 247030,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-3:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 252746,
+          "end_ns": 278640,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-3:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 294847,
+          "end_ns": 320741,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-4:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 326457,
+          "end_ns": 352351,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-4:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 368558,
+          "end_ns": 394452,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-5:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 400167,
+          "end_ns": 426061,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-5:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 442268,
+          "end_ns": 468162,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-6:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 473878,
+          "end_ns": 499772,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-6:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 515979,
+          "end_ns": 541873,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-7:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 547589,
+          "end_ns": 573483,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-7:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 589690,
+          "end_ns": 615584,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-8:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 621299,
+          "end_ns": 647193,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-8:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 663400,
+          "end_ns": 689294,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-9:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 695010,
+          "end_ns": 720904,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-9:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 737111,
+          "end_ns": 763005,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-10:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 768721,
+          "end_ns": 794615,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-10:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 810822,
+          "end_ns": 836716,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-11:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 842431,
+          "end_ns": 868325,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-11:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 884532,
+          "end_ns": 910426,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-12:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 916142,
+          "end_ns": 942036,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-12:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 958243,
+          "end_ns": 984137,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-13:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 989853,
+          "end_ns": 1015747,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-13:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1031954,
+          "end_ns": 1057848,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-14:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1063563,
+          "end_ns": 1089457,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-14:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1105664,
+          "end_ns": 1131558,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-15:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1137274,
+          "end_ns": 1163168,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-15:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1179375,
+          "end_ns": 1205269,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-16:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1210985,
+          "end_ns": 1236879,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-16:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1253086,
+          "end_ns": 1278980,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-17:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1284695,
+          "end_ns": 1310589,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-17:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1326796,
+          "end_ns": 1352690,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-18:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1358406,
+          "end_ns": 1384300,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-18:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1400507,
+          "end_ns": 1426401,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-19:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1432117,
+          "end_ns": 1458011,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-19:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1474218,
+          "end_ns": 1500112,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-20:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1505827,
+          "end_ns": 1531721,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-20:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1547928,
+          "end_ns": 1573822,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-21:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1579538,
+          "end_ns": 1605432,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-21:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1621639,
+          "end_ns": 1647533,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-22:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1653249,
+          "end_ns": 1679143,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-22:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1695350,
+          "end_ns": 1721244,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-23:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1726959,
+          "end_ns": 1752853,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-23:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1769060,
+          "end_ns": 1794954,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-24:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1800670,
+          "end_ns": 1826564,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-24:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1842771,
+          "end_ns": 1868665,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-25:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1874381,
+          "end_ns": 1900275,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-25:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1916482,
+          "end_ns": 1942376,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-26:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1948091,
+          "end_ns": 1973985,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-26:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1990192,
+          "end_ns": 2016086,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-27:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2021802,
+          "end_ns": 2047696,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-27:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2063903,
+          "end_ns": 2089797,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-28:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2095513,
+          "end_ns": 2121407,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-28:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2137614,
+          "end_ns": 2163508,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-29:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2169223,
+          "end_ns": 2195117,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-29:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2211324,
+          "end_ns": 2237218,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-30:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2242934,
+          "end_ns": 2268828,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-30:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2285035,
+          "end_ns": 2310929,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-31:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2316645,
+          "end_ns": 2342539,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-31:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2358746,
+          "end_ns": 2384640,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-32:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2390355,
+          "end_ns": 2416249,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-32:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2432456,
+          "end_ns": 2458350,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-33:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2464066,
+          "end_ns": 2489960,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-33:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2506167,
+          "end_ns": 2532061,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-34:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2537777,
+          "end_ns": 2563671,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-34:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2579878,
+          "end_ns": 2605772,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-35:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2611487,
+          "end_ns": 2637381,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:layer-35:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2653588,
+          "end_ns": 2679482,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:2:lm-head:all-gather",
+          "shape_id": "all_gather/ring/0,1/303872",
+          "ns": 26250,
+          "start_ns": 2763734,
+          "end_ns": 2789984,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        }
+      ],
+      "network_ns": 1916512,
+      "duration_ns": 2790904
+    },
+    {
+      "id": "main:conformance:3",
+      "calls": [
+        {
+          "id": "main:conformance:3:embedding:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 9,
+          "end_ns": 25903,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-0:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 31615,
+          "end_ns": 57509,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-0:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 73716,
+          "end_ns": 99610,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-1:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 105327,
+          "end_ns": 131221,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-1:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 147428,
+          "end_ns": 173322,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-2:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 179038,
+          "end_ns": 204932,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-2:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 221139,
+          "end_ns": 247033,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-3:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 252750,
+          "end_ns": 278644,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-3:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 294851,
+          "end_ns": 320745,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-4:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 326461,
+          "end_ns": 352355,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-4:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 368562,
+          "end_ns": 394456,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-5:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 400173,
+          "end_ns": 426067,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-5:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 442274,
+          "end_ns": 468168,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-6:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 473884,
+          "end_ns": 499778,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-6:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 515985,
+          "end_ns": 541879,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-7:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 547596,
+          "end_ns": 573490,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-7:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 589697,
+          "end_ns": 615591,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-8:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 621307,
+          "end_ns": 647201,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-8:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 663408,
+          "end_ns": 689302,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-9:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 695019,
+          "end_ns": 720913,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-9:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 737120,
+          "end_ns": 763014,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-10:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 768731,
+          "end_ns": 794625,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-10:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 810831,
+          "end_ns": 836725,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-11:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 842442,
+          "end_ns": 868336,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-11:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 884543,
+          "end_ns": 910437,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-12:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 916154,
+          "end_ns": 942048,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-12:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 958255,
+          "end_ns": 984149,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-13:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 989865,
+          "end_ns": 1015759,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-13:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1031966,
+          "end_ns": 1057860,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-14:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1063577,
+          "end_ns": 1089471,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-14:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1105678,
+          "end_ns": 1131572,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-15:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1137288,
+          "end_ns": 1163182,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-15:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1179389,
+          "end_ns": 1205283,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-16:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1211000,
+          "end_ns": 1236894,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-16:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1253101,
+          "end_ns": 1278995,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-17:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1284711,
+          "end_ns": 1310605,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-17:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1326812,
+          "end_ns": 1352706,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-18:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1358423,
+          "end_ns": 1384317,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-18:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1400524,
+          "end_ns": 1426418,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-19:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1432134,
+          "end_ns": 1458028,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-19:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1474235,
+          "end_ns": 1500129,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-20:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1505846,
+          "end_ns": 1531740,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-20:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1547947,
+          "end_ns": 1573841,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-21:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1579558,
+          "end_ns": 1605452,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-21:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1621658,
+          "end_ns": 1647552,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-22:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1653269,
+          "end_ns": 1679163,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-22:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1695370,
+          "end_ns": 1721264,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-23:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1726981,
+          "end_ns": 1752875,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-23:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1769082,
+          "end_ns": 1794976,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-24:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1800692,
+          "end_ns": 1826586,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-24:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1842793,
+          "end_ns": 1868687,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-25:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1874404,
+          "end_ns": 1900298,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-25:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1916505,
+          "end_ns": 1942399,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-26:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1948115,
+          "end_ns": 1974009,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-26:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 1990216,
+          "end_ns": 2016110,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-27:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2021827,
+          "end_ns": 2047721,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-27:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2063928,
+          "end_ns": 2089822,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-28:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2095538,
+          "end_ns": 2121432,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-28:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2137639,
+          "end_ns": 2163533,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-29:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2169250,
+          "end_ns": 2195144,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-29:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2211351,
+          "end_ns": 2237245,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-30:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2242961,
+          "end_ns": 2268855,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-30:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2285062,
+          "end_ns": 2310956,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-31:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2316673,
+          "end_ns": 2342567,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-31:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2358774,
+          "end_ns": 2384668,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-32:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2390385,
+          "end_ns": 2416279,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-32:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2432486,
+          "end_ns": 2458380,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-33:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2464096,
+          "end_ns": 2489990,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-33:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2506197,
+          "end_ns": 2532091,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-34:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2537808,
+          "end_ns": 2563702,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-34:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2579909,
+          "end_ns": 2605803,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-35:o-proj:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2611519,
+          "end_ns": 2637413,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:layer-35:down:all-reduce",
+          "shape_id": "all_reduce/ring/0,1/10240",
+          "ns": 25894,
+          "start_ns": 2653620,
+          "end_ns": 2679514,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        },
+        {
+          "id": "main:conformance:3:lm-head:all-gather",
+          "shape_id": "all_gather/ring/0,1/303872",
+          "ns": 26250,
+          "start_ns": 2763766,
+          "end_ns": 2790016,
+          "resources": [
+            "communication:endpoint:nvidia_h200:0:nvlink",
+            "communication:endpoint:nvidia_h200:1:nvlink",
+            "communication:fabric:nvlink:main:tensor-fabric"
+          ]
+        }
+      ],
+      "network_ns": 1916512,
+      "duration_ns": 2790936
+    }
+  ],
+  "kernel_count": 296,
+  "status": "cpu_simulation"
+}

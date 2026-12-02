@@ -1,0 +1,10 @@
+test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout (tests.test_interconnect_acceptance.AcceptanceTests.test_abstains_before_ns3_lane_limit_and_keeps_independent_holdout) ... ok
+test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions (tests.test_interconnect_acceptance.AcceptanceTests.test_source_only_cluster_plan_uses_real_tensor_shapes_and_reports_distributions) ... ok
+test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret (tests.test_fabric_search.SearchTests.test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret) ... ok
+test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network (tests.test_fabric_search.SearchTests.test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network) ... ok
+test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully (tests.test_fabric_search.SearchTests.test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.170s
+
+OK

@@ -1,0 +1,19 @@
+{
+  "filename": "vllm-0.11.0-cp38-abi3-manylinux1_x86_64.whl",
+  "url": "https://files.pythonhosted.org/packages/47/33/d19e0763c34392ec956534536fa837c060495bfff31ed83452135ea7608d/vllm-0.11.0-cp38-abi3-manylinux1_x86_64.whl",
+  "sha256": "3861c75ff2b12e24f6d179ff5c084d791b42ded8675d76c8706697c79f68cd62",
+  "bytes": 438217982,
+  "python_files": 945,
+  "python_manifest_sha256": "bbdb44417f74916986eb0ab4e24998bb6a222c6c2ef57db8a662d77bb14d7aea",
+  "sdist_to_wheel_overrides": [
+    "vllm_flash_attn/__init__.py",
+    "vllm_flash_attn/flash_attn_interface.py",
+    "vllm_flash_attn/layers/__init__.py",
+    "vllm_flash_attn/layers/rotary.py",
+    "vllm_flash_attn/ops/triton/__init__.py",
+    "vllm_flash_attn/ops/triton/rotary.py"
+  ],
+  "scheduler_source_checks": 27,
+  "instrumentation_source_checks": 13,
+  "checked": "Full wheel SHA-256, raw bytes of each Python member against the wheel RECORD and both sets of pinned sources. No Linux binary executed."
+}

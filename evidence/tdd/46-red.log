@@ -1,0 +1,29 @@
+EEE
+======================================================================
+ERROR: test_fit_uses_only_training_and_validates_rank_sample_identity (tests.test_sxm_model.SxmModelTests.test_fit_uses_only_training_and_validates_rank_sample_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_model.py", line 21, in test_fit_uses_only_training_and_validates_rank_sample_identity
+    from uni3sim_pro.sxm_model import fit, Bank, validate_service
+ModuleNotFoundError: No module named 'uni3sim_pro.sxm_model'
+
+======================================================================
+ERROR: test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank (tests.test_sxm_model.SxmModelTests.test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_model.py", line 50, in test_native_step_cost_adds_rank_local_kernels_then_takes_slowest_rank
+    from uni3sim_pro.sxm_model import fit, Bank, NodeCosts
+ModuleNotFoundError: No module named 'uni3sim_pro.sxm_model'
+
+======================================================================
+ERROR: test_qwen_shapes_kv_geometry_and_disjoint_workloads (tests.test_sxm_model.SxmModelTests.test_qwen_shapes_kv_geometry_and_disjoint_workloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_model.py", line 7, in test_qwen_shapes_kv_geometry_and_disjoint_workloads
+    from uni3sim_pro.sxm_model import geometry, cases, step_ops
+ModuleNotFoundError: No module named 'uni3sim_pro.sxm_model'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (errors=3)

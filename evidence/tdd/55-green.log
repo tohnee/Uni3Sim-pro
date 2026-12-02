@@ -1,0 +1,6 @@
+test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators (tests.test_sxm_patterns.InputPatternTests.test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK

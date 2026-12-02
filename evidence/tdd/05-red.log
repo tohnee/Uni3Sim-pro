@@ -1,0 +1,23 @@
+test_reprice_changes_first_token_and_final_completion_preserving_tokens (tests.test_locked.LockedTests.test_reprice_changes_first_token_and_final_completion_preserving_tokens) ... FAIL
+test_unknown_step_and_overlapping_step_fail_closed (tests.test_locked.LockedTests.test_unknown_step_and_overlapping_step_fail_closed) ... FAIL
+
+======================================================================
+FAIL: test_reprice_changes_first_token_and_final_completion_preserving_tokens (tests.test_locked.LockedTests.test_reprice_changes_first_token_and_final_completion_preserving_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_locked.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.locked"), "missing fixed schedule replay")
+AssertionError: unexpectedly None : missing fixed schedule replay
+
+======================================================================
+FAIL: test_unknown_step_and_overlapping_step_fail_closed (tests.test_locked.LockedTests.test_unknown_step_and_overlapping_step_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_locked.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.locked"), "missing fixed schedule replay")
+AssertionError: unexpectedly None : missing fixed schedule replay
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=2)

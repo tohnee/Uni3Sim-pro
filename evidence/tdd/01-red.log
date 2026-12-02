@@ -1,0 +1,77 @@
+test_failed_attempts_are_reported_and_not_counted_as_success (tests.test_metrics.MetricsTests.test_failed_attempts_are_reported_and_not_counted_as_success) ... FAIL
+test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators (tests.test_metrics.MetricsTests.test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators) ... FAIL
+test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot (tests.test_metrics.MetricsTests.test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot) ... FAIL
+test_offline_uses_largest_sample_latency_and_has_no_latency_score (tests.test_metrics.MetricsTests.test_offline_uses_largest_sample_latency_and_has_no_latency_score) ... FAIL
+test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count (tests.test_metrics.MetricsTests.test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count) ... FAIL
+test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts (tests.test_metrics.MetricsTests.test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts) ... FAIL
+test_builds_ordered_request_steps_and_preserves_bundled_output (tests.test_replay.ReplayTests.test_builds_ordered_request_steps_and_preserves_bundled_output) ... FAIL
+test_rejects_missing_output_or_unmatched_step_or_ambiguous_pd_endpoint (tests.test_replay.ReplayTests.test_rejects_missing_output_or_unmatched_step_or_ambiguous_pd_endpoint) ... FAIL
+
+======================================================================
+FAIL: test_failed_attempts_are_reported_and_not_counted_as_success (tests.test_metrics.MetricsTests.test_failed_attempts_are_reported_and_not_counted_as_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 22, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.metrics"), "missing scoring adapter")
+AssertionError: unexpectedly None : missing scoring adapter
+
+======================================================================
+FAIL: test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators (tests.test_metrics.MetricsTests.test_inferencex_issue_clock_linear_quantile_and_two_gpu_denominators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 22, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.metrics"), "missing scoring adapter")
+AssertionError: unexpectedly None : missing scoring adapter
+
+======================================================================
+FAIL: test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot (tests.test_metrics.MetricsTests.test_loadgen_server_uses_scheduled_clock_last_issued_query_and_integer_tpot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 22, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.metrics"), "missing scoring adapter")
+AssertionError: unexpectedly None : missing scoring adapter
+
+======================================================================
+FAIL: test_offline_uses_largest_sample_latency_and_has_no_latency_score (tests.test_metrics.MetricsTests.test_offline_uses_largest_sample_latency_and_has_no_latency_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 22, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.metrics"), "missing scoring adapter")
+AssertionError: unexpectedly None : missing scoring adapter
+
+======================================================================
+FAIL: test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count (tests.test_metrics.MetricsTests.test_rejects_reversed_time_duplicate_requests_outside_window_and_bad_card_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 22, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.metrics"), "missing scoring adapter")
+AssertionError: unexpectedly None : missing scoring adapter
+
+======================================================================
+FAIL: test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts (tests.test_metrics.MetricsTests.test_short_outputs_fail_loadgen_token_mode_and_keep_inferencex_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_metrics.py", line 22, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.metrics"), "missing scoring adapter")
+AssertionError: unexpectedly None : missing scoring adapter
+
+======================================================================
+FAIL: test_builds_ordered_request_steps_and_preserves_bundled_output (tests.test_replay.ReplayTests.test_builds_ordered_request_steps_and_preserves_bundled_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_replay.py", line 27, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.replay"), "missing event adapter")
+AssertionError: unexpectedly None : missing event adapter
+
+======================================================================
+FAIL: test_rejects_missing_output_or_unmatched_step_or_ambiguous_pd_endpoint (tests.test_replay.ReplayTests.test_rejects_missing_output_or_unmatched_step_or_ambiguous_pd_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_replay.py", line 27, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.replay"), "missing event adapter")
+AssertionError: unexpectedly None : missing event adapter
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+FAILED (failures=8)

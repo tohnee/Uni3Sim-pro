@@ -1,0 +1,21 @@
+{
+  "version": "0.11.0",
+  "commit": "b8b302cde434df8c9289a2b465406b47ebab1c2d",
+  "sdist_sha256": "f435a64c24e9c4178d657a76f8edd8548ddc444012f7d06a9f79ac3a6392bfae",
+  "source": "https://pypi.org/project/vllm/0.11.0/#files",
+  "python_files": {
+    "v1/core/sched/scheduler.py": "357ac414a5b5da8c3423984dd1fdde860584a0d417c30ac2ee25874ea9e5a04c",
+    "v1/core/sched/output.py": "5a4934cbbe9692bc58cd5cfb92bf53a14099867f66eb82159dc9b6c83a887c0f",
+    "v1/worker/gpu_model_runner.py": "ea6b7bfe4082349e80042df4801c7ef9e18c80d1c3879eeb6ac6e9c476303574",
+    "v1/worker/gpu_worker.py": "e06833e8a5247dea488f067078b9f64e1284ca9c97b248b279852b046e815256",
+    "v1/kv_offload/worker/cpu_gpu.py": "333d3f5e11e522221e59c651cb1e74da64f0359f3cf93311130690cbd75b927b",
+    "distributed/kv_transfer/kv_connector/v1/offloading_connector.py": "216e79656b13614a45d1097332ba84e49fa75ac46d36d2a1b5f062082984960f",
+    "entrypoints/openai/serving_completion.py": "d9b751d11d391e7ce2e80e662d5a5bbd6cdb4e2593ae3e047dc8b27c5960fb34",
+    "entrypoints/openai/serving_engine.py": "c7d6e59f50301a96f2cc5046dc8f6cdc3eb34d3cd86cd22340cb2119cd4af629",
+    "entrypoints/openai/protocol.py": "15f1a0de9c28bfb2072a68bab6d66f3349913993118392fb37a18f2197a54eda",
+    "v1/engine/core.py": "4573563d926cafe0f1e11ebb25e862ce3bc722af9a24425dec791b9d43cfbedd",
+    "v1/executor/abstract.py": "d1aae71056b8e55bebcf41cdcd07acf1484c511f840e5f57f2277b306e9ef907",
+    "executor/uniproc_executor.py": "f8d2b673b5112c5c27a18c29af112fac8ac419f461aabf2abe9d4a44c8043a5a",
+    "_custom_ops.py": "8ce080429d7f1cd30d55b590e3ba5bb7ed6421c0fbf6668bcd45114e3d3f0e9f"
+  }
+}

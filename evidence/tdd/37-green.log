@@ -1,0 +1,10 @@
+test_h20_cannot_receive_a_h200_model_hardware_mape (tests.test_tp2_shapes.ServiceShapesTests.test_h20_cannot_receive_a_h200_model_hardware_mape) ... ok
+test_unseen_gather_is_priced_only_by_its_own_training_shape (tests.test_tp2_shapes.ServiceShapesTests.test_unseen_gather_is_priced_only_by_its_own_training_shape) ... ok
+test_h20_keeps_h200_packet_prior_out_of_target_errors (tests.test_tp2_compare.ComparisonTests.test_h20_keeps_h200_packet_prior_out_of_target_errors) ... ok
+test_incompatible_training_workload_or_micro_is_rejected (tests.test_tp2_compare.ComparisonTests.test_incompatible_training_workload_or_micro_is_rejected) ... ok
+test_micro_replacement_on_matching_dispatch_and_independent_train_eval (tests.test_tp2_compare.ComparisonTests.test_micro_replacement_on_matching_dispatch_and_independent_train_eval) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.583s
+
+OK

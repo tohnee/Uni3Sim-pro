@@ -1,0 +1,33 @@
+test_live_capture_requires_observed_attention_backend (tests.test_calibration_runtime.RuntimeContractTests.test_live_capture_requires_observed_attention_backend) ... FAIL
+test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once (tests.test_calibration_runtime.RuntimeContractTests.test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once) ... FAIL
+test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte (tests.test_calibration_runtime.RuntimeContractTests.test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte) ... ERROR
+
+======================================================================
+ERROR: test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte (tests.test_calibration_runtime.RuntimeContractTests.test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_runtime.py", line 41, in test_upstream_checks_actual_wheel_python_tree_and_rejects_one_modified_byte
+    got=worker._verify_pinned_vllm_source(pypi_wheel=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _verify_pinned_vllm_source() got an unexpected keyword argument 'pypi_wheel'
+
+======================================================================
+FAIL: test_live_capture_requires_observed_attention_backend (tests.test_calibration_runtime.RuntimeContractTests.test_live_capture_requires_observed_attention_backend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_runtime.py", line 84, in test_live_capture_requires_observed_attention_backend
+    with self.assertRaisesRegex(ValueError,"attention"):assemble(window,journal,"live","boot")
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once (tests.test_calibration_runtime.RuntimeContractTests.test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_runtime.py", line 48, in test_pinned_engine_core_dispatches_observed_scheduler_and_seal_exactly_once
+    self.assertTrue(hasattr(vllm_hooks,"ObservedScheduler"),"missing scheduler dispatch contract")
+AssertionError: False is not true : missing scheduler dispatch contract
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.174s
+
+FAILED (failures=2, errors=1)

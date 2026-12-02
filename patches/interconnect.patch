@@ -1,0 +1,23 @@
+diff --git a/src/kernel/predictors/communication.py b/src/kernel/predictors/communication.py
+index 9ec716c..b325cdd 100644
+--- a/src/kernel/predictors/communication.py
++++ b/src/kernel/predictors/communication.py
+@@ -2,6 +2,7 @@
+ 
+ from collections import Counter
+ import math
++import os
+ 
+ from src.kernel.kernel_base import KernelPredictor
+ from src.kernel.kernel_spec import KernelKind, KernelSpec, KernelPrediction
+@@ -175,6 +176,10 @@ class CommunicationPredictor(KernelPredictor):
+         return prediction_from_ns(data_ns, "communication")
+ 
+     def _predict_selected_backend(self, kernel: KernelSpec, hardware):
++        research_config = os.environ.get("UNI3SIM_PRO_FABRIC_CONFIG")
++        if research_config:
++            from uni3sim_pro.fabric_native import predict_kernel
++            return predict_kernel(self, kernel, hardware, research_config)
+         backend = kernel.transfer.backend
+         if backend == "analytical_roofline_v1":
+             return self._analytical_roofline(kernel, hardware)

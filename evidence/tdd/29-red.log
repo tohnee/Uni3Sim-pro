@@ -1,0 +1,15 @@
+test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage (tests.test_fabric_search.SearchTests.test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage) ... ERROR
+
+======================================================================
+ERROR: test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage (tests.test_fabric_search.SearchTests.test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_search.py", line 66, in test_parallel_refinement_keeps_deterministic_candidate_identity_and_coverage
+    summary=self.s.search(grid,run,out,native,scope="all",workers=workers)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: search() got an unexpected keyword argument 'workers'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (errors=1)

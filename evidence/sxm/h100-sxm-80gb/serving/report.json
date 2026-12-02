@@ -1,0 +1,4722 @@
+{
+  "schema": 1,
+  "target": "h100-sxm-80gb",
+  "hardware_run_performed": false,
+  "source_kind": "synthetic_fixture",
+  "arms": {
+    "on": {
+      "replay": {
+        "schema": 1,
+        "source_kind": "synthetic_fixture",
+        "run_id": "eval-on",
+        "training_run_id": "train-on",
+        "fit": "separate_run",
+        "profile": {
+          "model": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "vllm": "0.11.0",
+          "gpu": "fixture NVIDIA H100 80GB HBM3",
+          "dtype": "bfloat16",
+          "kv_mode": "resident",
+          "max_seqs": 2,
+          "max_batched_tokens": 64,
+          "max_model_len": 128,
+          "kv_blocks": 64,
+          "block_size": 16,
+          "torch": "fixture",
+          "cuda": "fixture",
+          "driver": "fixture",
+          "attention": "FLASH_ATTN",
+          "tensor_parallel": 2,
+          "custom_all_reduce": "on",
+          "target": "h100-sxm-80gb",
+          "nccl": [
+            2,
+            27,
+            3
+          ],
+          "topology": "fixture node with two ranks",
+          "nccl_env": {
+            "NCCL_ALGO": "Ring"
+          },
+          "prefix_caching": false,
+          "architecture": [
+            {
+              "rank": 0,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "pci_device_id": "0x233010de",
+              "pci_bus_id": "fixture-bus-0"
+            },
+            {
+              "rank": 1,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "pci_device_id": "0x233010de",
+              "pci_bus_id": "fixture-bus-1"
+            }
+          ],
+          "devices": [
+            {
+              "rank": 0,
+              "name": "fixture NVIDIA H100 80GB HBM3",
+              "uuid": "fixture-h100-sxm-80gb-0",
+              "memory_bytes": 84825604096,
+              "device": 0
+            },
+            {
+              "rank": 1,
+              "name": "fixture NVIDIA H100 80GB HBM3",
+              "uuid": "fixture-h100-sxm-80gb-1",
+              "memory_bytes": 84825604096,
+              "device": 1
+            }
+          ],
+          "rank_allocator": [
+            {
+              "num_blocks": 64,
+              "reserved_bytes": 75497472,
+              "groups": [
+                {
+                  "layers": 36,
+                  "kv_heads": 4,
+                  "head_dim": 128,
+                  "dtype": "bfloat16",
+                  "block_tokens": 16,
+                  "layer_page_bytes": 32768
+                }
+              ]
+            },
+            {
+              "num_blocks": 64,
+              "reserved_bytes": 75497472,
+              "groups": [
+                {
+                  "layers": 36,
+                  "kv_heads": 4,
+                  "head_dim": 128,
+                  "dtype": "bfloat16",
+                  "block_tokens": 16,
+                  "layer_page_bytes": 32768
+                }
+              ]
+            }
+          ]
+        },
+        "free_backend": "uni3sim.ConformanceBackend",
+        "branches": {
+          "client": {
+            "profile": "inferencex",
+            "endpoint": "client",
+            "official_result": false,
+            "duration_ns": 2192400,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 912.2422915526364,
+            "output_tok_s": 3648.9691662105456,
+            "total_tok_s": 7297.938332421091,
+            "output_tok_s_per_allocated_gpu": 1824.4845831052728,
+            "output_tok_s_per_source_gpu": 1824.4845831052728,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 611100,
+                "tpot_ns": 523100.0,
+                "last_chunk_ns": 2180400,
+                "complete_ns": 2187400
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 571400,
+                "tpot_ns": 523100.0,
+                "last_chunk_ns": 2180700,
+                "complete_ns": 2187700
+              }
+            ],
+            "p90_ttft_ns": 607130.0,
+            "p90_tpot_ns": 523100.0,
+            "p99_ttft_ns": 610703.0,
+            "p99_tpot_ns": 523100.0,
+            "p90_interactivity_tok_s": 1911.6803670426305
+          },
+          "locked_host": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2170400,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 921.4891264283082,
+            "output_tok_s": 3685.9565057132327,
+            "total_tok_s": 7371.913011426465,
+            "output_tok_s_per_allocated_gpu": 1842.9782528566163,
+            "output_tok_s_per_source_gpu": 1842.9782528566163,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 601100,
+                "tpot_ns": 523100.0,
+                "last_chunk_ns": 2170400,
+                "complete_ns": 2170400
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 561100,
+                "tpot_ns": 523100.0,
+                "last_chunk_ns": 2170400,
+                "complete_ns": 2170400
+              }
+            ],
+            "p90_ttft_ns": 597100.0,
+            "p90_tpot_ns": 523100.0,
+            "p99_ttft_ns": 600700.0,
+            "p99_tpot_ns": 523100.0,
+            "p90_interactivity_tok_s": 1911.6803670426305
+          },
+          "locked_gpu": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2050400,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 975.4194303550527,
+            "output_tok_s": 3901.6777214202107,
+            "total_tok_s": 7803.355442840421,
+            "output_tok_s_per_allocated_gpu": 1950.8388607101053,
+            "output_tok_s_per_source_gpu": 1950.8388607101053,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 571100,
+                "tpot_ns": 493100.0,
+                "last_chunk_ns": 2050400,
+                "complete_ns": 2050400
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 531100,
+                "tpot_ns": 493100.0,
+                "last_chunk_ns": 2050400,
+                "complete_ns": 2050400
+              }
+            ],
+            "p90_ttft_ns": 567100.0,
+            "p90_tpot_ns": 493100.0,
+            "p99_ttft_ns": 570700.0,
+            "p99_tpot_ns": 493100.0,
+            "p90_interactivity_tok_s": 2027.986209693774
+          },
+          "locked_profile": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1943200,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 1029.230135858378,
+            "output_tok_s": 4116.920543433512,
+            "total_tok_s": 8233.841086867023,
+            "output_tok_s_per_allocated_gpu": 2058.460271716756,
+            "output_tok_s_per_source_gpu": 2058.460271716756,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 544300,
+                "tpot_ns": 466300.0,
+                "last_chunk_ns": 1943200,
+                "complete_ns": 1943200
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 504300,
+                "tpot_ns": 466300.0,
+                "last_chunk_ns": 1943200,
+                "complete_ns": 1943200
+              }
+            ],
+            "p90_ttft_ns": 540300.0,
+            "p90_tpot_ns": 466300.0,
+            "p99_ttft_ns": 543900.0,
+            "p99_tpot_ns": 466300.0,
+            "p90_interactivity_tok_s": 2144.542140253056
+          },
+          "locked_no_idle": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1857200,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 1076.8899418479432,
+            "output_tok_s": 4307.559767391773,
+            "total_tok_s": 8615.119534783546,
+            "output_tok_s_per_allocated_gpu": 2153.7798836958864,
+            "output_tok_s_per_source_gpu": 2153.7798836958864,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 494300,
+                "tpot_ns": 454300.0,
+                "last_chunk_ns": 1857200,
+                "complete_ns": 1857200
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 454300,
+                "tpot_ns": 454300.0,
+                "last_chunk_ns": 1857200,
+                "complete_ns": 1857200
+              }
+            ],
+            "p90_ttft_ns": 490300.0,
+            "p90_tpot_ns": 454300.0,
+            "p99_ttft_ns": 493900.0,
+            "p99_tpot_ns": 454300.0,
+            "p90_interactivity_tok_s": 2201.188641866608
+          },
+          "free": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2271500,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 880.4754567466432,
+            "output_tok_s": 3521.901826986573,
+            "total_tok_s": 7043.803653973146,
+            "output_tok_s_per_allocated_gpu": 1760.9509134932864,
+            "output_tok_s_per_source_gpu": 1760.9509134932864,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 454300,
+                "tpot_ns": 454300.0,
+                "last_chunk_ns": 1817200,
+                "complete_ns": 1817200
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 868600,
+                "tpot_ns": 454300.0,
+                "last_chunk_ns": 2271500,
+                "complete_ns": 2271500
+              }
+            ],
+            "p90_ttft_ns": 827170.0,
+            "p90_tpot_ns": 454300.0,
+            "p99_ttft_ns": 864457.0,
+            "p99_tpot_ns": 454300.0,
+            "p90_interactivity_tok_s": 2201.188641866608
+          }
+        },
+        "errors": {
+          "locked_host": {
+            "p90_ttft_ns": {
+              "signed": -10030.0,
+              "percent": -1.652034984270255
+            },
+            "p90_tpot_ns": {
+              "signed": 0.0,
+              "percent": 0.0
+            },
+            "p99_ttft_ns": {
+              "signed": -10003.0,
+              "percent": -1.6379483971750588
+            },
+            "p99_tpot_ns": {
+              "signed": 0.0,
+              "percent": 0.0
+            },
+            "output_tok_s": {
+              "signed": 36.987339502687064,
+              "percent": 1.013638039071139
+            }
+          },
+          "locked_gpu": {
+            "p90_ttft_ns": {
+              "signed": -40030.0,
+              "percent": -6.593316093752573
+            },
+            "p90_tpot_ns": {
+              "signed": -30000.0,
+              "percent": -5.735041101127892
+            },
+            "p99_ttft_ns": {
+              "signed": -40003.0,
+              "percent": -6.550319877256212
+            },
+            "p99_tpot_ns": {
+              "signed": -30000.0,
+              "percent": -5.735041101127892
+            },
+            "output_tok_s": {
+              "signed": 252.70855520966506,
+              "percent": 6.925477955520871
+            }
+          },
+          "locked_profile": {
+            "p90_ttft_ns": {
+              "signed": -66830.0,
+              "percent": -11.007527218223444
+            },
+            "p90_tpot_ns": {
+              "signed": -56800.0,
+              "percent": -10.85834448480214
+            },
+            "p99_ttft_ns": {
+              "signed": -66803.0,
+              "percent": -10.938705066128707
+            },
+            "p99_tpot_ns": {
+              "signed": -56800.0,
+              "percent": -10.85834448480214
+            },
+            "output_tok_s": {
+              "signed": 467.95137722296613,
+              "percent": 12.824207492795386
+            }
+          },
+          "locked_no_idle": {
+            "p90_ttft_ns": {
+              "signed": -116830.0,
+              "percent": -19.24299573402731
+            },
+            "p90_tpot_ns": {
+              "signed": -68800.0,
+              "percent": -13.152360925253298
+            },
+            "p99_ttft_ns": {
+              "signed": -116803.0,
+              "percent": -19.12599086626396
+            },
+            "p99_tpot_ns": {
+              "signed": -68800.0,
+              "percent": -13.152360925253298
+            },
+            "output_tok_s": {
+              "signed": 658.5906011812272,
+              "percent": 18.048675425371528
+            }
+          },
+          "free": {
+            "p90_ttft_ns": {
+              "signed": 220040.0,
+              "percent": 36.24264984434964
+            },
+            "p90_tpot_ns": {
+              "signed": -68800.0,
+              "percent": -13.152360925253298
+            },
+            "p99_ttft_ns": {
+              "signed": 253754.0,
+              "percent": 41.55113041855042
+            },
+            "p99_tpot_ns": {
+              "signed": -68800.0,
+              "percent": -13.152360925253298
+            },
+            "output_tok_s": {
+              "signed": -127.0673392239728,
+              "percent": -3.4822804314329745
+            }
+          }
+        },
+        "delta_components": {
+          "engine_to_client": {
+            "p90_ttft_ns": -10030.0,
+            "p90_tpot_ns": 0.0,
+            "p99_ttft_ns": -10003.0,
+            "p99_tpot_ns": 0.0,
+            "output_tok_s": 36.987339502687064
+          },
+          "step_host_vs_gpu": {
+            "p90_ttft_ns": -30000.0,
+            "p90_tpot_ns": -30000.0,
+            "p99_ttft_ns": -30000.0,
+            "p99_tpot_ns": -30000.0,
+            "output_tok_s": 215.721215706978
+          },
+          "cost_fit": {
+            "p90_ttft_ns": -26800.0,
+            "p90_tpot_ns": -26800.0,
+            "p99_ttft_ns": -26800.0,
+            "p99_tpot_ns": -26800.0,
+            "output_tok_s": 215.24282201330107
+          },
+          "remove_observed_idle": {
+            "p90_ttft_ns": -50000.0,
+            "p90_tpot_ns": -12000.0,
+            "p99_ttft_ns": -50000.0,
+            "p99_tpot_ns": -12000.0,
+            "output_tok_s": 190.63922395826103
+          },
+          "free_batch_policy": {
+            "p90_ttft_ns": 336870.0,
+            "p90_tpot_ns": 0.0,
+            "p99_ttft_ns": 370557.0,
+            "p99_tpot_ns": 0.0,
+            "output_tok_s": -785.6579404052
+          }
+        },
+        "replay_input_sha256": "d4c6d98f13a7af01373b975a6aa6f03f608962a242edcf2b639a9898de9e192d",
+        "first_shape_difference": {
+          "index": 0,
+          "fixed": [
+            [
+              "cmpl-eval-on-a-0",
+              0,
+              4
+            ],
+            [
+              "cmpl-eval-on-b-0",
+              0,
+              4
+            ]
+          ],
+          "free": [
+            [
+              "cmpl-eval-on-a-0",
+              0,
+              4
+            ]
+          ]
+        },
+        "request_diagnostics": {
+          "cmpl-eval-on-a-0": {
+            "issue_ns": 0,
+            "client_first_token_ns": 611100,
+            "client_last_token_ns": 2180400,
+            "client_first_choice_ns": 611100,
+            "client_last_choice_ns": 2180400,
+            "client_done_ns": 2187400,
+            "client_token_ttft_ns": 611100,
+            "client_token_tpot_ns": 523100.0,
+            "branch_errors": {
+              "locked_host": {
+                "ttft_ns": -10000,
+                "tpot_ns": 0.0
+              },
+              "locked_gpu": {
+                "ttft_ns": -40000,
+                "tpot_ns": -30000.0
+              },
+              "locked_profile": {
+                "ttft_ns": -66800,
+                "tpot_ns": -56800.0
+              },
+              "locked_no_idle": {
+                "ttft_ns": -116800,
+                "tpot_ns": -68800.0
+              },
+              "free": {
+                "ttft_ns": -156800,
+                "tpot_ns": -68800.0
+              }
+            }
+          },
+          "cmpl-eval-on-b-0": {
+            "issue_ns": 40000,
+            "client_first_token_ns": 611400,
+            "client_last_token_ns": 2180700,
+            "client_first_choice_ns": 611400,
+            "client_last_choice_ns": 2180700,
+            "client_done_ns": 2187700,
+            "client_token_ttft_ns": 571400,
+            "client_token_tpot_ns": 523100.0,
+            "branch_errors": {
+              "locked_host": {
+                "ttft_ns": -10300,
+                "tpot_ns": 0.0
+              },
+              "locked_gpu": {
+                "ttft_ns": -40300,
+                "tpot_ns": -30000.0
+              },
+              "locked_profile": {
+                "ttft_ns": -67100,
+                "tpot_ns": -56800.0
+              },
+              "locked_no_idle": {
+                "ttft_ns": -117100,
+                "tpot_ns": -68800.0
+              },
+              "free": {
+                "ttft_ns": 297200,
+                "tpot_ns": -68800.0
+              }
+            }
+          }
+        },
+        "observed_steps": [
+          {
+            "id": 0,
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 0,
+                "scheduled": 4,
+                "ids": [
+                  1000
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 0,
+                "scheduled": 4,
+                "ids": [
+                  1004
+                ]
+              }
+            ],
+            "host_ns": 511100,
+            "runner_host_ns": 482700,
+            "gpu_ns": 481100,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 454300,
+            "fit_error_ns": -26800,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "p",
+                0,
+                4
+              ],
+              [
+                "p",
+                0,
+                4
+              ]
+            ]
+          },
+          {
+            "id": 1,
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 4,
+                "scheduled": 1,
+                "ids": [
+                  1001
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 4,
+                "scheduled": 1,
+                "ids": [
+                  1005
+                ]
+              }
+            ],
+            "host_ns": 511100,
+            "runner_host_ns": 482700,
+            "gpu_ns": 481100,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 454300,
+            "fit_error_ns": -26800,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ]
+          },
+          {
+            "id": 2,
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 5,
+                "scheduled": 1,
+                "ids": [
+                  1002
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 5,
+                "scheduled": 1,
+                "ids": [
+                  1006
+                ]
+              }
+            ],
+            "host_ns": 511100,
+            "runner_host_ns": 482700,
+            "gpu_ns": 481100,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 454300,
+            "fit_error_ns": -26800,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "d",
+                5,
+                1
+              ],
+              [
+                "d",
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "id": 3,
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 6,
+                "scheduled": 1,
+                "ids": [
+                  1003
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 6,
+                "scheduled": 1,
+                "ids": [
+                  1007
+                ]
+              }
+            ],
+            "host_ns": 511100,
+            "runner_host_ns": 482700,
+            "gpu_ns": 481100,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 454300,
+            "fit_error_ns": -26800,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "d",
+                6,
+                1
+              ],
+              [
+                "d",
+                6,
+                1
+              ]
+            ]
+          }
+        ],
+        "first_batch_difference": {
+          "index": 0,
+          "left": {
+            "id": "0",
+            "start": 90000,
+            "end": 601100,
+            "members": [
+              [
+                "cmpl-eval-on-a-0",
+                "prefill",
+                1
+              ],
+              [
+                "cmpl-eval-on-b-0",
+                "prefill",
+                1
+              ]
+            ]
+          },
+          "right": {
+            "id": "main:conformance:0",
+            "start": 0,
+            "end": 454300,
+            "members": [
+              [
+                "cmpl-eval-on-a-0",
+                "prefill",
+                1
+              ]
+            ]
+          }
+        },
+        "coverage": {
+          "locked": {
+            "exact": 4
+          },
+          "free": {
+            "nearest": 5
+          }
+        },
+        "free_steps": [
+          {
+            "id": "main:conformance:0",
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 0,
+                "scheduled": 4,
+                "phase": "prefill",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 454300,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "p",
+                0,
+                4
+              ],
+              [
+                "p",
+                0,
+                4
+              ]
+            ],
+            "start_ns": 0,
+            "end_ns": 454300
+          },
+          {
+            "id": "main:conformance:1",
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 4,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 0,
+                "scheduled": 4,
+                "phase": "prefill",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 454300,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ],
+            "start_ns": 454300,
+            "end_ns": 908600
+          },
+          {
+            "id": "main:conformance:2",
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 5,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 4,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 454300,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ],
+            "start_ns": 908600,
+            "end_ns": 1362900
+          },
+          {
+            "id": "main:conformance:3",
+            "members": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "before": 6,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 5,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 454300,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                5,
+                1
+              ],
+              [
+                "d",
+                5,
+                1
+              ]
+            ],
+            "start_ns": 1362900,
+            "end_ns": 1817200
+          },
+          {
+            "id": "main:conformance:4",
+            "members": [
+              {
+                "id": "cmpl-eval-on-b-0",
+                "before": 6,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 454300,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ],
+            "start_ns": 1817200,
+            "end_ns": 2271500
+          }
+        ],
+        "kv": {
+          "bytes": {
+            "H2D": 0,
+            "D2H": 0
+          },
+          "jobs": [],
+          "transfer_union_ns": 0,
+          "overlap_with_runner_ns": 0
+        },
+        "traces": {
+          "client": {
+            "schema": 1,
+            "endpoint": "client",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2192400,
+            "requests": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    611100,
+                    1
+                  ],
+                  [
+                    1134200,
+                    1
+                  ],
+                  [
+                    1657300,
+                    1
+                  ],
+                  [
+                    2180400,
+                    1
+                  ]
+                ],
+                "infx_first_choice_ns": 611100,
+                "infx_last_choice_ns": 2180400,
+                "complete_ns": 2187400,
+                "status": "ok"
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    611400,
+                    1
+                  ],
+                  [
+                    1134500,
+                    1
+                  ],
+                  [
+                    1657600,
+                    1
+                  ],
+                  [
+                    2180700,
+                    1
+                  ]
+                ],
+                "infx_first_choice_ns": 611400,
+                "infx_last_choice_ns": 2180700,
+                "complete_ns": 2187700,
+                "status": "ok"
+              }
+            ],
+            "final_query_id": "cmpl-eval-on-b-0"
+          },
+          "locked_host": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2170400,
+            "requests": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    601100,
+                    1
+                  ],
+                  [
+                    1124200,
+                    1
+                  ],
+                  [
+                    1647300,
+                    1
+                  ],
+                  [
+                    2170400,
+                    1
+                  ]
+                ],
+                "complete_ns": 2170400,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 601100
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 613100,
+                    "end_ns": 1124200
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1136200,
+                    "end_ns": 1647300
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1659300,
+                    "end_ns": 2170400
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    601100,
+                    1
+                  ],
+                  [
+                    1124200,
+                    1
+                  ],
+                  [
+                    1647300,
+                    1
+                  ],
+                  [
+                    2170400,
+                    1
+                  ]
+                ],
+                "complete_ns": 2170400,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 601100
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 613100,
+                    "end_ns": 1124200
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1136200,
+                    "end_ns": 1647300
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1659300,
+                    "end_ns": 2170400
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-on-b-0"
+          },
+          "locked_gpu": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2050400,
+            "requests": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    571100,
+                    1
+                  ],
+                  [
+                    1064200,
+                    1
+                  ],
+                  [
+                    1557300,
+                    1
+                  ],
+                  [
+                    2050400,
+                    1
+                  ]
+                ],
+                "complete_ns": 2050400,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 571100
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 583100,
+                    "end_ns": 1064200
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1076200,
+                    "end_ns": 1557300
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1569300,
+                    "end_ns": 2050400
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    571100,
+                    1
+                  ],
+                  [
+                    1064200,
+                    1
+                  ],
+                  [
+                    1557300,
+                    1
+                  ],
+                  [
+                    2050400,
+                    1
+                  ]
+                ],
+                "complete_ns": 2050400,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 571100
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 583100,
+                    "end_ns": 1064200
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1076200,
+                    "end_ns": 1557300
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1569300,
+                    "end_ns": 2050400
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-on-b-0",
+            "replay_mode": "batch_membership_locked"
+          },
+          "locked_profile": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 1943200,
+            "requests": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    544300,
+                    1
+                  ],
+                  [
+                    1010600,
+                    1
+                  ],
+                  [
+                    1476900,
+                    1
+                  ],
+                  [
+                    1943200,
+                    1
+                  ]
+                ],
+                "complete_ns": 1943200,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 544300
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 556300,
+                    "end_ns": 1010600
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1022600,
+                    "end_ns": 1476900
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1488900,
+                    "end_ns": 1943200
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    544300,
+                    1
+                  ],
+                  [
+                    1010600,
+                    1
+                  ],
+                  [
+                    1476900,
+                    1
+                  ],
+                  [
+                    1943200,
+                    1
+                  ]
+                ],
+                "complete_ns": 1943200,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 544300
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 556300,
+                    "end_ns": 1010600
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1022600,
+                    "end_ns": 1476900
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1488900,
+                    "end_ns": 1943200
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-on-b-0",
+            "replay_mode": "batch_membership_locked"
+          },
+          "locked_no_idle": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 1857200,
+            "requests": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    494300,
+                    1
+                  ],
+                  [
+                    948600,
+                    1
+                  ],
+                  [
+                    1402900,
+                    1
+                  ],
+                  [
+                    1857200,
+                    1
+                  ]
+                ],
+                "complete_ns": 1857200,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 40000,
+                    "end_ns": 494300
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 494300,
+                    "end_ns": 948600
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 948600,
+                    "end_ns": 1402900
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1402900,
+                    "end_ns": 1857200
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    494300,
+                    1
+                  ],
+                  [
+                    948600,
+                    1
+                  ],
+                  [
+                    1402900,
+                    1
+                  ],
+                  [
+                    1857200,
+                    1
+                  ]
+                ],
+                "complete_ns": 1857200,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 40000,
+                    "end_ns": 494300
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 494300,
+                    "end_ns": 948600
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 948600,
+                    "end_ns": 1402900
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1402900,
+                    "end_ns": 1857200
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-on-b-0",
+            "replay_mode": "batch_membership_locked"
+          },
+          "free": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2271500,
+            "requests": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    454300,
+                    1
+                  ],
+                  [
+                    908600,
+                    1
+                  ],
+                  [
+                    1362900,
+                    1
+                  ],
+                  [
+                    1817200,
+                    1
+                  ]
+                ],
+                "complete_ns": 1817200,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "main:conformance:0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 0,
+                    "end_ns": 454300
+                  },
+                  {
+                    "step_id": "main:conformance:1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 454300,
+                    "end_ns": 908600
+                  },
+                  {
+                    "step_id": "main:conformance:2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 908600,
+                    "end_ns": 1362900
+                  },
+                  {
+                    "step_id": "main:conformance:3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1362900,
+                    "end_ns": 1817200
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    908600,
+                    1
+                  ],
+                  [
+                    1362900,
+                    1
+                  ],
+                  [
+                    1817200,
+                    1
+                  ],
+                  [
+                    2271500,
+                    1
+                  ]
+                ],
+                "complete_ns": 2271500,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "main:conformance:1",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 454300,
+                    "end_ns": 908600
+                  },
+                  {
+                    "step_id": "main:conformance:2",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 908600,
+                    "end_ns": 1362900
+                  },
+                  {
+                    "step_id": "main:conformance:3",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1362900,
+                    "end_ns": 1817200
+                  },
+                  {
+                    "step_id": "main:conformance:4",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1817200,
+                    "end_ns": 2271500
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-on-b-0"
+          }
+        }
+      },
+      "training_repriced": {
+        "counts": {
+          "service_only:custom": 288,
+          "micro:pynccl": 4,
+          "micro:torch_nccl": 4
+        },
+        "steps": [
+          {
+            "id": 0,
+            "per_rank_ns": [
+              446200,
+              454300
+            ],
+            "measured_rankmax_ns": 473700
+          },
+          {
+            "id": 1,
+            "per_rank_ns": [
+              446200,
+              454300
+            ],
+            "measured_rankmax_ns": 473700
+          },
+          {
+            "id": 2,
+            "per_rank_ns": [
+              446200,
+              454300
+            ],
+            "measured_rankmax_ns": 473700
+          },
+          {
+            "id": 3,
+            "per_rank_ns": [
+              446200,
+              454300
+            ],
+            "measured_rankmax_ns": 473700
+          }
+        ]
+      },
+      "collectives": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 303872,
+          "output_bytes": 607744,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "torch_nccl",
+          "input_shape": [
+            2,
+            75968
+          ],
+          "output_shape": [
+            2,
+            151936
+          ],
+          "dim": 1,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 4,
+          "wrapper_rankmax_p50_ns": 20700.0,
+          "inner_rankmax_p50_ns": 18200.0,
+          "inner_per_rank_p50_ns": [
+            18100.0,
+            18200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 2500.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 26250,
+          "service_inner_minus_micro_pct": 1074.1935483870968,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "output_bytes": 10240,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "custom",
+          "input_shape": [
+            2,
+            2560
+          ],
+          "output_shape": [
+            2,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 216,
+          "wrapper_rankmax_p50_ns": 3900.0,
+          "inner_rankmax_p50_ns": 3200.0,
+          "inner_per_rank_p50_ns": [
+            3100.0,
+            3200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25894,
+          "service_inner_minus_micro_pct": null,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "output_bytes": 10240,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            2,
+            2560
+          ],
+          "output_shape": [
+            2,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 3,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25894,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40960,
+          "output_bytes": 40960,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "custom",
+          "input_shape": [
+            8,
+            2560
+          ],
+          "output_shape": [
+            8,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 72,
+          "wrapper_rankmax_p50_ns": 3900.0,
+          "inner_rankmax_p50_ns": 3200.0,
+          "inner_per_rank_p50_ns": [
+            3100.0,
+            3200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25954,
+          "service_inner_minus_micro_pct": null,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40960,
+          "output_bytes": 40960,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            8,
+            2560
+          ],
+          "output_shape": [
+            8,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 1,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25954,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        }
+      ],
+      "metric_views": {
+        "mlperf-server": {
+          "client": {
+            "profile": "mlperf-server",
+            "endpoint": "client",
+            "official_result": false,
+            "duration_ns": 2187700,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 457.10106504548156,
+            "output_tok_s": 3656.8085203638525,
+            "total_tok_s": 7313.617040727705,
+            "output_tok_s_per_allocated_gpu": 1828.4042601819262,
+            "output_tok_s_per_source_gpu": 1828.4042601819262,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 611100,
+                "tpot_ns": 525433,
+                "last_chunk_ns": 2180400,
+                "complete_ns": 2187400
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 611400,
+                "tpot_ns": 525433,
+                "last_chunk_ns": 2180700,
+                "complete_ns": 2187700
+              }
+            ],
+            "p90_ttft_ns": 611400,
+            "p90_tpot_ns": 525433,
+            "p99_ttft_ns": 611400,
+            "p99_tpot_ns": 525433,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_host": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2170400,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 460.7445632141541,
+            "output_tok_s": 3685.9565057132327,
+            "total_tok_s": 7371.913011426465,
+            "output_tok_s_per_allocated_gpu": 1842.9782528566163,
+            "output_tok_s_per_source_gpu": 1842.9782528566163,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 601100,
+                "tpot_ns": 523100,
+                "last_chunk_ns": 2170400,
+                "complete_ns": 2170400
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 601100,
+                "tpot_ns": 523100,
+                "last_chunk_ns": 2170400,
+                "complete_ns": 2170400
+              }
+            ],
+            "p90_ttft_ns": 601100,
+            "p90_tpot_ns": 523100,
+            "p99_ttft_ns": 601100,
+            "p99_tpot_ns": 523100,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_gpu": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2050400,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 487.70971517752633,
+            "output_tok_s": 3901.6777214202107,
+            "total_tok_s": 7803.355442840421,
+            "output_tok_s_per_allocated_gpu": 1950.8388607101053,
+            "output_tok_s_per_source_gpu": 1950.8388607101053,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 571100,
+                "tpot_ns": 493100,
+                "last_chunk_ns": 2050400,
+                "complete_ns": 2050400
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 571100,
+                "tpot_ns": 493100,
+                "last_chunk_ns": 2050400,
+                "complete_ns": 2050400
+              }
+            ],
+            "p90_ttft_ns": 571100,
+            "p90_tpot_ns": 493100,
+            "p99_ttft_ns": 571100,
+            "p99_tpot_ns": 493100,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_profile": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1943200,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 514.615067929189,
+            "output_tok_s": 4116.920543433512,
+            "total_tok_s": 8233.841086867023,
+            "output_tok_s_per_allocated_gpu": 2058.460271716756,
+            "output_tok_s_per_source_gpu": 2058.460271716756,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 544300,
+                "tpot_ns": 466300,
+                "last_chunk_ns": 1943200,
+                "complete_ns": 1943200
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 544300,
+                "tpot_ns": 466300,
+                "last_chunk_ns": 1943200,
+                "complete_ns": 1943200
+              }
+            ],
+            "p90_ttft_ns": 544300,
+            "p90_tpot_ns": 466300,
+            "p99_ttft_ns": 544300,
+            "p99_tpot_ns": 466300,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_no_idle": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1857200,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 538.4449709239716,
+            "output_tok_s": 4307.559767391773,
+            "total_tok_s": 8615.119534783546,
+            "output_tok_s_per_allocated_gpu": 2153.7798836958864,
+            "output_tok_s_per_source_gpu": 2153.7798836958864,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 494300,
+                "tpot_ns": 454300,
+                "last_chunk_ns": 1857200,
+                "complete_ns": 1857200
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 494300,
+                "tpot_ns": 454300,
+                "last_chunk_ns": 1857200,
+                "complete_ns": 1857200
+              }
+            ],
+            "p90_ttft_ns": 494300,
+            "p90_tpot_ns": 454300,
+            "p99_ttft_ns": 494300,
+            "p99_tpot_ns": 454300,
+            "p90_interactivity_tok_s": null
+          },
+          "free": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2271500,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 440.2377283733216,
+            "output_tok_s": 3521.901826986573,
+            "total_tok_s": 7043.803653973146,
+            "output_tok_s_per_allocated_gpu": 1760.9509134932864,
+            "output_tok_s_per_source_gpu": 1760.9509134932864,
+            "per_request": [
+              {
+                "id": "cmpl-eval-on-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 454300,
+                "tpot_ns": 454300,
+                "last_chunk_ns": 1817200,
+                "complete_ns": 1817200
+              },
+              {
+                "id": "cmpl-eval-on-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 908600,
+                "tpot_ns": 454300,
+                "last_chunk_ns": 2271500,
+                "complete_ns": 2271500
+              }
+            ],
+            "p90_ttft_ns": 908600,
+            "p90_tpot_ns": 454300,
+            "p99_ttft_ns": 908600,
+            "p99_tpot_ns": 454300,
+            "p90_interactivity_tok_s": null
+          }
+        }
+      },
+      "metric_errors": {
+        "mlperf-server": {
+          "locked_host": {
+            "p90_ttft_ns": {
+              "signed": -10300,
+              "percent": -1.6846581615963363
+            },
+            "p90_tpot_ns": {
+              "signed": -2333,
+              "percent": -0.444014745933354
+            },
+            "p99_ttft_ns": {
+              "signed": -10300,
+              "percent": -1.6846581615963363
+            },
+            "p99_tpot_ns": {
+              "signed": -2333,
+              "percent": -0.444014745933354
+            },
+            "output_tok_s": {
+              "signed": 29.14798534938018,
+              "percent": 0.7970880943604877
+            }
+          },
+          "locked_gpu": {
+            "p90_ttft_ns": {
+              "signed": -40300,
+              "percent": -6.591429506051685
+            },
+            "p90_tpot_ns": {
+              "signed": -32333,
+              "percent": -6.153591418886899
+            },
+            "p99_ttft_ns": {
+              "signed": -40300,
+              "percent": -6.591429506051685
+            },
+            "p99_tpot_ns": {
+              "signed": -32333,
+              "percent": -6.153591418886899
+            },
+            "output_tok_s": {
+              "signed": 244.86920105635818,
+              "percent": 6.696254389387435
+            }
+          },
+          "locked_profile": {
+            "p90_ttft_ns": {
+              "signed": -67100,
+              "percent": -10.974811907098463
+            },
+            "p90_tpot_ns": {
+              "signed": -59133,
+              "percent": -11.254146580058732
+            },
+            "p99_ttft_ns": {
+              "signed": -67100,
+              "percent": -10.974811907098463
+            },
+            "p99_tpot_ns": {
+              "signed": -59133,
+              "percent": -11.254146580058732
+            },
+            "output_tok_s": {
+              "signed": 460.11202306965924,
+              "percent": 12.582338410868669
+            }
+          },
+          "locked_no_idle": {
+            "p90_ttft_ns": {
+              "signed": -117100,
+              "percent": -19.152764147857376
+            },
+            "p90_tpot_ns": {
+              "signed": -71133,
+              "percent": -13.53797724924015
+            },
+            "p99_ttft_ns": {
+              "signed": -117100,
+              "percent": -19.152764147857376
+            },
+            "p99_tpot_ns": {
+              "signed": -71133,
+              "percent": -13.53797724924015
+            },
+            "output_tok_s": {
+              "signed": 650.7512470279203,
+              "percent": 17.795606289037263
+            }
+          },
+          "free": {
+            "p90_ttft_ns": {
+              "signed": 297200,
+              "percent": 48.609748119070986
+            },
+            "p90_tpot_ns": {
+              "signed": -71133,
+              "percent": -13.53797724924015
+            },
+            "p99_ttft_ns": {
+              "signed": 297200,
+              "percent": 48.609748119070986
+            },
+            "p99_tpot_ns": {
+              "signed": -71133,
+              "percent": -13.53797724924015
+            },
+            "output_tok_s": {
+              "signed": -134.90669337727968,
+              "percent": -3.6891921637684346
+            }
+          }
+        }
+      },
+      "metric_endpoints": {
+        "mlperf-server": "SSE and virtual engine projection",
+        "inferencex": "choices and virtual release"
+      },
+      "policy_delta": {
+        "p90_ttft_ns": 336870.0,
+        "p90_tpot_ns": 0.0,
+        "p99_ttft_ns": 370557.0,
+        "p99_tpot_ns": 0.0,
+        "output_tok_s": -785.6579404052
+      },
+      "dispatch": {
+        "actual_custom_calls": 288,
+        "unresolved_calls": 0
+      },
+      "missing_service_reference_shapes": []
+    },
+    "off": {
+      "replay": {
+        "schema": 1,
+        "source_kind": "synthetic_fixture",
+        "run_id": "eval-off",
+        "training_run_id": "train-off",
+        "fit": "separate_run",
+        "profile": {
+          "model": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "vllm": "0.11.0",
+          "gpu": "fixture NVIDIA H100 80GB HBM3",
+          "dtype": "bfloat16",
+          "kv_mode": "resident",
+          "max_seqs": 2,
+          "max_batched_tokens": 64,
+          "max_model_len": 128,
+          "kv_blocks": 64,
+          "block_size": 16,
+          "torch": "fixture",
+          "cuda": "fixture",
+          "driver": "fixture",
+          "attention": "FLASH_ATTN",
+          "tensor_parallel": 2,
+          "custom_all_reduce": "off",
+          "target": "h100-sxm-80gb",
+          "nccl": [
+            2,
+            27,
+            3
+          ],
+          "topology": "fixture node with two ranks",
+          "nccl_env": {
+            "NCCL_ALGO": "Ring"
+          },
+          "prefix_caching": false,
+          "architecture": [
+            {
+              "rank": 0,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "pci_device_id": "0x233010de",
+              "pci_bus_id": "fixture-bus-0"
+            },
+            {
+              "rank": 1,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "pci_device_id": "0x233010de",
+              "pci_bus_id": "fixture-bus-1"
+            }
+          ],
+          "devices": [
+            {
+              "rank": 0,
+              "name": "fixture NVIDIA H100 80GB HBM3",
+              "uuid": "fixture-h100-sxm-80gb-0",
+              "memory_bytes": 84825604096,
+              "device": 0
+            },
+            {
+              "rank": 1,
+              "name": "fixture NVIDIA H100 80GB HBM3",
+              "uuid": "fixture-h100-sxm-80gb-1",
+              "memory_bytes": 84825604096,
+              "device": 1
+            }
+          ],
+          "rank_allocator": [
+            {
+              "num_blocks": 64,
+              "reserved_bytes": 75497472,
+              "groups": [
+                {
+                  "layers": 36,
+                  "kv_heads": 4,
+                  "head_dim": 128,
+                  "dtype": "bfloat16",
+                  "block_tokens": 16,
+                  "layer_page_bytes": 32768
+                }
+              ]
+            },
+            {
+              "num_blocks": 64,
+              "reserved_bytes": 75497472,
+              "groups": [
+                {
+                  "layers": 36,
+                  "kv_heads": 4,
+                  "head_dim": 128,
+                  "dtype": "bfloat16",
+                  "block_tokens": 16,
+                  "layer_page_bytes": 32768
+                }
+              ]
+            }
+          ]
+        },
+        "free_backend": "uni3sim.ConformanceBackend",
+        "branches": {
+          "client": {
+            "profile": "inferencex",
+            "endpoint": "client",
+            "official_result": false,
+            "duration_ns": 2566800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 779.1803023219574,
+            "output_tok_s": 3116.7212092878294,
+            "total_tok_s": 6233.442418575659,
+            "output_tok_s_per_allocated_gpu": 1558.3606046439147,
+            "output_tok_s_per_source_gpu": 1558.3606046439147,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 704700,
+                "tpot_ns": 616700.0,
+                "last_chunk_ns": 2554800,
+                "complete_ns": 2561800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 665000,
+                "tpot_ns": 616700.0,
+                "last_chunk_ns": 2555100,
+                "complete_ns": 2562100
+              }
+            ],
+            "p90_ttft_ns": 700730.0,
+            "p90_tpot_ns": 616700.0,
+            "p99_ttft_ns": 704303.0,
+            "p99_tpot_ns": 616700.0,
+            "p90_interactivity_tok_s": 1621.5339711366953
+          },
+          "locked_host": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2544800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 785.9163784973279,
+            "output_tok_s": 3143.6655139893114,
+            "total_tok_s": 6287.331027978623,
+            "output_tok_s_per_allocated_gpu": 1571.8327569946557,
+            "output_tok_s_per_source_gpu": 1571.8327569946557,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 694700,
+                "tpot_ns": 616700.0,
+                "last_chunk_ns": 2544800,
+                "complete_ns": 2544800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 654700,
+                "tpot_ns": 616700.0,
+                "last_chunk_ns": 2544800,
+                "complete_ns": 2544800
+              }
+            ],
+            "p90_ttft_ns": 690700.0,
+            "p90_tpot_ns": 616700.0,
+            "p99_ttft_ns": 694300.0,
+            "p99_tpot_ns": 616700.0,
+            "p90_interactivity_tok_s": 1621.5339711366953
+          },
+          "locked_gpu": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2424800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 824.8102936324645,
+            "output_tok_s": 3299.241174529858,
+            "total_tok_s": 6598.482349059716,
+            "output_tok_s_per_allocated_gpu": 1649.620587264929,
+            "output_tok_s_per_source_gpu": 1649.620587264929,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 664700,
+                "tpot_ns": 586700.0,
+                "last_chunk_ns": 2424800,
+                "complete_ns": 2424800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 624700,
+                "tpot_ns": 586700.0,
+                "last_chunk_ns": 2424800,
+                "complete_ns": 2424800
+              }
+            ],
+            "p90_ttft_ns": 660700.0,
+            "p90_tpot_ns": 586700.0,
+            "p99_ttft_ns": 664300.0,
+            "p99_tpot_ns": 586700.0,
+            "p90_interactivity_tok_s": 1704.4486108743822
+          },
+          "locked_profile": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1496800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 1336.1838588989845,
+            "output_tok_s": 5344.735435595938,
+            "total_tok_s": 10689.470871191876,
+            "output_tok_s_per_allocated_gpu": 2672.367717797969,
+            "output_tok_s_per_source_gpu": 2672.367717797969,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 432700,
+                "tpot_ns": 354700.0,
+                "last_chunk_ns": 1496800,
+                "complete_ns": 1496800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 392700,
+                "tpot_ns": 354700.0,
+                "last_chunk_ns": 1496800,
+                "complete_ns": 1496800
+              }
+            ],
+            "p90_ttft_ns": 428700.0,
+            "p90_tpot_ns": 354700.0,
+            "p99_ttft_ns": 432300.0,
+            "p99_tpot_ns": 354700.0,
+            "p90_interactivity_tok_s": 2819.2839018889204
+          },
+          "locked_no_idle": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1410800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 1417.635384179189,
+            "output_tok_s": 5670.541536716756,
+            "total_tok_s": 11341.083073433512,
+            "output_tok_s_per_allocated_gpu": 2835.270768358378,
+            "output_tok_s_per_source_gpu": 2835.270768358378,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 382700,
+                "tpot_ns": 342700.0,
+                "last_chunk_ns": 1410800,
+                "complete_ns": 1410800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 342700,
+                "tpot_ns": 342700.0,
+                "last_chunk_ns": 1410800,
+                "complete_ns": 1410800
+              }
+            ],
+            "p90_ttft_ns": 378700.0,
+            "p90_tpot_ns": 342700.0,
+            "p99_ttft_ns": 382300.0,
+            "p99_tpot_ns": 342700.0,
+            "p90_interactivity_tok_s": 2918.004085205719
+          },
+          "free": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1713500,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 1167.2016340822877,
+            "output_tok_s": 4668.806536329151,
+            "total_tok_s": 9337.613072658301,
+            "output_tok_s_per_allocated_gpu": 2334.4032681645754,
+            "output_tok_s_per_source_gpu": 2334.4032681645754,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 342700,
+                "tpot_ns": 342700.0,
+                "last_chunk_ns": 1370800,
+                "complete_ns": 1370800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 645400,
+                "tpot_ns": 342700.0,
+                "last_chunk_ns": 1713500,
+                "complete_ns": 1713500
+              }
+            ],
+            "p90_ttft_ns": 615130.0,
+            "p90_tpot_ns": 342700.0,
+            "p99_ttft_ns": 642373.0,
+            "p99_tpot_ns": 342700.0,
+            "p90_interactivity_tok_s": 2918.004085205719
+          }
+        },
+        "errors": {
+          "locked_host": {
+            "p90_ttft_ns": {
+              "signed": -10030.0,
+              "percent": -1.4313644342328715
+            },
+            "p90_tpot_ns": {
+              "signed": 0.0,
+              "percent": 0.0
+            },
+            "p99_ttft_ns": {
+              "signed": -10003.0,
+              "percent": -1.4202694010958352
+            },
+            "p99_tpot_ns": {
+              "signed": 0.0,
+              "percent": 0.0
+            },
+            "output_tok_s": {
+              "signed": 26.944304701481997,
+              "percent": 0.8645080163470498
+            }
+          },
+          "locked_gpu": {
+            "p90_ttft_ns": {
+              "signed": -40030.0,
+              "percent": -5.712613988269376
+            },
+            "p90_tpot_ns": {
+              "signed": -30000.0,
+              "percent": -4.864601913410086
+            },
+            "p99_ttft_ns": {
+              "signed": -40003.0,
+              "percent": -5.679799745280086
+            },
+            "p99_tpot_ns": {
+              "signed": -30000.0,
+              "percent": -4.864601913410086
+            },
+            "output_tok_s": {
+              "signed": 182.51996524202877,
+              "percent": 5.856153084790493
+            }
+          },
+          "locked_profile": {
+            "p90_ttft_ns": {
+              "signed": -272030.0,
+              "percent": -38.82094387281835
+            },
+            "p90_tpot_ns": {
+              "signed": -262000.0,
+              "percent": -42.48419004378142
+            },
+            "p99_ttft_ns": {
+              "signed": -272003.0,
+              "percent": -38.62016774030496
+            },
+            "p99_tpot_ns": {
+              "signed": -262000.0,
+              "percent": -42.48419004378142
+            },
+            "output_tok_s": {
+              "signed": 2228.0142263081084,
+              "percent": 71.48583645109565
+            }
+          },
+          "locked_no_idle": {
+            "p90_ttft_ns": {
+              "signed": -322030.0,
+              "percent": -45.956359796212524
+            },
+            "p90_tpot_ns": {
+              "signed": -274000.0,
+              "percent": -44.43003080914545
+            },
+            "p99_ttft_ns": {
+              "signed": -322003.0,
+              "percent": -45.71938498061204
+            },
+            "p99_tpot_ns": {
+              "signed": -274000.0,
+              "percent": -44.43003080914545
+            },
+            "output_tok_s": {
+              "signed": 2553.8203274289267,
+              "percent": 81.93932520555711
+            }
+          },
+          "free": {
+            "p90_ttft_ns": {
+              "signed": -85600.0,
+              "percent": -12.215832060850827
+            },
+            "p90_tpot_ns": {
+              "signed": -274000.0,
+              "percent": -44.43003080914545
+            },
+            "p99_ttft_ns": {
+              "signed": -61930.0,
+              "percent": -8.793090473844353
+            },
+            "p99_tpot_ns": {
+              "signed": -274000.0,
+              "percent": -44.43003080914545
+            },
+            "output_tok_s": {
+              "signed": 1552.0853270413213,
+              "percent": 49.79865771812079
+            }
+          }
+        },
+        "delta_components": {
+          "engine_to_client": {
+            "p90_ttft_ns": -10030.0,
+            "p90_tpot_ns": 0.0,
+            "p99_ttft_ns": -10003.0,
+            "p99_tpot_ns": 0.0,
+            "output_tok_s": 26.944304701481997
+          },
+          "step_host_vs_gpu": {
+            "p90_ttft_ns": -30000.0,
+            "p90_tpot_ns": -30000.0,
+            "p99_ttft_ns": -30000.0,
+            "p99_tpot_ns": -30000.0,
+            "output_tok_s": 155.57566054054678
+          },
+          "cost_fit": {
+            "p90_ttft_ns": -232000.0,
+            "p90_tpot_ns": -232000.0,
+            "p99_ttft_ns": -232000.0,
+            "p99_tpot_ns": -232000.0,
+            "output_tok_s": 2045.4942610660796
+          },
+          "remove_observed_idle": {
+            "p90_ttft_ns": -50000.0,
+            "p90_tpot_ns": -12000.0,
+            "p99_ttft_ns": -50000.0,
+            "p99_tpot_ns": -12000.0,
+            "output_tok_s": 325.8061011208183
+          },
+          "free_batch_policy": {
+            "p90_ttft_ns": 236430.0,
+            "p90_tpot_ns": 0.0,
+            "p99_ttft_ns": 260073.0,
+            "p99_tpot_ns": 0.0,
+            "output_tok_s": -1001.7350003876054
+          }
+        },
+        "replay_input_sha256": "7f980758ca308b7476bd91cf6f170cc4a41cb74bfeadeadb32f90fda042a8593",
+        "first_shape_difference": {
+          "index": 0,
+          "fixed": [
+            [
+              "cmpl-eval-off-a-0",
+              0,
+              4
+            ],
+            [
+              "cmpl-eval-off-b-0",
+              0,
+              4
+            ]
+          ],
+          "free": [
+            [
+              "cmpl-eval-off-a-0",
+              0,
+              4
+            ]
+          ]
+        },
+        "request_diagnostics": {
+          "cmpl-eval-off-a-0": {
+            "issue_ns": 0,
+            "client_first_token_ns": 704700,
+            "client_last_token_ns": 2554800,
+            "client_first_choice_ns": 704700,
+            "client_last_choice_ns": 2554800,
+            "client_done_ns": 2561800,
+            "client_token_ttft_ns": 704700,
+            "client_token_tpot_ns": 616700.0,
+            "branch_errors": {
+              "locked_host": {
+                "ttft_ns": -10000,
+                "tpot_ns": 0.0
+              },
+              "locked_gpu": {
+                "ttft_ns": -40000,
+                "tpot_ns": -30000.0
+              },
+              "locked_profile": {
+                "ttft_ns": -272000,
+                "tpot_ns": -262000.0
+              },
+              "locked_no_idle": {
+                "ttft_ns": -322000,
+                "tpot_ns": -274000.0
+              },
+              "free": {
+                "ttft_ns": -362000,
+                "tpot_ns": -274000.0
+              }
+            }
+          },
+          "cmpl-eval-off-b-0": {
+            "issue_ns": 40000,
+            "client_first_token_ns": 705000,
+            "client_last_token_ns": 2555100,
+            "client_first_choice_ns": 705000,
+            "client_last_choice_ns": 2555100,
+            "client_done_ns": 2562100,
+            "client_token_ttft_ns": 665000,
+            "client_token_tpot_ns": 616700.0,
+            "branch_errors": {
+              "locked_host": {
+                "ttft_ns": -10300,
+                "tpot_ns": 0.0
+              },
+              "locked_gpu": {
+                "ttft_ns": -40300,
+                "tpot_ns": -30000.0
+              },
+              "locked_profile": {
+                "ttft_ns": -272300,
+                "tpot_ns": -262000.0
+              },
+              "locked_no_idle": {
+                "ttft_ns": -322300,
+                "tpot_ns": -274000.0
+              },
+              "free": {
+                "ttft_ns": -19600,
+                "tpot_ns": -274000.0
+              }
+            }
+          }
+        },
+        "observed_steps": [
+          {
+            "id": 0,
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 0,
+                "scheduled": 4,
+                "ids": [
+                  1000
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 0,
+                "scheduled": 4,
+                "ids": [
+                  1004
+                ]
+              }
+            ],
+            "host_ns": 604700,
+            "runner_host_ns": 576300,
+            "gpu_ns": 574700,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 342700,
+            "fit_error_ns": -232000,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "p",
+                0,
+                4
+              ],
+              [
+                "p",
+                0,
+                4
+              ]
+            ]
+          },
+          {
+            "id": 1,
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 4,
+                "scheduled": 1,
+                "ids": [
+                  1001
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 4,
+                "scheduled": 1,
+                "ids": [
+                  1005
+                ]
+              }
+            ],
+            "host_ns": 604700,
+            "runner_host_ns": 576300,
+            "gpu_ns": 574700,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 342700,
+            "fit_error_ns": -232000,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ]
+          },
+          {
+            "id": 2,
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 5,
+                "scheduled": 1,
+                "ids": [
+                  1002
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 5,
+                "scheduled": 1,
+                "ids": [
+                  1006
+                ]
+              }
+            ],
+            "host_ns": 604700,
+            "runner_host_ns": 576300,
+            "gpu_ns": 574700,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 342700,
+            "fit_error_ns": -232000,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "d",
+                5,
+                1
+              ],
+              [
+                "d",
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "id": 3,
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 6,
+                "scheduled": 1,
+                "ids": [
+                  1003
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 6,
+                "scheduled": 1,
+                "ids": [
+                  1007
+                ]
+              }
+            ],
+            "host_ns": 604700,
+            "runner_host_ns": 576300,
+            "gpu_ns": 574700,
+            "host_minus_gpu_ns": 30000,
+            "predicted_ns": 342700,
+            "fit_error_ns": -232000,
+            "match": "exact",
+            "reference_shape": [
+              [
+                "d",
+                6,
+                1
+              ],
+              [
+                "d",
+                6,
+                1
+              ]
+            ]
+          }
+        ],
+        "first_batch_difference": {
+          "index": 0,
+          "left": {
+            "id": "0",
+            "start": 90000,
+            "end": 694700,
+            "members": [
+              [
+                "cmpl-eval-off-a-0",
+                "prefill",
+                1
+              ],
+              [
+                "cmpl-eval-off-b-0",
+                "prefill",
+                1
+              ]
+            ]
+          },
+          "right": {
+            "id": "main:conformance:0",
+            "start": 0,
+            "end": 342700,
+            "members": [
+              [
+                "cmpl-eval-off-a-0",
+                "prefill",
+                1
+              ]
+            ]
+          }
+        },
+        "coverage": {
+          "locked": {
+            "exact": 4
+          },
+          "free": {
+            "nearest": 5
+          }
+        },
+        "free_steps": [
+          {
+            "id": "main:conformance:0",
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 0,
+                "scheduled": 4,
+                "phase": "prefill",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 342700,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "p",
+                0,
+                4
+              ],
+              [
+                "p",
+                0,
+                4
+              ]
+            ],
+            "start_ns": 0,
+            "end_ns": 342700
+          },
+          {
+            "id": "main:conformance:1",
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 4,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 0,
+                "scheduled": 4,
+                "phase": "prefill",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 342700,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ],
+            "start_ns": 342700,
+            "end_ns": 685400
+          },
+          {
+            "id": "main:conformance:2",
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 5,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 4,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 342700,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ],
+            "start_ns": 685400,
+            "end_ns": 1028100
+          },
+          {
+            "id": "main:conformance:3",
+            "members": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "before": 6,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 5,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 342700,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                5,
+                1
+              ],
+              [
+                "d",
+                5,
+                1
+              ]
+            ],
+            "start_ns": 1028100,
+            "end_ns": 1370800
+          },
+          {
+            "id": "main:conformance:4",
+            "members": [
+              {
+                "id": "cmpl-eval-off-b-0",
+                "before": 6,
+                "scheduled": 1,
+                "phase": "decode",
+                "generated": 1
+              }
+            ],
+            "cost_ns": 342700,
+            "match": "nearest",
+            "reference_shape": [
+              [
+                "d",
+                4,
+                1
+              ],
+              [
+                "d",
+                4,
+                1
+              ]
+            ],
+            "start_ns": 1370800,
+            "end_ns": 1713500
+          }
+        ],
+        "kv": {
+          "bytes": {
+            "H2D": 0,
+            "D2H": 0
+          },
+          "jobs": [],
+          "transfer_union_ns": 0,
+          "overlap_with_runner_ns": 0
+        },
+        "traces": {
+          "client": {
+            "schema": 1,
+            "endpoint": "client",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2566800,
+            "requests": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    704700,
+                    1
+                  ],
+                  [
+                    1321400,
+                    1
+                  ],
+                  [
+                    1938100,
+                    1
+                  ],
+                  [
+                    2554800,
+                    1
+                  ]
+                ],
+                "infx_first_choice_ns": 704700,
+                "infx_last_choice_ns": 2554800,
+                "complete_ns": 2561800,
+                "status": "ok"
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    705000,
+                    1
+                  ],
+                  [
+                    1321700,
+                    1
+                  ],
+                  [
+                    1938400,
+                    1
+                  ],
+                  [
+                    2555100,
+                    1
+                  ]
+                ],
+                "infx_first_choice_ns": 705000,
+                "infx_last_choice_ns": 2555100,
+                "complete_ns": 2562100,
+                "status": "ok"
+              }
+            ],
+            "final_query_id": "cmpl-eval-off-b-0"
+          },
+          "locked_host": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2544800,
+            "requests": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    694700,
+                    1
+                  ],
+                  [
+                    1311400,
+                    1
+                  ],
+                  [
+                    1928100,
+                    1
+                  ],
+                  [
+                    2544800,
+                    1
+                  ]
+                ],
+                "complete_ns": 2544800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 694700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 706700,
+                    "end_ns": 1311400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1323400,
+                    "end_ns": 1928100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1940100,
+                    "end_ns": 2544800
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    694700,
+                    1
+                  ],
+                  [
+                    1311400,
+                    1
+                  ],
+                  [
+                    1928100,
+                    1
+                  ],
+                  [
+                    2544800,
+                    1
+                  ]
+                ],
+                "complete_ns": 2544800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 694700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 706700,
+                    "end_ns": 1311400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1323400,
+                    "end_ns": 1928100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1940100,
+                    "end_ns": 2544800
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-off-b-0"
+          },
+          "locked_gpu": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 2424800,
+            "requests": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    664700,
+                    1
+                  ],
+                  [
+                    1251400,
+                    1
+                  ],
+                  [
+                    1838100,
+                    1
+                  ],
+                  [
+                    2424800,
+                    1
+                  ]
+                ],
+                "complete_ns": 2424800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 664700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 676700,
+                    "end_ns": 1251400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1263400,
+                    "end_ns": 1838100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1850100,
+                    "end_ns": 2424800
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    664700,
+                    1
+                  ],
+                  [
+                    1251400,
+                    1
+                  ],
+                  [
+                    1838100,
+                    1
+                  ],
+                  [
+                    2424800,
+                    1
+                  ]
+                ],
+                "complete_ns": 2424800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 664700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 676700,
+                    "end_ns": 1251400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1263400,
+                    "end_ns": 1838100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1850100,
+                    "end_ns": 2424800
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-off-b-0",
+            "replay_mode": "batch_membership_locked"
+          },
+          "locked_profile": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 1496800,
+            "requests": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    432700,
+                    1
+                  ],
+                  [
+                    787400,
+                    1
+                  ],
+                  [
+                    1142100,
+                    1
+                  ],
+                  [
+                    1496800,
+                    1
+                  ]
+                ],
+                "complete_ns": 1496800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 432700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 444700,
+                    "end_ns": 787400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 799400,
+                    "end_ns": 1142100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1154100,
+                    "end_ns": 1496800
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    432700,
+                    1
+                  ],
+                  [
+                    787400,
+                    1
+                  ],
+                  [
+                    1142100,
+                    1
+                  ],
+                  [
+                    1496800,
+                    1
+                  ]
+                ],
+                "complete_ns": 1496800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 90000,
+                    "end_ns": 432700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 444700,
+                    "end_ns": 787400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 799400,
+                    "end_ns": 1142100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1154100,
+                    "end_ns": 1496800
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-off-b-0",
+            "replay_mode": "batch_membership_locked"
+          },
+          "locked_no_idle": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 1410800,
+            "requests": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    382700,
+                    1
+                  ],
+                  [
+                    725400,
+                    1
+                  ],
+                  [
+                    1068100,
+                    1
+                  ],
+                  [
+                    1410800,
+                    1
+                  ]
+                ],
+                "complete_ns": 1410800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 40000,
+                    "end_ns": 382700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 382700,
+                    "end_ns": 725400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 725400,
+                    "end_ns": 1068100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1068100,
+                    "end_ns": 1410800
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    382700,
+                    1
+                  ],
+                  [
+                    725400,
+                    1
+                  ],
+                  [
+                    1068100,
+                    1
+                  ],
+                  [
+                    1410800,
+                    1
+                  ]
+                ],
+                "complete_ns": 1410800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 40000,
+                    "end_ns": 382700
+                  },
+                  {
+                    "step_id": "1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 382700,
+                    "end_ns": 725400
+                  },
+                  {
+                    "step_id": "2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 725400,
+                    "end_ns": 1068100
+                  },
+                  {
+                    "step_id": "3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1068100,
+                    "end_ns": 1410800
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-off-b-0",
+            "replay_mode": "batch_membership_locked"
+          },
+          "free": {
+            "schema": 1,
+            "endpoint": "virtual_engine_zero_delivery",
+            "allocated_gpus": 2,
+            "output_denominator_gpus": 2,
+            "window_start_ns": 0,
+            "window_end_ns": 1713500,
+            "requests": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "scheduled_ns": 0,
+                "issue_ns": 0,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    342700,
+                    1
+                  ],
+                  [
+                    685400,
+                    1
+                  ],
+                  [
+                    1028100,
+                    1
+                  ],
+                  [
+                    1370800,
+                    1
+                  ]
+                ],
+                "complete_ns": 1370800,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "main:conformance:0",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 0,
+                    "end_ns": 342700
+                  },
+                  {
+                    "step_id": "main:conformance:1",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 342700,
+                    "end_ns": 685400
+                  },
+                  {
+                    "step_id": "main:conformance:2",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 685400,
+                    "end_ns": 1028100
+                  },
+                  {
+                    "step_id": "main:conformance:3",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1028100,
+                    "end_ns": 1370800
+                  }
+                ]
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "scheduled_ns": 0,
+                "issue_ns": 40000,
+                "input_tokens": 4,
+                "chunks": [
+                  [
+                    685400,
+                    1
+                  ],
+                  [
+                    1028100,
+                    1
+                  ],
+                  [
+                    1370800,
+                    1
+                  ],
+                  [
+                    1713500,
+                    1
+                  ]
+                ],
+                "complete_ns": 1713500,
+                "status": "ok",
+                "steps": [
+                  {
+                    "step_id": "main:conformance:1",
+                    "phase": "prefill",
+                    "before_tokens": 0,
+                    "scheduled_input_tokens": 4,
+                    "generated_tokens": 1,
+                    "start_ns": 342700,
+                    "end_ns": 685400
+                  },
+                  {
+                    "step_id": "main:conformance:2",
+                    "phase": "decode",
+                    "before_tokens": 4,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 685400,
+                    "end_ns": 1028100
+                  },
+                  {
+                    "step_id": "main:conformance:3",
+                    "phase": "decode",
+                    "before_tokens": 5,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1028100,
+                    "end_ns": 1370800
+                  },
+                  {
+                    "step_id": "main:conformance:4",
+                    "phase": "decode",
+                    "before_tokens": 6,
+                    "scheduled_input_tokens": 0,
+                    "generated_tokens": 1,
+                    "start_ns": 1370800,
+                    "end_ns": 1713500
+                  }
+                ]
+              }
+            ],
+            "final_query_id": "cmpl-eval-off-b-0"
+          }
+        }
+      },
+      "training_repriced": {
+        "counts": {
+          "micro:pynccl": 292,
+          "micro:torch_nccl": 4
+        },
+        "steps": [
+          {
+            "id": 0,
+            "per_rank_ns": [
+              309400,
+              342700
+            ],
+            "measured_rankmax_ns": 567300
+          },
+          {
+            "id": 1,
+            "per_rank_ns": [
+              309400,
+              342700
+            ],
+            "measured_rankmax_ns": 567300
+          },
+          {
+            "id": 2,
+            "per_rank_ns": [
+              309400,
+              342700
+            ],
+            "measured_rankmax_ns": 567300
+          },
+          {
+            "id": 3,
+            "per_rank_ns": [
+              309400,
+              342700
+            ],
+            "measured_rankmax_ns": 567300
+          }
+        ]
+      },
+      "collectives": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 303872,
+          "output_bytes": 607744,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "torch_nccl",
+          "input_shape": [
+            2,
+            75968
+          ],
+          "output_shape": [
+            2,
+            151936
+          ],
+          "dim": 1,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 4,
+          "wrapper_rankmax_p50_ns": 20700.0,
+          "inner_rankmax_p50_ns": 18200.0,
+          "inner_per_rank_p50_ns": [
+            18100.0,
+            18200.0
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 2500.0,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 26250,
+          "service_inner_minus_micro_pct": 1074.1935483870968,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "output_bytes": 10240,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            2,
+            2560
+          ],
+          "output_shape": [
+            2,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 219,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25894,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40960,
+          "output_bytes": 40960,
+          "output_scope": "each_rank",
+          "dtype": "bfloat16",
+          "path": "pynccl",
+          "input_shape": [
+            8,
+            2560
+          ],
+          "output_shape": [
+            8,
+            2560
+          ],
+          "dim": null,
+          "input_contiguous": true,
+          "contiguous_by_rank": [
+            true,
+            true
+          ],
+          "calls": 73,
+          "wrapper_rankmax_p50_ns": 5200,
+          "inner_rankmax_p50_ns": 4500,
+          "inner_per_rank_p50_ns": [
+            4400,
+            4500
+          ],
+          "outer_minus_inner_same_rank_p50_ns": 700,
+          "micro_rankmax_p50_ns": 1550,
+          "packet_h200_ns": 25954,
+          "service_inner_minus_micro_pct": 190.3225806451613,
+          "target_packet_minus_micro_pct": null
+        }
+      ],
+      "metric_views": {
+        "mlperf-server": {
+          "client": {
+            "profile": "mlperf-server",
+            "endpoint": "client",
+            "official_result": false,
+            "duration_ns": 2562100,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 390.30482807072326,
+            "output_tok_s": 3122.438624565786,
+            "total_tok_s": 6244.877249131572,
+            "output_tok_s_per_allocated_gpu": 1561.219312282893,
+            "output_tok_s_per_source_gpu": 1561.219312282893,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 704700,
+                "tpot_ns": 619033,
+                "last_chunk_ns": 2554800,
+                "complete_ns": 2561800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 705000,
+                "tpot_ns": 619033,
+                "last_chunk_ns": 2555100,
+                "complete_ns": 2562100
+              }
+            ],
+            "p90_ttft_ns": 705000,
+            "p90_tpot_ns": 619033,
+            "p99_ttft_ns": 705000,
+            "p99_tpot_ns": 619033,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_host": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2544800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 392.9581892486639,
+            "output_tok_s": 3143.6655139893114,
+            "total_tok_s": 6287.331027978623,
+            "output_tok_s_per_allocated_gpu": 1571.8327569946557,
+            "output_tok_s_per_source_gpu": 1571.8327569946557,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 694700,
+                "tpot_ns": 616700,
+                "last_chunk_ns": 2544800,
+                "complete_ns": 2544800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 694700,
+                "tpot_ns": 616700,
+                "last_chunk_ns": 2544800,
+                "complete_ns": 2544800
+              }
+            ],
+            "p90_ttft_ns": 694700,
+            "p90_tpot_ns": 616700,
+            "p99_ttft_ns": 694700,
+            "p99_tpot_ns": 616700,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_gpu": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 2424800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 412.4051468162323,
+            "output_tok_s": 3299.241174529858,
+            "total_tok_s": 6598.482349059716,
+            "output_tok_s_per_allocated_gpu": 1649.620587264929,
+            "output_tok_s_per_source_gpu": 1649.620587264929,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 664700,
+                "tpot_ns": 586700,
+                "last_chunk_ns": 2424800,
+                "complete_ns": 2424800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 664700,
+                "tpot_ns": 586700,
+                "last_chunk_ns": 2424800,
+                "complete_ns": 2424800
+              }
+            ],
+            "p90_ttft_ns": 664700,
+            "p90_tpot_ns": 586700,
+            "p99_ttft_ns": 664700,
+            "p99_tpot_ns": 586700,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_profile": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1496800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 668.0919294494922,
+            "output_tok_s": 5344.735435595938,
+            "total_tok_s": 10689.470871191876,
+            "output_tok_s_per_allocated_gpu": 2672.367717797969,
+            "output_tok_s_per_source_gpu": 2672.367717797969,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 432700,
+                "tpot_ns": 354700,
+                "last_chunk_ns": 1496800,
+                "complete_ns": 1496800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 432700,
+                "tpot_ns": 354700,
+                "last_chunk_ns": 1496800,
+                "complete_ns": 1496800
+              }
+            ],
+            "p90_ttft_ns": 432700,
+            "p90_tpot_ns": 354700,
+            "p99_ttft_ns": 432700,
+            "p99_tpot_ns": 354700,
+            "p90_interactivity_tok_s": null
+          },
+          "locked_no_idle": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1410800,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 708.8176920895945,
+            "output_tok_s": 5670.541536716756,
+            "total_tok_s": 11341.083073433512,
+            "output_tok_s_per_allocated_gpu": 2835.270768358378,
+            "output_tok_s_per_source_gpu": 2835.270768358378,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 382700,
+                "tpot_ns": 342700,
+                "last_chunk_ns": 1410800,
+                "complete_ns": 1410800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 382700,
+                "tpot_ns": 342700,
+                "last_chunk_ns": 1410800,
+                "complete_ns": 1410800
+              }
+            ],
+            "p90_ttft_ns": 382700,
+            "p90_tpot_ns": 342700,
+            "p99_ttft_ns": 382700,
+            "p99_tpot_ns": 342700,
+            "p90_interactivity_tok_s": null
+          },
+          "free": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 1713500,
+            "completed_count": 2,
+            "failed_count": 0,
+            "input_tokens": 8,
+            "output_tokens": 8,
+            "tpot_sample_count": 2,
+            "completed_sample_s": 583.6008170411438,
+            "output_tok_s": 4668.806536329151,
+            "total_tok_s": 9337.613072658301,
+            "output_tok_s_per_allocated_gpu": 2334.4032681645754,
+            "output_tok_s_per_source_gpu": 2334.4032681645754,
+            "per_request": [
+              {
+                "id": "cmpl-eval-off-a-0",
+                "output_tokens": 4,
+                "ttft_ns": 342700,
+                "tpot_ns": 342700,
+                "last_chunk_ns": 1370800,
+                "complete_ns": 1370800
+              },
+              {
+                "id": "cmpl-eval-off-b-0",
+                "output_tokens": 4,
+                "ttft_ns": 685400,
+                "tpot_ns": 342700,
+                "last_chunk_ns": 1713500,
+                "complete_ns": 1713500
+              }
+            ],
+            "p90_ttft_ns": 685400,
+            "p90_tpot_ns": 342700,
+            "p99_ttft_ns": 685400,
+            "p99_tpot_ns": 342700,
+            "p90_interactivity_tok_s": null
+          }
+        }
+      },
+      "metric_errors": {
+        "mlperf-server": {
+          "locked_host": {
+            "p90_ttft_ns": {
+              "signed": -10300,
+              "percent": -1.4609929078014185
+            },
+            "p90_tpot_ns": {
+              "signed": -2333,
+              "percent": -0.3768781308912449
+            },
+            "p99_ttft_ns": {
+              "signed": -10300,
+              "percent": -1.4609929078014185
+            },
+            "p99_tpot_ns": {
+              "signed": -2333,
+              "percent": -0.3768781308912449
+            },
+            "output_tok_s": {
+              "signed": 21.226889423525336,
+              "percent": 0.6798176674001782
+            }
+          },
+          "locked_gpu": {
+            "p90_ttft_ns": {
+              "signed": -40300,
+              "percent": -5.716312056737588
+            },
+            "p90_tpot_ns": {
+              "signed": -32333,
+              "percent": -5.2231464235347715
+            },
+            "p99_ttft_ns": {
+              "signed": -40300,
+              "percent": -5.716312056737588
+            },
+            "p99_tpot_ns": {
+              "signed": -32333,
+              "percent": -5.2231464235347715
+            },
+            "output_tok_s": {
+              "signed": 176.8025499640721,
+              "percent": 5.6623226657868635
+            }
+          },
+          "locked_profile": {
+            "p90_ttft_ns": {
+              "signed": -272300,
+              "percent": -38.6241134751773
+            },
+            "p90_tpot_ns": {
+              "signed": -264333,
+              "percent": -42.70095455331138
+            },
+            "p99_ttft_ns": {
+              "signed": -272300,
+              "percent": -38.6241134751773
+            },
+            "p99_tpot_ns": {
+              "signed": -264333,
+              "percent": -42.70095455331138
+            },
+            "output_tok_s": {
+              "signed": 2222.2968110301517,
+              "percent": 71.17183324425439
+            }
+          },
+          "locked_no_idle": {
+            "p90_ttft_ns": {
+              "signed": -322300,
+              "percent": -45.716312056737586
+            },
+            "p90_tpot_ns": {
+              "signed": -276333,
+              "percent": -44.639461870368784
+            },
+            "p99_ttft_ns": {
+              "signed": -322300,
+              "percent": -45.716312056737586
+            },
+            "p99_tpot_ns": {
+              "signed": -276333,
+              "percent": -44.639461870368784
+            },
+            "output_tok_s": {
+              "signed": 2548.10291215097,
+              "percent": 81.606180890275
+            }
+          },
+          "free": {
+            "p90_ttft_ns": {
+              "signed": -19600,
+              "percent": -2.780141843971631
+            },
+            "p90_tpot_ns": {
+              "signed": -276333,
+              "percent": -44.639461870368784
+            },
+            "p99_ttft_ns": {
+              "signed": -19600,
+              "percent": -2.780141843971631
+            },
+            "p99_tpot_ns": {
+              "signed": -276333,
+              "percent": -44.639461870368784
+            },
+            "output_tok_s": {
+              "signed": 1546.3679117633646,
+              "percent": 49.52436533411146
+            }
+          }
+        }
+      },
+      "metric_endpoints": {
+        "mlperf-server": "SSE and virtual engine projection",
+        "inferencex": "choices and virtual release"
+      },
+      "policy_delta": {
+        "p90_ttft_ns": 236430.0,
+        "p90_tpot_ns": 0.0,
+        "p99_ttft_ns": 260073.0,
+        "p99_tpot_ns": 0.0,
+        "output_tok_s": -1001.7350003876054
+      },
+      "dispatch": {
+        "actual_custom_calls": 0,
+        "unresolved_calls": 0
+      },
+      "missing_service_reference_shapes": []
+    }
+  },
+  "on_minus_off": {
+    "client": {
+      "p90_ttft_ns": -93600.0,
+      "p90_tpot_ns": -93600.0,
+      "p99_ttft_ns": -93600.0,
+      "p99_tpot_ns": -93600.0,
+      "output_tok_s": 532.2479569227162
+    },
+    "locked_host": {
+      "p90_ttft_ns": -93600.0,
+      "p90_tpot_ns": -93600.0,
+      "p99_ttft_ns": -93600.0,
+      "p99_tpot_ns": -93600.0,
+      "output_tok_s": 542.2909917239213
+    },
+    "locked_gpu": {
+      "p90_ttft_ns": -93600.0,
+      "p90_tpot_ns": -93600.0,
+      "p99_ttft_ns": -93600.0,
+      "p99_tpot_ns": -93600.0,
+      "output_tok_s": 602.4365468903525
+    },
+    "locked_profile": {
+      "p90_ttft_ns": 111600.0,
+      "p90_tpot_ns": 111600.0,
+      "p99_ttft_ns": 111600.0,
+      "p99_tpot_ns": 111600.0,
+      "output_tok_s": -1227.814892162426
+    },
+    "locked_no_idle": {
+      "p90_ttft_ns": 111600.0,
+      "p90_tpot_ns": 111600.0,
+      "p99_ttft_ns": 111600.0,
+      "p99_tpot_ns": 111600.0,
+      "output_tok_s": -1362.9817693249834
+    },
+    "free": {
+      "p90_ttft_ns": 212040.0,
+      "p90_tpot_ns": 111600.0,
+      "p99_ttft_ns": 222084.0,
+      "p99_tpot_ns": 111600.0,
+      "output_tok_s": -1146.904709342578
+    }
+  },
+  "paired_requests": {
+    "a": {
+      "on": {
+        "request_id": "cmpl-eval-on-a-0",
+        "issue_offset_ns": 0,
+        "output_ids": [
+          1000,
+          1001,
+          1002,
+          1003
+        ]
+      },
+      "off": {
+        "request_id": "cmpl-eval-off-a-0",
+        "issue_offset_ns": 0,
+        "output_ids": [
+          1000,
+          1001,
+          1002,
+          1003
+        ]
+      },
+      "same_output_ids": true
+    },
+    "b": {
+      "on": {
+        "request_id": "cmpl-eval-on-b-0",
+        "issue_offset_ns": 40000,
+        "output_ids": [
+          1004,
+          1005,
+          1006,
+          1007
+        ]
+      },
+      "off": {
+        "request_id": "cmpl-eval-off-b-0",
+        "issue_offset_ns": 40000,
+        "output_ids": [
+          1004,
+          1005,
+          1006,
+          1007
+        ]
+      },
+      "same_output_ids": true
+    }
+  },
+  "error_change_on_minus_off_pp": {
+    "locked_host": {
+      "p90_ttft_ns": -0.22067055003738356,
+      "p90_tpot_ns": 0.0,
+      "p99_ttft_ns": -0.21767899607922359,
+      "p99_tpot_ns": 0.0,
+      "output_tok_s": 0.14913002272408926
+    },
+    "locked_gpu": {
+      "p90_ttft_ns": -0.8807021054831976,
+      "p90_tpot_ns": -0.8704391877178059,
+      "p99_ttft_ns": -0.870520131976126,
+      "p99_tpot_ns": -0.8704391877178059,
+      "output_tok_s": 1.0693248707303784
+    },
+    "locked_profile": {
+      "p90_ttft_ns": 27.813416654594903,
+      "p90_tpot_ns": 31.62584555897928,
+      "p99_ttft_ns": 27.681462674176252,
+      "p99_tpot_ns": 31.62584555897928,
+      "output_tok_s": -58.66162895830026
+    },
+    "locked_no_idle": {
+      "p90_ttft_ns": 26.713364062185214,
+      "p90_tpot_ns": 31.277669883892152,
+      "p99_ttft_ns": 26.59339411434808,
+      "p99_tpot_ns": 31.277669883892152,
+      "output_tok_s": -63.89064978018558
+    },
+    "free": {
+      "p90_ttft_ns": 48.45848190520047,
+      "p90_tpot_ns": 31.277669883892152,
+      "p99_ttft_ns": 50.34422089239477,
+      "p99_tpot_ns": 31.277669883892152,
+      "output_tok_s": -53.28093814955377
+    }
+  },
+  "reference_messages": [
+    {
+      "kind": "all_reduce",
+      "per_rank_input_bytes": 40960,
+      "per_rank_output_bytes": 40960,
+      "packet_h200_ns": 25954,
+      "surrogate_h200_ns": 25966,
+      "surrogate_minus_packet_ns": 12,
+      "micro_rankmax": {
+        "n": 3,
+        "p50_ns": 1550,
+        "p95_ns": 1600,
+        "min_ns": 1500,
+        "max_ns": 1600
+      },
+      "target_packet_minus_micro_pct": null
+    },
+    {
+      "kind": "all_gather",
+      "per_rank_input_bytes": 303872,
+      "per_rank_output_bytes": 607744,
+      "packet_h200_ns": 26250,
+      "surrogate_h200_ns": 27855,
+      "surrogate_minus_packet_ns": 1605,
+      "micro_rankmax": {
+        "n": 3,
+        "p50_ns": 1550,
+        "p95_ns": 1600,
+        "min_ns": 1500,
+        "max_ns": 1600
+      },
+      "target_packet_minus_micro_pct": null
+    },
+    {
+      "kind": "all_reduce",
+      "per_rank_input_bytes": 10240,
+      "per_rank_output_bytes": 10240,
+      "packet_h200_ns": 25894,
+      "surrogate_h200_ns": 25842,
+      "surrogate_minus_packet_ns": -52,
+      "micro_rankmax": {
+        "n": 3,
+        "p50_ns": 1550,
+        "p95_ns": 1600,
+        "min_ns": 1500,
+        "max_ns": 1600
+      },
+      "target_packet_minus_micro_pct": null
+    }
+  ]
+}

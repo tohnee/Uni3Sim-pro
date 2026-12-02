@@ -1,0 +1,13 @@
+{
+  "lane_gbps": 800,
+  "lanes": 64,
+  "link_ns": 50,
+  "credits": 128,
+  "ber": 1e-09,
+  "fec": "none",
+  "retry": "sack",
+  "retry_entries": 0,
+  "remote_service_ns": 0,
+  "topology": "auto",
+  "background_gbps": 0
+}

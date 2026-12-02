@@ -1,0 +1,6 @@
+test_tampered_member_cannot_pass_crc_only_verification (tests.test_interconnect_release.ReleaseAcceptanceTests.test_tampered_member_cannot_pass_crc_only_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+OK

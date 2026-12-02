@@ -1,0 +1,33 @@
+EFF
+======================================================================
+ERROR: test_board_id_memory_and_compute_capability_must_all_agree (tests.test_sxm_sku.SkuTests.test_board_id_memory_and_compute_capability_must_all_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_sku.py", line 28, in test_board_id_memory_and_compute_capability_must_all_agree
+    from uni3sim_pro import sxm_sku
+ImportError: cannot import name 'sxm_sku' from 'uni3sim_pro' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/__init__.py)
+
+======================================================================
+FAIL: test_each_target_runs_through_two_rank_holdout_and_http (tests.test_sxm_sku.SkuTests.test_each_target_runs_through_two_rank_holdout_and_http) (target='h20-sxm-141gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_sku.py", line 20, in test_each_target_runs_through_two_rank_holdout_and_http
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py tp2 smoke [-h] --target {h20,h200} --out OUT
+__main__.py tp2 smoke: error: argument --target: invalid choice: 'h20-sxm-141gb' (choose from 'h20', 'h200')
+
+
+======================================================================
+FAIL: test_each_target_runs_through_two_rank_holdout_and_http (tests.test_sxm_sku.SkuTests.test_each_target_runs_through_two_rank_holdout_and_http) (target='h100-sxm-80gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_sku.py", line 20, in test_each_target_runs_through_two_rank_holdout_and_http
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py tp2 smoke [-h] --target {h20,h200} --out OUT
+__main__.py tp2 smoke: error: argument --target: invalid choice: 'h100-sxm-80gb' (choose from 'h20', 'h200')
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.224s
+
+FAILED (failures=2, errors=1)

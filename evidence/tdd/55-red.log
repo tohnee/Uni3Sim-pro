@@ -1,0 +1,14 @@
+test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators (tests.test_sxm_patterns.InputPatternTests.test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators) ... ERROR
+
+======================================================================
+ERROR: test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators (tests.test_sxm_patterns.InputPatternTests.test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_sxm_patterns.py", line 7, in test_isolated_data_probes_have_reproducible_rank_and_operand_specific_generators
+    from uni3sim_pro.sxm_probe import seeded_generator
+ImportError: cannot import name 'seeded_generator' from 'uni3sim_pro.sxm_probe' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/uni3sim_pro/sxm_probe.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+FAILED (errors=1)

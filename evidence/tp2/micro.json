@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "world_size": 2,
+  "backend": "torch.distributed NCCL",
+  "dtype": "bfloat16",
+  "source_artifact_sha256": "77297261e2f31016359b9da348c987afc3117cd1dd9e9c343ef8cf36ae5c4129",
+  "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+  "reference_hardware": "nvidia_h200",
+  "predictor": "packet",
+  "shapes": [
+    {
+      "shape_id": "all_reduce/ring/0,1/40960",
+      "kind": "all_reduce",
+      "input_bytes": 40960,
+      "input_bf16_elements": 20480,
+      "output_bf16_elements": 20480,
+      "predicted_ns": 25954,
+      "samples_by_rank_ns": [
+        [
+          1000,
+          1100,
+          1200
+        ],
+        [
+          1500,
+          1550,
+          1600
+        ]
+      ],
+      "samples_rank_max_ns": [
+        1500,
+        1550,
+        1600
+      ]
+    },
+    {
+      "shape_id": "all_gather/ring/0,1/303872",
+      "kind": "all_gather",
+      "input_bytes": 303872,
+      "input_bf16_elements": 151936,
+      "output_bf16_elements": 303872,
+      "predicted_ns": 26250,
+      "samples_by_rank_ns": [
+        [
+          1000,
+          1100,
+          1200
+        ],
+        [
+          1500,
+          1550,
+          1600
+        ]
+      ],
+      "samples_rank_max_ns": [
+        1500,
+        1550,
+        1600
+      ]
+    },
+    {
+      "shape_id": "all_reduce/ring/0,1/10240",
+      "kind": "all_reduce",
+      "input_bytes": 10240,
+      "input_bf16_elements": 5120,
+      "output_bf16_elements": 5120,
+      "predicted_ns": 25894,
+      "samples_by_rank_ns": [
+        [
+          1000,
+          1100,
+          1200
+        ],
+        [
+          1500,
+          1550,
+          1600
+        ]
+      ],
+      "samples_rank_max_ns": [
+        1500,
+        1550,
+        1600
+      ]
+    }
+  ],
+  "hardware_run_performed": false,
+  "source_kind": "synthetic_fixture",
+  "hardware": [
+    {
+      "rank": 0,
+      "name": "fixture H200",
+      "uuid": "fixture-h200-0",
+      "memory_bytes": 1073741824,
+      "device": 0
+    },
+    {
+      "rank": 1,
+      "name": "fixture H200",
+      "uuid": "fixture-h200-1",
+      "memory_bytes": 1073741824,
+      "device": 1
+    }
+  ],
+  "versions": {
+    "torch": "fixture",
+    "cuda": "fixture",
+    "nccl": [
+      2,
+      27,
+      3
+    ]
+  },
+  "topology": "fixture node with two ranks",
+  "nccl_env": {
+    "NCCL_ALGO": "Ring"
+  },
+  "repeats": 3
+}

@@ -1,0 +1,13 @@
+test_actual_collectives_and_design_parameters_reach_the_native_injectors (tests.test_packet_backend.PacketTests.test_actual_collectives_and_design_parameters_reach_the_native_injectors) ... ok
+test_competing_traffic_and_explicit_topology_reach_both_models (tests.test_packet_backend.PacketTests.test_competing_traffic_and_explicit_topology_reach_both_models) ... ok
+test_error_injection_reaches_direct_ring_endpoints (tests.test_packet_backend.PacketTests.test_error_injection_reaches_direct_ring_endpoints) ... ok
+test_incomplete_or_ambiguous_native_run_is_never_scored (tests.test_packet_backend.PacketTests.test_incomplete_or_ambiguous_native_run_is_never_scored) ... ok
+test_real_switched_stencil_enforces_read_response_and_exact_service_delay (tests.test_packet_backend.PacketTests.test_real_switched_stencil_enforces_read_response_and_exact_service_delay) ... ok
+test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret (tests.test_fabric_search.SearchTests.test_exhaustive_audit_finds_surrogate_misranking_and_partial_never_claims_global_regret) ... ok
+test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network (tests.test_fabric_search.SearchTests.test_fixed_batch_template_matches_full_native_graph_and_refuses_overlapping_network) ... ok
+test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully (tests.test_fabric_search.SearchTests.test_two_objectives_select_union_and_report_failure_and_nonselected_truthfully) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.409s
+
+OK

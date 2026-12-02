@@ -1,0 +1,18 @@
+{
+  "uni3sim": {
+    "commit": "ec4c797f3009f918b21df66555118e39430b8e46",
+    "tree": "9ef0bd635605ca87c045c60828c4bbfd8a3db6f5",
+    "url": "https://github.com/thu-nics/uni3sim.git",
+    "pack": "uni3sim.pack",
+    "sha256": "2097479711e3ce9e8bdbc11c86ae408291bac6ae647ab83ce5c419df0dc88c01",
+    "tracked_entries": 3677
+  },
+  "protobridge": {
+    "commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd",
+    "tree": "e86255a3fddd6ba85e9ce6f73d8e28d93032f6c0",
+    "url": "https://github.com/Hazuyuki/ProtoBridge.git",
+    "pack": "protobridge.pack",
+    "sha256": "58002a19a9d1298f1da9e635ced5d96da7b1e5b4327ad43ae4c912065ffe3570",
+    "tracked_entries": 4161
+  }
+}

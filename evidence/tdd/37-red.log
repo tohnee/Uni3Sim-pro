@@ -1,0 +1,21 @@
+EE
+======================================================================
+ERROR: test_h20_cannot_receive_a_h200_model_hardware_mape (tests.test_tp2_shapes.ServiceShapesTests.test_h20_cannot_receive_a_h200_model_hardware_mape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_shapes.py", line 41, in test_h20_cannot_receive_a_h200_model_hardware_mape
+    from scripts.measure_collectives import reference_errors
+ImportError: cannot import name 'reference_errors' from 'scripts.measure_collectives' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/measure_collectives.py)
+
+======================================================================
+ERROR: test_unseen_gather_is_priced_only_by_its_own_training_shape (tests.test_tp2_shapes.ServiceShapesTests.test_unseen_gather_is_priced_only_by_its_own_training_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_shapes.py", line 20, in test_unseen_gather_is_priced_only_by_its_own_training_shape
+    from scripts.measure_collectives import supplemental_plan
+ImportError: cannot import name 'supplemental_plan' from 'scripts.measure_collectives' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/measure_collectives.py)
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+FAILED (errors=2)

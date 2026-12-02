@@ -1,0 +1,8 @@
+test_cluster_plan_uses_official_server_revision_executor_and_native_connector (tests.test_calibration_cli.WorkflowTests.test_cluster_plan_uses_official_server_revision_executor_and_native_connector) ... ok
+test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed (tests.test_calibration_cli.WorkflowTests.test_copy_requirement_is_a_failed_experiment_if_no_requested_direction_observed) ... ok
+test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture (tests.test_calibration_cli.WorkflowTests.test_shell_smoke_uses_managed_http_and_replays_both_wire_and_analytical_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.781s
+
+OK

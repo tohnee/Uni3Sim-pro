@@ -1,0 +1,23 @@
+test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path (tests.test_vllm_hooks.HooksTests.test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path) ... FAIL
+test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source (tests.test_vllm_hooks.HooksTests.test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source) ... FAIL
+
+======================================================================
+FAIL: test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path (tests.test_vllm_hooks.HooksTests.test_original_vllm_offloader_two_layers_and_observed_batch_are_joined_without_sync_in_hot_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_vllm_hooks.py", line 25, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_hooks"),"missing runtime observer")
+AssertionError: unexpectedly None : missing runtime observer
+
+======================================================================
+FAIL: test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source (tests.test_vllm_hooks.HooksTests.test_pinned_python_hook_surfaces_match_official_sdist_and_reject_modified_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_vllm_hooks.py", line 25, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_hooks"),"missing runtime observer")
+AssertionError: unexpectedly None : missing runtime observer
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

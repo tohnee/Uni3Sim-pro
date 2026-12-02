@@ -1,0 +1,119 @@
+{
+  "inferencex": {
+    "profile": "inferencex",
+    "endpoint": "virtual_engine_zero_delivery",
+    "official_result": false,
+    "duration_ns": 11176075,
+    "completed_count": 2,
+    "failed_count": 0,
+    "input_tokens": 8,
+    "output_tokens": 8,
+    "tpot_sample_count": 2,
+    "completed_sample_s": 178.95370244025742,
+    "output_tok_s": 715.8148097610297,
+    "total_tok_s": 1431.6296195220593,
+    "output_tok_s_per_allocated_gpu": 357.90740488051483,
+    "output_tok_s_per_source_gpu": 357.90740488051483,
+    "per_request": [
+      {
+        "id": "a",
+        "output_tokens": 4,
+        "ttft_ns": 2803362,
+        "tpot_ns": 2790904.3333333335,
+        "last_chunk_ns": 11176075,
+        "complete_ns": 11176075
+      },
+      {
+        "id": "b",
+        "output_tokens": 4,
+        "ttft_ns": 2803362,
+        "tpot_ns": 2790904.3333333335,
+        "last_chunk_ns": 11176075,
+        "complete_ns": 11176075
+      }
+    ],
+    "p90_ttft_ns": 2803362.0,
+    "p90_tpot_ns": 2790904.3333333335,
+    "p99_ttft_ns": 2803362.0,
+    "p99_tpot_ns": 2790904.3333333335,
+    "p90_interactivity_tok_s": 358.3067997195174
+  },
+  "mlperf-server": {
+    "profile": "mlperf-server",
+    "endpoint": "virtual_engine_zero_delivery",
+    "official_result": false,
+    "duration_ns": 11176075,
+    "completed_count": 2,
+    "failed_count": 0,
+    "input_tokens": 8,
+    "output_tokens": 8,
+    "tpot_sample_count": 2,
+    "completed_sample_s": 89.47685122012871,
+    "output_tok_s": 715.8148097610297,
+    "total_tok_s": 1431.6296195220593,
+    "output_tok_s_per_allocated_gpu": 357.90740488051483,
+    "output_tok_s_per_source_gpu": 357.90740488051483,
+    "per_request": [
+      {
+        "id": "a",
+        "output_tokens": 4,
+        "ttft_ns": 2803362,
+        "tpot_ns": 2790904,
+        "last_chunk_ns": 11176075,
+        "complete_ns": 11176075
+      },
+      {
+        "id": "b",
+        "output_tokens": 4,
+        "ttft_ns": 2803362,
+        "tpot_ns": 2790904,
+        "last_chunk_ns": 11176075,
+        "complete_ns": 11176075
+      }
+    ],
+    "p90_ttft_ns": 2803362,
+    "p90_tpot_ns": 2790904,
+    "p99_ttft_ns": 2803362,
+    "p99_tpot_ns": 2790904,
+    "p90_interactivity_tok_s": null
+  },
+  "mlperf-offline": {
+    "profile": "mlperf-offline",
+    "endpoint": "virtual_engine_zero_delivery",
+    "official_result": false,
+    "duration_ns": 11176075,
+    "completed_count": 2,
+    "failed_count": 0,
+    "input_tokens": 8,
+    "output_tokens": 8,
+    "tpot_sample_count": 0,
+    "completed_sample_s": 178.95370244025742,
+    "output_tok_s": 715.8148097610297,
+    "total_tok_s": 1431.6296195220593,
+    "output_tok_s_per_allocated_gpu": 357.90740488051483,
+    "output_tok_s_per_source_gpu": 357.90740488051483,
+    "per_request": [
+      {
+        "id": "a",
+        "output_tokens": 4,
+        "ttft_ns": null,
+        "tpot_ns": null,
+        "last_chunk_ns": 11176075,
+        "complete_ns": 11176075
+      },
+      {
+        "id": "b",
+        "output_tokens": 4,
+        "ttft_ns": null,
+        "tpot_ns": null,
+        "last_chunk_ns": 11176075,
+        "complete_ns": 11176075
+      }
+    ],
+    "p90_ttft_ns": null,
+    "p90_tpot_ns": null,
+    "p99_ttft_ns": null,
+    "p99_tpot_ns": null,
+    "p90_interactivity_tok_s": null
+  }
+}

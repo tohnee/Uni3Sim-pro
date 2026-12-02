@@ -1,0 +1,33 @@
+test_batch_script_smoke_from_spooled_location_and_protects_existing_results (tests.test_calibration_job.ClusterJobTests.test_batch_script_smoke_from_spooled_location_and_protects_existing_results) ... FAIL
+test_client_only_control_quantifies_observer_cost_for_same_workload_and_device (tests.test_calibration_job.ClusterJobTests.test_client_only_control_quantifies_observer_cost_for_same_workload_and_device) ... FAIL
+test_offload_job_invokes_control_two_captures_and_held_out_native_report (tests.test_calibration_job.ClusterJobTests.test_offload_job_invokes_control_two_captures_and_held_out_native_report) ... FAIL
+
+======================================================================
+FAIL: test_batch_script_smoke_from_spooled_location_and_protects_existing_results (tests.test_calibration_job.ClusterJobTests.test_batch_script_smoke_from_spooled_location_and_protects_existing_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_job.py", line 18, in test_batch_script_smoke_from_spooled_location_and_protects_existing_results
+    self.assertTrue(script.is_file(), "missing Slurm job")
+AssertionError: False is not true : missing Slurm job
+
+======================================================================
+FAIL: test_client_only_control_quantifies_observer_cost_for_same_workload_and_device (tests.test_calibration_job.ClusterJobTests.test_client_only_control_quantifies_observer_cost_for_same_workload_and_device)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_job.py", line 52, in test_client_only_control_quantifies_observer_cost_for_same_workload_and_device
+    self.assertTrue(hasattr(cli, "observer_overhead"), "missing client-only comparison")
+AssertionError: False is not true : missing client-only comparison
+
+======================================================================
+FAIL: test_offload_job_invokes_control_two_captures_and_held_out_native_report (tests.test_calibration_job.ClusterJobTests.test_offload_job_invokes_control_two_captures_and_held_out_native_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_job.py", line 40, in test_offload_job_invokes_control_two_captures_and_held_out_native_report
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 127 != 0 : bash: scripts/calibrate-vllm.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.152s
+
+FAILED (failures=3)

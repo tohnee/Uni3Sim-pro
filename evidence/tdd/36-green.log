@@ -1,0 +1,8 @@
+test_micro_and_hardware_driver_use_same_nccl_configuration (tests.test_tp2_job.JobTests.test_micro_and_hardware_driver_use_same_nccl_configuration) ... ok
+test_plan_uses_two_worker_processes_and_only_switches_intended_backend (tests.test_tp2_job.JobTests.test_plan_uses_two_worker_processes_and_only_switches_intended_backend) ... ok
+test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli (tests.test_tp2_job.JobTests.test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.277s
+
+OK

@@ -1,0 +1,6 @@
+test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit (tests.test_lfs.LfsTests.test_offline_restore_materializes_all_objects_and_refuses_to_overwrite_a_user_edit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 79.194s
+
+OK

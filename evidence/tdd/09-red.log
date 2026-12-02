@@ -1,0 +1,14 @@
+test_official_calculators_match_both_virtual_qwen_requests (tests.test_upstream_scores.UpstreamScoreTests.test_official_calculators_match_both_virtual_qwen_requests) ... FAIL
+
+======================================================================
+FAIL: test_official_calculators_match_both_virtual_qwen_requests (tests.test_upstream_scores.UpstreamScoreTests.test_official_calculators_match_both_virtual_qwen_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_upstream_scores.py", line 9, in test_official_calculators_match_both_virtual_qwen_requests
+    self.assertIsNotNone(importlib.util.find_spec("scripts.check_upstream_scores"),"missing independent scorers")
+AssertionError: unexpectedly None : missing independent scorers
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

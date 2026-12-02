@@ -1,0 +1,83 @@
+test_backing_restore_joint_split_and_cascade_have_distinct_paths (tests.test_hierarchy.HierarchyTests.test_backing_restore_joint_split_and_cascade_have_distinct_paths) ... FAIL
+test_bad_partition_and_out_of_capacity_rejected_before_allocating (tests.test_hierarchy.HierarchyTests.test_bad_partition_and_out_of_capacity_rejected_before_allocating) ... FAIL
+test_gqa_geometry_uses_kv_heads_and_two_arrays (tests.test_hierarchy.HierarchyTests.test_gqa_geometry_uses_kv_heads_and_two_arrays) ... FAIL
+test_promoted_bytes_are_written_once_and_dependency_is_visible_before_use (tests.test_hierarchy.HierarchyTests.test_promoted_bytes_are_written_once_and_dependency_is_visible_before_use) ... FAIL
+test_offline_prepare_recovers_clean_gitlink_and_is_idempotent (tests.test_project.ProjectTests.test_offline_prepare_recovers_clean_gitlink_and_is_idempotent) ... FAIL
+test_preparation_preserves_existing_user_files_on_conflict (tests.test_project.ProjectTests.test_preparation_preserves_existing_user_files_on_conflict) ... FAIL
+test_real_qwen_replay_baseline_and_storage_feedback_into_later_scheduling (tests.test_project.ProjectTests.test_real_qwen_replay_baseline_and_storage_feedback_into_later_scheduling) ... FAIL
+test_primary_logs_and_snapshots_recover_three_scores_and_denominator (tests.test_reference.ReferenceTests.test_primary_logs_and_snapshots_recover_three_scores_and_denominator) ... FAIL
+
+======================================================================
+FAIL: test_backing_restore_joint_split_and_cascade_have_distinct_paths (tests.test_hierarchy.HierarchyTests.test_backing_restore_joint_split_and_cascade_have_distinct_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_hierarchy.py", line 7, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.hierarchy"), "missing tier integration")
+AssertionError: unexpectedly None : missing tier integration
+
+======================================================================
+FAIL: test_bad_partition_and_out_of_capacity_rejected_before_allocating (tests.test_hierarchy.HierarchyTests.test_bad_partition_and_out_of_capacity_rejected_before_allocating)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_hierarchy.py", line 7, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.hierarchy"), "missing tier integration")
+AssertionError: unexpectedly None : missing tier integration
+
+======================================================================
+FAIL: test_gqa_geometry_uses_kv_heads_and_two_arrays (tests.test_hierarchy.HierarchyTests.test_gqa_geometry_uses_kv_heads_and_two_arrays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_hierarchy.py", line 7, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.hierarchy"), "missing tier integration")
+AssertionError: unexpectedly None : missing tier integration
+
+======================================================================
+FAIL: test_promoted_bytes_are_written_once_and_dependency_is_visible_before_use (tests.test_hierarchy.HierarchyTests.test_promoted_bytes_are_written_once_and_dependency_is_visible_before_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_hierarchy.py", line 7, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.hierarchy"), "missing tier integration")
+AssertionError: unexpectedly None : missing tier integration
+
+======================================================================
+FAIL: test_offline_prepare_recovers_clean_gitlink_and_is_idempotent (tests.test_project.ProjectTests.test_offline_prepare_recovers_clean_gitlink_and_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_project.py", line 24, in test_offline_prepare_recovers_clean_gitlink_and_is_idempotent
+    self.invoke("scripts/prepare.py","--dest",where)
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_project.py", line 17, in invoke
+    self.assertEqual(result.returncode, 0, result.stderr[-1600:] or result.stdout[-1600:])
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/prepare.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_preparation_preserves_existing_user_files_on_conflict (tests.test_project.ProjectTests.test_preparation_preserves_existing_user_files_on_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_project.py", line 41, in test_preparation_preserves_existing_user_files_on_conflict
+    self.assertTrue((ROOT/"scripts/prepare.py").exists())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_real_qwen_replay_baseline_and_storage_feedback_into_later_scheduling (tests.test_project.ProjectTests.test_real_qwen_replay_baseline_and_storage_feedback_into_later_scheduling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_project.py", line 46, in test_real_qwen_replay_baseline_and_storage_feedback_into_later_scheduling
+    self.invoke("scripts/prepare.py")
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_project.py", line 17, in invoke
+    self.assertEqual(result.returncode, 0, result.stderr[-1600:] or result.stdout[-1600:])
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/prepare.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_primary_logs_and_snapshots_recover_three_scores_and_denominator (tests.test_reference.ReferenceTests.test_primary_logs_and_snapshots_recover_three_scores_and_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_reference.py", line 8, in test_primary_logs_and_snapshots_recover_three_scores_and_denominator
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.reference"), "missing benchmark checker")
+AssertionError: unexpectedly None : missing benchmark checker
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.081s
+
+FAILED (failures=8)

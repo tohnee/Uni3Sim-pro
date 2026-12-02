@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "events": [
+    {
+      "id": "read-cold-kv",
+      "resource": "cold-media",
+      "kind": "memory",
+      "ready_ns": 0,
+      "start_ns": 0,
+      "end_ns": 5020,
+      "queue_ns": 0,
+      "details": {
+        "requested_bytes": 8192,
+        "link_bytes": 8192,
+        "media_bytes": 8192,
+        "transactions": 2,
+        "row_hits": 0,
+        "page_hits": 0,
+        "erase_ops": 0,
+        "wake_ns": 0,
+        "refresh_stall_ns": 0,
+        "activation_stall_ns": 0,
+        "issue_ns": 0,
+        "admit_ns": 0,
+        "end_ns": 5020,
+        "energy_pj": 196608.0
+      }
+    },
+    {
+      "id": "pd-handoff",
+      "resource": "scale-up",
+      "kind": "fabric",
+      "ready_ns": 0,
+      "start_ns": 0,
+      "end_ns": 6852,
+      "queue_ns": 0,
+      "details": {
+        "native_bytes": 1048576,
+        "logical_tx_bytes": 1048576
+      }
+    },
+    {
+      "id": "independent-compute",
+      "resource": "gpu",
+      "kind": "compute",
+      "ready_ns": 0,
+      "start_ns": 0,
+      "end_ns": 6000,
+      "queue_ns": 0,
+      "details": {}
+    },
+    {
+      "id": "transfer-cold-kv",
+      "resource": "scale-up",
+      "kind": "fabric",
+      "ready_ns": 5020,
+      "start_ns": 6852,
+      "end_ns": 7902,
+      "queue_ns": 1832,
+      "details": {
+        "native_bytes": 8192,
+        "logical_tx_bytes": 8192
+      }
+    },
+    {
+      "id": "write-hot-kv",
+      "resource": "hot-media",
+      "kind": "memory",
+      "ready_ns": 7902,
+      "start_ns": 7902,
+      "end_ns": 8057,
+      "queue_ns": 0,
+      "details": {
+        "requested_bytes": 8192,
+        "link_bytes": 8192,
+        "media_bytes": 8192,
+        "transactions": 128,
+        "row_hits": 0,
+        "page_hits": 0,
+        "erase_ops": 0,
+        "wake_ns": 0,
+        "refresh_stall_ns": 1652,
+        "activation_stall_ns": 0,
+        "issue_ns": 7902,
+        "admit_ns": 7902,
+        "end_ns": 8057,
+        "energy_pj": 196608.0
+      }
+    },
+    {
+      "id": "decode",
+      "resource": "gpu",
+      "kind": "compute",
+      "ready_ns": 8057,
+      "start_ns": 8057,
+      "end_ns": 8757,
+      "queue_ns": 0,
+      "details": {}
+    }
+  ],
+  "end_ns": 8757,
+  "logical_network_bytes": 1056768,
+  "reservation": "one nonpreemptive operation per named fabric; memory maintains internal bank calendars",
+  "design": {
+    "lane_gbps": 170,
+    "lanes": 18,
+    "link_ns": 400,
+    "credits": 64,
+    "ber": 0,
+    "fec": "none",
+    "retry": "none",
+    "retry_entries": 1000,
+    "remote_service_ns": 0,
+    "topology": "auto",
+    "background_gbps": 0
+  },
+  "backend": "packet",
+  "source_commit": "408d4703a86535dc6d2242a88fa64036b6ea92bd"
+}

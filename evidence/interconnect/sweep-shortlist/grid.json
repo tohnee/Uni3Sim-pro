@@ -1,0 +1,83 @@
+{
+  "base": {},
+  "axes": [
+    {
+      "lanes": [
+        2,
+        4,
+        8,
+        18,
+        32,
+        64
+      ]
+    },
+    {
+      "lane_gbps": [
+        200,
+        400,
+        800
+      ]
+    },
+    {
+      "link_ns": [
+        50,
+        100,
+        200,
+        400,
+        800
+      ]
+    },
+    {
+      "credits": [
+        32,
+        64,
+        128
+      ]
+    },
+    {
+      "fec": [
+        "none",
+        "rs528",
+        "rs544",
+        "rs576"
+      ]
+    },
+    {
+      "ber": [
+        1e-09,
+        1e-08,
+        1e-07,
+        1e-05,
+        0.0001,
+        0.001
+      ]
+    },
+    [
+      {
+        "retry": "sack",
+        "retry_entries": 0
+      },
+      {
+        "retry": "sack",
+        "retry_entries": 32
+      },
+      {
+        "retry": "sack",
+        "retry_entries": 128
+      },
+      {
+        "retry": "gobackn",
+        "retry_entries": 0
+      },
+      {
+        "retry": "gobackn",
+        "retry_entries": 32
+      },
+      {
+        "retry": "gobackn",
+        "retry_entries": 128
+      }
+    ]
+  ],
+  "top_fraction": 0.15
+}

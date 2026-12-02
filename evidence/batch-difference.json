@@ -1,0 +1,66 @@
+{
+  "first_batch_difference": {
+    "index": 0,
+    "left": {
+      "id": "main:conformance:0",
+      "start": 0,
+      "end": 4541679,
+      "members": [
+        [
+          "a",
+          "prefill",
+          1
+        ],
+        [
+          "b",
+          "prefill",
+          1
+        ]
+      ]
+    },
+    "right": {
+      "id": "main:conformance:0",
+      "start": 0,
+      "end": 4517361,
+      "members": [
+        [
+          "a",
+          "prefill",
+          1
+        ]
+      ]
+    }
+  },
+  "first_timing_difference": {
+    "index": 0,
+    "left": {
+      "id": "main:conformance:0",
+      "start": 0,
+      "end": 4541679,
+      "members": [
+        [
+          "a",
+          "prefill",
+          1
+        ],
+        [
+          "b",
+          "prefill",
+          1
+        ]
+      ]
+    },
+    "right": {
+      "id": "main:conformance:0",
+      "start": 0,
+      "end": 4517361,
+      "members": [
+        [
+          "a",
+          "prefill",
+          1
+        ]
+      ]
+    }
+  }
+}

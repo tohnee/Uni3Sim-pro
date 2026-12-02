@@ -1,0 +1,1 @@
+{"base":{"fec":"none","retry":"none"},"axes":[{"lanes":[2,8,18]},{"lane_gbps":[100,400]},{"link_ns":[100,800]}],"top_fraction":0.15}

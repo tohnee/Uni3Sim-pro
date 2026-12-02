@@ -1,0 +1,14 @@
+test_published_plot_uses_paired_candidates_and_retains_opposite_signs (tests.test_fabric_attribution.AttributionTests.test_published_plot_uses_paired_candidates_and_retains_opposite_signs) ... ERROR
+
+======================================================================
+ERROR: test_published_plot_uses_paired_candidates_and_retains_opposite_signs (tests.test_fabric_attribution.AttributionTests.test_published_plot_uses_paired_candidates_and_retains_opposite_signs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_fabric_attribution.py", line 13, in test_published_plot_uses_paired_candidates_and_retains_opposite_signs
+    from scripts.plot_interconnect import series
+ModuleNotFoundError: No module named 'scripts.plot_interconnect'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

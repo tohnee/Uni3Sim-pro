@@ -1,0 +1,11 @@
+test_different_axis_or_transposed_output_cannot_match_a_logits_gather (tests.test_tp2_layout.LayoutTests.test_different_axis_or_transposed_output_cannot_match_a_logits_gather) ... ok
+test_noncontiguous_input_keeps_its_measured_cost_and_records_layout (tests.test_tp2_layout.LayoutTests.test_noncontiguous_input_keeps_its_measured_cost_and_records_layout) ... ok
+test_h20_cannot_receive_a_h200_model_hardware_mape (tests.test_tp2_shapes.ServiceShapesTests.test_h20_cannot_receive_a_h200_model_hardware_mape) ... ok
+test_unseen_gather_is_priced_only_by_its_own_training_shape (tests.test_tp2_shapes.ServiceShapesTests.test_unseen_gather_is_priced_only_by_its_own_training_shape) ... ok
+test_managed_http_stream_merges_engine_and_two_independent_workers (tests.test_tp2_transport.TransportTests.test_managed_http_stream_merges_engine_and_two_independent_workers) ... ok
+test_exact_wheel_dispatch_and_last_dim_logits_layout_through_observer (tests.test_tp2_wheel.WheelContracts.test_exact_wheel_dispatch_and_last_dim_logits_layout_through_observer) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.029s
+
+OK

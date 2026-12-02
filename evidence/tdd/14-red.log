@@ -1,0 +1,59 @@
+test_bad_plan_cannot_launch_duplicate_ids_or_short_or_out_of_vocab_requests (tests.test_calibration_io.CalibrationIOTests.test_bad_plan_cannot_launch_duplicate_ids_or_short_or_out_of_vocab_requests) ... FAIL
+test_missing_terminal_frame_usage_wrong_ids_and_tokens_rejected (tests.test_calibration_io.CalibrationIOTests.test_missing_terminal_frame_usage_wrong_ids_and_tokens_rejected) ... FAIL
+test_wire_chunks_and_request_id_match_official_completion_envelope (tests.test_calibration_io.CalibrationIOTests.test_wire_chunks_and_request_id_match_official_completion_envelope) ... FAIL
+test_assembler_excludes_warmup_checks_clock_seal_and_keeps_background_copies (tests.test_vllm_observation.ObservationTests.test_assembler_excludes_warmup_checks_clock_seal_and_keeps_background_copies) ... FAIL
+test_native_swap_charges_padded_stride_per_mapping_and_checks_direction (tests.test_vllm_observation.ObservationTests.test_native_swap_charges_padded_stride_per_mapping_and_checks_direction) ... FAIL
+test_new_cached_and_prefix_hit_context_come_from_scheduler_output_before_execution (tests.test_vllm_observation.ObservationTests.test_new_cached_and_prefix_hit_context_come_from_scheduler_output_before_execution) ... FAIL
+
+======================================================================
+FAIL: test_bad_plan_cannot_launch_duplicate_ids_or_short_or_out_of_vocab_requests (tests.test_calibration_io.CalibrationIOTests.test_bad_plan_cannot_launch_duplicate_ids_or_short_or_out_of_vocab_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_io.py", line 29, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_client"),"missing actual SSE client")
+AssertionError: unexpectedly None : missing actual SSE client
+
+======================================================================
+FAIL: test_missing_terminal_frame_usage_wrong_ids_and_tokens_rejected (tests.test_calibration_io.CalibrationIOTests.test_missing_terminal_frame_usage_wrong_ids_and_tokens_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_io.py", line 29, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_client"),"missing actual SSE client")
+AssertionError: unexpectedly None : missing actual SSE client
+
+======================================================================
+FAIL: test_wire_chunks_and_request_id_match_official_completion_envelope (tests.test_calibration_io.CalibrationIOTests.test_wire_chunks_and_request_id_match_official_completion_envelope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_calibration_io.py", line 29, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_client"),"missing actual SSE client")
+AssertionError: unexpectedly None : missing actual SSE client
+
+======================================================================
+FAIL: test_assembler_excludes_warmup_checks_clock_seal_and_keeps_background_copies (tests.test_vllm_observation.ObservationTests.test_assembler_excludes_warmup_checks_clock_seal_and_keeps_background_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_vllm_observation.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_observation"),"missing scheduler and GPU observation")
+AssertionError: unexpectedly None : missing scheduler and GPU observation
+
+======================================================================
+FAIL: test_native_swap_charges_padded_stride_per_mapping_and_checks_direction (tests.test_vllm_observation.ObservationTests.test_native_swap_charges_padded_stride_per_mapping_and_checks_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_vllm_observation.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_observation"),"missing scheduler and GPU observation")
+AssertionError: unexpectedly None : missing scheduler and GPU observation
+
+======================================================================
+FAIL: test_new_cached_and_prefix_hit_context_come_from_scheduler_output_before_execution (tests.test_vllm_observation.ObservationTests.test_new_cached_and_prefix_hit_context_come_from_scheduler_output_before_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_vllm_observation.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.vllm_observation"),"missing scheduler and GPU observation")
+AssertionError: unexpectedly None : missing scheduler and GPU observation
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=6)

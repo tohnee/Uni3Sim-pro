@@ -1,0 +1,37 @@
+EFF
+======================================================================
+ERROR: test_micro_and_hardware_driver_use_same_nccl_configuration (tests.test_tp2_job.JobTests.test_micro_and_hardware_driver_use_same_nccl_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_job.py", line 51, in test_micro_and_hardware_driver_use_same_nccl_configuration
+    from scripts.measure_collectives import nccl_settings
+ImportError: cannot import name 'nccl_settings' from 'scripts.measure_collectives' (/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/scripts/measure_collectives.py)
+
+======================================================================
+FAIL: test_plan_uses_two_worker_processes_and_only_switches_intended_backend (tests.test_tp2_job.JobTests.test_plan_uses_two_worker_processes_and_only_switches_intended_backend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_job.py", line 19, in test_plan_uses_two_worker_processes_and_only_switches_intended_backend
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,fabric,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'tp2' (choose from 'calibration', 'fabric', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+======================================================================
+FAIL: test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli (tests.test_tp2_job.JobTests.test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_tp2_job.py", line 36, in test_smoke_merges_rank_files_and_replays_the_same_capture_via_cli
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,fabric,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'tp2' (choose from 'calibration', 'fabric', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.189s
+
+FAILED (failures=2, errors=1)

@@ -1,0 +1,86 @@
+test_banks_serve_simultaneous_sram_reads_while_same_bank_queues (tests.test_storage.DeviceTests.test_banks_serve_simultaneous_sram_reads_while_same_bank_queues) ... FAIL
+test_dram_open_row_conflict_refresh_and_lpddr_wake (tests.test_storage.DeviceTests.test_dram_open_row_conflict_refresh_and_lpddr_wake) ... FAIL
+test_eight_media_serve_reads_with_accounted_bytes_on_their_own_geometry (tests.test_storage.DeviceTests.test_eight_media_serve_reads_with_accounted_bytes_on_their_own_geometry) ... FAIL
+test_hbf_host_adapter_splits_crossing_read_and_preserves_each_page (tests.test_storage.DeviceTests.test_hbf_host_adapter_splits_crossing_read_and_preserves_each_page) ... FAIL
+test_hbf_partial_reads_two_page_cache_and_host_write_constraints (tests.test_storage.DeviceTests.test_hbf_partial_reads_two_page_cache_and_host_write_constraints) ... FAIL
+test_invalid_parameters_and_backward_submission_are_rejected (tests.test_storage.DeviceTests.test_invalid_parameters_and_backward_submission_are_rejected) ... FAIL
+test_raw_nand_requires_erase_before_programming_same_page (tests.test_storage.DeviceTests.test_raw_nand_requires_erase_before_programming_same_page) ... FAIL
+test_ssd_qd_one_waits_for_previous_command_and_programs_more_than_host_writes (tests.test_storage.DeviceTests.test_ssd_qd_one_waits_for_previous_command_and_programs_more_than_host_writes) ... FAIL
+test_stack_package_bandwidth_process_energy_and_die_geometry_change_observables (tests.test_storage.DeviceTests.test_stack_package_bandwidth_process_energy_and_die_geometry_change_observables) ... FAIL
+
+======================================================================
+FAIL: test_banks_serve_simultaneous_sram_reads_while_same_bank_queues (tests.test_storage.DeviceTests.test_banks_serve_simultaneous_sram_reads_while_same_bank_queues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_dram_open_row_conflict_refresh_and_lpddr_wake (tests.test_storage.DeviceTests.test_dram_open_row_conflict_refresh_and_lpddr_wake)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_eight_media_serve_reads_with_accounted_bytes_on_their_own_geometry (tests.test_storage.DeviceTests.test_eight_media_serve_reads_with_accounted_bytes_on_their_own_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_hbf_host_adapter_splits_crossing_read_and_preserves_each_page (tests.test_storage.DeviceTests.test_hbf_host_adapter_splits_crossing_read_and_preserves_each_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_hbf_partial_reads_two_page_cache_and_host_write_constraints (tests.test_storage.DeviceTests.test_hbf_partial_reads_two_page_cache_and_host_write_constraints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_invalid_parameters_and_backward_submission_are_rejected (tests.test_storage.DeviceTests.test_invalid_parameters_and_backward_submission_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_raw_nand_requires_erase_before_programming_same_page (tests.test_storage.DeviceTests.test_raw_nand_requires_erase_before_programming_same_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_ssd_qd_one_waits_for_previous_command_and_programs_more_than_host_writes (tests.test_storage.DeviceTests.test_ssd_qd_one_waits_for_previous_command_and_programs_more_than_host_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+======================================================================
+FAIL: test_stack_package_bandwidth_process_energy_and_die_geometry_change_observables (tests.test_storage.DeviceTests.test_stack_package_bandwidth_process_energy_and_die_geometry_change_observables)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/Documents/ChatGPT/推理工程/Uni3Sim-pro/tests/test_storage.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.storage"), "missing media timing model")
+AssertionError: unexpectedly None : missing media timing model
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+FAILED (failures=9)

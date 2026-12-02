@@ -1,0 +1,7 @@
+test_cluster_entry_points_holdout_replay_and_cross_board_guard (tests.test_sxm_cli.SxmPipelineTests.test_cluster_entry_points_holdout_replay_and_cross_board_guard) ... ok
+test_service_panel_includes_long_mixed_arrivals_and_plan_runs_without_gpu (tests.test_sxm_cli.SxmPipelineTests.test_service_panel_includes_long_mixed_arrivals_and_plan_runs_without_gpu) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.911s
+
+OK
