@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_replay_revalidates_imported_observation_and_arrival_digests (tests.test_ds41_ledgers.JournalTests.test_replay_revalidates_imported_observation_and_arrival_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_ledgers.py", line 204, in test_replay_revalidates_imported_observation_and_arrival_digests
+    with self.assertRaisesRegex(ValueError, "world size"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.265s
+
+FAILED (failures=1)

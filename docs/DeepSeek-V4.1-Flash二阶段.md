@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash 的第二阶段适配
 
+**实施进度（2026-12-03）**。下文保留立项时的设计与判断。1017 纯文本、无投机路径已完成 CPU 验证，包括 CSA2、Engram、MoE、固定与自由调度。GPU 校准与 DSpark 仍待后续完成。[本阶段实现、结果与命令](DeepSeek-1017复现与评估.md)
+
 2026-12-03，本期交付为设计。拟选 DeepSeek 官方的 `DeepSeek-V4.1-Flash-1017`、固定 revision `08c8657f02291e11b6f6b63e0e16014f8e748518`，先做纯文本。在记录模型权重、tokenizer 和 serving 镜像前不能合并 0909 与 1017 的实验。现有 GLM 或 Qwen 的价格表只供流程回归。[固定权重](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/08c8657f02291e11b6f6b63e0e16014f8e748518) · [vLLM 官方配方](https://github.com/vllm-project/vllm/blob/main/recipes/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml)
 
 | 模块 | 官方证据与对仿真的影响 | 首轮实现与验收 |

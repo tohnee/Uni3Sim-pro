@@ -1,0 +1,45 @@
+FFFFF
+======================================================================
+FAIL: test_frozen_config_and_shared_owner_geometry (test_ds41_model.DeepSeekModelTests.test_frozen_config_and_shared_owner_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 13, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_model"), "missing DeepSeek 1017 shape model")
+AssertionError: unexpectedly None : missing DeepSeek 1017 shape model
+
+======================================================================
+FAIL: test_native_ngram_hash_is_stable_across_requests_and_chunking (test_ds41_model.DeepSeekModelTests.test_native_ngram_hash_is_stable_across_requests_and_chunking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 13, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_model"), "missing DeepSeek 1017 shape model")
+AssertionError: unexpectedly None : missing DeepSeek 1017 shape model
+
+======================================================================
+FAIL: test_provided_routes_control_working_set_and_real_gate_weights (test_ds41_model.DeepSeekModelTests.test_provided_routes_control_working_set_and_real_gate_weights)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 13, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_model"), "missing DeepSeek 1017 shape model")
+AssertionError: unexpectedly None : missing DeepSeek 1017 shape model
+
+======================================================================
+FAIL: test_reference_all_layers_bounded_decoder_uses_whole_prompt_suffix (test_ds41_model.DeepSeekModelTests.test_reference_all_layers_bounded_decoder_uses_whole_prompt_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 13, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_model"), "missing DeepSeek 1017 shape model")
+AssertionError: unexpectedly None : missing DeepSeek 1017 shape model
+
+======================================================================
+FAIL: test_table_shards_and_cold_warm_host_traffic (test_ds41_model.DeepSeekModelTests.test_table_shards_and_cold_warm_host_traffic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 13, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_model"), "missing DeepSeek 1017 shape model")
+AssertionError: unexpectedly None : missing DeepSeek 1017 shape model
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

@@ -10,6 +10,7 @@ import sys
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 from time import monotonic, sleep
+from uuid import uuid4
 
 from scripts.measure_collectives import save_new
 from uni3sim_pro.glm_model import MODEL
@@ -22,7 +23,7 @@ def free_port(requested):
         return probe.getsockname()[1]
 
 
-def wait_ready(server, port, seconds):
+def wait_ready(server, port, seconds, model=MODEL):
     deadline = monotonic() + seconds
     while monotonic() < deadline:
         if server.poll() is not None:
@@ -35,7 +36,7 @@ def wait_ready(server, port, seconds):
             response = conn.getresponse()
             if response.status == 200:
                 listing = json.load(response)
-                if MODEL not in {m["id"] for m in listing["data"]}:
+                if model not in {m["id"] for m in listing["data"]}:
                     raise ValueError("readiness returned an unexpected served model")
                 return
         except (OSError, HTTPException):
@@ -78,7 +79,12 @@ def session(args):
         raise ValueError(
             "invalid sequence cap, token budget, context length or readiness timeout"
         )
-    gpu = os.environ.get("GLM_PYTHON", "python3.11")
+    family = args.family
+    model = MODEL
+    if family == "ds41":
+        from uni3sim_pro.ds41_model import MODEL as model
+    journal_env = f"UNI3SIM_{family.upper()}_JOURNAL"
+    gpu = os.environ.get(f"{family.upper()}_PYTHON", "python3.11")
     out = args.out.resolve()
     plan = args.plan.resolve()
     plan_data = json.loads(plan.read_text())
@@ -88,15 +94,19 @@ def session(args):
     out.mkdir(parents=True, exist_ok=False)
     save_new(out / "plan.json", plan_data)
     env = dict(os.environ)
-    env.pop("UNI3SIM_GLM_JOURNAL", None)
+    session_metadata = {}
+    if family == "ds41":
+        session_metadata["session_id"] = uuid4().hex
+        env["UNI3SIM_DS41_SESSION_ID"] = session_metadata["session_id"]
+    env.pop(journal_env, None)
     journal = out / "scheduler.jsonl"
     if args.mode == "observed":
-        env["UNI3SIM_GLM_JOURNAL"] = str(journal)
+        env[journal_env] = str(journal)
     world = str(args.tp)
     launch = [
         gpu,
         "-m",
-        "uni3sim_pro.glm_probe",
+        f"uni3sim_pro.{family}_probe",
         "serve",
         "--target",
         args.target,
@@ -113,7 +123,9 @@ def session(args):
         "--out",
         str(out / "server.json"),
     ]
-    capture = [sys.executable, "-m", "uni3sim_pro.glm_capture"]
+    if family == "ds41":
+        launch.extend(["--engram-placement", args.engram_placement])
+    capture = [sys.executable, "-m", f"uni3sim_pro.{family}_capture"]
     client = out / "client.json"
     with (out / "server.log").open("x") as log:
         server = subprocess.Popen(
@@ -124,7 +136,7 @@ def session(args):
             stderr=subprocess.STDOUT,
         )
         try:
-            wait_ready(server, port, args.startup_timeout)
+            wait_ready(server, port, args.startup_timeout, model)
             subprocess.run(
                 [
                     *capture,
@@ -141,11 +153,26 @@ def session(args):
                     str(client),
                 ],
                 check=True,
+                env=env,
             )
             if server.poll() is not None:
                 raise RuntimeError("server exited during measurement")
         finally:
             stop_group(server)
+    manifest = json.loads((out / "server.json").read_text())
+    replay_options = []
+    if family == "ds41":
+        if (
+            manifest["engram_placement"] not in ("host", "device")
+            or manifest["prefill_policy"] != "reference"
+        ):
+            raise ValueError("unexpected DeepSeek service placement or prefill policy")
+        replay_options = [
+            "--engram-placement",
+            manifest["engram_placement"],
+            "--prefill-policy",
+            "reference",
+        ]
     if args.mode == "observed":
         trace = out / "trace.json"
         subprocess.run(
@@ -166,8 +193,9 @@ def session(args):
                 sys.executable,
                 "-m",
                 "uni3sim_pro",
-                "glm",
+                family,
                 "replay",
+                *replay_options,
                 "--trace",
                 str(trace),
                 "--world-size",
@@ -185,12 +213,12 @@ def session(args):
         )
     elif journal.exists():
         raise ValueError("control session unexpectedly produced an observed schedule")
-    manifest = json.loads((out / "server.json").read_text())
     save_new(
         out / "session.json",
         {
+            **session_metadata,
             "mode": args.mode,
-            "model": MODEL,
+            "model": model,
             "world_size": args.tp,
             "target": args.target,
             "source_kind": manifest["source_kind"],
@@ -204,14 +232,21 @@ def session(args):
     )
 
 
-def main():
+def main(family="glm"):
     root = Path(__file__).resolve().parents[1]
     p = argparse.ArgumentParser(description=__doc__)
+    p.set_defaults(family=family)
+    if family == "ds41":
+        p.add_argument(
+            "--engram-placement", choices=("auto", "host", "device"), default="auto"
+        )
     p.add_argument("mode", choices=("observed", "control"))
     p.add_argument("target", choices=tuple(CATALOG))
     p.add_argument("tp", type=int, choices=(4, 8))
     p.add_argument("out", type=Path)
-    p.add_argument("--plan", type=Path, default=root / "config/glm-text-plan.json")
+    p.add_argument(
+        "--plan", type=Path, default=root / "config" / f"{family}-text-plan.json"
+    )
     p.add_argument("--budget", type=int, default=512)
     p.add_argument("--cap", type=int, default=4)
     p.add_argument("--max-len", type=int, default=4096)

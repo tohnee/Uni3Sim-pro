@@ -1,0 +1,64 @@
+test_cli_exports_deterministic_input_and_roundtrips_evidence (tests.test_ds41_replay.DeepSeekReplayTests.test_cli_exports_deterministic_input_and_roundtrips_evidence) ... FAIL
+test_reject_mismatched_world_speculation_invalid_resources_and_predict_only_workloads (tests.test_ds41_replay.DeepSeekReplayTests.test_reject_mismatched_world_speculation_invalid_resources_and_predict_only_workloads) ... FAIL
+test_same_requests_native_free_and_observed_members_with_chunked_prefill (tests.test_ds41_replay.DeepSeekReplayTests.test_same_requests_native_free_and_observed_members_with_chunked_prefill) ... FAIL
+test_single_node_host_bandwidth_is_not_multiplied_by_tensor_parallel (tests.test_ds41_replay.DeepSeekReplayTests.test_single_node_host_bandwidth_is_not_multiplied_by_tensor_parallel) ... FAIL
+test_single_request_route_and_address_replay_starts_with_cold_cache_on_each_branch (tests.test_ds41_replay.DeepSeekReplayTests.test_single_request_route_and_address_replay_starts_with_cold_cache_on_each_branch) ... FAIL
+
+======================================================================
+FAIL: test_cli_exports_deterministic_input_and_roundtrips_evidence (tests.test_ds41_replay.DeepSeekReplayTests.test_cli_exports_deterministic_input_and_roundtrips_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 100, in test_cli_exports_deterministic_input_and_roundtrips_evidence
+    self.api()
+  File "<project>/tests/test_ds41_replay.py", line 29, in api
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_cli"),"missing DS41 fixed/free simulator")
+AssertionError: unexpectedly None : missing DS41 fixed/free simulator
+
+======================================================================
+FAIL: test_reject_mismatched_world_speculation_invalid_resources_and_predict_only_workloads (tests.test_ds41_replay.DeepSeekReplayTests.test_reject_mismatched_world_speculation_invalid_resources_and_predict_only_workloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 82, in test_reject_mismatched_world_speculation_invalid_resources_and_predict_only_workloads
+    mod=self.api()
+        ^^^^^^^^^^
+  File "<project>/tests/test_ds41_replay.py", line 29, in api
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_cli"),"missing DS41 fixed/free simulator")
+AssertionError: unexpectedly None : missing DS41 fixed/free simulator
+
+======================================================================
+FAIL: test_same_requests_native_free_and_observed_members_with_chunked_prefill (tests.test_ds41_replay.DeepSeekReplayTests.test_same_requests_native_free_and_observed_members_with_chunked_prefill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 34, in test_same_requests_native_free_and_observed_members_with_chunked_prefill
+    d=self.api().simulate(cohort(),4)
+      ^^^^^^^^^^
+  File "<project>/tests/test_ds41_replay.py", line 29, in api
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_cli"),"missing DS41 fixed/free simulator")
+AssertionError: unexpectedly None : missing DS41 fixed/free simulator
+
+======================================================================
+FAIL: test_single_node_host_bandwidth_is_not_multiplied_by_tensor_parallel (tests.test_ds41_replay.DeepSeekReplayTests.test_single_node_host_bandwidth_is_not_multiplied_by_tensor_parallel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 53, in test_single_node_host_bandwidth_is_not_multiplied_by_tensor_parallel
+    mod=self.api()
+        ^^^^^^^^^^
+  File "<project>/tests/test_ds41_replay.py", line 29, in api
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_cli"),"missing DS41 fixed/free simulator")
+AssertionError: unexpectedly None : missing DS41 fixed/free simulator
+
+======================================================================
+FAIL: test_single_request_route_and_address_replay_starts_with_cold_cache_on_each_branch (tests.test_ds41_replay.DeepSeekReplayTests.test_single_request_route_and_address_replay_starts_with_cold_cache_on_each_branch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 64, in test_single_request_route_and_address_replay_starts_with_cold_cache_on_each_branch
+    mod=self.api()
+        ^^^^^^^^^^
+  File "<project>/tests/test_ds41_replay.py", line 29, in api
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_cli"),"missing DS41 fixed/free simulator")
+AssertionError: unexpectedly None : missing DS41 fixed/free simulator
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=5)

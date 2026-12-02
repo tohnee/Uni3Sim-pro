@@ -1,0 +1,41 @@
+test_bounded_prefill_coverage_depends_on_absolute_prompt_suffix (tests.test_ds41_ledgers.JournalTests.test_bounded_prefill_coverage_depends_on_absolute_prompt_suffix) ... FAIL
+test_bucket_local_ids_roundtrip_and_raw_rows_unmodified (tests.test_ds41_ledgers.JournalTests.test_bucket_local_ids_roundtrip_and_raw_rows_unmodified) ... FAIL
+test_optional_exports_match_hash_addresses_and_feed_both_replays (tests.test_ds41_ledgers.JournalTests.test_optional_exports_match_hash_addresses_and_feed_both_replays) ... FAIL
+test_reject_foreign_sessions_metadata_coverage_and_invalid_rows (tests.test_ds41_ledgers.JournalTests.test_reject_foreign_sessions_metadata_coverage_and_invalid_rows) ... FAIL
+
+======================================================================
+FAIL: test_bounded_prefill_coverage_depends_on_absolute_prompt_suffix (tests.test_ds41_ledgers.JournalTests.test_bounded_prefill_coverage_depends_on_absolute_prompt_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_ledgers.py", line 48, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_ledgers"), "missing DS41 journal importer")
+AssertionError: unexpectedly None : missing DS41 journal importer
+
+======================================================================
+FAIL: test_bucket_local_ids_roundtrip_and_raw_rows_unmodified (tests.test_ds41_ledgers.JournalTests.test_bucket_local_ids_roundtrip_and_raw_rows_unmodified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_ledgers.py", line 48, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_ledgers"), "missing DS41 journal importer")
+AssertionError: unexpectedly None : missing DS41 journal importer
+
+======================================================================
+FAIL: test_optional_exports_match_hash_addresses_and_feed_both_replays (tests.test_ds41_ledgers.JournalTests.test_optional_exports_match_hash_addresses_and_feed_both_replays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_ledgers.py", line 48, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_ledgers"), "missing DS41 journal importer")
+AssertionError: unexpectedly None : missing DS41 journal importer
+
+======================================================================
+FAIL: test_reject_foreign_sessions_metadata_coverage_and_invalid_rows (tests.test_ds41_ledgers.JournalTests.test_reject_foreign_sessions_metadata_coverage_and_invalid_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_ledgers.py", line 48, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.ds41_ledgers"), "missing DS41 journal importer")
+AssertionError: unexpectedly None : missing DS41 journal importer
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

@@ -1,0 +1,30 @@
+FFE
+======================================================================
+ERROR: test_comparison_binds_client_acquisition_session_if_present (tests.test_ds41_replay.DeepSeekReplayTests.test_comparison_binds_client_acquisition_session_if_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 147, in test_comparison_binds_client_acquisition_session_if_present
+    self.assertEqual(result["session_id"], "capture-A")
+                     ~~~~~~^^^^^^^^^^^^^^
+KeyError: 'session_id'
+
+======================================================================
+FAIL: test_comparison_binds_client_acquisition_session_if_present (tests.test_ds41_replay.DeepSeekReplayTests.test_comparison_binds_client_acquisition_session_if_present) (fields={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 144, in test_comparison_binds_client_acquisition_session_if_present
+    with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "session"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_comparison_binds_client_acquisition_session_if_present (tests.test_ds41_replay.DeepSeekReplayTests.test_comparison_binds_client_acquisition_session_if_present) (fields={'session_id': 'different-capture'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 144, in test_comparison_binds_client_acquisition_session_if_present
+    with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "session"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.326s
+
+FAILED (failures=2, errors=1)

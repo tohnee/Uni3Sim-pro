@@ -1,0 +1,9 @@
+test_command_uses_reference_prefill_native_text_and_explicit_placement (tests.test_ds41_cluster.ClusterTest.test_command_uses_reference_prefill_native_text_and_explicit_placement) ... ok
+test_four_skus_and_explicit_strategies (tests.test_ds41_cluster.ClusterTest.test_four_skus_and_explicit_strategies) ... ok
+test_snapshot_manifest_has_all_published_1017_shards (tests.test_ds41_cluster.ClusterTest.test_snapshot_manifest_has_all_published_1017_shards) ... ok
+test_verify_shards_reject_wrong_content_and_incomplete_index (tests.test_ds41_cluster.ClusterTest.test_verify_shards_reject_wrong_content_and_incomplete_index) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

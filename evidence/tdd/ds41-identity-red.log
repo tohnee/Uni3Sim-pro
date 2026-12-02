@@ -1,0 +1,16 @@
+test_no_speculative_cpu_session_reaches_both_replays_and_independent_control (tests.test_ds41_session.DSSessionTests.test_no_speculative_cpu_session_reaches_both_replays_and_independent_control) ... ERROR
+test_public_ds41_command_has_distinct_model_entry (tests.test_ds41_session.DSSessionTests.test_public_ds41_command_has_distinct_model_entry) ... ok
+
+======================================================================
+ERROR: test_no_speculative_cpu_session_reaches_both_replays_and_independent_control (tests.test_ds41_session.DSSessionTests.test_no_speculative_cpu_session_reaches_both_replays_and_independent_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_session.py", line 69, in test_no_speculative_cpu_session_reaches_both_replays_and_independent_control
+    self.assertTrue(client["session_id"])
+                    ~~~~~~^^^^^^^^^^^^^^
+KeyError: 'session_id'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.505s
+
+FAILED (errors=1)

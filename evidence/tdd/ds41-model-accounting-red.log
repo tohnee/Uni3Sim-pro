@@ -1,0 +1,23 @@
+.E....E
+======================================================================
+ERROR: test_mixed_batch_phase_flops_explain_shared_step (test_ds41_model.DeepSeekModelTests.test_mixed_batch_phase_flops_explain_shared_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 114, in test_mixed_batch_phase_flops_explain_shared_step
+    f=result["flops_by_phase"]
+      ~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'flops_by_phase'
+
+======================================================================
+ERROR: test_vllm_tp_head_partition_and_logical_host_cache_fill (test_ds41_model.DeepSeekModelTests.test_vllm_tp_head_partition_and_logical_host_cache_fill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_model.py", line 127, in test_vllm_tp_head_partition_and_logical_host_cache_fill
+    primes, _, total = self.m.engram_bucket_layout(l)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'uni3sim_pro.ds41_model' has no attribute 'engram_bucket_layout'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.220s
+
+FAILED (errors=2)

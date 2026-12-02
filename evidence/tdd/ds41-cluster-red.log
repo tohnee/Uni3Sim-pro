@@ -1,0 +1,19 @@
+test_ds41_cluster (unittest.loader._FailedTest.test_ds41_cluster) ... ERROR
+
+======================================================================
+ERROR: test_ds41_cluster (unittest.loader._FailedTest.test_ds41_cluster)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ds41_cluster
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_ds41_cluster.py", line 10, in <module>
+    from uni3sim_pro import ds41_probe as probe
+ImportError: cannot import name 'ds41_probe' from 'uni3sim_pro' (<project>/uni3sim_pro/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

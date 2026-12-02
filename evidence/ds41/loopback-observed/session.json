@@ -1,0 +1,11 @@
+{
+  "session_id": "415bef1e5e364b61a75ab2cf33e356ba",
+  "mode": "observed",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "world_size": 8,
+  "target": "h20-sxm-141gb",
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "scheduler_observed": true,
+  "completed": true
+}

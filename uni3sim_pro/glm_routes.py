@@ -7,20 +7,10 @@ from pathlib import Path
 
 from scripts.measure_collectives import save_new
 
-from .glm_cli import check_input, digest, fixed_schedule
+from .glm_cli import check_input, fixed_schedule
 from .glm_model import MODEL, REVISION, text_config, validate_experts
 from .metrics import integer
-
-
-def request_hashes(requests):
-    """Canonical UTF-8 compact JSON token arrays; hash inputs and full outputs independently."""
-    return {
-        r["id"]: {
-            "prompt_sha256": digest(r["prompt_ids"]),
-            "output_sha256": digest(r["output_ids"]),
-        }
-        for r in requests
-    }
+from .text_replay import request_hashes
 
 
 def import_journal(trace, rows):

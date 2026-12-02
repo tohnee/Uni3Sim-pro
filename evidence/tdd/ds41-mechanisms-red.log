@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_same_trace_exposes_bounded_suffix_and_warm_cache (test_ds41_mechanisms.MechanismEvidenceTests.test_same_trace_exposes_bounded_suffix_and_warm_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_mechanisms.py", line 7, in test_same_trace_exposes_bounded_suffix_and_warm_cache
+    self.assertIsNotNone(find_spec("scripts.ds41_mechanisms"), "missing cross-chunk evidence generator")
+AssertionError: unexpectedly None : missing cross-chunk evidence generator
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

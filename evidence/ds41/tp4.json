@@ -1,0 +1,2477 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "modality": "text",
+  "speculative_tokens": 0,
+  "world_size": 4,
+  "tensor_parallel": 4,
+  "expert_parallel": 1,
+  "source_kind": "synthetic_fixture",
+  "timing_source": "uncalibrated_analytical_scenario",
+  "hardware_run_performed": false,
+  "assumptions": {
+    "per_rank_rates": {
+      "compute_tflops": 100.0,
+      "hbm_gbytes_s": 1000.0,
+      "link_gbytes_s": 100.0,
+      "step_launch_ns": 1000
+    },
+    "step_duration": "launch + max(compute, HBM) + TP collective + host Engram",
+    "state_budget": "full-backbone logical attention state plus occupied Engram cache rows on the busiest rank; conservative for unfinished bounded-CED prompts; excludes weights, allocator padding and workspaces",
+    "state_limit_bytes": null,
+    "max_batched_tokens": 16,
+    "max_seqs": 4,
+    "prefill_policy": "reference",
+    "engram_placement": "host",
+    "engram_cache_rows": 0,
+    "host_bandwidth_scope": "all TP ranks share one assumed effective host read bandwidth",
+    "per_node_rates": {
+      "host_gbytes_s": 32.0
+    }
+  },
+  "workload_sha256": "8e08ed1e9f23eea36331e4cfa4b046c38c23314360d0374c23451c4e6601724e",
+  "native_stream_sha256": "002e46115bda5539f38b8d6ba6b8d30ca314fe69848413a39dc0489114001b13",
+  "schedule_sha256": "4464b0c08b6fba822173d0f60502f8db55bb0f699b933869bfe88eb844792558",
+  "routes_sha256": null,
+  "routing_source": "synthetic_deterministic",
+  "free_backend": "uni3sim.ConformanceBackend",
+  "first_shape_difference": {
+    "index": 0,
+    "fixed": [
+      [
+        "long",
+        0,
+        4
+      ]
+    ],
+    "free": [
+      [
+        "long",
+        0,
+        9
+      ],
+      [
+        "short",
+        0,
+        3
+      ]
+    ]
+  },
+  "fixed": {
+    "trace": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 4,
+      "output_denominator_gpus": 4,
+      "window_start_ns": 0,
+      "final_query_id": "later",
+      "requests": [
+        {
+          "id": "long",
+          "input_tokens": 9,
+          "issue_ns": 0,
+          "scheduled_ns": 0,
+          "chunks": [
+            [
+              18849143,
+              1
+            ],
+            [
+              25278822,
+              1
+            ],
+            [
+              33859377,
+              1
+            ]
+          ],
+          "steps": [
+            {
+              "step_id": "fixed:0",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 4,
+              "generated_tokens": 0,
+              "start_ns": 0,
+              "end_ns": 7170801
+            },
+            {
+              "step_id": "fixed:1",
+              "phase": "prefill",
+              "before_tokens": 4,
+              "scheduled_input_tokens": 5,
+              "generated_tokens": 1,
+              "start_ns": 7170801,
+              "end_ns": 18849143
+            },
+            {
+              "step_id": "fixed:2",
+              "phase": "decode",
+              "before_tokens": 9,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 18849143,
+              "end_ns": 25278822
+            },
+            {
+              "step_id": "fixed:3",
+              "phase": "decode",
+              "before_tokens": 10,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 25278822,
+              "end_ns": 33859377
+            }
+          ],
+          "status": "ok",
+          "complete_ns": 33859377
+        },
+        {
+          "id": "short",
+          "input_tokens": 3,
+          "issue_ns": 0,
+          "scheduled_ns": 0,
+          "chunks": [
+            [
+              18849143,
+              1
+            ],
+            [
+              33859377,
+              1
+            ]
+          ],
+          "steps": [
+            {
+              "step_id": "fixed:1",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 3,
+              "generated_tokens": 1,
+              "start_ns": 7170801,
+              "end_ns": 18849143
+            },
+            {
+              "step_id": "fixed:3",
+              "phase": "decode",
+              "before_tokens": 3,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 25278822,
+              "end_ns": 33859377
+            }
+          ],
+          "status": "ok",
+          "complete_ns": 33859377
+        },
+        {
+          "id": "later",
+          "input_tokens": 5,
+          "issue_ns": 100000,
+          "scheduled_ns": 100000,
+          "chunks": [
+            [
+              33859377,
+              1
+            ],
+            [
+              38042742,
+              1
+            ],
+            [
+              42226134,
+              1
+            ]
+          ],
+          "steps": [
+            {
+              "step_id": "fixed:2",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 2,
+              "generated_tokens": 0,
+              "start_ns": 18849143,
+              "end_ns": 25278822
+            },
+            {
+              "step_id": "fixed:3",
+              "phase": "prefill",
+              "before_tokens": 2,
+              "scheduled_input_tokens": 3,
+              "generated_tokens": 1,
+              "start_ns": 25278822,
+              "end_ns": 33859377
+            },
+            {
+              "step_id": "fixed:4",
+              "phase": "decode",
+              "before_tokens": 5,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 33859377,
+              "end_ns": 38042742
+            },
+            {
+              "step_id": "fixed:5",
+              "phase": "decode",
+              "before_tokens": 6,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 38042742,
+              "end_ns": 42226134
+            }
+          ],
+          "status": "ok",
+          "complete_ns": 42226134
+        }
+      ],
+      "window_end_ns": 42226134
+    },
+    "steps": [
+      {
+        "id": "fixed:0",
+        "members": [
+          {
+            "id": "long",
+            "before": 0,
+            "scheduled": 4,
+            "phase": "prefill",
+            "generated": 0
+          }
+        ],
+        "start_ns": 0,
+        "end_ns": 7170801,
+        "cost_ns": 7170801,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 49325015040,
+            "attention": 88080384,
+            "csa2_compress": 592445440,
+            "csa2_index": 314097664,
+            "router": 2516582400,
+            "routed_moe": 67947724800,
+            "shared_moe": 11324620800,
+            "engram_projection": 2516582400,
+            "mhc": 1572864000,
+            "lm_head": 0
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 49325015040,
+              "attention": 88080384,
+              "csa2_compress": 592445440,
+              "csa2_index": 314097664,
+              "router": 2516582400,
+              "routed_moe": 67947724800,
+              "shared_moe": 11324620800,
+              "engram_projection": 2516582400,
+              "mhc": 1572864000,
+              "lm_head": 0
+            },
+            "decode": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 17635000320,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 1182720,
+            "compressed_kv": 324864,
+            "index_keys": 19584,
+            "engram_host": 50688,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 40960,
+            "lm_head_weights": 0,
+            "tp_collective": 21431760
+          },
+          "phase": {
+            "encoder_layer_tokens": 80,
+            "decoder_layer_tokens": 80,
+            "decoder_boundary_kv_rows": 4,
+            "prefill_tokens": 4,
+            "decode_tokens": 0
+          },
+          "csa2": {
+            "owner_rows_written": 10,
+            "index_rows_scored": 62,
+            "compressed_attention_rows": 272,
+            "window_attention_rows": 400,
+            "indexer_queries": 29,
+            "window_rows_written": 160
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 960,
+            "distinct_layer_experts": 938,
+            "distinct_experts_by_layer": [
+              24,
+              23,
+              22,
+              24,
+              24,
+              23,
+              23,
+              24,
+              23,
+              24,
+              23,
+              24,
+              23,
+              24,
+              24,
+              24,
+              24,
+              22,
+              24,
+              24,
+              23,
+              23,
+              24,
+              23,
+              23,
+              24,
+              22,
+              24,
+              24,
+              24,
+              23,
+              22,
+              24,
+              23,
+              24,
+              24,
+              23,
+              23,
+              24,
+              24
+            ],
+            "peak_tokens_one_expert": 2
+          },
+          "engram": {
+            "lookups": 192,
+            "misses": 192,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              12672,
+              12672,
+              12672,
+              12672
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 84480,
+          "compressed_kv": 2880,
+          "index_keys": 680,
+          "compressor_tail": 0,
+          "total": 88040,
+          "attention_total": 88040,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 340495.03232,
+        "hbm_ns": 7114636.64,
+        "collective_ns": 53579.4,
+        "host_ns": 1584.0
+      },
+      {
+        "id": "fixed:1",
+        "members": [
+          {
+            "id": "long",
+            "before": 4,
+            "scheduled": 5,
+            "phase": "prefill",
+            "generated": 1
+          },
+          {
+            "id": "short",
+            "before": 0,
+            "scheduled": 3,
+            "phase": "prefill",
+            "generated": 1
+          }
+        ],
+        "start_ns": 7170801,
+        "end_ns": 18849143,
+        "cost_ns": 11678342,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 98650030080,
+            "attention": 364904448,
+            "csa2_compress": 1183318016,
+            "csa2_index": 661741568,
+            "router": 5033164800,
+            "routed_moe": 135895449600,
+            "shared_moe": 22649241600,
+            "engram_projection": 5033164800,
+            "mhc": 3145728000,
+            "lm_head": 2647654400
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 98650030080,
+              "attention": 364904448,
+              "csa2_compress": 1183318016,
+              "csa2_index": 661741568,
+              "router": 5033164800,
+              "routed_moe": 135895449600,
+              "shared_moe": 22649241600,
+              "engram_projection": 5033164800,
+              "mhc": 3145728000,
+              "lm_head": 2647654400
+            },
+            "decode": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 34085560320,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 4139520,
+            "compressed_kv": 1337472,
+            "index_keys": 75072,
+            "engram_host": 101376,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 81920,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 45969480
+          },
+          "phase": {
+            "encoder_layer_tokens": 160,
+            "decoder_layer_tokens": 160,
+            "decoder_boundary_kv_rows": 8,
+            "prefill_tokens": 8,
+            "decode_tokens": 0
+          },
+          "csa2": {
+            "owner_rows_written": 17,
+            "index_rows_scored": 259,
+            "compressed_attention_rows": 1144,
+            "window_attention_rows": 1640,
+            "indexer_queries": 61,
+            "window_rows_written": 320
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 1920,
+            "distinct_layer_experts": 1813,
+            "distinct_experts_by_layer": [
+              44,
+              46,
+              44,
+              44,
+              45,
+              44,
+              44,
+              43,
+              43,
+              44,
+              45,
+              45,
+              46,
+              44,
+              46,
+              47,
+              45,
+              46,
+              46,
+              47,
+              48,
+              45,
+              43,
+              44,
+              46,
+              47,
+              43,
+              46,
+              46,
+              48,
+              43,
+              47,
+              47,
+              46,
+              47,
+              48,
+              44,
+              46,
+              46,
+              45
+            ],
+            "peak_tokens_one_expert": 3
+          },
+          "engram": {
+            "lookups": 384,
+            "misses": 384,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              25344,
+              25344,
+              25344,
+              25344
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 253440,
+          "compressed_kv": 7776,
+          "index_keys": 1836,
+          "compressor_tail": 24576,
+          "total": 287628,
+          "attention_total": 287628,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 688160.99328,
+        "hbm_ns": 11559249.904,
+        "collective_ns": 114923.7,
+        "host_ns": 3168.0
+      },
+      {
+        "id": "fixed:2",
+        "members": [
+          {
+            "id": "long",
+            "before": 9,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          },
+          {
+            "id": "later",
+            "before": 0,
+            "scheduled": 2,
+            "phase": "prefill",
+            "generated": 0
+          }
+        ],
+        "start_ns": 18849143,
+        "end_ns": 25278822,
+        "cost_ns": 6429679,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 36993761280,
+            "attention": 116391936,
+            "csa2_compress": 445120512,
+            "csa2_index": 227762176,
+            "router": 1887436800,
+            "routed_moe": 50960793600,
+            "shared_moe": 8493465600,
+            "engram_projection": 1887436800,
+            "mhc": 1179648000,
+            "lm_head": 1323827200
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 24662507520,
+              "attention": 25952256,
+              "csa2_compress": 296222720,
+              "csa2_index": 140722176,
+              "router": 1258291200,
+              "routed_moe": 33973862400,
+              "shared_moe": 5662310400,
+              "engram_projection": 1258291200,
+              "mhc": 786432000,
+              "lm_head": 0
+            },
+            "decode": {
+              "attention_projection": 12331253760,
+              "attention": 90439680,
+              "csa2_compress": 148897792,
+              "csa2_index": 87040000,
+              "router": 629145600,
+              "routed_moe": 16986931200,
+              "shared_moe": 2831155200,
+              "engram_projection": 629145600,
+              "mhc": 393216000,
+              "lm_head": 1323827200
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 13386055680,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 1351680,
+            "compressed_kv": 434304,
+            "index_keys": 25024,
+            "engram_host": 38016,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 30720,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 17626056
+          },
+          "phase": {
+            "encoder_layer_tokens": 60,
+            "decoder_layer_tokens": 60,
+            "decoder_boundary_kv_rows": 3,
+            "prefill_tokens": 2,
+            "decode_tokens": 1
+          },
+          "csa2": {
+            "owner_rows_written": 9,
+            "index_rows_scored": 83,
+            "compressed_attention_rows": 368,
+            "window_attention_rows": 520,
+            "indexer_queries": 21,
+            "window_rows_written": 120
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 720,
+            "distinct_layer_experts": 712,
+            "distinct_experts_by_layer": [
+              17,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              17,
+              18,
+              18,
+              17,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              18,
+              17,
+              18,
+              18,
+              18,
+              17,
+              18,
+              18,
+              17,
+              17,
+              18,
+              18,
+              18,
+              18,
+              18,
+              17,
+              18,
+              18
+            ],
+            "peak_tokens_one_expert": 2
+          },
+          "engram": {
+            "lookups": 144,
+            "misses": 144,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              9504,
+              9504,
+              9504,
+              9504
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 316800,
+          "compressed_kv": 10368,
+          "index_keys": 2448,
+          "compressor_tail": 12288,
+          "total": 341904,
+          "attention_total": 341904,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 258789.10976,
+        "hbm_ns": 6383425.68,
+        "collective_ns": 44065.14,
+        "host_ns": 1188.0
+      },
+      {
+        "id": "fixed:3",
+        "members": [
+          {
+            "id": "long",
+            "before": 10,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          },
+          {
+            "id": "short",
+            "before": 3,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          },
+          {
+            "id": "later",
+            "before": 2,
+            "scheduled": 3,
+            "phase": "prefill",
+            "generated": 1
+          }
+        ],
+        "start_ns": 25278822,
+        "end_ns": 33859377,
+        "cost_ns": 8580555,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 61656268800,
+            "attention": 240648192,
+            "csa2_compress": 739770368,
+            "csa2_index": 433938432,
+            "router": 3145728000,
+            "routed_moe": 84934656000,
+            "shared_moe": 14155776000,
+            "engram_projection": 3145728000,
+            "mhc": 1966080000,
+            "lm_head": 3971481600
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 36993761280,
+              "attention": 106168320,
+              "csa2_compress": 443547648,
+              "csa2_index": 260136960,
+              "router": 1887436800,
+              "routed_moe": 50960793600,
+              "shared_moe": 8493465600,
+              "engram_projection": 1887436800,
+              "mhc": 1179648000,
+              "lm_head": 1323827200
+            },
+            "decode": {
+              "attention_projection": 24662507520,
+              "attention": 134479872,
+              "csa2_compress": 296222720,
+              "csa2_index": 173801472,
+              "router": 1258291200,
+              "routed_moe": 33973862400,
+              "shared_moe": 5662310400,
+              "engram_projection": 1258291200,
+              "mhc": 786432000,
+              "lm_head": 2647654400
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 21846343680,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 2703360,
+            "compressed_kv": 883584,
+            "index_keys": 49504,
+            "engram_host": 63360,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 51200,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 31446024
+          },
+          "phase": {
+            "encoder_layer_tokens": 100,
+            "decoder_layer_tokens": 100,
+            "decoder_boundary_kv_rows": 5,
+            "prefill_tokens": 3,
+            "decode_tokens": 2
+          },
+          "csa2": {
+            "owner_rows_written": 11,
+            "index_rows_scored": 171,
+            "compressed_attention_rows": 756,
+            "window_attention_rows": 1080,
+            "indexer_queries": 40,
+            "window_rows_written": 200
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 1200,
+            "distinct_layer_experts": 1162,
+            "distinct_experts_by_layer": [
+              29,
+              28,
+              30,
+              27,
+              30,
+              30,
+              29,
+              29,
+              28,
+              29,
+              27,
+              30,
+              29,
+              30,
+              30,
+              29,
+              28,
+              28,
+              29,
+              29,
+              29,
+              29,
+              30,
+              28,
+              29,
+              29,
+              29,
+              29,
+              30,
+              30,
+              28,
+              30,
+              28,
+              30,
+              30,
+              30,
+              30,
+              27,
+              30,
+              29
+            ],
+            "peak_tokens_one_expert": 2
+          },
+          "engram": {
+            "lookups": 240,
+            "misses": 240,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              15840,
+              15840,
+              15840,
+              15840
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 422400,
+          "compressed_kv": 13536,
+          "index_keys": 3196,
+          "compressor_tail": 24576,
+          "total": 463708,
+          "attention_total": 463708,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 435975.18848,
+        "hbm_ns": 8498959.16,
+        "collective_ns": 78615.06,
+        "host_ns": 1980.0
+      },
+      {
+        "id": "fixed:4",
+        "members": [
+          {
+            "id": "later",
+            "before": 5,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          }
+        ],
+        "start_ns": 33859377,
+        "end_ns": 38042742,
+        "cost_ns": 4183365,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 12331253760,
+            "attention": 54263808,
+            "csa2_compress": 148897792,
+            "csa2_index": 86827008,
+            "router": 629145600,
+            "routed_moe": 16986931200,
+            "shared_moe": 2831155200,
+            "engram_projection": 629145600,
+            "mhc": 393216000,
+            "lm_head": 1323827200
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            },
+            "decode": {
+              "attention_projection": 12331253760,
+              "attention": 54263808,
+              "csa2_compress": 148897792,
+              "csa2_index": 86827008,
+              "router": 629145600,
+              "routed_moe": 16986931200,
+              "shared_moe": 2831155200,
+              "engram_projection": 629145600,
+              "mhc": 393216000,
+              "lm_head": 1323827200
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 4512153600,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 591360,
+            "compressed_kv": 205056,
+            "index_keys": 11696,
+            "engram_host": 12672,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 10240,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 6909864
+          },
+          "phase": {
+            "encoder_layer_tokens": 20,
+            "decoder_layer_tokens": 20,
+            "decoder_boundary_kv_rows": 1,
+            "prefill_tokens": 0,
+            "decode_tokens": 1
+          },
+          "csa2": {
+            "owner_rows_written": 4,
+            "index_rows_scored": 39,
+            "compressed_attention_rows": 174,
+            "window_attention_rows": 240,
+            "indexer_queries": 8,
+            "window_rows_written": 40
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 240,
+            "distinct_layer_experts": 240,
+            "distinct_experts_by_layer": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "peak_tokens_one_expert": 1
+          },
+          "engram": {
+            "lookups": 48,
+            "misses": 48,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              3168,
+              3168,
+              3168,
+              3168
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 126720,
+          "compressed_kv": 4320,
+          "index_keys": 1020,
+          "compressor_tail": 0,
+          "total": 132060,
+          "attention_total": 132060,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 88536.65792,
+        "hbm_ns": 4164694.316,
+        "collective_ns": 17274.66,
+        "host_ns": 396.0
+      },
+      {
+        "id": "fixed:5",
+        "members": [
+          {
+            "id": "later",
+            "before": 6,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          }
+        ],
+        "start_ns": 38042742,
+        "end_ns": 42226134,
+        "cost_ns": 4183392,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 12331253760,
+            "attention": 62128128,
+            "csa2_compress": 147324928,
+            "csa2_index": 86867968,
+            "router": 629145600,
+            "routed_moe": 16986931200,
+            "shared_moe": 2831155200,
+            "engram_projection": 629145600,
+            "mhc": 393216000,
+            "lm_head": 1323827200
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            },
+            "decode": {
+              "attention_projection": 12331253760,
+              "attention": 62128128,
+              "csa2_compress": 147324928,
+              "csa2_index": 86867968,
+              "router": 629145600,
+              "routed_moe": 16986931200,
+              "shared_moe": 2831155200,
+              "engram_projection": 629145600,
+              "mhc": 393216000,
+              "lm_head": 1323827200
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 4512153600,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 675840,
+            "compressed_kv": 224640,
+            "index_keys": 12240,
+            "engram_host": 12672,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 10240,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 6909984
+          },
+          "phase": {
+            "encoder_layer_tokens": 20,
+            "decoder_layer_tokens": 20,
+            "decoder_boundary_kv_rows": 1,
+            "prefill_tokens": 0,
+            "decode_tokens": 1
+          },
+          "csa2": {
+            "owner_rows_written": 1,
+            "index_rows_scored": 44,
+            "compressed_attention_rows": 194,
+            "window_attention_rows": 280,
+            "indexer_queries": 8,
+            "window_rows_written": 40
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 240,
+            "distinct_layer_experts": 240,
+            "distinct_experts_by_layer": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "peak_tokens_one_expert": 1
+          },
+          "engram": {
+            "lookups": 48,
+            "misses": 48,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              3168,
+              3168,
+              3168,
+              3168
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 147840,
+          "compressed_kv": 4608,
+          "index_keys": 1088,
+          "compressor_tail": 12288,
+          "total": 165824,
+          "attention_total": 165824,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 88552.48896,
+        "hbm_ns": 4164720.468,
+        "collective_ns": 17274.96,
+        "host_ns": 396.0
+      }
+    ],
+    "scores": {
+      "inferencex": {
+        "profile": "inferencex",
+        "endpoint": "virtual_engine_zero_delivery",
+        "official_result": false,
+        "duration_ns": 42226134,
+        "completed_count": 3,
+        "failed_count": 0,
+        "input_tokens": 17,
+        "output_tokens": 8,
+        "tpot_sample_count": 3,
+        "completed_sample_s": 71.04604934943843,
+        "output_tok_s": 189.45613159850248,
+        "total_tok_s": 592.0504112453202,
+        "output_tok_s_per_allocated_gpu": 47.36403289962562,
+        "output_tok_s_per_source_gpu": 47.36403289962562,
+        "per_request": [
+          {
+            "id": "long",
+            "output_tokens": 3,
+            "ttft_ns": 18849143,
+            "tpot_ns": 7505117.0,
+            "last_chunk_ns": 33859377,
+            "complete_ns": 33859377
+          },
+          {
+            "id": "short",
+            "output_tokens": 2,
+            "ttft_ns": 18849143,
+            "tpot_ns": 15010234.0,
+            "last_chunk_ns": 33859377,
+            "complete_ns": 33859377
+          },
+          {
+            "id": "later",
+            "output_tokens": 3,
+            "ttft_ns": 33759377,
+            "tpot_ns": 4183378.5,
+            "last_chunk_ns": 42226134,
+            "complete_ns": 42226134
+          }
+        ],
+        "p90_ttft_ns": 30777330.200000003,
+        "p90_tpot_ns": 13509210.600000001,
+        "p99_ttft_ns": 33461172.32,
+        "p99_tpot_ns": 14860131.66,
+        "p90_interactivity_tok_s": 74.02357025953833
+      },
+      "mlperf-server": {
+        "profile": "mlperf-server",
+        "endpoint": "virtual_engine_zero_delivery",
+        "official_result": false,
+        "duration_ns": 42226134,
+        "completed_count": 3,
+        "failed_count": 0,
+        "input_tokens": 17,
+        "output_tokens": 8,
+        "tpot_sample_count": 3,
+        "completed_sample_s": 47.36403289962562,
+        "output_tok_s": 189.45613159850248,
+        "total_tok_s": 592.0504112453202,
+        "output_tok_s_per_allocated_gpu": 47.36403289962562,
+        "output_tok_s_per_source_gpu": 47.36403289962562,
+        "per_request": [
+          {
+            "id": "long",
+            "output_tokens": 3,
+            "ttft_ns": 18849143,
+            "tpot_ns": 7505117,
+            "last_chunk_ns": 33859377,
+            "complete_ns": 33859377
+          },
+          {
+            "id": "short",
+            "output_tokens": 2,
+            "ttft_ns": 18849143,
+            "tpot_ns": 15010234,
+            "last_chunk_ns": 33859377,
+            "complete_ns": 33859377
+          },
+          {
+            "id": "later",
+            "output_tokens": 3,
+            "ttft_ns": 33759377,
+            "tpot_ns": 4183378,
+            "last_chunk_ns": 42226134,
+            "complete_ns": 42226134
+          }
+        ],
+        "p90_ttft_ns": 33759377,
+        "p90_tpot_ns": 15010234,
+        "p99_ttft_ns": 33759377,
+        "p99_tpot_ns": 15010234,
+        "p90_interactivity_tok_s": null
+      },
+      "mlperf-offline": {
+        "available": false,
+        "reason": "Offline requires one simultaneously scheduled query",
+        "official_result": false
+      }
+    },
+    "peak_state_bytes_per_rank": 463708,
+    "phase_accounting": {
+      "scheduled_tokens": {
+        "prefill": 17,
+        "decode": 5
+      },
+      "batch_busy_ns": {
+        "prefill": 18849143,
+        "decode": 8366757,
+        "mixed": 15010234
+      },
+      "host_read_bytes": 278784
+    }
+  },
+  "free": {
+    "trace": {
+      "schema": 1,
+      "endpoint": "virtual_engine_zero_delivery",
+      "allocated_gpus": 4,
+      "output_denominator_gpus": 4,
+      "window_start_ns": 0,
+      "final_query_id": "later",
+      "requests": [
+        {
+          "id": "long",
+          "input_tokens": 9,
+          "issue_ns": 0,
+          "scheduled_ns": 0,
+          "chunks": [
+            [
+              15545727,
+              1
+            ],
+            [
+              26226743,
+              1
+            ],
+            [
+              31542069,
+              1
+            ]
+          ],
+          "steps": [
+            {
+              "step_id": "main:conformance:0",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 9,
+              "generated_tokens": 1,
+              "start_ns": 0,
+              "end_ns": 15545727
+            },
+            {
+              "step_id": "main:conformance:1",
+              "phase": "decode",
+              "before_tokens": 9,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 15545727,
+              "end_ns": 26226743
+            },
+            {
+              "step_id": "main:conformance:2",
+              "phase": "decode",
+              "before_tokens": 10,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 26226743,
+              "end_ns": 31542069
+            }
+          ],
+          "status": "ok",
+          "complete_ns": 31542069
+        },
+        {
+          "id": "short",
+          "input_tokens": 3,
+          "issue_ns": 0,
+          "scheduled_ns": 0,
+          "chunks": [
+            [
+              15545727,
+              1
+            ],
+            [
+              26226743,
+              1
+            ]
+          ],
+          "steps": [
+            {
+              "step_id": "main:conformance:0",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 3,
+              "generated_tokens": 1,
+              "start_ns": 0,
+              "end_ns": 15545727
+            },
+            {
+              "step_id": "main:conformance:1",
+              "phase": "decode",
+              "before_tokens": 3,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 15545727,
+              "end_ns": 26226743
+            }
+          ],
+          "status": "ok",
+          "complete_ns": 26226743
+        },
+        {
+          "id": "later",
+          "input_tokens": 5,
+          "issue_ns": 100000,
+          "scheduled_ns": 100000,
+          "chunks": [
+            [
+              26226743,
+              1
+            ],
+            [
+              31542069,
+              1
+            ],
+            [
+              35725461,
+              1
+            ]
+          ],
+          "steps": [
+            {
+              "step_id": "main:conformance:1",
+              "phase": "prefill",
+              "before_tokens": 0,
+              "scheduled_input_tokens": 5,
+              "generated_tokens": 1,
+              "start_ns": 15545727,
+              "end_ns": 26226743
+            },
+            {
+              "step_id": "main:conformance:2",
+              "phase": "decode",
+              "before_tokens": 5,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 26226743,
+              "end_ns": 31542069
+            },
+            {
+              "step_id": "main:conformance:3",
+              "phase": "decode",
+              "before_tokens": 6,
+              "scheduled_input_tokens": 0,
+              "generated_tokens": 1,
+              "start_ns": 31542069,
+              "end_ns": 35725461
+            }
+          ],
+          "status": "ok",
+          "complete_ns": 35725461
+        }
+      ],
+      "window_end_ns": 35725461
+    },
+    "steps": [
+      {
+        "id": "main:conformance:0",
+        "members": [
+          {
+            "id": "long",
+            "before": 0,
+            "scheduled": 9,
+            "phase": "prefill",
+            "generated": 1
+          },
+          {
+            "id": "short",
+            "before": 0,
+            "scheduled": 3,
+            "phase": "prefill",
+            "generated": 1
+          }
+        ],
+        "cost_ns": 15545727,
+        "match": "analytical_member_cost",
+        "reference_shape": [
+          [
+            "p",
+            0,
+            3
+          ],
+          [
+            "p",
+            0,
+            9
+          ]
+        ],
+        "start_ns": 0,
+        "end_ns": 15545727,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 147975045120,
+            "attention": 452984832,
+            "csa2_compress": 1775763456,
+            "csa2_index": 975839232,
+            "router": 7549747200,
+            "routed_moe": 203843174400,
+            "shared_moe": 33973862400,
+            "engram_projection": 7549747200,
+            "mhc": 4718592000,
+            "lm_head": 2647654400
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 147975045120,
+              "attention": 452984832,
+              "csa2_compress": 1775763456,
+              "csa2_index": 975839232,
+              "router": 7549747200,
+              "routed_moe": 203843174400,
+              "shared_moe": 33973862400,
+              "engram_projection": 7549747200,
+              "mhc": 4718592000,
+              "lm_head": 2647654400
+            },
+            "decode": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 49332879360,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 5322240,
+            "compressed_kv": 1662336,
+            "index_keys": 94656,
+            "engram_host": 152064,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 122880,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 67401240
+          },
+          "phase": {
+            "encoder_layer_tokens": 240,
+            "decoder_layer_tokens": 240,
+            "decoder_boundary_kv_rows": 12,
+            "prefill_tokens": 12,
+            "decode_tokens": 0
+          },
+          "csa2": {
+            "owner_rows_written": 27,
+            "index_rows_scored": 321,
+            "compressed_attention_rows": 1416,
+            "window_attention_rows": 2040,
+            "indexer_queries": 90,
+            "window_rows_written": 480
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 2880,
+            "distinct_layer_experts": 2624,
+            "distinct_experts_by_layer": [
+              64,
+              65,
+              62,
+              63,
+              65,
+              65,
+              64,
+              64,
+              64,
+              65,
+              65,
+              66,
+              63,
+              66,
+              66,
+              70,
+              65,
+              66,
+              70,
+              67,
+              68,
+              66,
+              64,
+              64,
+              65,
+              70,
+              62,
+              67,
+              66,
+              67,
+              62,
+              67,
+              67,
+              64,
+              69,
+              66,
+              64,
+              65,
+              67,
+              69
+            ],
+            "peak_tokens_one_expert": 4
+          },
+          "engram": {
+            "lookups": 576,
+            "misses": 576,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              38016,
+              38016,
+              38016,
+              38016
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 253440,
+          "compressed_kv": 7776,
+          "index_keys": 1836,
+          "compressor_tail": 24576,
+          "total": 287628,
+          "attention_total": 287628,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 1028656.0256,
+        "hbm_ns": 15371471.696,
+        "collective_ns": 168503.1,
+        "host_ns": 4752.0
+      },
+      {
+        "id": "main:conformance:1",
+        "members": [
+          {
+            "id": "long",
+            "before": 9,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          },
+          {
+            "id": "short",
+            "before": 3,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          },
+          {
+            "id": "later",
+            "before": 0,
+            "scheduled": 5,
+            "phase": "prefill",
+            "generated": 1
+          }
+        ],
+        "cost_ns": 10681016,
+        "match": "analytical_member_cost",
+        "reference_shape": [
+          [
+            "d",
+            3,
+            1
+          ],
+          [
+            "d",
+            9,
+            1
+          ],
+          [
+            "p",
+            0,
+            5
+          ]
+        ],
+        "start_ns": 15545727,
+        "end_ns": 26226743,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 86318776320,
+            "attention": 258736128,
+            "csa2_compress": 1037565952,
+            "csa2_index": 574619648,
+            "router": 4404019200,
+            "routed_moe": 118908518400,
+            "shared_moe": 19818086400,
+            "engram_projection": 4404019200,
+            "mhc": 2752512000,
+            "lm_head": 3971481600
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 61656268800,
+              "attention": 132120576,
+              "csa2_compress": 739770368,
+              "csa2_index": 400859136,
+              "router": 3145728000,
+              "routed_moe": 84934656000,
+              "shared_moe": 14155776000,
+              "engram_projection": 3145728000,
+              "mhc": 1966080000,
+              "lm_head": 1323827200
+            },
+            "decode": {
+              "attention_projection": 24662507520,
+              "attention": 126615552,
+              "csa2_compress": 297795584,
+              "csa2_index": 173760512,
+              "router": 1258291200,
+              "routed_moe": 33973862400,
+              "shared_moe": 5662310400,
+              "engram_projection": 1258291200,
+              "mhc": 786432000,
+              "lm_head": 2647654400
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 30137425920,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 3041280,
+            "compressed_kv": 959616,
+            "index_keys": 55216,
+            "engram_host": 88704,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 71680,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 42161472
+          },
+          "phase": {
+            "encoder_layer_tokens": 140,
+            "decoder_layer_tokens": 140,
+            "decoder_boundary_kv_rows": 7,
+            "prefill_tokens": 5,
+            "decode_tokens": 2
+          },
+          "csa2": {
+            "owner_rows_written": 19,
+            "index_rows_scored": 184,
+            "compressed_attention_rows": 814,
+            "window_attention_rows": 1160,
+            "indexer_queries": 53,
+            "window_rows_written": 280
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 1680,
+            "distinct_layer_experts": 1603,
+            "distinct_experts_by_layer": [
+              41,
+              40,
+              38,
+              39,
+              41,
+              41,
+              39,
+              40,
+              41,
+              41,
+              38,
+              40,
+              42,
+              38,
+              41,
+              42,
+              38,
+              41,
+              39,
+              39,
+              40,
+              40,
+              41,
+              39,
+              40,
+              40,
+              39,
+              39,
+              41,
+              40,
+              41,
+              39,
+              40,
+              40,
+              42,
+              41,
+              42,
+              39,
+              40,
+              41
+            ],
+            "peak_tokens_one_expert": 3
+          },
+          "engram": {
+            "lookups": 336,
+            "misses": 336,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              22176,
+              22176,
+              22176,
+              22176
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 401280,
+          "compressed_kv": 13248,
+          "index_keys": 3128,
+          "compressor_tail": 12288,
+          "total": 429944,
+          "attention_total": 429944,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 606120.83712,
+        "hbm_ns": 10571839.756,
+        "collective_ns": 105403.68,
+        "host_ns": 2772.0
+      },
+      {
+        "id": "main:conformance:2",
+        "members": [
+          {
+            "id": "long",
+            "before": 10,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          },
+          {
+            "id": "later",
+            "before": 5,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          }
+        ],
+        "cost_ns": 5315326,
+        "match": "analytical_member_cost",
+        "reference_shape": [
+          [
+            "d",
+            5,
+            1
+          ],
+          [
+            "d",
+            10,
+            1
+          ]
+        ],
+        "start_ns": 26226743,
+        "end_ns": 31542069,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 24662507520,
+            "attention": 152567808,
+            "csa2_compress": 296222720,
+            "csa2_index": 173907968,
+            "router": 1258291200,
+            "routed_moe": 33973862400,
+            "shared_moe": 5662310400,
+            "engram_projection": 1258291200,
+            "mhc": 786432000,
+            "lm_head": 2647654400
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            },
+            "decode": {
+              "attention_projection": 24662507520,
+              "attention": 152567808,
+              "csa2_compress": 296222720,
+              "csa2_index": 173907968,
+              "router": 1258291200,
+              "routed_moe": 33973862400,
+              "shared_moe": 5662310400,
+              "engram_projection": 1258291200,
+              "mhc": 786432000,
+              "lm_head": 2647654400
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 8967905280,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 1605120,
+            "compressed_kv": 563328,
+            "index_keys": 31008,
+            "engram_host": 25344,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 20480,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 13820472
+          },
+          "phase": {
+            "encoder_layer_tokens": 40,
+            "decoder_layer_tokens": 40,
+            "decoder_boundary_kv_rows": 2,
+            "prefill_tokens": 0,
+            "decode_tokens": 2
+          },
+          "csa2": {
+            "owner_rows_written": 5,
+            "index_rows_scored": 109,
+            "compressed_attention_rows": 484,
+            "window_attention_rows": 680,
+            "indexer_queries": 16,
+            "window_rows_written": 80
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 480,
+            "distinct_layer_experts": 477,
+            "distinct_experts_by_layer": [
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              12,
+              12,
+              11,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              11,
+              12,
+              12
+            ],
+            "peak_tokens_one_expert": 2
+          },
+          "engram": {
+            "lookups": 96,
+            "misses": 96,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              6336,
+              6336,
+              6336,
+              6336
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 359040,
+          "compressed_kv": 11808,
+          "index_keys": 2788,
+          "compressor_tail": 12288,
+          "total": 385924,
+          "attention_total": 385924,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 177180.11904,
+        "hbm_ns": 5278982.632,
+        "collective_ns": 34551.18,
+        "host_ns": 792.0
+      },
+      {
+        "id": "main:conformance:3",
+        "members": [
+          {
+            "id": "later",
+            "before": 6,
+            "scheduled": 1,
+            "phase": "decode",
+            "generated": 1
+          }
+        ],
+        "cost_ns": 4183392,
+        "match": "analytical_member_cost",
+        "reference_shape": [
+          [
+            "d",
+            6,
+            1
+          ]
+        ],
+        "start_ns": 31542069,
+        "end_ns": 35725461,
+        "work": {
+          "flops_by_op": {
+            "attention_projection": 12331253760,
+            "attention": 62128128,
+            "csa2_compress": 147324928,
+            "csa2_index": 86867968,
+            "router": 629145600,
+            "routed_moe": 16986931200,
+            "shared_moe": 2831155200,
+            "engram_projection": 629145600,
+            "mhc": 393216000,
+            "lm_head": 1323827200
+          },
+          "flops_by_phase": {
+            "prefill": {
+              "attention_projection": 0,
+              "attention": 0,
+              "csa2_compress": 0,
+              "csa2_index": 0,
+              "router": 0,
+              "routed_moe": 0,
+              "shared_moe": 0,
+              "engram_projection": 0,
+              "mhc": 0,
+              "lm_head": 0
+            },
+            "decode": {
+              "attention_projection": 12331253760,
+              "attention": 62128128,
+              "csa2_compress": 147324928,
+              "csa2_index": 86867968,
+              "router": 629145600,
+              "routed_moe": 16986931200,
+              "shared_moe": 2831155200,
+              "engram_projection": 629145600,
+              "mhc": 393216000,
+              "lm_head": 1323827200
+            }
+          },
+          "bytes_by_op": {
+            "routed_expert_weights": 4512153600,
+            "shared_expert_weights": 1416960000,
+            "attention_weights": 7512514560,
+            "router_weights": 629145600,
+            "engram_projection_weights": 314880000,
+            "mhc_weights": 629145600,
+            "index_weights": 44605440,
+            "compressor_weights": 274726912,
+            "swa": 675840,
+            "compressed_kv": 224640,
+            "index_keys": 12240,
+            "engram_host": 12672,
+            "engram_device": 0,
+            "engram_cache_fill": 0,
+            "token_embedding": 10240,
+            "lm_head_weights": 1323827200,
+            "tp_collective": 6909984
+          },
+          "phase": {
+            "encoder_layer_tokens": 20,
+            "decoder_layer_tokens": 20,
+            "decoder_boundary_kv_rows": 1,
+            "prefill_tokens": 0,
+            "decode_tokens": 1
+          },
+          "csa2": {
+            "owner_rows_written": 1,
+            "index_rows_scored": 44,
+            "compressed_attention_rows": 194,
+            "window_attention_rows": 280,
+            "indexer_queries": 8,
+            "window_rows_written": 40
+          },
+          "routing": {
+            "source": "synthetic_deterministic",
+            "expert_assignments": 240,
+            "distinct_layer_experts": 240,
+            "distinct_experts_by_layer": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "peak_tokens_one_expert": 1
+          },
+          "engram": {
+            "lookups": 48,
+            "misses": 48,
+            "hits": 0,
+            "device_lookups": 0,
+            "source": "checkpoint_token_hash",
+            "host_bytes_by_rank": [
+              3168,
+              3168,
+              3168,
+              3168
+            ],
+            "resident_bytes_by_rank": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "live_state_bytes_per_rank": {
+          "swa": 147840,
+          "compressed_kv": 4608,
+          "index_keys": 1088,
+          "compressor_tail": 12288,
+          "total": 165824,
+          "attention_total": 165824,
+          "engram_cache_bytes_by_rank": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "compute_ns": 88552.48896,
+        "hbm_ns": 4164720.468,
+        "collective_ns": 17274.96,
+        "host_ns": 396.0
+      }
+    ],
+    "scores": {
+      "inferencex": {
+        "profile": "inferencex",
+        "endpoint": "virtual_engine_zero_delivery",
+        "official_result": false,
+        "duration_ns": 35725461,
+        "completed_count": 3,
+        "failed_count": 0,
+        "input_tokens": 17,
+        "output_tokens": 8,
+        "tpot_sample_count": 3,
+        "completed_sample_s": 83.97372394998625,
+        "output_tok_s": 223.9299305332967,
+        "total_tok_s": 699.7810329165521,
+        "output_tok_s_per_allocated_gpu": 55.982482633324175,
+        "output_tok_s_per_source_gpu": 55.982482633324175,
+        "per_request": [
+          {
+            "id": "long",
+            "output_tokens": 3,
+            "ttft_ns": 15545727,
+            "tpot_ns": 7998171.0,
+            "last_chunk_ns": 31542069,
+            "complete_ns": 31542069
+          },
+          {
+            "id": "short",
+            "output_tokens": 2,
+            "ttft_ns": 15545727,
+            "tpot_ns": 10681016.0,
+            "last_chunk_ns": 26226743,
+            "complete_ns": 26226743
+          },
+          {
+            "id": "later",
+            "output_tokens": 3,
+            "ttft_ns": 26126743,
+            "tpot_ns": 4749359.0,
+            "last_chunk_ns": 35725461,
+            "complete_ns": 35725461
+          }
+        ],
+        "p90_ttft_ns": 24010539.8,
+        "p90_tpot_ns": 10144447.0,
+        "p99_ttft_ns": 25915122.68,
+        "p99_tpot_ns": 10627359.1,
+        "p90_interactivity_tok_s": 98.57609783953724
+      },
+      "mlperf-server": {
+        "profile": "mlperf-server",
+        "endpoint": "virtual_engine_zero_delivery",
+        "official_result": false,
+        "duration_ns": 35725461,
+        "completed_count": 3,
+        "failed_count": 0,
+        "input_tokens": 17,
+        "output_tokens": 8,
+        "tpot_sample_count": 3,
+        "completed_sample_s": 55.982482633324175,
+        "output_tok_s": 223.9299305332967,
+        "total_tok_s": 699.7810329165521,
+        "output_tok_s_per_allocated_gpu": 55.982482633324175,
+        "output_tok_s_per_source_gpu": 55.982482633324175,
+        "per_request": [
+          {
+            "id": "long",
+            "output_tokens": 3,
+            "ttft_ns": 15545727,
+            "tpot_ns": 7998171,
+            "last_chunk_ns": 31542069,
+            "complete_ns": 31542069
+          },
+          {
+            "id": "short",
+            "output_tokens": 2,
+            "ttft_ns": 15545727,
+            "tpot_ns": 10681016,
+            "last_chunk_ns": 26226743,
+            "complete_ns": 26226743
+          },
+          {
+            "id": "later",
+            "output_tokens": 3,
+            "ttft_ns": 26126743,
+            "tpot_ns": 4749359,
+            "last_chunk_ns": 35725461,
+            "complete_ns": 35725461
+          }
+        ],
+        "p90_ttft_ns": 26126743,
+        "p90_tpot_ns": 10681016,
+        "p99_ttft_ns": 26126743,
+        "p99_tpot_ns": 10681016,
+        "p90_interactivity_tok_s": null
+      },
+      "mlperf-offline": {
+        "available": false,
+        "reason": "Offline requires one simultaneously scheduled query",
+        "official_result": false
+      }
+    },
+    "peak_state_bytes_per_rank": 429944,
+    "phase_accounting": {
+      "scheduled_tokens": {
+        "prefill": 17,
+        "decode": 5
+      },
+      "batch_busy_ns": {
+        "prefill": 15545727,
+        "decode": 9498718,
+        "mixed": 10681016
+      },
+      "host_read_bytes": 278784
+    }
+  },
+  "free_minus_fixed": {
+    "p90_ttft_ns": -6766790.400000002,
+    "p90_tpot_ns": -3364763.6000000015,
+    "p99_ttft_ns": -7546049.640000001,
+    "p99_tpot_ns": -4232772.5600000005,
+    "output_tok_s": 34.47379893479422,
+    "output_tok_s_per_allocated_gpu": 8.618449733698554
+  },
+  "client_comparison": null,
+  "engram_source": "checkpoint_token_hash",
+  "engram_sha256": null,
+  "ledger_provenance": {}
+}

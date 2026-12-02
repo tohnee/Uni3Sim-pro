@@ -1,0 +1,19 @@
+test_ds41_release (unittest.loader._FailedTest.test_ds41_release) ... ERROR
+
+======================================================================
+ERROR: test_ds41_release (unittest.loader._FailedTest.test_ds41_release)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ds41_release
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_ds41_release.py", line 7, in <module>
+    from scripts.check_interconnect_release import verify_ds41_fixtures
+ImportError: cannot import name 'verify_ds41_fixtures' from 'scripts.check_interconnect_release' (<project>/scripts/check_interconnect_release.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

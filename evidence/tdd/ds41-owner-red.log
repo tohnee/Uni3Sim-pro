@@ -1,0 +1,14 @@
+...E
+======================================================================
+ERROR: test_upper_source_has_one_position_per_token_and_lower_one_per_pair (tests.ds41_torch_checks.ProbeNumerics.test_upper_source_has_one_position_per_token_and_lower_one_per_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/ds41_torch_checks.py", line 26, in test_upper_source_has_one_position_per_token_and_lower_one_per_pair
+    self.assertEqual(dims["upper_owner_positions"], 19)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'upper_owner_positions'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.051s
+
+FAILED (errors=1)

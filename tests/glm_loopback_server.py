@@ -7,21 +7,33 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 
-from uni3sim_pro.glm_model import MODEL, REVISION
+from uni3sim_pro import glm_model
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["serve"])
     p.add_argument("--target")
+    p.add_argument("--family", choices=("glm", "ds41"), default="glm")
+    p.add_argument("--engram-placement", default="host")
     for field in ("tp", "port", "budget", "max-len", "max-seqs"):
         p.add_argument("--" + field, type=int, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
+    model = glm_model
+    if a.family == "ds41":
+        from uni3sim_pro import ds41_model as model
     a.out.write_text(
-        json.dumps({"source_kind": "synthetic_fixture", "pid": os.getpid()})
+        json.dumps(
+            {
+                "source_kind": "synthetic_fixture",
+                "pid": os.getpid(),
+                "engram_placement": a.engram_placement,
+                "prefill_policy": "reference",
+            }
+        )
     )
-    journal_path = os.environ.get("UNI3SIM_GLM_JOURNAL")
+    journal_path = os.environ.get(f"UNI3SIM_{a.family.upper()}_JOURNAL")
     lock = Lock()
 
     def record(row):
@@ -31,7 +43,19 @@ def main():
             ) as journal:
                 journal.write(json.dumps(row) + "\n")
 
-    record({"kind": "meta", "model": MODEL, "revision": REVISION, "world_size": a.tp})
+    record(
+        {
+            "kind": "meta",
+            "model": model.MODEL,
+            "revision": model.REVISION,
+            "world_size": a.tp,
+            **(
+                {"session_id": os.environ["UNI3SIM_DS41_SESSION_ID"]}
+                if a.family == "ds41"
+                else {}
+            ),
+        }
+    )
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -40,10 +64,13 @@ def main():
                 return
             self.send_response(200)
             self.end_headers()
-            self.wfile.write(json.dumps({"data": [{"id": MODEL}]}).encode())
+            self.wfile.write(json.dumps({"data": [{"id": model.MODEL}]}).encode())
 
         def do_POST(self):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if payload.get("model") != model.MODEL:
+                self.send_error(400)
+                return
             if self.path == "/tokenize":
                 self.send_response(200)
                 self.end_headers()

@@ -1,0 +1,14 @@
+test_mixed_step_wall_time_is_counted_once (tests.test_ds41_replay.DeepSeekReplayTests.test_mixed_step_wall_time_is_counted_once) ... FAIL
+
+======================================================================
+FAIL: test_mixed_step_wall_time_is_counted_once (tests.test_ds41_replay.DeepSeekReplayTests.test_mixed_step_wall_time_is_counted_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 50, in test_mixed_step_wall_time_is_counted_once
+    self.assertTrue(callable(tally), "missing phase accounting")
+AssertionError: False is not true : missing phase accounting
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+FAILED (failures=1)

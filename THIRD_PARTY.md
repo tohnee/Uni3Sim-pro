@@ -2,6 +2,7 @@
 
 | 部件 | 固定来源与随包内容 | 许可与用途 |
 |---|---|---|
+| DeepSeek-V4.1-Flash-1017 | DeepSeek 官方固定提交 `08c8657f02291e11b6f6b63e0e16014f8e748518` 的[原始配置](config/deepseek-v4.1-flash-1017.json)，以及由同版 tokenizer 和推理代码导出的 [Engram 压缩 token ID 表](config/ds41-engram-token-map.u32.z)。[官方源码与模型](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/08c8657f02291e11b6f6b63e0e16014f8e748518) | Copyright (c) 2023 DeepSeek。随包附 [MIT 许可原文](sources/licenses/DeepSeek-V4.1-Flash-1017-LICENSE)和[映射重建脚本](scripts/build_ds41_engram_map.py)。模型权重由集群独立准备。 |
 | GLM-5.3-Flash 配置 | Z.AI 发布的原始模型配置，固定权重仓库提交 `46a050bec13002ad29ee795c16e61cf4fa3c4a9c`，本地 [config.json](config/glm-5.3-flash.json)。[官方原件](https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json) | Copyright (c) 2026 Z.AI Co., Ltd，随包附 [MIT 许可原文](sources/licenses/GLM-5.3-Flash-LICENSE)。模型权重在集群独立准备。 |
 | vLLM | 0.11.0 提交 `b8b302cde434df8c9289a2b465406b47ebab1c2d`。[官方发行](https://pypi.org/project/vllm/0.11.0/#files) · [源码树](https://github.com/vllm-project/vllm/tree/b8b302cde434df8c9289a2b465406b47ebab1c2d) | 随包保存 PyPI sdist 原件（含 LICENSE 和依赖声明）以及 Linux wheel 相对 sdist 的 6 份 Python 源文件。整 wheel、945 份 Python 文件、27 个调度控制面及 13 个采集文件的验核记录见 [wheel audit](evidence/calibration/wheel-audit.json)。集群安装时由 pip 校验官方 wheel，Qwen 权重由用户所在集群获取。 |
 | Uni³Sim | 提交 `ec4c797f3009f918b21df66555118e39430b8e46` 的浅层源码包和 Git LFS 有效载荷。[上游树](https://github.com/thu-nics/uni3sim/tree/ec4c797f3009f918b21df66555118e39430b8e46) | [上游 Apache 2.0](sources/licenses/Uni3Sim-LICENSE)。树内各第三方子目录保留自己的声明。研究补丁单列在 [patches](patches)。 |

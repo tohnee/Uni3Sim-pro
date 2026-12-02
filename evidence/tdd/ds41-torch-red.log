@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: ds41_torch_checks (unittest.loader._FailedTest.ds41_torch_checks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: ds41_torch_checks
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/ds41_torch_checks.py", line 7, in <module>
+    from uni3sim_pro import ds41_probe as p
+ImportError: cannot import name 'ds41_probe' from 'uni3sim_pro' (<project>/uni3sim_pro/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

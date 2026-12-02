@@ -1,0 +1,13 @@
+F...
+======================================================================
+FAIL: test_command_uses_reference_prefill_native_text_and_explicit_placement (tests.test_ds41_cluster.ClusterTest.test_command_uses_reference_prefill_native_text_and_explicit_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_cluster.py", line 64, in test_command_uses_reference_prefill_native_text_and_explicit_placement
+    self.assertNotIn("VLLM_USE_V2_MODEL_RUNNER", p["serve_env"])
+AssertionError: 'VLLM_USE_V2_MODEL_RUNNER' unexpectedly found in {'VLLM_USE_RUST_FRONTEND': '0', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1', 'VLLM_NO_USAGE_STATS': '1', 'VLLM_USE_V2_MODEL_RUNNER': '1', 'VLLM_ENGINE_READY_TIMEOUT_S': '3600', 'PYTORCH_CUDA_ALLOC_CONF': 'expandable_segments:True'}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1)

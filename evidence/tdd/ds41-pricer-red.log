@@ -1,0 +1,14 @@
+test_glm_pricer_and_timeline_entrypoints_still_work (tests.test_ds41_replay.DeepSeekReplayTests.test_glm_pricer_and_timeline_entrypoints_still_work) ... FAIL
+
+======================================================================
+FAIL: test_glm_pricer_and_timeline_entrypoints_still_work (tests.test_ds41_replay.DeepSeekReplayTests.test_glm_pricer_and_timeline_entrypoints_still_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 80, in test_glm_pricer_and_timeline_entrypoints_still_work
+    self.assertTrue(callable(getattr(glm_cli, name, None)), name)
+AssertionError: False is not true : BatchCosts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)

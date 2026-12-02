@@ -109,6 +109,28 @@ def verify(archive, output, jobs):
         def read(path):
             return json.loads((project / path).read_text())
 
+        if (project / "uni3sim_pro/ds41_model.py").exists():
+            actual, references = [], []
+            for tp in (4, 8):
+                path = f"runs/ds41-tp{tp}.json"
+                run(f"DeepSeek 1017 TP{tp} fixed and free on shared arrivals",
+                    [*cli, "ds41", "replay", "--trace", "evidence/ds41/trace.json",
+                     "--world-size", str(tp), "--out", path])
+                actual.append(read(path))
+                references.append(read(f"evidence/ds41/tp{tp}.json"))
+            report["ds41"] = verify_ds41_fixtures(actual, references)
+            run("DeepSeek 1017 cross-chunk host and device accounting",
+                [py, "-m", "scripts.ds41_mechanisms", "--out", "runs/ds41-mechanisms.json"])
+            if read("runs/ds41-mechanisms.json") != read("evidence/ds41/mechanisms.json"):
+                raise ValueError("1017 cross-chunk logical work differs from the release")
+            observed = "evidence/ds41/loopback-observed/"
+            run("DeepSeek 1017 CPU HTTP schedule and client comparison",
+                [*cli, "ds41", "replay", "--world-size", "8", "--budget", "32",
+                 "--cap", "4", "--engram-placement", "device", "--trace", observed + "trace.json",
+                 "--client", observed + "client.json", "--out", "runs/ds41-http.json"])
+            if read("runs/ds41-http.json") != read(observed + "replay.json"):
+                raise ValueError("1017 archived HTTP client comparison differs")
+
         if (project / "uni3sim_pro/glm_model.py").exists():
             actual, references = [], []
             for tp in (4, 8):
@@ -227,6 +249,27 @@ def verify(archive, output, jobs):
         )
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(output, flush=True)
+
+
+def verify_ds41_fixtures(actual, reference):
+    if actual != reference or len(actual) != 2:
+        raise ValueError("1017 archived replay differs from the recomputed output")
+    for tp, row in zip((4, 8), actual):
+        if (row["model"] != "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+                or row["revision"] != "08c8657f02291e11b6f6b63e0e16014f8e748518"
+                or row["hardware_run_performed"] or row["speculative_tokens"] != 0
+                or row["world_size"] != tp or row["tensor_parallel"] != tp
+                or row["source_kind"] != "synthetic_fixture"
+                or row["workload_sha256"] != actual[0]["workload_sha256"]
+                or row["schedule_sha256"] != actual[0]["schedule_sha256"]):
+            raise ValueError("1017 provenance, parallelism or paired trace differs")
+        for branch, count in (("fixed", 6), ("free", 4)):
+            b = row[branch]
+            if (len(b["steps"]) != count or b["scores"]["inferencex"]["output_tokens"] != 8
+                    or b["phase_accounting"]["scheduled_tokens"] != {"prefill": 17, "decode": 5}):
+                raise ValueError("1017 schedule or per-phase token accounting differs")
+    return dict(world_sizes=[4, 8], fixed_steps=6, free_steps=4, output_tokens=8,
+                hardware_run_performed=False)
 
 
 def verify_glm_fixtures(actual, reference):

@@ -1,0 +1,28 @@
+test_no_speculative_cpu_session_reaches_both_replays_and_independent_control (tests.test_ds41_session.DSSessionTests.test_no_speculative_cpu_session_reaches_both_replays_and_independent_control) ... FAIL
+test_public_ds41_command_has_distinct_model_entry (tests.test_ds41_session.DSSessionTests.test_public_ds41_command_has_distinct_model_entry) ... FAIL
+
+======================================================================
+FAIL: test_no_speculative_cpu_session_reaches_both_replays_and_independent_control (tests.test_ds41_session.DSSessionTests.test_no_speculative_cpu_session_reaches_both_replays_and_independent_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_session.py", line 33, in test_no_speculative_cpu_session_reaches_both_replays_and_independent_control
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 127 != 0 : bash: scripts/ds41-session.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_public_ds41_command_has_distinct_model_entry (tests.test_ds41_session.DSSessionTests.test_public_ds41_command_has_distinct_model_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_session.py", line 55, in test_public_ds41_command_has_distinct_model_entry
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,fabric,tp2,sxm,glm,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'ds41' (choose from 'calibration', 'fabric', 'tp2', 'sxm', 'glm', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.172s
+
+FAILED (failures=2)

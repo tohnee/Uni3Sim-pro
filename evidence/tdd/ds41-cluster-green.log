@@ -1,0 +1,13 @@
+test_full_model_h100_four_refuses_before_touching_cuda_or_files (tests.test_glm_cluster.GLMClusterContractTests.test_full_model_h100_four_refuses_before_touching_cuda_or_files) ... ok
+test_matrix_separates_micro_support_from_full_snapshot_fit (tests.test_glm_cluster.GLMClusterContractTests.test_matrix_separates_micro_support_from_full_snapshot_fit) ... ok
+test_remapped_physical_ranks_and_repeated_buses (tests.test_glm_cluster.GLMClusterContractTests.test_remapped_physical_ranks_and_repeated_buses) ... ok
+test_text_only_nonspeculative_hopper_launch_and_opt_in_journal (tests.test_glm_cluster.GLMClusterContractTests.test_text_only_nonspeculative_hopper_launch_and_opt_in_journal) ... ok
+test_command_uses_reference_prefill_native_text_and_explicit_placement (tests.test_ds41_cluster.ClusterTest.test_command_uses_reference_prefill_native_text_and_explicit_placement) ... ok
+test_four_skus_and_explicit_strategies (tests.test_ds41_cluster.ClusterTest.test_four_skus_and_explicit_strategies) ... ok
+test_snapshot_manifest_has_all_published_1017_shards (tests.test_ds41_cluster.ClusterTest.test_snapshot_manifest_has_all_published_1017_shards) ... ok
+test_verify_shards_reject_wrong_content_and_incomplete_index (tests.test_ds41_cluster.ClusterTest.test_verify_shards_reject_wrong_content_and_incomplete_index) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.379s
+
+OK

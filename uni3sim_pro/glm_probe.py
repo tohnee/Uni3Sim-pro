@@ -251,7 +251,7 @@ def functions(torch, dist, a, cfg, cpu):
     return ops, dims, collective
 
 
-def distributed(a):
+def distributed(a, *, config_loader=None, build_ops=functions, make_plan=plan):
     import torch
     import torch.distributed as dist
 
@@ -268,9 +268,9 @@ def distributed(a):
         torch.manual_seed(1701 + rank)
         if cpu:
             torch.set_num_threads(1)
-        config = text_config()
-        ops, dims, collective = functions(torch, dist, a, config, cpu)
-        report = plan(a)
+        config = (config_loader or text_config)()
+        ops, dims, collective = build_ops(torch, dist, a, config, cpu)
+        report = make_plan(a)
         local = {}
         for op, run in ops.items():
             dist.barrier()
@@ -322,7 +322,7 @@ def distributed(a):
                         max(pair)
                         for pair in zip(*[row[op] for row in rows], strict=True)
                     )
-                    for op in OPS
+                    for op in ops
                 }
             save_new(a.out, report)
     finally:

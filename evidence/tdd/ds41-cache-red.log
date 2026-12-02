@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_state_budget_includes_hottest_rank_lookup_cache (tests.test_ds41_replay.DeepSeekReplayTests.test_state_budget_includes_hottest_rank_lookup_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_replay.py", line 87, in test_state_budget_includes_hottest_rank_lookup_cache
+    self.assertTrue(callable(merge), "missing rank-local cache accounting")
+AssertionError: False is not true : missing rank-local cache accounting
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)

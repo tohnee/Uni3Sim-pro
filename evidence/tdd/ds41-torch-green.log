@@ -1,0 +1,9 @@
+test_biased_topk_weights_come_from_unbiased_scores (tests.ds41_torch_checks.ProbeNumerics.test_biased_topk_weights_come_from_unbiased_scores) ... ok
+test_candidate_partial_tail_and_rerank_on_same_k (tests.ds41_torch_checks.ProbeNumerics.test_candidate_partial_tail_and_rerank_on_same_k) ... ok
+test_sparse_attention_is_row_private_and_reuses_published_positions (tests.ds41_torch_checks.ProbeNumerics.test_sparse_attention_is_row_private_and_reuses_published_positions) ... ok
+test_upper_source_has_one_position_per_token_and_lower_one_per_pair (tests.ds41_torch_checks.ProbeNumerics.test_upper_source_has_one_position_per_token_and_lower_one_per_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.052s
+
+OK

@@ -1,0 +1,7 @@
+test_accepts_identical_replay_of_same_trace (tests.test_ds41_release.DS41ReleaseTests.test_accepts_identical_replay_of_same_trace) ... ok
+test_rejects_stale_archive_or_invalid_evidence_even_if_identical (tests.test_ds41_release.DS41ReleaseTests.test_rejects_stale_archive_or_invalid_evidence_even_if_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+OK
