@@ -1,0 +1,452 @@
+{
+  "workload": {
+    "schema": 1,
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+    "modality": "text",
+    "speculative_tokens": 5,
+    "source_kind": "external_workload",
+    "requests": [
+      {
+        "id": "a",
+        "at_ns": 167750,
+        "scheduled_at_ns": 0,
+        "prompt_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "output_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "id": "b",
+        "at_ns": 417916,
+        "scheduled_at_ns": 0,
+        "prompt_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "output_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      {
+        "id": "c",
+        "at_ns": 2722708,
+        "scheduled_at_ns": 2000000,
+        "prompt_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "output_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    ],
+    "session_id": "4fc2392558534657aec5d44fe8b6e9cc"
+  },
+  "world_size": 8,
+  "engine_ids": {
+    "a": "cmpl-ds4120a7fe5ef2c844dca0e4c8f8aeee74e3-a-0",
+    "b": "cmpl-ds4120a7fe5ef2c844dca0e4c8f8aeee74e3-b-0",
+    "c": "cmpl-ds4120a7fe5ef2c844dca0e4c8f8aeee74e3-c-0"
+  },
+  "client_trace": {
+    "schema": 1,
+    "endpoint": "client",
+    "window_start_ns": 4067491477436625,
+    "window_end_ns": 4067491490982916,
+    "final_query_id": "c",
+    "allocated_gpus": 8,
+    "output_denominator_gpus": 8,
+    "requests": [
+      {
+        "id": "a",
+        "status": "ok",
+        "scheduled_ns": 4067491477436625,
+        "issue_ns": 4067491477604375,
+        "complete_ns": 4067491481122625,
+        "input_tokens": 12,
+        "infx_first_choice_ns": 4067491481090583,
+        "infx_last_choice_ns": 4067491481110875,
+        "chunks": [
+          [
+            4067491481090583,
+            1
+          ],
+          [
+            4067491481101625,
+            2
+          ],
+          [
+            4067491481110875,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "status": "ok",
+        "scheduled_ns": 4067491477436625,
+        "issue_ns": 4067491477854541,
+        "complete_ns": 4067491483756458,
+        "input_tokens": 11,
+        "infx_first_choice_ns": 4067491483731250,
+        "infx_last_choice_ns": 4067491483749875,
+        "chunks": [
+          [
+            4067491483731250,
+            1
+          ],
+          [
+            4067491483739083,
+            2
+          ],
+          [
+            4067491483745041,
+            6
+          ],
+          [
+            4067491483749875,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "status": "ok",
+        "scheduled_ns": 4067491479436625,
+        "issue_ns": 4067491480159333,
+        "complete_ns": 4067491490931416,
+        "input_tokens": 11,
+        "infx_first_choice_ns": 4067491490911208,
+        "infx_last_choice_ns": 4067491490925166,
+        "chunks": [
+          [
+            4067491490911208,
+            1
+          ],
+          [
+            4067491490921000,
+            2
+          ],
+          [
+            4067491490925166,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  "scores": {
+    "inferencex": {
+      "profile": "inferencex",
+      "endpoint": "client",
+      "official_result": false,
+      "duration_ns": 13546291,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 34,
+      "output_tokens": 28,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 221.46283436551008,
+      "output_tok_s": 2066.986454078094,
+      "total_tok_s": 4576.898576887208,
+      "output_tok_s_per_allocated_gpu": 258.37330675976176,
+      "output_tok_s_per_source_gpu": 258.37330675976176,
+      "per_request": [
+        {
+          "id": "a",
+          "output_tokens": 8,
+          "ttft_ns": 3486208,
+          "tpot_ns": 2898.8571428571427,
+          "last_chunk_ns": 4067491481110875,
+          "complete_ns": 4067491481122625
+        },
+        {
+          "id": "b",
+          "output_tokens": 12,
+          "ttft_ns": 5876709,
+          "tpot_ns": 1693.1818181818182,
+          "last_chunk_ns": 4067491483749875,
+          "complete_ns": 4067491483756458
+        },
+        {
+          "id": "c",
+          "output_tokens": 8,
+          "ttft_ns": 10751875,
+          "tpot_ns": 1994.0,
+          "last_chunk_ns": 4067491490925166,
+          "complete_ns": 4067491490931416
+        }
+      ],
+      "p90_ttft_ns": 9776841.8,
+      "p90_tpot_ns": 2717.885714285714,
+      "p99_ttft_ns": 10654371.68,
+      "p99_tpot_ns": 2880.7599999999998,
+      "p90_interactivity_tok_s": 367933.0572083342
+    },
+    "mlperf-server": {
+      "profile": "mlperf-server",
+      "endpoint": "client",
+      "official_result": false,
+      "duration_ns": 13494791,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 34,
+      "output_tokens": 28,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 148.20533345051436,
+      "output_tok_s": 2074.874668307201,
+      "total_tok_s": 4594.365336965945,
+      "output_tok_s_per_allocated_gpu": 259.3593335384001,
+      "output_tok_s_per_source_gpu": 259.3593335384001,
+      "per_request": [
+        {
+          "id": "a",
+          "output_tokens": 8,
+          "ttft_ns": 3653958,
+          "tpot_ns": 4577,
+          "last_chunk_ns": 4067491481110875,
+          "complete_ns": 4067491481122625
+        },
+        {
+          "id": "b",
+          "output_tokens": 12,
+          "ttft_ns": 6294625,
+          "tpot_ns": 2291,
+          "last_chunk_ns": 4067491483749875,
+          "complete_ns": 4067491483756458
+        },
+        {
+          "id": "c",
+          "output_tokens": 8,
+          "ttft_ns": 11474583,
+          "tpot_ns": 2886,
+          "last_chunk_ns": 4067491490925166,
+          "complete_ns": 4067491490931416
+        }
+      ],
+      "p90_ttft_ns": 11474583,
+      "p90_tpot_ns": 4577,
+      "p99_ttft_ns": 11474583,
+      "p99_tpot_ns": 4577,
+      "p90_interactivity_tok_s": null
+    }
+  },
+  "token_chunks": {
+    "window_start_ns": 4067491477436625,
+    "window_end_ns": 4067491490982916,
+    "requests": [
+      {
+        "id": "cmpl-ds4120a7fe5ef2c844dca0e4c8f8aeee74e3-a-0",
+        "chunks": [
+          [
+            4067491481090583,
+            [
+              8
+            ]
+          ],
+          [
+            4067491481101625,
+            [
+              9,
+              10
+            ]
+          ],
+          [
+            4067491481110875,
+            [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          ]
+        ],
+        "first_choice_ns": 4067491481090583,
+        "last_choice_ns": 4067491481110875,
+        "complete_ns": 4067491481122625,
+        "output_tokens": 8,
+        "prompt_tokens": 12,
+        "prompt_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "scheduled_ns": 4067491477436625,
+        "issue_ns": 4067491477604375
+      },
+      {
+        "id": "cmpl-ds4120a7fe5ef2c844dca0e4c8f8aeee74e3-b-0",
+        "chunks": [
+          [
+            4067491483731250,
+            [
+              8
+            ]
+          ],
+          [
+            4067491483739083,
+            [
+              9,
+              10
+            ]
+          ],
+          [
+            4067491483745041,
+            [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          ],
+          [
+            4067491483749875,
+            [
+              17,
+              18,
+              19
+            ]
+          ]
+        ],
+        "first_choice_ns": 4067491483731250,
+        "last_choice_ns": 4067491483749875,
+        "complete_ns": 4067491483756458,
+        "output_tokens": 12,
+        "prompt_tokens": 11,
+        "prompt_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "scheduled_ns": 4067491477436625,
+        "issue_ns": 4067491477854541
+      },
+      {
+        "id": "cmpl-ds4120a7fe5ef2c844dca0e4c8f8aeee74e3-c-0",
+        "chunks": [
+          [
+            4067491490911208,
+            [
+              8
+            ]
+          ],
+          [
+            4067491490921000,
+            [
+              9,
+              10
+            ]
+          ],
+          [
+            4067491490925166,
+            [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          ]
+        ],
+        "first_choice_ns": 4067491490911208,
+        "last_choice_ns": 4067491490925166,
+        "complete_ns": 4067491490931416,
+        "output_tokens": 8,
+        "prompt_tokens": 11,
+        "prompt_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "scheduled_ns": 4067491479436625,
+        "issue_ns": 4067491480159333
+      }
+    ]
+  },
+  "session_id": "4fc2392558534657aec5d44fe8b6e9cc"
+}

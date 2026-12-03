@@ -1,5 +1,7 @@
 # Uni3Sim-pro
 
+**H20×8 / H100×8 的 DSpark 主机 Engram 校准**已提供离线一键作业，按 rank 记录目标计算、采样与草稿阶段，并把逐轮逻辑 KV 游标与客户端收到的 token 对齐。两款卡分别做训练和独立留出，保留无观察钩子客户端对照。CPU 合成与回环证据已归档，GPU 性能待测。[请求级 TPOT 分解与一键命令](docs/Hopper八卡DSpark校准.md) · [工程下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-dspark-hopper)
+
 **DeepSeek-V4.1-Flash-1017 已支持 DSpark 投机解码对照。** 固定到达、prompt 和输出预算，在每个开关下分别执行固定回放和按 token 预算的自由调度。逐请求保留 drafter 回报、实际送验、接受前缀、首拒、bonus／补偿、最终交付及回滚游标。CPU 已运行 TP4/TP8、独立 HTTP 对照和概率验证器。GPU 上的接受率、物理 KV 状态及服务性能留待校准。[四组 CPU 结果](docs/DSpark四组回放.md) · [验证与回滚](docs/DSpark验证与回滚.md) · [四卡／八卡离线作业](docs/DSpark集群校准.md) · [完整工程下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-dspark)
 
 2026-12-03，**DeepSeek-V4.1-Flash-1017** 已接入 TP4/TP8 纯文本、无投机解码回放。固定与自由调度共用逐请求 token 和到达时间，分别核算 prefill、decode、CSA2 共享状态、Engram 主机读取与 MoE 路由。在 CPU 验证了 4/8 进程微基准、跨 chunk 长提示和独立 HTTP 会话。H20/H100 的完整模型容量条件和待测性能列在集群手册中。[CPU 结果与复现](docs/DeepSeek-1017复现与评估.md) · [H20/H100 作业命令](docs/DeepSeek集群环境.md) · [整包下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-deepseek-1017)

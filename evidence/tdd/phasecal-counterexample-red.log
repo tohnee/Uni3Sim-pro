@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_reconciles_window_and_request_b_across_both_modes (tests.test_phasecal_counterexample.CounterexampleTests.test_reconciles_window_and_request_b_across_both_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_counterexample.py", line 10, in test_reconciles_window_and_request_b_across_both_modes
+    self.assertIsNotNone(find_spec("uni3sim_pro.phasecal_counterexample"),"missing fixture attribution")
+AssertionError: unexpectedly None : missing fixture attribution
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

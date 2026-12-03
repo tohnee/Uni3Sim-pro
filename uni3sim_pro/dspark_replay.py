@@ -210,7 +210,10 @@ def _validate(data, world, budget, cap, rates):
 
 
 class _Arm:
-    def __init__(self, data, arm, world, budget, cap, rates, placement):
+    def __init__(
+        self, data, arm, world, budget, cap, rates, placement, phase_pricer=None
+    ):
+        self.phase_pricer = phase_pricer
         self.on = arm == "on"
         self.depth = data["speculative_tokens"]
         self.produced = data.get("drafter_after") if self.on else None
@@ -429,8 +432,26 @@ class _Arm:
             if (seed_tokens or blocks)
             else 0
         )
-        end = start + target_ns + draft_ns
         samples = sum(m["generated"] for m in members)
+        phase_price = None
+        duration = target_ns + draft_ns
+        if self.phase_pricer is not None:
+            phase_price = self.phase_pricer(
+                {
+                    "members": members,
+                    "target_samples": samples,
+                    "drafted_after": drafted_after,
+                    "target_ns": target_ns,
+                    "draft_ns": draft_ns,
+                }
+            )
+            duration = sum(
+                integer(phase_price[p], p)
+                for p in ("target", "verify", "draft", "host_residual")
+            )
+            if duration <= 0:
+                raise ValueError("calibrated step has no duration")
+        end = start + duration
         for m in members:
             k = m["id"]
             event = events.get(k)
@@ -447,6 +468,7 @@ class _Arm:
                 "start_ns": start,
                 "end_ns": end,
                 "cost_ns": end - start,
+                **({"phase_price": phase_price} if phase_price is not None else {}),
                 "target_ns": target_ns,
                 "target_components": target_components,
                 "target_samples": samples,
@@ -506,7 +528,16 @@ def delta(a, b):
     }
 
 
-def compare(data, world=4, budget=16, cap=4, rates=None, engram_placement="host"):
+def compare(
+    data,
+    world=4,
+    budget=16,
+    cap=4,
+    rates=None,
+    engram_placement="host",
+    *,
+    phase_pricers=None,
+):
     rates = RATES if rates is None else rates
     _validate(data, world, budget, cap, rates)
     result = {
@@ -516,7 +547,9 @@ def compare(data, world=4, budget=16, cap=4, rates=None, engram_placement="host"
         "world_size": world,
         "source_kind": data["source_kind"],
         "hardware_run_performed": False,
-        "timing_source": "uncalibrated_analytical_scenario",
+        "timing_source": "training_session_phase_profile"
+        if phase_pricers is not None
+        else "uncalibrated_analytical_scenario",
         "workload_sha256": digest(data["requests"]),
         "drafts_sha256": digest(data["drafts"]),
         "drafter_after_sha256": digest(data["drafter_after"])
@@ -542,7 +575,16 @@ def compare(data, world=4, budget=16, cap=4, rates=None, engram_placement="host"
     for arm in ("off", "on"):
         result[arm] = {}
         for mode in ("fixed", "free"):
-            engine = _Arm(data, arm, world, budget, cap, rates, engram_placement)
+            engine = _Arm(
+                data,
+                arm,
+                world,
+                budget,
+                cap,
+                rates,
+                engram_placement,
+                phase_pricers[arm] if phase_pricers is not None else None,
+            )
             if mode == "fixed":
                 for step in data["schedules"][arm]:
                     engine.batch(step["members"])

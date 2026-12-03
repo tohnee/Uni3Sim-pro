@@ -1,0 +1,32 @@
+test_observer_only_adds_worker_and_scheduler_for_opt_in (tests.test_phasecal_timing.TimingTests.test_observer_only_adds_worker_and_scheduler_for_opt_in) ... FAIL
+test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation (tests.test_phasecal_timing.TimingTests.test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation) ... FAIL
+test_two_workers_write_scoped_events_without_substituting_host_elapsed (tests.test_phasecal_timing.TimingTests.test_two_workers_write_scoped_events_without_substituting_host_elapsed) ... FAIL
+
+======================================================================
+FAIL: test_observer_only_adds_worker_and_scheduler_for_opt_in (tests.test_phasecal_timing.TimingTests.test_observer_only_adds_worker_and_scheduler_for_opt_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_timing.py", line 43, in test_observer_only_adds_worker_and_scheduler_for_opt_in
+    self.assertIn("--worker-cls",cmd)
+AssertionError: '--worker-cls' not found in ['<project>/.venv/bin/python', '-m', 'vllm.entrypoints.cli.main', 'serve', '/models/deepseek-ai/DeepSeek-V4.1-Flash-1017/snapshots/08c8657f02291e11b6f6b63e0e16014f8e748518', '--served-model-name', 'deepseek-ai/DeepSeek-V4.1-Flash-1017', '--tensor-parallel-size', '8', '--host', '127.0.0.1', '--port', '8123', '--language-model-only', '--tokenizer-mode', 'deepseek_v41', '--engram-config', '{"cpu_offload": true}', '--enforce-eager', '--no-async-scheduling', '--no-enable-prefix-caching', '--no-swa-bounded-replay', '--dtype', 'bfloat16', '--kv-cache-dtype', 'auto', '--max-model-len', '4096', '--max-num-batched-tokens', '512', '--max-num-seqs', '4', '--gpu-memory-utilization', '0.92', '--scheduler-cls', 'uni3sim_pro.ds41_scheduler.DS41TraceScheduler']
+
+======================================================================
+FAIL: test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation (tests.test_phasecal_timing.TimingTests.test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_timing.py", line 78, in test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation
+    self.assertIsNotNone(find_spec("uni3sim_pro.phasecal_timing"), "missing update_from_output timer")
+AssertionError: unexpectedly None : missing update_from_output timer
+
+======================================================================
+FAIL: test_two_workers_write_scoped_events_without_substituting_host_elapsed (tests.test_phasecal_timing.TimingTests.test_two_workers_write_scoped_events_without_substituting_host_elapsed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_timing.py", line 49, in test_two_workers_write_scoped_events_without_substituting_host_elapsed
+    self.assertIsNotNone(find_spec("uni3sim_pro.phasecal_timing"), "missing tagged CUDA recorder")
+AssertionError: unexpectedly None : missing tagged CUDA recorder
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

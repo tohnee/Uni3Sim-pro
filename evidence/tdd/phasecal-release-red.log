@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_clean_release_refuses_real_gpu_labels_and_missing_control (tests.test_phasecal_release.PhasecalPackageTests.test_clean_release_refuses_real_gpu_labels_and_missing_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_release.py", line 8, in test_clean_release_refuses_real_gpu_labels_and_missing_control
+    self.assertTrue(hasattr(checker,"verify_phasecal_boards"),"missing calibrated release check")
+AssertionError: False is not true : missing calibrated release check
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

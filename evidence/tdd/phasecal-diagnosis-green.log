@@ -1,0 +1,8 @@
+test_pricing_changes_real_free_schedule_and_recomputes_request_metrics (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_pricing_changes_real_free_schedule_and_recomputes_request_metrics) ... ok
+test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback) ... ok
+test_reused_holdout_or_board_mismatch_rejected (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_reused_holdout_or_board_mismatch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.247s
+
+OK

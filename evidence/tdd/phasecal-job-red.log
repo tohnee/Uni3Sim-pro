@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_real_loopback_job_controls_are_uninstrumented_and_holdout_is_independent (tests.test_phasecal_job.PhasecalJobTests.test_real_loopback_job_controls_are_uninstrumented_and_holdout_is_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_job.py", line 27, in test_real_loopback_job_controls_are_uninstrumented_and_holdout_is_independent
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 127 != 0 : bash: scripts/dspark-phasecal.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

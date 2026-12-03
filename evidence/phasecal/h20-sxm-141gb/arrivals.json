@@ -1,0 +1,7 @@
+{
+  "requests": [
+    {"id":"a","at_ns":0,"text":"What is conditional memory in a language model? Give a concise answer.","output_tokens":8},
+    {"id":"b","at_ns":0,"text":"Explain the difference between sparse global attention and sliding window attention.","output_tokens":12},
+    {"id":"c","at_ns":2000000,"text":"List two causes of latency in a CPU hosted embedding table.","output_tokens":8}
+  ]
+}

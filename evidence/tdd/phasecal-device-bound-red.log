@@ -1,0 +1,20 @@
+test_clock_rank_schema_and_source_mismatches_rejected (tests.test_dspark_timeline.TimeJoinTests.test_clock_rank_schema_and_source_mismatches_rejected) ... ok
+test_device_completion_is_an_observation_bound_and_rejects_impossible_time (tests.test_dspark_timeline.TimeJoinTests.test_device_completion_is_an_observation_bound_and_rejects_impossible_time) ... FAIL
+test_link_generated_drafts_to_later_verification_and_keep_unused_tail (tests.test_dspark_timeline.TimeJoinTests.test_link_generated_drafts_to_later_verification_and_keep_unused_tail) ... ok
+test_missing_rank_and_missing_batch_rejected (tests.test_dspark_timeline.TimeJoinTests.test_missing_rank_and_missing_batch_rejected) ... ok
+test_public_cli_exports_once (tests.test_dspark_timeline.TimeJoinTests.test_public_cli_exports_once) ... ok
+test_rejects_invalid_token_order_and_packet_earlier_than_commit (tests.test_dspark_timeline.TimeJoinTests.test_rejects_invalid_token_order_and_packet_earlier_than_commit) ... ok
+test_split_coalesced_repeated_ids_and_per_rank_path (tests.test_dspark_timeline.TimeJoinTests.test_split_coalesced_repeated_ids_and_per_rank_path) ... ok
+
+======================================================================
+FAIL: test_device_completion_is_an_observation_bound_and_rejects_impossible_time (tests.test_dspark_timeline.TimeJoinTests.test_device_completion_is_an_observation_bound_and_rejects_impossible_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_timeline.py", line 257, in test_device_completion_is_an_observation_bound_and_rejects_impossible_time
+    with self.assertRaisesRegex(ValueError,"completion"): self.run_timeline(self.root)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.137s
+
+FAILED (failures=1)

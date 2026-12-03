@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "modality": "text",
+  "speculative_tokens": 5,
+  "source_kind": "external_schedule",
+  "requests": [
+    {
+      "id": "a",
+      "at_ns": 235292,
+      "scheduled_at_ns": 0,
+      "prompt_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "output_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "b",
+      "at_ns": 353125,
+      "scheduled_at_ns": 0,
+      "prompt_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "output_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "c",
+      "at_ns": 2773834,
+      "scheduled_at_ns": 2000000,
+      "prompt_ids": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "output_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "session_id": "633634b850eb4164913847fb158fa69e",
+  "world_size": 8,
+  "steps": [
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 0,
+          "scheduled": 12
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 0,
+          "scheduled": 11
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 0,
+          "scheduled": 11
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 12,
+          "scheduled": 6
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 11,
+          "scheduled": 6
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 11,
+          "scheduled": 6
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 14,
+          "scheduled": 5
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 13,
+          "scheduled": 6
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "c",
+          "before": 13,
+          "scheduled": 5
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 19,
+          "scheduled": 3
+        }
+      ]
+    }
+  ],
+  "drafts": {
+    "a": [
+      {
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "accepted_count": 1,
+        "sampled_id": 10
+      },
+      {
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "accepted_count": 4,
+        "sampled_id": 15
+      }
+    ],
+    "b": [
+      {
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "accepted_count": 1,
+        "sampled_id": 10
+      },
+      {
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "accepted_count": 5,
+        "sampled_id": 16
+      },
+      {
+        "proposed_ids": [
+          17,
+          18
+        ],
+        "accepted_count": 2,
+        "sampled_id": 19
+      }
+    ],
+    "c": [
+      {
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "accepted_count": 1,
+        "sampled_id": 10
+      },
+      {
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "accepted_count": 4,
+        "sampled_id": 15
+      }
+    ]
+  },
+  "request_events": {
+    "a": [
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+        "before": 0,
+        "scheduled": 12,
+        "proposed_ids": [],
+        "raw_sampled_ids": [
+          8
+        ],
+        "committed_ids": [
+          8
+        ],
+        "kv_after": 12,
+        "step": 0,
+        "native_batch": 1,
+        "phase": "prefill",
+        "accepted_ids": [],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": null
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+        "before": 12,
+        "scheduled": 6,
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "raw_sampled_ids": [
+          9,
+          10
+        ],
+        "committed_ids": [
+          9,
+          10
+        ],
+        "kv_after": 14,
+        "step": 3,
+        "native_batch": 4,
+        "phase": "decode",
+        "accepted_ids": [
+          9
+        ],
+        "first_rejected_id": 110,
+        "discarded_suffix_ids": [
+          11,
+          12,
+          13
+        ],
+        "replacement_id": 10,
+        "bonus_id": null
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+        "before": 14,
+        "scheduled": 5,
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "raw_sampled_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "committed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "kv_after": 19,
+        "step": 6,
+        "native_batch": 7,
+        "phase": "decode",
+        "accepted_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": 15
+      }
+    ],
+    "b": [
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "before": 0,
+        "scheduled": 11,
+        "proposed_ids": [],
+        "raw_sampled_ids": [
+          8
+        ],
+        "committed_ids": [
+          8
+        ],
+        "kv_after": 11,
+        "step": 1,
+        "native_batch": 2,
+        "phase": "prefill",
+        "accepted_ids": [],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": null
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "before": 11,
+        "scheduled": 6,
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "raw_sampled_ids": [
+          9,
+          10
+        ],
+        "committed_ids": [
+          9,
+          10
+        ],
+        "kv_after": 13,
+        "step": 4,
+        "native_batch": 5,
+        "phase": "decode",
+        "accepted_ids": [
+          9
+        ],
+        "first_rejected_id": 110,
+        "discarded_suffix_ids": [
+          11,
+          12,
+          13
+        ],
+        "replacement_id": 10,
+        "bonus_id": null
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "before": 13,
+        "scheduled": 6,
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "raw_sampled_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "committed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "kv_after": 19,
+        "step": 7,
+        "native_batch": 8,
+        "phase": "decode",
+        "accepted_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": 16
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "before": 19,
+        "scheduled": 3,
+        "proposed_ids": [
+          17,
+          18
+        ],
+        "raw_sampled_ids": [
+          17,
+          18,
+          19
+        ],
+        "committed_ids": [
+          17,
+          18,
+          19
+        ],
+        "kv_after": 22,
+        "step": 9,
+        "native_batch": 10,
+        "phase": "decode",
+        "accepted_ids": [
+          17,
+          18
+        ],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": 19
+      }
+    ],
+    "c": [
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+        "before": 0,
+        "scheduled": 11,
+        "proposed_ids": [],
+        "raw_sampled_ids": [
+          8
+        ],
+        "committed_ids": [
+          8
+        ],
+        "kv_after": 11,
+        "step": 2,
+        "native_batch": 3,
+        "phase": "prefill",
+        "accepted_ids": [],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": null
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+        "before": 11,
+        "scheduled": 6,
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "raw_sampled_ids": [
+          9,
+          10
+        ],
+        "committed_ids": [
+          9,
+          10
+        ],
+        "kv_after": 13,
+        "step": 5,
+        "native_batch": 6,
+        "phase": "decode",
+        "accepted_ids": [
+          9
+        ],
+        "first_rejected_id": 110,
+        "discarded_suffix_ids": [
+          11,
+          12,
+          13
+        ],
+        "replacement_id": 10,
+        "bonus_id": null
+      },
+      {
+        "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+        "before": 13,
+        "scheduled": 5,
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "raw_sampled_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "committed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "kv_after": 18,
+        "step": 8,
+        "native_batch": 9,
+        "phase": "decode",
+        "accepted_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "first_rejected_id": null,
+        "discarded_suffix_ids": [],
+        "replacement_id": null,
+        "bonus_id": 15
+      }
+    ]
+  },
+  "drafter_after": {
+    "a": {
+      "12": [
+        9,
+        110,
+        11,
+        12,
+        13
+      ],
+      "14": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "19": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ]
+    },
+    "b": {
+      "11": [
+        9,
+        110,
+        11,
+        12,
+        13
+      ],
+      "13": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "19": [
+        17,
+        18
+      ],
+      "22": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ]
+    },
+    "c": {
+      "11": [
+        9,
+        110,
+        11,
+        12,
+        13
+      ],
+      "13": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "18": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ]
+    }
+  }
+}

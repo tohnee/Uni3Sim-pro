@@ -1,0 +1,4143 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "session_id": "633634b850eb4164913847fb158fa69e",
+  "world_size": 8,
+  "target": "h20-sxm-141gb",
+  "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+  "dspark_k": 5,
+  "source_kind": "cpu_loopback",
+  "hardware_run_performed": false,
+  "batches": [
+    {
+      "batch": 1,
+      "native_batch": 1,
+      "schedule_ns": 4067490913106666,
+      "update_begin_ns": 4067490923813208,
+      "update_end_ns": 4067490923813375,
+      "members": [
+        {
+          "id": "a",
+          "before": 0,
+          "scheduled": 12,
+          "kv_after": 12,
+          "raw_sampled_ids": [
+            8
+          ],
+          "committed_ids": [
+            8
+          ],
+          "proposed_ids": [],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106907
+            ],
+            "verify": [
+              4067490913106907,
+              4067490913106955
+            ],
+            "draft": [
+              4067490913106955,
+              4067490913107100
+            ]
+          },
+          "device_complete_observed_ns": 4067490922673750,
+          "target_ns": 241,
+          "verify_ns": 48,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 241,
+            "verify": 48,
+            "draft": 145
+          },
+          "sum_ns": 434
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106908
+            ],
+            "verify": [
+              4067490913106908,
+              4067490913106956
+            ],
+            "draft": [
+              4067490913106956,
+              4067490913107105
+            ]
+          },
+          "device_complete_observed_ns": 4067490923075083,
+          "target_ns": 242,
+          "verify_ns": 48,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 242,
+            "verify": 48,
+            "draft": 149
+          },
+          "sum_ns": 439
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106909
+            ],
+            "verify": [
+              4067490913106909,
+              4067490913106957
+            ],
+            "draft": [
+              4067490913106957,
+              4067490913107110
+            ]
+          },
+          "device_complete_observed_ns": 4067490923205416,
+          "target_ns": 243,
+          "verify_ns": 48,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 243,
+            "verify": 48,
+            "draft": 153
+          },
+          "sum_ns": 444
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106910
+            ],
+            "verify": [
+              4067490913106910,
+              4067490913106958
+            ],
+            "draft": [
+              4067490913106958,
+              4067490913107115
+            ]
+          },
+          "device_complete_observed_ns": 4067490923308208,
+          "target_ns": 244,
+          "verify_ns": 48,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 244,
+            "verify": 48,
+            "draft": 157
+          },
+          "sum_ns": 449
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106911
+            ],
+            "verify": [
+              4067490913106911,
+              4067490913106959
+            ],
+            "draft": [
+              4067490913106959,
+              4067490913107120
+            ]
+          },
+          "device_complete_observed_ns": 4067490923410416,
+          "target_ns": 245,
+          "verify_ns": 48,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 245,
+            "verify": 48,
+            "draft": 161
+          },
+          "sum_ns": 454
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106912
+            ],
+            "verify": [
+              4067490913106912,
+              4067490913106960
+            ],
+            "draft": [
+              4067490913106960,
+              4067490913107125
+            ]
+          },
+          "device_complete_observed_ns": 4067490923520833,
+          "target_ns": 246,
+          "verify_ns": 48,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 246,
+            "verify": 48,
+            "draft": 165
+          },
+          "sum_ns": 459
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106913
+            ],
+            "verify": [
+              4067490913106913,
+              4067490913106961
+            ],
+            "draft": [
+              4067490913106961,
+              4067490913107130
+            ]
+          },
+          "device_complete_observed_ns": 4067490923614916,
+          "target_ns": 247,
+          "verify_ns": 48,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 247,
+            "verify": 48,
+            "draft": 169
+          },
+          "sum_ns": 464
+        },
+        {
+          "batch": 1,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 0,
+              "scheduled": 12
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490913106666,
+              4067490913106914
+            ],
+            "verify": [
+              4067490913106914,
+              4067490913106962
+            ],
+            "draft": [
+              4067490913106962,
+              4067490913107135
+            ]
+          },
+          "device_complete_observed_ns": 4067490923715125,
+          "target_ns": 248,
+          "verify_ns": 48,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 248,
+            "verify": 48,
+            "draft": 173
+          },
+          "sum_ns": 469
+        }
+      ],
+      "critical_gpu_ns": 469,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 248,
+        "verify": 48,
+        "draft": 173
+      },
+      "target_ns": 248,
+      "verify_ns": 48,
+      "draft_ns": 173
+    },
+    {
+      "batch": 2,
+      "native_batch": 2,
+      "schedule_ns": 4067490923939833,
+      "update_begin_ns": 4067490924642083,
+      "update_end_ns": 4067490924642208,
+      "members": [
+        {
+          "id": "b",
+          "before": 0,
+          "scheduled": 11,
+          "kv_after": 11,
+          "raw_sampled_ids": [
+            8
+          ],
+          "committed_ids": [
+            8
+          ],
+          "proposed_ids": [],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940066
+            ],
+            "verify": [
+              4067490923940066,
+              4067490923940113
+            ],
+            "draft": [
+              4067490923940113,
+              4067490923940258
+            ]
+          },
+          "device_complete_observed_ns": 4067490924198458,
+          "target_ns": 233,
+          "verify_ns": 47,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 233,
+            "verify": 47,
+            "draft": 145
+          },
+          "sum_ns": 425
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940067
+            ],
+            "verify": [
+              4067490923940067,
+              4067490923940114
+            ],
+            "draft": [
+              4067490923940114,
+              4067490923940263
+            ]
+          },
+          "device_complete_observed_ns": 4067490924275791,
+          "target_ns": 234,
+          "verify_ns": 47,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 234,
+            "verify": 47,
+            "draft": 149
+          },
+          "sum_ns": 430
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940068
+            ],
+            "verify": [
+              4067490923940068,
+              4067490923940115
+            ],
+            "draft": [
+              4067490923940115,
+              4067490923940268
+            ]
+          },
+          "device_complete_observed_ns": 4067490924335208,
+          "target_ns": 235,
+          "verify_ns": 47,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 235,
+            "verify": 47,
+            "draft": 153
+          },
+          "sum_ns": 435
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940069
+            ],
+            "verify": [
+              4067490923940069,
+              4067490923940116
+            ],
+            "draft": [
+              4067490923940116,
+              4067490923940273
+            ]
+          },
+          "device_complete_observed_ns": 4067490924393500,
+          "target_ns": 236,
+          "verify_ns": 47,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 236,
+            "verify": 47,
+            "draft": 157
+          },
+          "sum_ns": 440
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940070
+            ],
+            "verify": [
+              4067490923940070,
+              4067490923940117
+            ],
+            "draft": [
+              4067490923940117,
+              4067490923940278
+            ]
+          },
+          "device_complete_observed_ns": 4067490924449416,
+          "target_ns": 237,
+          "verify_ns": 47,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 237,
+            "verify": 47,
+            "draft": 161
+          },
+          "sum_ns": 445
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940071
+            ],
+            "verify": [
+              4067490923940071,
+              4067490923940118
+            ],
+            "draft": [
+              4067490923940118,
+              4067490923940283
+            ]
+          },
+          "device_complete_observed_ns": 4067490924500958,
+          "target_ns": 238,
+          "verify_ns": 47,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 238,
+            "verify": 47,
+            "draft": 165
+          },
+          "sum_ns": 450
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940072
+            ],
+            "verify": [
+              4067490923940072,
+              4067490923940119
+            ],
+            "draft": [
+              4067490923940119,
+              4067490923940288
+            ]
+          },
+          "device_complete_observed_ns": 4067490924547625,
+          "target_ns": 239,
+          "verify_ns": 47,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 239,
+            "verify": 47,
+            "draft": 169
+          },
+          "sum_ns": 455
+        },
+        {
+          "batch": 2,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490923939833,
+              4067490923940073
+            ],
+            "verify": [
+              4067490923940073,
+              4067490923940120
+            ],
+            "draft": [
+              4067490923940120,
+              4067490923940293
+            ]
+          },
+          "device_complete_observed_ns": 4067490924596458,
+          "target_ns": 240,
+          "verify_ns": 47,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 240,
+            "verify": 47,
+            "draft": 173
+          },
+          "sum_ns": 460
+        }
+      ],
+      "critical_gpu_ns": 460,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 240,
+        "verify": 47,
+        "draft": 173
+      },
+      "target_ns": 240,
+      "verify_ns": 47,
+      "draft_ns": 173
+    },
+    {
+      "batch": 3,
+      "native_batch": 3,
+      "schedule_ns": 4067490924709208,
+      "update_begin_ns": 4067490925487791,
+      "update_end_ns": 4067490925492166,
+      "members": [
+        {
+          "id": "c",
+          "before": 0,
+          "scheduled": 11,
+          "kv_after": 11,
+          "raw_sampled_ids": [
+            8
+          ],
+          "committed_ids": [
+            8
+          ],
+          "proposed_ids": [],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709441
+            ],
+            "verify": [
+              4067490924709441,
+              4067490924709488
+            ],
+            "draft": [
+              4067490924709488,
+              4067490924709633
+            ]
+          },
+          "device_complete_observed_ns": 4067490924996375,
+          "target_ns": 233,
+          "verify_ns": 47,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 233,
+            "verify": 47,
+            "draft": 145
+          },
+          "sum_ns": 425
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709442
+            ],
+            "verify": [
+              4067490924709442,
+              4067490924709489
+            ],
+            "draft": [
+              4067490924709489,
+              4067490924709638
+            ]
+          },
+          "device_complete_observed_ns": 4067490925077125,
+          "target_ns": 234,
+          "verify_ns": 47,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 234,
+            "verify": 47,
+            "draft": 149
+          },
+          "sum_ns": 430
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709443
+            ],
+            "verify": [
+              4067490924709443,
+              4067490924709490
+            ],
+            "draft": [
+              4067490924709490,
+              4067490924709643
+            ]
+          },
+          "device_complete_observed_ns": 4067490925143750,
+          "target_ns": 235,
+          "verify_ns": 47,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 235,
+            "verify": 47,
+            "draft": 153
+          },
+          "sum_ns": 435
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709444
+            ],
+            "verify": [
+              4067490924709444,
+              4067490924709491
+            ],
+            "draft": [
+              4067490924709491,
+              4067490924709648
+            ]
+          },
+          "device_complete_observed_ns": 4067490925207708,
+          "target_ns": 236,
+          "verify_ns": 47,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 236,
+            "verify": 47,
+            "draft": 157
+          },
+          "sum_ns": 440
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709445
+            ],
+            "verify": [
+              4067490924709445,
+              4067490924709492
+            ],
+            "draft": [
+              4067490924709492,
+              4067490924709653
+            ]
+          },
+          "device_complete_observed_ns": 4067490925267166,
+          "target_ns": 237,
+          "verify_ns": 47,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 237,
+            "verify": 47,
+            "draft": 161
+          },
+          "sum_ns": 445
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709446
+            ],
+            "verify": [
+              4067490924709446,
+              4067490924709493
+            ],
+            "draft": [
+              4067490924709493,
+              4067490924709658
+            ]
+          },
+          "device_complete_observed_ns": 4067490925324791,
+          "target_ns": 238,
+          "verify_ns": 47,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 238,
+            "verify": 47,
+            "draft": 165
+          },
+          "sum_ns": 450
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709447
+            ],
+            "verify": [
+              4067490924709447,
+              4067490924709494
+            ],
+            "draft": [
+              4067490924709494,
+              4067490924709663
+            ]
+          },
+          "device_complete_observed_ns": 4067490925382666,
+          "target_ns": 239,
+          "verify_ns": 47,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 239,
+            "verify": 47,
+            "draft": 169
+          },
+          "sum_ns": 455
+        },
+        {
+          "batch": 3,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 0,
+              "scheduled": 11
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490924709208,
+              4067490924709448
+            ],
+            "verify": [
+              4067490924709448,
+              4067490924709495
+            ],
+            "draft": [
+              4067490924709495,
+              4067490924709668
+            ]
+          },
+          "device_complete_observed_ns": 4067490925437375,
+          "target_ns": 240,
+          "verify_ns": 47,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 240,
+            "verify": 47,
+            "draft": 173
+          },
+          "sum_ns": 460
+        }
+      ],
+      "critical_gpu_ns": 460,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 240,
+        "verify": 47,
+        "draft": 173
+      },
+      "target_ns": 240,
+      "verify_ns": 47,
+      "draft_ns": 173
+    },
+    {
+      "batch": 4,
+      "native_batch": 4,
+      "schedule_ns": 4067490925559583,
+      "update_begin_ns": 4067490926214833,
+      "update_end_ns": 4067490926215041,
+      "members": [
+        {
+          "id": "a",
+          "before": 12,
+          "scheduled": 6,
+          "kv_after": 14,
+          "raw_sampled_ids": [
+            9,
+            10
+          ],
+          "committed_ids": [
+            9,
+            10
+          ],
+          "proposed_ids": [
+            9,
+            110,
+            11,
+            12,
+            13
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+          "rolled_back_positions": 4,
+          "rejected_positions": 4,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559776
+            ],
+            "verify": [
+              4067490925559776,
+              4067490925559818
+            ],
+            "draft": [
+              4067490925559818,
+              4067490925559963
+            ]
+          },
+          "device_complete_observed_ns": 4067490925743250,
+          "target_ns": 193,
+          "verify_ns": 42,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 193,
+            "verify": 42,
+            "draft": 145
+          },
+          "sum_ns": 380
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559777
+            ],
+            "verify": [
+              4067490925559777,
+              4067490925559819
+            ],
+            "draft": [
+              4067490925559819,
+              4067490925559968
+            ]
+          },
+          "device_complete_observed_ns": 4067490925815416,
+          "target_ns": 194,
+          "verify_ns": 42,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 194,
+            "verify": 42,
+            "draft": 149
+          },
+          "sum_ns": 385
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559778
+            ],
+            "verify": [
+              4067490925559778,
+              4067490925559820
+            ],
+            "draft": [
+              4067490925559820,
+              4067490925559973
+            ]
+          },
+          "device_complete_observed_ns": 4067490925892625,
+          "target_ns": 195,
+          "verify_ns": 42,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 195,
+            "verify": 42,
+            "draft": 153
+          },
+          "sum_ns": 390
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559779
+            ],
+            "verify": [
+              4067490925559779,
+              4067490925559821
+            ],
+            "draft": [
+              4067490925559821,
+              4067490925559978
+            ]
+          },
+          "device_complete_observed_ns": 4067490925956583,
+          "target_ns": 196,
+          "verify_ns": 42,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 196,
+            "verify": 42,
+            "draft": 157
+          },
+          "sum_ns": 395
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559780
+            ],
+            "verify": [
+              4067490925559780,
+              4067490925559822
+            ],
+            "draft": [
+              4067490925559822,
+              4067490925559983
+            ]
+          },
+          "device_complete_observed_ns": 4067490926011833,
+          "target_ns": 197,
+          "verify_ns": 42,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 197,
+            "verify": 42,
+            "draft": 161
+          },
+          "sum_ns": 400
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559781
+            ],
+            "verify": [
+              4067490925559781,
+              4067490925559823
+            ],
+            "draft": [
+              4067490925559823,
+              4067490925559988
+            ]
+          },
+          "device_complete_observed_ns": 4067490926061708,
+          "target_ns": 198,
+          "verify_ns": 42,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 198,
+            "verify": 42,
+            "draft": 165
+          },
+          "sum_ns": 405
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559782
+            ],
+            "verify": [
+              4067490925559782,
+              4067490925559824
+            ],
+            "draft": [
+              4067490925559824,
+              4067490925559993
+            ]
+          },
+          "device_complete_observed_ns": 4067490926120291,
+          "target_ns": 199,
+          "verify_ns": 42,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 199,
+            "verify": 42,
+            "draft": 169
+          },
+          "sum_ns": 410
+        },
+        {
+          "batch": 4,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 12,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490925559583,
+              4067490925559783
+            ],
+            "verify": [
+              4067490925559783,
+              4067490925559825
+            ],
+            "draft": [
+              4067490925559825,
+              4067490925559998
+            ]
+          },
+          "device_complete_observed_ns": 4067490926171666,
+          "target_ns": 200,
+          "verify_ns": 42,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 200,
+            "verify": 42,
+            "draft": 173
+          },
+          "sum_ns": 415
+        }
+      ],
+      "critical_gpu_ns": 415,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 200,
+        "verify": 42,
+        "draft": 173
+      },
+      "target_ns": 200,
+      "verify_ns": 42,
+      "draft_ns": 173
+    },
+    {
+      "batch": 5,
+      "native_batch": 5,
+      "schedule_ns": 4067490926281083,
+      "update_begin_ns": 4067490926766750,
+      "update_end_ns": 4067490926767000,
+      "members": [
+        {
+          "id": "b",
+          "before": 11,
+          "scheduled": 6,
+          "kv_after": 13,
+          "raw_sampled_ids": [
+            9,
+            10
+          ],
+          "committed_ids": [
+            9,
+            10
+          ],
+          "proposed_ids": [
+            9,
+            110,
+            11,
+            12,
+            13
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+          "rolled_back_positions": 4,
+          "rejected_positions": 4,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281276
+            ],
+            "verify": [
+              4067490926281276,
+              4067490926281318
+            ],
+            "draft": [
+              4067490926281318,
+              4067490926281463
+            ]
+          },
+          "device_complete_observed_ns": 4067490926395458,
+          "target_ns": 193,
+          "verify_ns": 42,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 193,
+            "verify": 42,
+            "draft": 145
+          },
+          "sum_ns": 380
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281277
+            ],
+            "verify": [
+              4067490926281277,
+              4067490926281319
+            ],
+            "draft": [
+              4067490926281319,
+              4067490926281468
+            ]
+          },
+          "device_complete_observed_ns": 4067490926446916,
+          "target_ns": 194,
+          "verify_ns": 42,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 194,
+            "verify": 42,
+            "draft": 149
+          },
+          "sum_ns": 385
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281278
+            ],
+            "verify": [
+              4067490926281278,
+              4067490926281320
+            ],
+            "draft": [
+              4067490926281320,
+              4067490926281473
+            ]
+          },
+          "device_complete_observed_ns": 4067490926495125,
+          "target_ns": 195,
+          "verify_ns": 42,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 195,
+            "verify": 42,
+            "draft": 153
+          },
+          "sum_ns": 390
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281279
+            ],
+            "verify": [
+              4067490926281279,
+              4067490926281321
+            ],
+            "draft": [
+              4067490926281321,
+              4067490926281478
+            ]
+          },
+          "device_complete_observed_ns": 4067490926541791,
+          "target_ns": 196,
+          "verify_ns": 42,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 196,
+            "verify": 42,
+            "draft": 157
+          },
+          "sum_ns": 395
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281280
+            ],
+            "verify": [
+              4067490926281280,
+              4067490926281322
+            ],
+            "draft": [
+              4067490926281322,
+              4067490926281483
+            ]
+          },
+          "device_complete_observed_ns": 4067490926591125,
+          "target_ns": 197,
+          "verify_ns": 42,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 197,
+            "verify": 42,
+            "draft": 161
+          },
+          "sum_ns": 400
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281281
+            ],
+            "verify": [
+              4067490926281281,
+              4067490926281323
+            ],
+            "draft": [
+              4067490926281323,
+              4067490926281488
+            ]
+          },
+          "device_complete_observed_ns": 4067490926637125,
+          "target_ns": 198,
+          "verify_ns": 42,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 198,
+            "verify": 42,
+            "draft": 165
+          },
+          "sum_ns": 405
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281282
+            ],
+            "verify": [
+              4067490926281282,
+              4067490926281324
+            ],
+            "draft": [
+              4067490926281324,
+              4067490926281493
+            ]
+          },
+          "device_complete_observed_ns": 4067490926680208,
+          "target_ns": 199,
+          "verify_ns": 42,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 199,
+            "verify": 42,
+            "draft": 169
+          },
+          "sum_ns": 410
+        },
+        {
+          "batch": 5,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926281083,
+              4067490926281283
+            ],
+            "verify": [
+              4067490926281283,
+              4067490926281325
+            ],
+            "draft": [
+              4067490926281325,
+              4067490926281498
+            ]
+          },
+          "device_complete_observed_ns": 4067490926720875,
+          "target_ns": 200,
+          "verify_ns": 42,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 200,
+            "verify": 42,
+            "draft": 173
+          },
+          "sum_ns": 415
+        }
+      ],
+      "critical_gpu_ns": 415,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 200,
+        "verify": 42,
+        "draft": 173
+      },
+      "target_ns": 200,
+      "verify_ns": 42,
+      "draft_ns": 173
+    },
+    {
+      "batch": 6,
+      "native_batch": 6,
+      "schedule_ns": 4067490926826208,
+      "update_begin_ns": 4067490927304583,
+      "update_end_ns": 4067490927304666,
+      "members": [
+        {
+          "id": "c",
+          "before": 11,
+          "scheduled": 6,
+          "kv_after": 13,
+          "raw_sampled_ids": [
+            9,
+            10
+          ],
+          "committed_ids": [
+            9,
+            10
+          ],
+          "proposed_ids": [
+            9,
+            110,
+            11,
+            12,
+            13
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+          "rolled_back_positions": 4,
+          "rejected_positions": 4,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826401
+            ],
+            "verify": [
+              4067490926826401,
+              4067490926826443
+            ],
+            "draft": [
+              4067490926826443,
+              4067490926826588
+            ]
+          },
+          "device_complete_observed_ns": 4067490926941166,
+          "target_ns": 193,
+          "verify_ns": 42,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 193,
+            "verify": 42,
+            "draft": 145
+          },
+          "sum_ns": 380
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826402
+            ],
+            "verify": [
+              4067490926826402,
+              4067490926826444
+            ],
+            "draft": [
+              4067490926826444,
+              4067490926826593
+            ]
+          },
+          "device_complete_observed_ns": 4067490926992666,
+          "target_ns": 194,
+          "verify_ns": 42,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 194,
+            "verify": 42,
+            "draft": 149
+          },
+          "sum_ns": 385
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826403
+            ],
+            "verify": [
+              4067490926826403,
+              4067490926826445
+            ],
+            "draft": [
+              4067490926826445,
+              4067490926826598
+            ]
+          },
+          "device_complete_observed_ns": 4067490927043500,
+          "target_ns": 195,
+          "verify_ns": 42,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 195,
+            "verify": 42,
+            "draft": 153
+          },
+          "sum_ns": 390
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826404
+            ],
+            "verify": [
+              4067490926826404,
+              4067490926826446
+            ],
+            "draft": [
+              4067490926826446,
+              4067490926826603
+            ]
+          },
+          "device_complete_observed_ns": 4067490927091666,
+          "target_ns": 196,
+          "verify_ns": 42,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 196,
+            "verify": 42,
+            "draft": 157
+          },
+          "sum_ns": 395
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826405
+            ],
+            "verify": [
+              4067490926826405,
+              4067490926826447
+            ],
+            "draft": [
+              4067490926826447,
+              4067490926826608
+            ]
+          },
+          "device_complete_observed_ns": 4067490927136750,
+          "target_ns": 197,
+          "verify_ns": 42,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 197,
+            "verify": 42,
+            "draft": 161
+          },
+          "sum_ns": 400
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826406
+            ],
+            "verify": [
+              4067490926826406,
+              4067490926826448
+            ],
+            "draft": [
+              4067490926826448,
+              4067490926826613
+            ]
+          },
+          "device_complete_observed_ns": 4067490927179541,
+          "target_ns": 198,
+          "verify_ns": 42,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 198,
+            "verify": 42,
+            "draft": 165
+          },
+          "sum_ns": 405
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826407
+            ],
+            "verify": [
+              4067490926826407,
+              4067490926826449
+            ],
+            "draft": [
+              4067490926826449,
+              4067490926826618
+            ]
+          },
+          "device_complete_observed_ns": 4067490927221750,
+          "target_ns": 199,
+          "verify_ns": 42,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 199,
+            "verify": 42,
+            "draft": 169
+          },
+          "sum_ns": 410
+        },
+        {
+          "batch": 6,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 11,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490926826208,
+              4067490926826408
+            ],
+            "verify": [
+              4067490926826408,
+              4067490926826450
+            ],
+            "draft": [
+              4067490926826450,
+              4067490926826623
+            ]
+          },
+          "device_complete_observed_ns": 4067490927263458,
+          "target_ns": 200,
+          "verify_ns": 42,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 200,
+            "verify": 42,
+            "draft": 173
+          },
+          "sum_ns": 415
+        }
+      ],
+      "critical_gpu_ns": 415,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 200,
+        "verify": 42,
+        "draft": 173
+      },
+      "target_ns": 200,
+      "verify_ns": 42,
+      "draft_ns": 173
+    },
+    {
+      "batch": 7,
+      "native_batch": 7,
+      "schedule_ns": 4067490927359291,
+      "update_begin_ns": 4067490928139791,
+      "update_end_ns": 4067490928140000,
+      "members": [
+        {
+          "id": "a",
+          "before": 14,
+          "scheduled": 5,
+          "kv_after": 19,
+          "raw_sampled_ids": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "committed_ids": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "proposed_ids": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359476
+            ],
+            "verify": [
+              4067490927359476,
+              4067490927359517
+            ],
+            "draft": [
+              4067490927359517,
+              4067490927359662
+            ]
+          },
+          "device_complete_observed_ns": 4067490927469083,
+          "target_ns": 185,
+          "verify_ns": 41,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 185,
+            "verify": 41,
+            "draft": 145
+          },
+          "sum_ns": 371
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359477
+            ],
+            "verify": [
+              4067490927359477,
+              4067490927359518
+            ],
+            "draft": [
+              4067490927359518,
+              4067490927359667
+            ]
+          },
+          "device_complete_observed_ns": 4067490927561166,
+          "target_ns": 186,
+          "verify_ns": 41,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 186,
+            "verify": 41,
+            "draft": 149
+          },
+          "sum_ns": 376
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359478
+            ],
+            "verify": [
+              4067490927359478,
+              4067490927359519
+            ],
+            "draft": [
+              4067490927359519,
+              4067490927359672
+            ]
+          },
+          "device_complete_observed_ns": 4067490927635500,
+          "target_ns": 187,
+          "verify_ns": 41,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 187,
+            "verify": 41,
+            "draft": 153
+          },
+          "sum_ns": 381
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359479
+            ],
+            "verify": [
+              4067490927359479,
+              4067490927359520
+            ],
+            "draft": [
+              4067490927359520,
+              4067490927359677
+            ]
+          },
+          "device_complete_observed_ns": 4067490927705000,
+          "target_ns": 188,
+          "verify_ns": 41,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 188,
+            "verify": 41,
+            "draft": 157
+          },
+          "sum_ns": 386
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359480
+            ],
+            "verify": [
+              4067490927359480,
+              4067490927359521
+            ],
+            "draft": [
+              4067490927359521,
+              4067490927359682
+            ]
+          },
+          "device_complete_observed_ns": 4067490927767291,
+          "target_ns": 189,
+          "verify_ns": 41,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 189,
+            "verify": 41,
+            "draft": 161
+          },
+          "sum_ns": 391
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359481
+            ],
+            "verify": [
+              4067490927359481,
+              4067490927359522
+            ],
+            "draft": [
+              4067490927359522,
+              4067490927359687
+            ]
+          },
+          "device_complete_observed_ns": 4067490927836000,
+          "target_ns": 190,
+          "verify_ns": 41,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 190,
+            "verify": 41,
+            "draft": 165
+          },
+          "sum_ns": 396
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359482
+            ],
+            "verify": [
+              4067490927359482,
+              4067490927359523
+            ],
+            "draft": [
+              4067490927359523,
+              4067490927359692
+            ]
+          },
+          "device_complete_observed_ns": 4067490927975708,
+          "target_ns": 191,
+          "verify_ns": 41,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 191,
+            "verify": 41,
+            "draft": 169
+          },
+          "sum_ns": 401
+        },
+        {
+          "batch": 7,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+              "before": 14,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490927359291,
+              4067490927359483
+            ],
+            "verify": [
+              4067490927359483,
+              4067490927359524
+            ],
+            "draft": [
+              4067490927359524,
+              4067490927359697
+            ]
+          },
+          "device_complete_observed_ns": 4067490928061416,
+          "target_ns": 192,
+          "verify_ns": 41,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 192,
+            "verify": 41,
+            "draft": 173
+          },
+          "sum_ns": 406
+        }
+      ],
+      "critical_gpu_ns": 406,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 192,
+        "verify": 41,
+        "draft": 173
+      },
+      "target_ns": 192,
+      "verify_ns": 41,
+      "draft_ns": 173
+    },
+    {
+      "batch": 8,
+      "native_batch": 8,
+      "schedule_ns": 4067490928207958,
+      "update_begin_ns": 4067490928835416,
+      "update_end_ns": 4067490928835500,
+      "members": [
+        {
+          "id": "b",
+          "before": 13,
+          "scheduled": 6,
+          "kv_after": 19,
+          "raw_sampled_ids": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "committed_ids": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "proposed_ids": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208151
+            ],
+            "verify": [
+              4067490928208151,
+              4067490928208193
+            ],
+            "draft": [
+              4067490928208193,
+              4067490928208338
+            ]
+          },
+          "device_complete_observed_ns": 4067490928395708,
+          "target_ns": 193,
+          "verify_ns": 42,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 193,
+            "verify": 42,
+            "draft": 145
+          },
+          "sum_ns": 380
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208152
+            ],
+            "verify": [
+              4067490928208152,
+              4067490928208194
+            ],
+            "draft": [
+              4067490928208194,
+              4067490928208343
+            ]
+          },
+          "device_complete_observed_ns": 4067490928463666,
+          "target_ns": 194,
+          "verify_ns": 42,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 194,
+            "verify": 42,
+            "draft": 149
+          },
+          "sum_ns": 385
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208153
+            ],
+            "verify": [
+              4067490928208153,
+              4067490928208195
+            ],
+            "draft": [
+              4067490928208195,
+              4067490928208348
+            ]
+          },
+          "device_complete_observed_ns": 4067490928518125,
+          "target_ns": 195,
+          "verify_ns": 42,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 195,
+            "verify": 42,
+            "draft": 153
+          },
+          "sum_ns": 390
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208154
+            ],
+            "verify": [
+              4067490928208154,
+              4067490928208196
+            ],
+            "draft": [
+              4067490928208196,
+              4067490928208353
+            ]
+          },
+          "device_complete_observed_ns": 4067490928568333,
+          "target_ns": 196,
+          "verify_ns": 42,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 196,
+            "verify": 42,
+            "draft": 157
+          },
+          "sum_ns": 395
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208155
+            ],
+            "verify": [
+              4067490928208155,
+              4067490928208197
+            ],
+            "draft": [
+              4067490928208197,
+              4067490928208358
+            ]
+          },
+          "device_complete_observed_ns": 4067490928637125,
+          "target_ns": 197,
+          "verify_ns": 42,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 197,
+            "verify": 42,
+            "draft": 161
+          },
+          "sum_ns": 400
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208156
+            ],
+            "verify": [
+              4067490928208156,
+              4067490928208198
+            ],
+            "draft": [
+              4067490928208198,
+              4067490928208363
+            ]
+          },
+          "device_complete_observed_ns": 4067490928689791,
+          "target_ns": 198,
+          "verify_ns": 42,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 198,
+            "verify": 42,
+            "draft": 165
+          },
+          "sum_ns": 405
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208157
+            ],
+            "verify": [
+              4067490928208157,
+              4067490928208199
+            ],
+            "draft": [
+              4067490928208199,
+              4067490928208368
+            ]
+          },
+          "device_complete_observed_ns": 4067490928735833,
+          "target_ns": 199,
+          "verify_ns": 42,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 199,
+            "verify": 42,
+            "draft": 169
+          },
+          "sum_ns": 410
+        },
+        {
+          "batch": 8,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 13,
+              "scheduled": 6
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928207958,
+              4067490928208158
+            ],
+            "verify": [
+              4067490928208158,
+              4067490928208200
+            ],
+            "draft": [
+              4067490928208200,
+              4067490928208373
+            ]
+          },
+          "device_complete_observed_ns": 4067490928783250,
+          "target_ns": 200,
+          "verify_ns": 42,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 200,
+            "verify": 42,
+            "draft": 173
+          },
+          "sum_ns": 415
+        }
+      ],
+      "critical_gpu_ns": 415,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 200,
+        "verify": 42,
+        "draft": 173
+      },
+      "target_ns": 200,
+      "verify_ns": 42,
+      "draft_ns": 173
+    },
+    {
+      "batch": 9,
+      "native_batch": 9,
+      "schedule_ns": 4067490928893541,
+      "update_begin_ns": 4067490929364291,
+      "update_end_ns": 4067490929364500,
+      "members": [
+        {
+          "id": "c",
+          "before": 13,
+          "scheduled": 5,
+          "kv_after": 18,
+          "raw_sampled_ids": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "committed_ids": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "proposed_ids": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893726
+            ],
+            "verify": [
+              4067490928893726,
+              4067490928893767
+            ],
+            "draft": [
+              4067490928893767,
+              4067490928893912
+            ]
+          },
+          "device_complete_observed_ns": 4067490929001166,
+          "target_ns": 185,
+          "verify_ns": 41,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 185,
+            "verify": 41,
+            "draft": 145
+          },
+          "sum_ns": 371
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893727
+            ],
+            "verify": [
+              4067490928893727,
+              4067490928893768
+            ],
+            "draft": [
+              4067490928893768,
+              4067490928893917
+            ]
+          },
+          "device_complete_observed_ns": 4067490929047708,
+          "target_ns": 186,
+          "verify_ns": 41,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 186,
+            "verify": 41,
+            "draft": 149
+          },
+          "sum_ns": 376
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893728
+            ],
+            "verify": [
+              4067490928893728,
+              4067490928893769
+            ],
+            "draft": [
+              4067490928893769,
+              4067490928893922
+            ]
+          },
+          "device_complete_observed_ns": 4067490929095708,
+          "target_ns": 187,
+          "verify_ns": 41,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 187,
+            "verify": 41,
+            "draft": 153
+          },
+          "sum_ns": 381
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893729
+            ],
+            "verify": [
+              4067490928893729,
+              4067490928893770
+            ],
+            "draft": [
+              4067490928893770,
+              4067490928893927
+            ]
+          },
+          "device_complete_observed_ns": 4067490929143791,
+          "target_ns": 188,
+          "verify_ns": 41,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 188,
+            "verify": 41,
+            "draft": 157
+          },
+          "sum_ns": 386
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893730
+            ],
+            "verify": [
+              4067490928893730,
+              4067490928893771
+            ],
+            "draft": [
+              4067490928893771,
+              4067490928893932
+            ]
+          },
+          "device_complete_observed_ns": 4067490929189250,
+          "target_ns": 189,
+          "verify_ns": 41,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 189,
+            "verify": 41,
+            "draft": 161
+          },
+          "sum_ns": 391
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893731
+            ],
+            "verify": [
+              4067490928893731,
+              4067490928893772
+            ],
+            "draft": [
+              4067490928893772,
+              4067490928893937
+            ]
+          },
+          "device_complete_observed_ns": 4067490929232833,
+          "target_ns": 190,
+          "verify_ns": 41,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 190,
+            "verify": 41,
+            "draft": 165
+          },
+          "sum_ns": 396
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893732
+            ],
+            "verify": [
+              4067490928893732,
+              4067490928893773
+            ],
+            "draft": [
+              4067490928893773,
+              4067490928893942
+            ]
+          },
+          "device_complete_observed_ns": 4067490929277333,
+          "target_ns": 191,
+          "verify_ns": 41,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 191,
+            "verify": 41,
+            "draft": 169
+          },
+          "sum_ns": 401
+        },
+        {
+          "batch": 9,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+              "before": 13,
+              "scheduled": 5
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490928893541,
+              4067490928893733
+            ],
+            "verify": [
+              4067490928893733,
+              4067490928893774
+            ],
+            "draft": [
+              4067490928893774,
+              4067490928893947
+            ]
+          },
+          "device_complete_observed_ns": 4067490929321458,
+          "target_ns": 192,
+          "verify_ns": 41,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 192,
+            "verify": 41,
+            "draft": 173
+          },
+          "sum_ns": 406
+        }
+      ],
+      "critical_gpu_ns": 406,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 192,
+        "verify": 41,
+        "draft": 173
+      },
+      "target_ns": 192,
+      "verify_ns": 41,
+      "draft_ns": 173
+    },
+    {
+      "batch": 10,
+      "native_batch": 10,
+      "schedule_ns": 4067490929441166,
+      "update_begin_ns": 4067490930002791,
+      "update_end_ns": 4067490930003000,
+      "members": [
+        {
+          "id": "b",
+          "before": 19,
+          "scheduled": 3,
+          "kv_after": 22,
+          "raw_sampled_ids": [
+            17,
+            18,
+            19
+          ],
+          "committed_ids": [
+            17,
+            18,
+            19
+          ],
+          "proposed_ids": [
+            17,
+            18
+          ],
+          "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+          "rolled_back_positions": 0,
+          "rejected_positions": 0,
+          "stop_trim_positions": 0
+        }
+      ],
+      "rank_times": [
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 0,
+          "device_uuid": "fixture-0",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441335
+            ],
+            "verify": [
+              4067490929441335,
+              4067490929441374
+            ],
+            "draft": [
+              4067490929441374,
+              4067490929441519
+            ]
+          },
+          "device_complete_observed_ns": 4067490929578083,
+          "target_ns": 169,
+          "verify_ns": 39,
+          "draft_ns": 145,
+          "phase_ns": {
+            "target": 169,
+            "verify": 39,
+            "draft": 145
+          },
+          "sum_ns": 353
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 1,
+          "device_uuid": "fixture-1",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441336
+            ],
+            "verify": [
+              4067490929441336,
+              4067490929441375
+            ],
+            "draft": [
+              4067490929441375,
+              4067490929441524
+            ]
+          },
+          "device_complete_observed_ns": 4067490929641083,
+          "target_ns": 170,
+          "verify_ns": 39,
+          "draft_ns": 149,
+          "phase_ns": {
+            "target": 170,
+            "verify": 39,
+            "draft": 149
+          },
+          "sum_ns": 358
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 2,
+          "device_uuid": "fixture-2",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441337
+            ],
+            "verify": [
+              4067490929441337,
+              4067490929441376
+            ],
+            "draft": [
+              4067490929441376,
+              4067490929441529
+            ]
+          },
+          "device_complete_observed_ns": 4067490929694833,
+          "target_ns": 171,
+          "verify_ns": 39,
+          "draft_ns": 153,
+          "phase_ns": {
+            "target": 171,
+            "verify": 39,
+            "draft": 153
+          },
+          "sum_ns": 363
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 3,
+          "device_uuid": "fixture-3",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441338
+            ],
+            "verify": [
+              4067490929441338,
+              4067490929441377
+            ],
+            "draft": [
+              4067490929441377,
+              4067490929441534
+            ]
+          },
+          "device_complete_observed_ns": 4067490929744958,
+          "target_ns": 172,
+          "verify_ns": 39,
+          "draft_ns": 157,
+          "phase_ns": {
+            "target": 172,
+            "verify": 39,
+            "draft": 157
+          },
+          "sum_ns": 368
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 4,
+          "device_uuid": "fixture-4",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441339
+            ],
+            "verify": [
+              4067490929441339,
+              4067490929441378
+            ],
+            "draft": [
+              4067490929441378,
+              4067490929441539
+            ]
+          },
+          "device_complete_observed_ns": 4067490929793958,
+          "target_ns": 173,
+          "verify_ns": 39,
+          "draft_ns": 161,
+          "phase_ns": {
+            "target": 173,
+            "verify": 39,
+            "draft": 161
+          },
+          "sum_ns": 373
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 5,
+          "device_uuid": "fixture-5",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441340
+            ],
+            "verify": [
+              4067490929441340,
+              4067490929441379
+            ],
+            "draft": [
+              4067490929441379,
+              4067490929441544
+            ]
+          },
+          "device_complete_observed_ns": 4067490929843875,
+          "target_ns": 174,
+          "verify_ns": 39,
+          "draft_ns": 165,
+          "phase_ns": {
+            "target": 174,
+            "verify": 39,
+            "draft": 165
+          },
+          "sum_ns": 378
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 6,
+          "device_uuid": "fixture-6",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441341
+            ],
+            "verify": [
+              4067490929441341,
+              4067490929441380
+            ],
+            "draft": [
+              4067490929441380,
+              4067490929441549
+            ]
+          },
+          "device_complete_observed_ns": 4067490929894833,
+          "target_ns": 175,
+          "verify_ns": 39,
+          "draft_ns": 169,
+          "phase_ns": {
+            "target": 175,
+            "verify": 39,
+            "draft": 169
+          },
+          "sum_ns": 383
+        },
+        {
+          "batch": 10,
+          "session_id": "633634b850eb4164913847fb158fa69e",
+          "clock_domain": "darwin-loopback:633634b850eb4164913847fb158fa69e",
+          "world_size": 8,
+          "source_kind": "synthetic_worker",
+          "rank": 7,
+          "device_uuid": "fixture-7",
+          "members": [
+            {
+              "id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+              "before": 19,
+              "scheduled": 3
+            }
+          ],
+          "phase_host_bounds": {
+            "target": [
+              4067490929441166,
+              4067490929441342
+            ],
+            "verify": [
+              4067490929441342,
+              4067490929441381
+            ],
+            "draft": [
+              4067490929441381,
+              4067490929441554
+            ]
+          },
+          "device_complete_observed_ns": 4067490929948083,
+          "target_ns": 176,
+          "verify_ns": 39,
+          "draft_ns": 173,
+          "phase_ns": {
+            "target": 176,
+            "verify": 39,
+            "draft": 173
+          },
+          "sum_ns": 388
+        }
+      ],
+      "critical_gpu_ns": 388,
+      "critical_rank": 7,
+      "critical_phase_ns": {
+        "target": 176,
+        "verify": 39,
+        "draft": 173
+      },
+      "target_ns": 176,
+      "verify_ns": 39,
+      "draft_ns": 173
+    }
+  ],
+  "requests": {
+    "a": [
+      {
+        "batch": 1,
+        "update_end_ns": 4067490923813375,
+        "id": "a",
+        "before": 0,
+        "scheduled": 12,
+        "kv_after": 12,
+        "raw_sampled_ids": [
+          8
+        ],
+        "committed_ids": [
+          8
+        ],
+        "proposed_ids": [],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": null,
+        "output_start": 0,
+        "output_end": 1,
+        "packets": [
+          {
+            "index": 0,
+            "at_ns": 4067490924225250,
+            "output_start": 0,
+            "output_end": 1
+          }
+        ],
+        "first_packet_ns": 4067490924225250,
+        "last_packet_ns": 4067490924225250
+      },
+      {
+        "batch": 4,
+        "update_end_ns": 4067490926215041,
+        "id": "a",
+        "before": 12,
+        "scheduled": 6,
+        "kv_after": 14,
+        "raw_sampled_ids": [
+          9,
+          10
+        ],
+        "committed_ids": [
+          9,
+          10
+        ],
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+        "rolled_back_positions": 4,
+        "rejected_positions": 4,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": 1,
+        "output_start": 1,
+        "output_end": 3,
+        "packets": [
+          {
+            "index": 1,
+            "at_ns": 4067490926414333,
+            "output_start": 1,
+            "output_end": 3
+          }
+        ],
+        "first_packet_ns": 4067490926414333,
+        "last_packet_ns": 4067490926414333
+      },
+      {
+        "batch": 7,
+        "update_end_ns": 4067490928140000,
+        "id": "a",
+        "before": 14,
+        "scheduled": 5,
+        "kv_after": 19,
+        "raw_sampled_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "committed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-a-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          110,
+          110,
+          110,
+          110,
+          110
+        ],
+        "drafted_unverified_count": 5,
+        "proposal_producer_batch": 4,
+        "output_start": 3,
+        "output_end": 8,
+        "packets": [
+          {
+            "index": 2,
+            "at_ns": 4067490928451041,
+            "output_start": 3,
+            "output_end": 8
+          }
+        ],
+        "first_packet_ns": 4067490928451041,
+        "last_packet_ns": 4067490928451041
+      }
+    ],
+    "b": [
+      {
+        "batch": 2,
+        "update_end_ns": 4067490924642208,
+        "id": "b",
+        "before": 0,
+        "scheduled": 11,
+        "kv_after": 11,
+        "raw_sampled_ids": [
+          8
+        ],
+        "committed_ids": [
+          8
+        ],
+        "proposed_ids": [],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": null,
+        "output_start": 0,
+        "output_end": 1,
+        "packets": [
+          {
+            "index": 0,
+            "at_ns": 4067490924830541,
+            "output_start": 0,
+            "output_end": 1
+          }
+        ],
+        "first_packet_ns": 4067490924830541,
+        "last_packet_ns": 4067490924830541
+      },
+      {
+        "batch": 5,
+        "update_end_ns": 4067490926767000,
+        "id": "b",
+        "before": 11,
+        "scheduled": 6,
+        "kv_after": 13,
+        "raw_sampled_ids": [
+          9,
+          10
+        ],
+        "committed_ids": [
+          9,
+          10
+        ],
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "rolled_back_positions": 4,
+        "rejected_positions": 4,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": 2,
+        "output_start": 1,
+        "output_end": 3,
+        "packets": [
+          {
+            "index": 1,
+            "at_ns": 4067490926985041,
+            "output_start": 1,
+            "output_end": 3
+          }
+        ],
+        "first_packet_ns": 4067490926985041,
+        "last_packet_ns": 4067490926985041
+      },
+      {
+        "batch": 8,
+        "update_end_ns": 4067490928835500,
+        "id": "b",
+        "before": 13,
+        "scheduled": 6,
+        "kv_after": 19,
+        "raw_sampled_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "committed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          17,
+          18
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": 5,
+        "output_start": 3,
+        "output_end": 9,
+        "packets": [
+          {
+            "index": 2,
+            "at_ns": 4067490929081583,
+            "output_start": 3,
+            "output_end": 9
+          }
+        ],
+        "first_packet_ns": 4067490929081583,
+        "last_packet_ns": 4067490929081583
+      },
+      {
+        "batch": 10,
+        "update_end_ns": 4067490930003000,
+        "id": "b",
+        "before": 19,
+        "scheduled": 3,
+        "kv_after": 22,
+        "raw_sampled_ids": [
+          17,
+          18,
+          19
+        ],
+        "committed_ids": [
+          17,
+          18,
+          19
+        ],
+        "proposed_ids": [
+          17,
+          18
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-b-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          110,
+          110,
+          110,
+          110,
+          110
+        ],
+        "drafted_unverified_count": 5,
+        "proposal_producer_batch": 8,
+        "output_start": 9,
+        "output_end": 12,
+        "packets": [
+          {
+            "index": 3,
+            "at_ns": 4067490930290416,
+            "output_start": 9,
+            "output_end": 12
+          }
+        ],
+        "first_packet_ns": 4067490930290416,
+        "last_packet_ns": 4067490930290416
+      }
+    ],
+    "c": [
+      {
+        "batch": 3,
+        "update_end_ns": 4067490925492166,
+        "id": "c",
+        "before": 0,
+        "scheduled": 11,
+        "kv_after": 11,
+        "raw_sampled_ids": [
+          8
+        ],
+        "committed_ids": [
+          8
+        ],
+        "proposed_ids": [],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": null,
+        "output_start": 0,
+        "output_end": 1,
+        "packets": [
+          {
+            "index": 0,
+            "at_ns": 4067490925722041,
+            "output_start": 0,
+            "output_end": 1
+          }
+        ],
+        "first_packet_ns": 4067490925722041,
+        "last_packet_ns": 4067490925722041
+      },
+      {
+        "batch": 6,
+        "update_end_ns": 4067490927304666,
+        "id": "c",
+        "before": 11,
+        "scheduled": 6,
+        "kv_after": 13,
+        "raw_sampled_ids": [
+          9,
+          10
+        ],
+        "committed_ids": [
+          9,
+          10
+        ],
+        "proposed_ids": [
+          9,
+          110,
+          11,
+          12,
+          13
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+        "rolled_back_positions": 4,
+        "rejected_positions": 4,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "drafted_unverified_count": 0,
+        "proposal_producer_batch": 3,
+        "output_start": 1,
+        "output_end": 3,
+        "packets": [
+          {
+            "index": 1,
+            "at_ns": 4067490927487250,
+            "output_start": 1,
+            "output_end": 3
+          }
+        ],
+        "first_packet_ns": 4067490927487250,
+        "last_packet_ns": 4067490927487250
+      },
+      {
+        "batch": 9,
+        "update_end_ns": 4067490929364500,
+        "id": "c",
+        "before": 13,
+        "scheduled": 5,
+        "kv_after": 18,
+        "raw_sampled_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "committed_ids": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "proposed_ids": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "native_id": "cmpl-ds4191f624a3a33640e2ae6df94752c1a91c-c-0",
+        "rolled_back_positions": 0,
+        "rejected_positions": 0,
+        "stop_trim_positions": 0,
+        "drafted_after_ids": [
+          110,
+          110,
+          110,
+          110,
+          110
+        ],
+        "drafted_unverified_count": 5,
+        "proposal_producer_batch": 6,
+        "output_start": 3,
+        "output_end": 8,
+        "packets": [
+          {
+            "index": 2,
+            "at_ns": 4067490929679541,
+            "output_start": 3,
+            "output_end": 8
+          }
+        ],
+        "first_packet_ns": 4067490929679541,
+        "last_packet_ns": 4067490929679541
+      }
+    ]
+  }
+}

@@ -217,6 +217,9 @@ def main(model=glm_model, family="glm"):
         result = client_report(raw, plan, a.world_size, model=model)
         if family == "ds41" and "UNI3SIM_DS41_SESSION_ID" in os.environ:
             result["session_id"] = os.environ["UNI3SIM_DS41_SESSION_ID"]
+            if os.environ.get("UNI3SIM_PHASECAL") == "1":
+                from .phasecal_clock import clock_domain
+                result["clock_domain"] = clock_domain(result["session_id"])
             result["workload"]["session_id"] = result["session_id"]
             result["workload"]["speculative_tokens"] = int(os.environ.get("UNI3SIM_DS41_K", 0))
     save_new(a.out, result)

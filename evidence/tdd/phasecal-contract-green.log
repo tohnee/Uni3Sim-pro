@@ -1,0 +1,11 @@
+test_percentile_tail_weights_can_change_between_arms (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_percentile_tail_weights_can_change_between_arms) ... ok
+test_pricing_changes_real_free_schedule_and_recomputes_request_metrics (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_pricing_changes_real_free_schedule_and_recomputes_request_metrics) ... ok
+test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback) ... ok
+test_records_plan_contract_and_rejects_hook_files_in_nohook_session (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_records_plan_contract_and_rejects_hook_files_in_nohook_session) ... ok
+test_reused_holdout_or_board_mismatch_rejected (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_reused_holdout_or_board_mismatch_rejected) ... ok
+test_stage_holdout_uses_identical_batch_and_returns_signed_phase_error (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_stage_holdout_uses_identical_batch_and_returns_signed_phase_error) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.434s
+
+OK

@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import count
 from pathlib import Path
 from threading import Lock
+from time import monotonic_ns
 
 from uni3sim_pro import glm_model
 
@@ -57,6 +58,65 @@ def main():
     journal_path = os.environ.get(f"UNI3SIM_{a.family.upper()}_JOURNAL")
     lock = Lock()
     sequence = count(1)
+    timed = bool(
+        journal_path and a.family == "ds41" and os.getenv("UNI3SIM_PHASECAL") == "1"
+    )
+
+    def phases(batch, stamp, member, has_draft):
+        from uni3sim_pro.phasecal_clock import clock_domain
+
+        sid = os.environ["UNI3SIM_DS41_SESSION_ID"]
+        header = {
+            "batch": batch,
+            "session_id": sid,
+            "clock_domain": clock_domain(sid),
+            "world_size": a.tp,
+        }
+        width = member["scheduled"]
+        base = 145 if a.target.startswith("h20") else 95
+
+        def emit(name, data):
+            path = Path(journal_path).with_name(name)
+            with path.open("x" if batch == 1 else "a") as stream:
+                stream.write(json.dumps({**header, **data}) + "\n")
+
+        # Synthetic rank intervals fit inside the loopback server's real
+        # monotonic envelope. SSE receipts are read by the actual HTTP client.
+        for rank in range(a.tp):
+            stage_ns = {
+                "target": base + width * 8 + rank,
+                "verify": base // 4 + width,
+                "draft": base + 4 * rank if has_draft else 0,
+            }
+            cursor = stamp
+            bounds = {}
+            for stage, dt in stage_ns.items():
+                if dt:
+                    bounds[stage] = [cursor, cursor + dt]
+                    cursor += dt
+            emit(
+                f"phases-rank-{rank}.jsonl",
+                {
+                    "source_kind": "synthetic_worker",
+                    "rank": rank,
+                    "device_uuid": f"fixture-{rank}",
+                    "members": [{k: member[k] for k in ("id", "before", "scheduled")}],
+                    "phase_host_bounds": bounds,
+                    "device_complete_observed_ns": monotonic_ns(),
+                    **{p + "_ns": n for p, n in stage_ns.items()},
+                },
+            )
+        begin = monotonic_ns()
+        emit(
+            "phases-scheduler.jsonl",
+            {
+                "source_kind": "synthetic_scheduler",
+                "members": [member],
+                "schedule_ns": stamp,
+                "update_begin_ns": begin,
+                "update_end_ns": monotonic_ns(),
+            },
+        )
 
     def record(row, raw=False):
         if journal_path:
@@ -130,6 +190,7 @@ def main():
                 rounds
             ):
                 with lock:
+                    stamp = monotonic_ns()
                     batch_number = next(sequence)
                     record(
                         {
@@ -166,6 +227,21 @@ def main():
                                 "eligible_for_next_verify": live,
                             },
                             raw=True,
+                        )
+                    if timed:
+                        phases(
+                            batch_number,
+                            stamp,
+                            {
+                                "id": req_id,
+                                "before": before,
+                                "scheduled": scheduled,
+                                "kv_after": after,
+                                "raw_sampled_ids": out_ids,
+                                "committed_ids": out_ids,
+                                "proposed_ids": proposed,
+                            },
+                            bool(a.dspark_k),
                         )
                 frame(
                     {

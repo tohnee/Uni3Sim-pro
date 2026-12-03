@@ -1,0 +1,41 @@
+test_clock_rank_schema_and_source_mismatches_rejected (tests.test_dspark_timeline.TimeJoinTests.test_clock_rank_schema_and_source_mismatches_rejected) ... FAIL
+test_missing_rank_and_missing_batch_rejected (tests.test_dspark_timeline.TimeJoinTests.test_missing_rank_and_missing_batch_rejected) ... FAIL
+test_rejects_invalid_token_order_and_packet_earlier_than_commit (tests.test_dspark_timeline.TimeJoinTests.test_rejects_invalid_token_order_and_packet_earlier_than_commit) ... FAIL
+test_split_coalesced_repeated_ids_and_per_rank_path (tests.test_dspark_timeline.TimeJoinTests.test_split_coalesced_repeated_ids_and_per_rank_path) ... FAIL
+
+======================================================================
+FAIL: test_clock_rank_schema_and_source_mismatches_rejected (tests.test_dspark_timeline.TimeJoinTests.test_clock_rank_schema_and_source_mismatches_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_timeline.py", line 47, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_timeline"),"missing DSpark round-to-SSE join")
+AssertionError: unexpectedly None : missing DSpark round-to-SSE join
+
+======================================================================
+FAIL: test_missing_rank_and_missing_batch_rejected (tests.test_dspark_timeline.TimeJoinTests.test_missing_rank_and_missing_batch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_timeline.py", line 47, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_timeline"),"missing DSpark round-to-SSE join")
+AssertionError: unexpectedly None : missing DSpark round-to-SSE join
+
+======================================================================
+FAIL: test_rejects_invalid_token_order_and_packet_earlier_than_commit (tests.test_dspark_timeline.TimeJoinTests.test_rejects_invalid_token_order_and_packet_earlier_than_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_timeline.py", line 47, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_timeline"),"missing DSpark round-to-SSE join")
+AssertionError: unexpectedly None : missing DSpark round-to-SSE join
+
+======================================================================
+FAIL: test_split_coalesced_repeated_ids_and_per_rank_path (tests.test_dspark_timeline.TimeJoinTests.test_split_coalesced_repeated_ids_and_per_rank_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_timeline.py", line 47, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_timeline"),"missing DSpark round-to-SSE join")
+AssertionError: unexpectedly None : missing DSpark round-to-SSE join
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

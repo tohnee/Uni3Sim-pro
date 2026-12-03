@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "world_size": 8,
+  "experiment": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+    "dspark_k": 5,
+    "budget": 512,
+    "cap": 4,
+    "max_len": 4096,
+    "holdout_plan_sha256": "651bdca6f8299fcc979b478b197119968186018366cdcd18bef37d25b0fe3a47"
+  },
+  "engram_placement": "host",
+  "planned_arrival_sha256": "2683193bd8ed49bbeab0a195f9baecb71adaa2cf29c4b2f5bfe8d4860c12f22d",
+  "hardware_run_performed": false,
+  "boards": {
+    "h20-sxm-141gb": {
+      "fixed": {
+        "p90_ttft_ns": {
+          "off": 11480158.4,
+          "on": 11197908.2,
+          "percent_change": -2.458591512117125
+        },
+        "p90_tpot_ns": {
+          "off": 1469749.2571428572,
+          "on": 1235754.0415584417,
+          "percent_change": -15.920757533791463
+        },
+        "output_tok_s": {
+          "off": 1143.4133551169912,
+          "on": 1722.7675670301173,
+          "percent_change": 50.668833744192895
+        }
+      },
+      "free": {
+        "p90_ttft_ns": {
+          "off": 544767.6,
+          "on": 1126105.4,
+          "percent_change": 106.71299100754156
+        },
+        "p90_tpot_ns": {
+          "off": 501880.3506493506,
+          "on": 159122.97662337663,
+          "percent_change": -68.29463906735984
+        },
+        "output_tok_s": {
+          "off": 4622.030943506732,
+          "on": 6728.757073605873,
+          "percent_change": 45.580095759825646
+        }
+      },
+      "observed": {
+        "p90_ttft_ns": {
+          "off": 15222108.4,
+          "on": 15230300.4,
+          "percent_change": 0.053816460799871846
+        },
+        "p90_tpot_ns": {
+          "off": 1752488.1142857142,
+          "on": 589777.3428571429,
+          "percent_change": -66.34628571518007
+        },
+        "output_tok_s": {
+          "off": 904.2309028532425,
+          "on": 1332.545418263877,
+          "percent_change": 47.36782541484877
+        }
+      },
+      "control": {
+        "p90_ttft_ns": {
+          "off": 3399924.6,
+          "on": 8725650.0,
+          "percent_change": 156.64245612976242
+        },
+        "p90_tpot_ns": {
+          "off": 43869.155844155845,
+          "on": 2792.8,
+          "percent_change": -93.63379589540916
+        },
+        "output_tok_s": {
+          "off": 5474.943529868164,
+          "on": 2376.5821777556152,
+          "percent_change": -56.59165862094576
+        }
+      }
+    },
+    "h100-sxm-80gb": {
+      "fixed": {
+        "p90_ttft_ns": {
+          "off": 11998510.0,
+          "on": 11439740.8,
+          "percent_change": -4.656988242706796
+        },
+        "p90_tpot_ns": {
+          "off": 1631203.7714285715,
+          "on": 517109.60000000003,
+          "percent_change": -68.29889624720968
+        },
+        "output_tok_s": {
+          "off": 1128.1318905439703,
+          "on": 1719.6465192880466,
+          "percent_change": 52.43310943535652
+        }
+      },
+      "free": {
+        "p90_ttft_ns": {
+          "off": 662174.0,
+          "on": 854288.6,
+          "percent_change": 29.012706629979427
+        },
+        "p90_tpot_ns": {
+          "off": 499041.32727272727,
+          "on": 182417.54285714286,
+          "percent_change": -63.44640556042541
+        },
+        "output_tok_s": {
+          "off": 4572.023494322445,
+          "on": 6650.47118588352,
+          "percent_change": 45.46012710000503
+        }
+      },
+      "observed": {
+        "p90_ttft_ns": {
+          "off": 14080866.8,
+          "on": 13350641.2,
+          "percent_change": -5.1859421040755915
+        },
+        "p90_tpot_ns": {
+          "off": 1919386.857142857,
+          "on": 500746.4,
+          "percent_change": -73.91112697596583
+        },
+        "output_tok_s": {
+          "off": 936.7133071834202,
+          "on": 1515.0148522857814,
+          "percent_change": 61.737304324333955
+        }
+      },
+      "control": {
+        "p90_ttft_ns": {
+          "off": 4658025.0,
+          "on": 3731700.0,
+          "percent_change": -19.886647237831486
+        },
+        "p90_tpot_ns": {
+          "off": 45335.71428571429,
+          "on": 2103.1324675324677,
+          "percent_change": -95.36098084993627
+        },
+        "output_tok_s": {
+          "off": 4145.103492871458,
+          "on": 5120.156354946062,
+          "percent_change": 23.523004039620503
+        }
+      }
+    }
+  }
+}

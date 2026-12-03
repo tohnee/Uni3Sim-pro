@@ -109,6 +109,23 @@ def verify(archive, output, jobs):
         def read(path):
             return json.loads((project / path).read_text())
 
+        if (project / "uni3sim_pro/phasecal_boards.py").exists():
+            for sku in ("h20-sxm-141gb","h100-sxm-80gb"):
+                node="evidence/phasecal/"+sku
+                dest="runs/accept-phasecal-"+sku+".json"
+                run("Host Engram TP8 independent-session diagnosis "+sku,[py,"-m","uni3sim_pro.dspark_diagnosis",
+                    "--train",node+"/train","--holdout",node+"/holdout","--out",dest])
+                if read(dest)!=read(node+"/diagnosis.json"):
+                    raise ValueError("phase calibration or independent holdout changed")
+            run("Paired TP8 cross-platform comparison",[py,"-m","uni3sim_pro.phasecal_boards","--h20",
+                "runs/accept-phasecal-h20-sxm-141gb.json","--h100","runs/accept-phasecal-h100-sxm-80gb.json",
+                "--out","runs/accept-phasecal-boards.json"])
+            report["phasecal"]=verify_phasecal_boards(read("runs/accept-phasecal-boards.json"),read("evidence/phasecal/boards.json"))
+            run("Synthetic request TPOT and throughput window reconciliation",[py,"-m","uni3sim_pro.phasecal_counterexample",
+                "--replay","evidence/dspark/tp8.json","--out","runs/accept-counterexample.json"])
+            if read("runs/accept-counterexample.json")!=read("evidence/phasecal/original-tp8.json"):
+                raise ValueError("synthetic TP8 attribution changed")
+
         if (project / "uni3sim_pro/dspark_replay.py").exists():
             report["dspark"] = {}
             for tp in (4,8):
@@ -268,6 +285,14 @@ def verify(archive, output, jobs):
         )
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(output, flush=True)
+
+
+def verify_phasecal_boards(actual,reference):
+    if (actual!=reference or actual["world_size"]!=8 or actual["engram_placement"]!="host"
+            or actual["hardware_run_performed"] or set(actual["boards"])!={"h20-sxm-141gb","h100-sxm-80gb"}
+            or any(set(modes)!={"fixed","free","observed","control"} for modes in actual["boards"].values())):
+        raise ValueError("phase calibration evidence or hardware provenance differs")
+    return dict(world_size=8,platforms=2,gpu_sessions=0)
 
 
 def verify_dspark(actual, reference, tp):

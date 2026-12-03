@@ -1,0 +1,8 @@
+test_observer_only_adds_worker_and_scheduler_for_opt_in (tests.test_phasecal_timing.TimingTests.test_observer_only_adds_worker_and_scheduler_for_opt_in) ... ok
+test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation (tests.test_phasecal_timing.TimingTests.test_scheduler_snapshots_raw_ids_and_native_logical_rollback_around_mutation) ... ok
+test_two_workers_write_scoped_events_without_substituting_host_elapsed (tests.test_phasecal_timing.TimingTests.test_two_workers_write_scoped_events_without_substituting_host_elapsed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+OK

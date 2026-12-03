@@ -1,0 +1,252 @@
+{
+  "fixed": {
+    "off": {
+      "window_ns": 41539130,
+      "output_tokens": 14,
+      "output_tok_s": 337.03161332459297,
+      "p90_tpot_ns": 2479419.4857142856,
+      "requests": {
+        "a": {
+          "first_ns": 7611853,
+          "last_ns": 24968044,
+          "last_minus_first_ns": 17356191,
+          "span_components_ns": {
+            "target": 17356191,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 8,
+          "burst_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "tpot_ns": 2479455.8571428573
+        },
+        "b": {
+          "first_ns": 28576921,
+          "last_ns": 36014743,
+          "last_minus_first_ns": 7437822,
+          "span_components_ns": {
+            "target": 7437822,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 4,
+          "burst_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "tpot_ns": 2479274.0
+        },
+        "c": {
+          "first_ns": 39059919,
+          "last_ns": 41539130,
+          "last_minus_first_ns": 2479211,
+          "span_components_ns": {
+            "target": 2479211,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 2,
+          "burst_sizes": [
+            1,
+            1
+          ],
+          "tpot_ns": 2479211.0
+        }
+      }
+    },
+    "on": {
+      "window_ns": 39393867,
+      "output_tokens": 14,
+      "output_tok_s": 355.38526847338954,
+      "p90_tpot_ns": 2721440.333333333,
+      "requests": {
+        "a": {
+          "first_ns": 8231085,
+          "last_ns": 21295381,
+          "last_minus_first_ns": 13064296,
+          "span_components_ns": {
+            "target": 11913351,
+            "draft": 1150945,
+            "idle": 0
+          },
+          "committed_tokens": 8,
+          "burst_sizes": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "tpot_ns": 1866328.0
+        },
+        "b": {
+          "first_ns": 25435976,
+          "last_ns": 33781969,
+          "last_minus_first_ns": 8345993,
+          "span_components_ns": {
+            "target": 7814278,
+            "draft": 531715,
+            "idle": 0
+          },
+          "committed_tokens": 4,
+          "burst_sizes": [
+            1,
+            1,
+            2
+          ],
+          "tpot_ns": 2781997.6666666665
+        },
+        "c": {
+          "first_ns": 36914656,
+          "last_ns": 39393867,
+          "last_minus_first_ns": 2479211,
+          "span_components_ns": {
+            "target": 2479211,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 2,
+          "burst_sizes": [
+            1,
+            1
+          ],
+          "tpot_ns": 2479211.0
+        }
+      }
+    }
+  },
+  "free": {
+    "off": {
+      "window_ns": 28052761,
+      "output_tokens": 14,
+      "output_tok_s": 499.05961128032993,
+      "p90_tpot_ns": 3618789.1333333333,
+      "requests": {
+        "a": {
+          "first_ns": 7301031,
+          "last_ns": 28052761,
+          "last_minus_first_ns": 20751730,
+          "span_components_ns": {
+            "target": 20751730,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 8,
+          "burst_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "tpot_ns": 2964532.8571428573
+        },
+        "b": {
+          "first_ns": 7301031,
+          "last_ns": 18134756,
+          "last_minus_first_ns": 10833725,
+          "span_components_ns": {
+            "target": 10833725,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 4,
+          "burst_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "tpot_ns": 3611241.6666666665
+        },
+        "c": {
+          "first_ns": 14514080,
+          "last_ns": 18134756,
+          "last_minus_first_ns": 3620676,
+          "span_components_ns": {
+            "target": 3620676,
+            "draft": 0,
+            "idle": 0
+          },
+          "committed_tokens": 2,
+          "burst_sizes": [
+            1,
+            1
+          ],
+          "tpot_ns": 3620676.0
+        }
+      }
+    },
+    "on": {
+      "window_ns": 26512734,
+      "output_tokens": 14,
+      "output_tok_s": 528.0481447141589,
+      "p90_tpot_ns": 4704352.866666666,
+      "requests": {
+        "a": {
+          "first_ns": 7973013,
+          "last_ns": 26512734,
+          "last_minus_first_ns": 18539721,
+          "span_components_ns": {
+            "target": 17248517,
+            "draft": 1291204,
+            "idle": 0
+          },
+          "committed_tokens": 8,
+          "burst_sizes": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "tpot_ns": 2648531.5714285714
+        },
+        "b": {
+          "first_ns": 7973013,
+          "last_ns": 22919143,
+          "last_minus_first_ns": 14946130,
+          "span_components_ns": {
+            "target": 14186641,
+            "draft": 759489,
+            "idle": 0
+          },
+          "committed_tokens": 4,
+          "burst_sizes": [
+            1,
+            1,
+            2
+          ],
+          "tpot_ns": 4982043.333333333
+        },
+        "c": {
+          "first_ns": 22919143,
+          "last_ns": 26512734,
+          "last_minus_first_ns": 3593591,
+          "span_components_ns": {
+            "target": 3061876,
+            "draft": 531715,
+            "idle": 0
+          },
+          "committed_tokens": 2,
+          "burst_sizes": [
+            1,
+            1
+          ],
+          "tpot_ns": 3593591.0
+        }
+      }
+    }
+  }
+}

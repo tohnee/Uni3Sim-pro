@@ -1,0 +1,14 @@
+test_public_cli_exports_once (tests.test_dspark_timeline.TimeJoinTests.test_public_cli_exports_once) ... FAIL
+
+======================================================================
+FAIL: test_public_cli_exports_once (tests.test_dspark_timeline.TimeJoinTests.test_public_cli_exports_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_timeline.py", line 224, in test_public_cli_exports_once
+    self.assertTrue(dst.is_file())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.062s
+
+FAILED (failures=1)

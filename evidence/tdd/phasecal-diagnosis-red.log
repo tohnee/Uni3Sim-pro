@@ -1,0 +1,32 @@
+test_pricing_changes_real_free_schedule_and_recomputes_request_metrics (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_pricing_changes_real_free_schedule_and_recomputes_request_metrics) ... FAIL
+test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback) ... FAIL
+test_reused_holdout_or_board_mismatch_rejected (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_reused_holdout_or_board_mismatch_rejected) ... FAIL
+
+======================================================================
+FAIL: test_pricing_changes_real_free_schedule_and_recomputes_request_metrics (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_pricing_changes_real_free_schedule_and_recomputes_request_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_diagnosis.py", line 11, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_diagnosis"), "missing phase calibration")
+AssertionError: unexpectedly None : missing phase calibration
+
+======================================================================
+FAIL: test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_profile_prices_training_shape_with_one_critical_rank_and_discloses_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_diagnosis.py", line 11, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_diagnosis"), "missing phase calibration")
+AssertionError: unexpectedly None : missing phase calibration
+
+======================================================================
+FAIL: test_reused_holdout_or_board_mismatch_rejected (tests.test_dspark_diagnosis.PhaseDiagnosisTests.test_reused_holdout_or_board_mismatch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_diagnosis.py", line 11, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_diagnosis"), "missing phase calibration")
+AssertionError: unexpectedly None : missing phase calibration
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

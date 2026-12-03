@@ -1,0 +1,24 @@
+test_board_comparison_rejects_cross_cohort_and_fake_gpu_results (tests.test_phasecal_workflow.PhasecalWorkflowTests.test_board_comparison_rejects_cross_cohort_and_fake_gpu_results) ... FAIL
+test_same_plan_order_and_resources_for_both_slurm_allocations (tests.test_phasecal_workflow.PhasecalWorkflowTests.test_same_plan_order_and_resources_for_both_slurm_allocations) ... FAIL
+
+======================================================================
+FAIL: test_board_comparison_rejects_cross_cohort_and_fake_gpu_results (tests.test_phasecal_workflow.PhasecalWorkflowTests.test_board_comparison_rejects_cross_cohort_and_fake_gpu_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_workflow.py", line 39, in test_board_comparison_rejects_cross_cohort_and_fake_gpu_results
+    self.assertIsNotNone(find_spec("uni3sim_pro.phasecal_boards"),"missing matched board evaluation")
+AssertionError: unexpectedly None : missing matched board evaluation
+
+======================================================================
+FAIL: test_same_plan_order_and_resources_for_both_slurm_allocations (tests.test_phasecal_workflow.PhasecalWorkflowTests.test_same_plan_order_and_resources_for_both_slurm_allocations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_workflow.py", line 31, in test_same_plan_order_and_resources_for_both_slurm_allocations
+    self.assertEqual(p.returncode,19,p.stderr)
+AssertionError: 127 != 19 : bash: scripts/run-dspark-hopper.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+FAILED (failures=2)

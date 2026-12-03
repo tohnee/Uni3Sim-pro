@@ -1,0 +1,6 @@
+test_real_loopback_job_controls_are_uninstrumented_and_holdout_is_independent (tests.test_phasecal_job.PhasecalJobTests.test_real_loopback_job_controls_are_uninstrumented_and_holdout_is_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.291s
+
+OK

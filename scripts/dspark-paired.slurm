@@ -19,10 +19,16 @@ cd "${UNI3SIM_PROJECT:-${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}}"
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 mkdir -p "$(dirname "$out")"
 mkdir "$out"
-for arm in off on; do
+arms=(off on)
+modes=(observed control)
+if [[ "${DSPARK_REVERSE_ORDER:-0}" == 1 ]]; then
+  arms=(on off)
+  modes=(control observed)
+fi
+for arm in "${arms[@]}"; do
   k="$width"
   if [[ "$arm" == off ]]; then k=0; fi
-  for mode in observed control; do
+  for mode in "${modes[@]}"; do
     bash scripts/ds41-session.slurm "$mode" "$sku" "$tp" "$out/$arm-$mode" "$@" --dspark-k "$k"
   done
 done

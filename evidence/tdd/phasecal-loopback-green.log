@@ -1,0 +1,6 @@
+test_generate_per_rank_intervals_and_join_real_loopback_sse (tests.test_phasecal_loopback.TimedFixtureTests.test_generate_per_rank_intervals_and_join_real_loopback_sse) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.098s
+
+OK

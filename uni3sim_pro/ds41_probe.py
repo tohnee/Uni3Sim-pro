@@ -98,6 +98,17 @@ def plan(a):
             if k
             else "uni3sim_pro.ds41_scheduler.DS41TraceScheduler"
         )
+        if os.environ.get("UNI3SIM_PHASECAL") == "1":
+            if a.tp != 8 or placement != "host":
+                raise ValueError(
+                    "paired phase calibration requires host Engram and TP8"
+                )
+            observer = (
+                "uni3sim_pro.phasecal_scheduler.TimedDSparkScheduler"
+                if k
+                else "uni3sim_pro.phasecal_scheduler.TimedTargetScheduler"
+            )
+            cmd += ["--worker-cls", "uni3sim_pro.phasecal_worker.PhaseWorker"]
         cmd += ["--scheduler-cls", observer]
     return {
         "source_kind": "launch_plan",

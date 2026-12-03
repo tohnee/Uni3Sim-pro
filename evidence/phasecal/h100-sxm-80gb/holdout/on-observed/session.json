@@ -1,0 +1,15 @@
+{
+  "session_id": "89c1be9c870840d891ca2f5cb7e7dfc1",
+  "dspark_k": 5,
+  "budget": 512,
+  "cap": 4,
+  "max_len": 4096,
+  "mode": "observed",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "world_size": 8,
+  "target": "h100-sxm-80gb",
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "scheduler_observed": true,
+  "completed": true
+}

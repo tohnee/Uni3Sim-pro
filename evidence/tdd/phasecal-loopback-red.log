@@ -1,0 +1,14 @@
+test_generate_per_rank_intervals_and_join_real_loopback_sse (tests.test_phasecal_loopback.TimedFixtureTests.test_generate_per_rank_intervals_and_join_real_loopback_sse) ... FAIL
+
+======================================================================
+FAIL: test_generate_per_rank_intervals_and_join_real_loopback_sse (tests.test_phasecal_loopback.TimedFixtureTests.test_generate_per_rank_intervals_and_join_real_loopback_sse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_phasecal_loopback.py", line 28, in test_generate_per_rank_intervals_and_join_real_loopback_sse
+    self.assertEqual(len(list(out.glob("phases-rank-*.jsonl"))),8)
+AssertionError: 0 != 8
+
+----------------------------------------------------------------------
+Ran 1 test in 3.113s
+
+FAILED (failures=1)

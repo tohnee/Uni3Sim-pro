@@ -94,6 +94,8 @@ def session(args):
     out.mkdir(parents=True, exist_ok=False)
     save_new(out / "plan.json", plan_data)
     env = dict(os.environ)
+    if family != "ds41" or args.mode != "observed":
+        env.pop("UNI3SIM_PHASECAL", None)
     session_metadata = {}
     if family == "ds41":
         session_metadata["session_id"] = uuid4().hex
