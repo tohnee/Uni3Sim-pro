@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash-1017 回放与离线验收
 
+本文记录无投机基线。后续 DSpark 版本的开关对照、逐 token 日志、逻辑 KV 回滚和硬件验收见[四组回放](DSpark四组回放.md)和[集群作业](DSpark集群校准.md)。
+
 2026-12-03。工程已接入单节点 TP4 和 TP8、EP1 的纯文本主干，禁用投机解码。CPU 上验证了调度、逻辑访存、数值微基准和采集接口。H20 SXM 141GB 与 H100 SXM 80GB 的 CUDA 性能、完整模型装载与预测误差仍需实测。模型 revision 为 `08c8657f02291e11b6f6b63e0e16014f8e748518`，复现依据为固定 checkpoint 和 vLLM 0.34.0。[模型发布原件](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/08c8657f02291e11b6f6b63e0e16014f8e748518) · [vLLM 配方](https://github.com/vllm-project/vllm/blob/v0.34.0/recipes/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml)
 
 ## 从发布包复现

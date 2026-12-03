@@ -1,0 +1,15 @@
+test_one_verifier_batch_with_all_lm_head_rows (tests.test_dspark_replay.TargetVerifyTests.test_one_verifier_batch_with_all_lm_head_rows) ... ERROR
+
+======================================================================
+ERROR: test_one_verifier_batch_with_all_lm_head_rows (tests.test_dspark_replay.TargetVerifyTests.test_one_verifier_batch_with_all_lm_head_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<baseline>/tests/test_dspark_replay.py", line 144, in test_one_verifier_batch_with_all_lm_head_rows
+    work = step_work(members, 4, **args, verify=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: step_work() got an unexpected keyword argument 'verify'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (errors=1)

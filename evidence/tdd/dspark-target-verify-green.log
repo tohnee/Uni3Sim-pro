@@ -1,0 +1,13 @@
+test_one_verifier_batch_with_all_lm_head_rows (tests.test_dspark_replay.TargetVerifyTests.test_one_verifier_batch_with_all_lm_head_rows) ... ok
+test_frozen_config_and_shared_owner_geometry (tests.test_ds41_model.DeepSeekModelTests.test_frozen_config_and_shared_owner_geometry) ... ok
+test_mixed_batch_phase_flops_explain_shared_step (tests.test_ds41_model.DeepSeekModelTests.test_mixed_batch_phase_flops_explain_shared_step) ... ok
+test_native_ngram_hash_is_stable_across_requests_and_chunking (tests.test_ds41_model.DeepSeekModelTests.test_native_ngram_hash_is_stable_across_requests_and_chunking) ... ok
+test_provided_routes_control_working_set_and_real_gate_weights (tests.test_ds41_model.DeepSeekModelTests.test_provided_routes_control_working_set_and_real_gate_weights) ... ok
+test_reference_all_layers_bounded_decoder_uses_whole_prompt_suffix (tests.test_ds41_model.DeepSeekModelTests.test_reference_all_layers_bounded_decoder_uses_whole_prompt_suffix) ... ok
+test_table_shards_and_cold_warm_host_traffic (tests.test_ds41_model.DeepSeekModelTests.test_table_shards_and_cold_warm_host_traffic) ... ok
+test_vllm_tp_head_partition_and_logical_host_cache_fill (tests.test_ds41_model.DeepSeekModelTests.test_vllm_tp_head_partition_and_logical_host_cache_fill) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.246s
+
+OK

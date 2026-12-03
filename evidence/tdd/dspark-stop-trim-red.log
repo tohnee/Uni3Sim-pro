@@ -1,0 +1,16 @@
+E...
+======================================================================
+ERROR: test_mid_round_limit_keeps_native_and_emitted_views (tests.test_dspark_pair.DSPairTests.test_mid_round_limit_keeps_native_and_emitted_views)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 66, in test_mid_round_limit_keeps_native_and_emitted_views
+    joined=self.p.join_on(cap,rows,3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/dspark_pair.py", line 73, in join_on
+    raise ValueError("native KV rollback or final committed tokens differ")
+ValueError: native KV rollback or final committed tokens differ
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+FAILED (errors=1)

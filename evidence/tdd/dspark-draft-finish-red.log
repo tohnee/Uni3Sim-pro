@@ -1,0 +1,26 @@
+test_decode_micro_primitives_only_for_enabled_spark (tests.test_dspark_cluster.DSparkLaunchTest.test_decode_micro_primitives_only_for_enabled_spark) ... ok
+test_paired_launch_changes_only_speculation_and_observer (tests.test_dspark_cluster.DSparkLaunchTest.test_paired_launch_changes_only_speculation_and_observer) ... ok
+test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows (tests.test_dspark_cluster.ObservationTest.test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows) ... FAIL
+test_native_worker_order_pre_stop_ids_and_observed_target_rollback (tests.test_dspark_cluster.ObservationTest.test_native_worker_order_pre_stop_ids_and_observed_target_rollback) ... ok
+test_refuses_an_inconsistent_observed_kv_position (tests.test_dspark_cluster.ObservationTest.test_refuses_an_inconsistent_observed_kv_position) ... ok
+test_rejects_preempted_and_invalid_proposer_prefix (tests.test_dspark_cluster.ObservationTest.test_rejects_preempted_and_invalid_proposer_prefix) ... ok
+
+======================================================================
+FAIL: test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows (tests.test_dspark_cluster.ObservationTest.test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 80, in test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows
+    self.assertEqual([r.get("eligible_for_next_verify") for r in records], [True,False,False])
+AssertionError: Lists differ: [None, None, None] != [True, False, False]
+
+First differing element 0:
+None
+True
+
+- [None, None, None]
++ [True, False, False]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+FAILED (failures=1)

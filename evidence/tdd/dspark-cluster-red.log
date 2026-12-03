@@ -1,0 +1,50 @@
+test_decode_micro_primitives_only_for_enabled_spark (tests.test_dspark_cluster.DSparkLaunchTest.test_decode_micro_primitives_only_for_enabled_spark) ... FAIL
+test_paired_launch_changes_only_speculation_and_observer (tests.test_dspark_cluster.DSparkLaunchTest.test_paired_launch_changes_only_speculation_and_observer) ... FAIL
+test_native_worker_order_pre_stop_ids_and_observed_target_rollback (tests.test_dspark_cluster.ObservationTest.test_native_worker_order_pre_stop_ids_and_observed_target_rollback) ... FAIL
+test_refuses_an_inconsistent_observed_kv_position (tests.test_dspark_cluster.ObservationTest.test_refuses_an_inconsistent_observed_kv_position) ... FAIL
+test_rejects_preempted_and_invalid_proposer_prefix (tests.test_dspark_cluster.ObservationTest.test_rejects_preempted_and_invalid_proposer_prefix) ... FAIL
+
+======================================================================
+FAIL: test_decode_micro_primitives_only_for_enabled_spark (tests.test_dspark_cluster.DSparkLaunchTest.test_decode_micro_primitives_only_for_enabled_spark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 34, in test_decode_micro_primitives_only_for_enabled_spark
+    self.assertIn(op,plan(a)['microbenchmarks'])
+AssertionError: 'dspark_context_projection' not found in ['csa2_publish_owner_rows', 'csa2_lower_source_index', 'csa2_source_index', 'csa2_candidate_reindex', 'csa2_reuse_attention', 'engram_host_lookup', 'engram_device_lookup', 'moe_router', 'expert_mlp_shard', 'tp_all_reduce']
+
+======================================================================
+FAIL: test_paired_launch_changes_only_speculation_and_observer (tests.test_dspark_cluster.DSparkLaunchTest.test_paired_launch_changes_only_speculation_and_observer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 19, in test_paired_launch_changes_only_speculation_and_observer
+    self.assertTrue(manifest['speculative_decoding'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_native_worker_order_pre_stop_ids_and_observed_target_rollback (tests.test_dspark_cluster.ObservationTest.test_native_worker_order_pre_stop_ids_and_observed_target_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 40, in setUp
+    self.assertIsNotNone(importlib.util.find_spec('uni3sim_pro.dspark_observer'),
+AssertionError: unexpectedly None : missing DSpark observation adapter
+
+======================================================================
+FAIL: test_refuses_an_inconsistent_observed_kv_position (tests.test_dspark_cluster.ObservationTest.test_refuses_an_inconsistent_observed_kv_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 40, in setUp
+    self.assertIsNotNone(importlib.util.find_spec('uni3sim_pro.dspark_observer'),
+AssertionError: unexpectedly None : missing DSpark observation adapter
+
+======================================================================
+FAIL: test_rejects_preempted_and_invalid_proposer_prefix (tests.test_dspark_cluster.ObservationTest.test_rejects_preempted_and_invalid_proposer_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 40, in setUp
+    self.assertIsNotNone(importlib.util.find_spec('uni3sim_pro.dspark_observer'),
+AssertionError: unexpectedly None : missing DSpark observation adapter
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

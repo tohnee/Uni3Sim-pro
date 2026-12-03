@@ -1,0 +1,16 @@
+test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank (tests.dspark_torch_checks.SparkOperatorTests.test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank) ... ok
+test_first_mismatch_and_stop_clip_leave_only_committed_rows_visible (tests.dspark_torch_checks.SparkOperatorTests.test_first_mismatch_and_stop_clip_leave_only_committed_rows_visible) ... ok
+test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor (tests.dspark_torch_checks.SparkOperatorTests.test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor) ... FAIL
+
+======================================================================
+FAIL: test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor (tests.dspark_torch_checks.SparkOperatorTests.test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/dspark_torch_checks.py", line 14, in test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor
+    self.assertTrue(hasattr(ds41_probe, "write_next_kv"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.032s
+
+FAILED (failures=1)

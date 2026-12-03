@@ -1,0 +1,10 @@
+test_exact_two_token_distribution_with_conditional_draft_and_target (tests.test_dspark_verifier.DSparkVerifierTests.test_exact_two_token_distribution_with_conditional_draft_and_target) ... ok
+test_greedy_oracle_and_invalid_vocabulary_distributions (tests.test_dspark_verifier.DSparkVerifierTests.test_greedy_oracle_and_invalid_vocabulary_distributions) ... ok
+test_later_draw_can_accept_entire_block_after_failed_earlier_draw (tests.test_dspark_verifier.DSparkVerifierTests.test_later_draw_can_accept_entire_block_after_failed_earlier_draw) ... ok
+test_residual_scales_target_by_previous_prefix_ratio (tests.test_dspark_verifier.DSparkVerifierTests.test_residual_scales_target_by_previous_prefix_ratio) ... ok
+test_shipped_scenario_cli_emits_reproducible_verifier_evidence (tests.test_dspark_verifier.DSparkVerifierTests.test_shipped_scenario_cli_emits_reproducible_verifier_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.059s
+
+OK

@@ -1,0 +1,41 @@
+test_mid_round_limit_keeps_native_and_emitted_views (tests.test_dspark_pair.DSPairTests.test_mid_round_limit_keeps_native_and_emitted_views) ... FAIL
+test_native_verifier_before_stop_and_native_kv_watermark (tests.test_dspark_pair.DSPairTests.test_native_verifier_before_stop_and_native_kv_watermark) ... FAIL
+test_pair_uses_identical_planned_arrivals_and_keeps_both_output_streams (tests.test_dspark_pair.DSPairTests.test_pair_uses_identical_planned_arrivals_and_keeps_both_output_streams) ... FAIL
+test_rejects_tampered_kv_sample_ids_and_mixed_requests (tests.test_dspark_pair.DSPairTests.test_rejects_tampered_kv_sample_ids_and_mixed_requests) ... FAIL
+
+======================================================================
+FAIL: test_mid_round_limit_keeps_native_and_emitted_views (tests.test_dspark_pair.DSPairTests.test_mid_round_limit_keeps_native_and_emitted_views)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 31, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_pair"), "missing DSpark capture join and paired cohort")
+AssertionError: unexpectedly None : missing DSpark capture join and paired cohort
+
+======================================================================
+FAIL: test_native_verifier_before_stop_and_native_kv_watermark (tests.test_dspark_pair.DSPairTests.test_native_verifier_before_stop_and_native_kv_watermark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 31, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_pair"), "missing DSpark capture join and paired cohort")
+AssertionError: unexpectedly None : missing DSpark capture join and paired cohort
+
+======================================================================
+FAIL: test_pair_uses_identical_planned_arrivals_and_keeps_both_output_streams (tests.test_dspark_pair.DSPairTests.test_pair_uses_identical_planned_arrivals_and_keeps_both_output_streams)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 31, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_pair"), "missing DSpark capture join and paired cohort")
+AssertionError: unexpectedly None : missing DSpark capture join and paired cohort
+
+======================================================================
+FAIL: test_rejects_tampered_kv_sample_ids_and_mixed_requests (tests.test_dspark_pair.DSPairTests.test_rejects_tampered_kv_sample_ids_and_mixed_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 31, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_pair"), "missing DSpark capture join and paired cohort")
+AssertionError: unexpectedly None : missing DSpark capture join and paired cohort
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

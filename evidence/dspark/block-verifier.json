@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "source_kind": "cpu_scalar_block_verifier",
+  "hardware_run_performed": false,
+  "proposed_ids": [
+    0,
+    0
+  ],
+  "accepted_count": 2,
+  "sampled_id": 1,
+  "raw_sampled_ids": [
+    0,
+    0,
+    1
+  ],
+  "thresholds": [
+    0.4117647058823529,
+    1.0
+  ],
+  "prefix_ratios": [
+    0.5,
+    1.0
+  ],
+  "tail_distribution": [
+    0.2,
+    0.8
+  ]
+}

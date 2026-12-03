@@ -148,6 +148,27 @@ def fixed_schedule(steps, requests, budget, cap):
     return checked
 
 
+def work_duration(work, world, rates):
+    traffic = work["bytes_by_op"]
+    local = sum(
+        x for k, x in traffic.items() if k not in {"tp_collective", "engram_host"}
+    )
+    compute = sum(work["flops_by_op"].values()) / (
+        world * rates["compute_tflops"] * 1000
+    )
+    hbm = local / (world * rates["hbm_gbytes_s"])
+    link = traffic["tp_collective"] / (world * rates["link_gbytes_s"])
+    components = {"compute_ns": compute, "hbm_ns": hbm, "collective_ns": link}
+    cost = rates["step_launch_ns"] + max(compute, hbm) + link
+    if "engram_host" in traffic:
+        # This is one shared host-bandwidth budget for the whole node.
+        host_ns = traffic["engram_host"] / rates["host_gbytes_s"]
+        components["host_ns"] = host_ns
+        cost += host_ns
+    ns = max(1, ceil(cost))
+    return ns, components
+
+
 class BatchCosts:
     def __init__(self, requests, world, rates, state_limit_bytes, work_for, state_for):
         self.world = world
@@ -177,23 +198,7 @@ class BatchCosts:
                 == len(r["prompt_ids"]) + len(r["output_ids"]) - 1
             ):
                 del self.resident[m["id"]]
-        traffic = work["bytes_by_op"]
-        local = sum(
-            x for k, x in traffic.items() if k not in {"tp_collective", "engram_host"}
-        )
-        compute = sum(work["flops_by_op"].values()) / (
-            self.world * self.rates["compute_tflops"] * 1000
-        )
-        hbm = local / (self.world * self.rates["hbm_gbytes_s"])
-        link = traffic["tp_collective"] / (self.world * self.rates["link_gbytes_s"])
-        components = {"compute_ns": compute, "hbm_ns": hbm, "collective_ns": link}
-        cost = self.rates["step_launch_ns"] + max(compute, hbm) + link
-        if "engram_host" in traffic:
-            # This is one shared host-bandwidth budget for the whole node.
-            host_ns = traffic["engram_host"] / self.rates["host_gbytes_s"]
-            components["host_ns"] = host_ns
-            cost += host_ns
-        ns = max(1, ceil(cost))
+        ns, components = work_duration(work, self.world, self.rates)
         self.rows.append(
             {"work": work, "live_state_bytes_per_rank": state, **components}
         )

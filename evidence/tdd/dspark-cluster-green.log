@@ -1,0 +1,14 @@
+test_decode_micro_primitives_only_for_enabled_spark (tests.test_dspark_cluster.DSparkLaunchTest.test_decode_micro_primitives_only_for_enabled_spark) ... ok
+test_paired_launch_changes_only_speculation_and_observer (tests.test_dspark_cluster.DSparkLaunchTest.test_paired_launch_changes_only_speculation_and_observer) ... ok
+test_native_worker_order_pre_stop_ids_and_observed_target_rollback (tests.test_dspark_cluster.ObservationTest.test_native_worker_order_pre_stop_ids_and_observed_target_rollback) ... ok
+test_refuses_an_inconsistent_observed_kv_position (tests.test_dspark_cluster.ObservationTest.test_refuses_an_inconsistent_observed_kv_position) ... ok
+test_rejects_preempted_and_invalid_proposer_prefix (tests.test_dspark_cluster.ObservationTest.test_rejects_preempted_and_invalid_proposer_prefix) ... ok
+test_command_uses_reference_prefill_native_text_and_explicit_placement (tests.test_ds41_cluster.ClusterTest.test_command_uses_reference_prefill_native_text_and_explicit_placement) ... ok
+test_four_skus_and_explicit_strategies (tests.test_ds41_cluster.ClusterTest.test_four_skus_and_explicit_strategies) ... ok
+test_snapshot_manifest_has_all_published_1017_shards (tests.test_ds41_cluster.ClusterTest.test_snapshot_manifest_has_all_published_1017_shards) ... ok
+test_verify_shards_reject_wrong_content_and_incomplete_index (tests.test_ds41_cluster.ClusterTest.test_verify_shards_reject_wrong_content_and_incomplete_index) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

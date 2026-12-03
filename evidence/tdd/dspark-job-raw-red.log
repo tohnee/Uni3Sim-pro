@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_public_jobs_stream_bursts_then_pair_two_independent_modes (tests.test_dspark_session.SparkSessionTests.test_public_jobs_stream_bursts_then_pair_two_independent_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_session.py", line 89, in test_public_jobs_stream_bursts_then_pair_two_independent_modes
+    self.assertTrue((folder/"scheduler.drafts.jsonl").is_file())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 4.207s
+
+FAILED (failures=1)

@@ -97,7 +97,12 @@ def session(args):
     session_metadata = {}
     if family == "ds41":
         session_metadata["session_id"] = uuid4().hex
+        session_metadata["dspark_k"] = args.dspark_k
+        session_metadata["budget"] = args.budget
+        session_metadata["cap"] = args.cap
+        session_metadata["max_len"] = args.max_len
         env["UNI3SIM_DS41_SESSION_ID"] = session_metadata["session_id"]
+        env["UNI3SIM_DS41_K"] = str(args.dspark_k)
     env.pop(journal_env, None)
     journal = out / "scheduler.jsonl"
     if args.mode == "observed":
@@ -125,6 +130,8 @@ def session(args):
     ]
     if family == "ds41":
         launch.extend(["--engram-placement", args.engram_placement])
+        if args.dspark_k:
+            launch.extend(["--dspark-k", str(args.dspark_k)])
     capture = [sys.executable, "-m", f"uni3sim_pro.{family}_capture"]
     client = out / "client.json"
     with (out / "server.log").open("x") as log:
@@ -165,6 +172,7 @@ def session(args):
         if (
             manifest["engram_placement"] not in ("host", "device")
             or manifest["prefill_policy"] != "reference"
+            or manifest.get("dspark_k", 0) != args.dspark_k
         ):
             raise ValueError("unexpected DeepSeek service placement or prefill policy")
         replay_options = [
@@ -173,7 +181,24 @@ def session(args):
             "--prefill-policy",
             "reference",
         ]
-    if args.mode == "observed":
+    if args.mode == "observed" and family == "ds41" and args.dspark_k:
+        from uni3sim_pro.dspark_pair import join_on
+
+        raw_drafts = journal.with_suffix(".drafts.jsonl")
+        if manifest["source_kind"] == "launch_manifest" and not raw_drafts.is_file():
+            raise ValueError("native DSpark service is missing its drafter journal")
+        outcome = join_on(
+            json.loads(client.read_text()),
+            [json.loads(line) for line in journal.read_text().splitlines()],
+            args.dspark_k,
+            raw_drafts=[
+                json.loads(line) for line in raw_drafts.read_text().splitlines()
+            ]
+            if raw_drafts.is_file()
+            else None,
+        )
+        save_new(out / "trace.json", outcome)
+    elif args.mode == "observed":
         trace = out / "trace.json"
         subprocess.run(
             [
@@ -237,6 +262,7 @@ def main(family="glm"):
     p = argparse.ArgumentParser(description=__doc__)
     p.set_defaults(family=family)
     if family == "ds41":
+        p.add_argument("--dspark-k", type=int, choices=range(6), default=0)
         p.add_argument(
             "--engram-placement", choices=("auto", "host", "device"), default="auto"
         )

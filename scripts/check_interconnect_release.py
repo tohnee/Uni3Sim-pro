@@ -109,6 +109,25 @@ def verify(archive, output, jobs):
         def read(path):
             return json.loads((project / path).read_text())
 
+        if (project / "uni3sim_pro/dspark_replay.py").exists():
+            report["dspark"] = {}
+            for tp in (4,8):
+                path=f"runs/accept-dspark{tp}.json"
+                run(f"1017 DSpark on/off fixed/free TP{tp}", [*cli,"dspark","replay","--world-size",str(tp),
+                    "--trace","evidence/dspark/arrivals-and-rounds.json","--budget","16","--cap","4","--out",path])
+                report["dspark"][str(tp)] = verify_dspark(read(path),read(f"evidence/dspark/tp{tp}.json"),tp)
+            run("1017 scalar probabilistic block verification", [py,"-m","uni3sim_pro.dspark_verifier",
+                "--input","config/dspark-block-example.json","--out","runs/accept-block.json"])
+            if read("runs/accept-block.json") != read("evidence/dspark/block-verifier.json"):
+                raise ValueError("1017 probabilistic verifier output differs")
+            cohort = "evidence/dspark/http/"
+            run("1017 paired four-session HTTP evidence", [py,"-m","uni3sim_pro.dspark_pair",
+                "--off",cohort+"off-observed","--on",cohort+"on-observed",
+                "--off-control",cohort+"off-control","--on-control",cohort+"on-control","--out","runs/accept-dspark-http"])
+            for artifact in ("trace","replay","comparison"):
+                if read(f"runs/accept-dspark-http/{artifact}.json") != read(cohort+f"comparison/{artifact}.json"):
+                    raise ValueError("paired DSpark HTTP evidence differs")
+
         if (project / "uni3sim_pro/ds41_model.py").exists():
             actual, references = [], []
             for tp in (4, 8):
@@ -249,6 +268,33 @@ def verify(archive, output, jobs):
         )
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(output, flush=True)
+
+
+def verify_dspark(actual, reference, tp):
+    if (actual!=reference or actual["world_size"]!=tp or actual["source_kind"]!="synthetic_fixture"
+            or actual["hardware_run_performed"] or actual["revision"]!="08c8657f02291e11b6f6b63e0e16014f8e748518"):
+        raise ValueError("DSpark release evidence or provenance differs")
+    rolled=0
+    for arm in ("off","on"):
+        for mode in ("fixed","free"):
+            branch=actual[arm][mode]
+            if branch["scores"]["inferencex"]["output_tokens"]!=14:
+                raise ValueError("DSpark counts speculative tokens as delivered output")
+            for rid, events in branch["events"].items():
+                output=[]
+                for e in events:
+                    output.extend(e["committed_ids"])
+                    if "kv" in e:
+                        kv=e["kv"]
+                        if kv["target_after"]!=kv["target_staged"]-kv["target_rolled_back_positions"]:
+                            raise ValueError("DSpark rollback watermark differs")
+                        if arm=="on" and mode=="fixed":
+                            rolled+=kv["target_rolled_back_positions"]
+                if output!=branch["output_ids"][rid]:
+                    raise ValueError("DSpark per-request token ledger differs")
+    if not rolled:
+        raise ValueError("DSpark release fixture no longer exercises rollback")
+    return dict(committed_tokens=14,rolled_back_positions=rolled,hardware_run_performed=False)
 
 
 def verify_ds41_fixtures(actual, reference):

@@ -1,0 +1,22 @@
+...E.
+======================================================================
+ERROR: test_raw_drafter_includes_unscheduled_tail_and_post_completion_work (tests.test_dspark_pair.DSPairTests.test_raw_drafter_includes_unscheduled_tail_and_post_completion_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 147, in test_raw_drafter_includes_unscheduled_tail_and_post_completion_work
+    marked=self.p.join_on(client(),rows,3,raw_drafts=[batches[0],partial,*batches[1:-1],terminal])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/dspark_pair.py", line 191, in join_on
+    {"drafter_after": _join_drafter(meta, events, raw_drafts)}
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/dspark_pair.py", line 48, in _join_drafter
+    produced[rid][str(cursor)] = _ids(entry["drafted_ids"])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/dspark_pair.py", line 23, in _ids
+    raise ValueError("invalid journal token IDs")
+ValueError: invalid journal token IDs
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+FAILED (errors=1)

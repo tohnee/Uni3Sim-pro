@@ -1,0 +1,22 @@
+FE
+======================================================================
+ERROR: test_replicated_seed_and_configured_parallel_draft_width (tests.test_dspark_replay.DSparkReplayTests.test_replicated_seed_and_configured_parallel_draft_width)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 137, in test_replicated_seed_and_configured_parallel_draft_width
+    w4=self.m.draft_work(3,[128],4,2)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: draft_work() takes 3 positional arguments but 4 were given
+
+======================================================================
+FAIL: test_observed_drafter_outlives_verification_and_terminal_trace (tests.test_dspark_replay.DSparkReplayTests.test_observed_drafter_outlives_verification_and_terminal_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 128, in test_observed_drafter_outlives_verification_and_terminal_trace
+    self.assertEqual(terminal["draft_work"]["block_rows"],5)
+AssertionError: 0 != 5
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.090s
+
+FAILED (failures=1, errors=1)

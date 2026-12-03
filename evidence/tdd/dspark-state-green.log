@@ -1,0 +1,10 @@
+test_eos_inside_accepted_prefix_differs_from_sampler_rollback (tests.test_dspark_state.DSparkStateTests.test_eos_inside_accepted_prefix_differs_from_sampler_rollback) ... ok
+test_invalid_inputs_do_not_partially_advance (tests.test_dspark_state.DSparkStateTests.test_invalid_inputs_do_not_partially_advance) ... ok
+test_length_cap_and_one_token_prefill (tests.test_dspark_state.DSparkStateTests.test_length_cap_and_one_token_prefill) ... ok
+test_rejected_suffix_is_never_reused_in_shared_kv_or_ring (tests.test_dspark_state.DSparkStateTests.test_rejected_suffix_is_never_reused_in_shared_kv_or_ring) ... ok
+test_repeated_token_ids_keep_positional_identity (tests.test_dspark_state.DSparkStateTests.test_repeated_token_ids_keep_positional_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

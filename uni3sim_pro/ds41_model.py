@@ -248,20 +248,21 @@ def _history(prompt, output, pos, pad):
     return result
 
 
-def _member_shape(m, r):
+def _member_shape(m, r, verify):
     start, q = integer(m["before"], "before"), integer(m["scheduled"], "scheduled", 1)
     prompt, output = len(r["prompt_ids"]), len(r["output_ids"])
     kind = "decode" if start >= prompt else "prefill"
     if (
         m.get("phase", kind) != kind
         or (kind == "prefill" and start + q > prompt)
-        or (kind == "decode" and q != 1)
+        or (kind == "decode" and q != 1 and not verify)
     ):
         raise ValueError("mixed phases within one request or speculative decode")
     if start + q > min(text_config()["max_position_embeddings"], prompt + output - 1):
         raise ValueError("scheduled position exceeds workload")
     generated = m.get("generated", int(start + q >= prompt))
-    if type(generated) not in (int, bool) or generated not in (0, 1):
+    allowed = (q,) if verify and kind == "decode" else (0, 1)
+    if type(generated) not in (int, bool) or generated not in allowed:
         raise ValueError("sampling requires zero or one token")
     return start, q, kind, generated
 
@@ -415,6 +416,7 @@ def step_work(
     prefill_policy="reference",
     cache=None,
     seed=0,
+    verify=False,
 ):
     """Price one batch. FLOPs/traffic cover the node. Populated state is per rank.
 
@@ -445,7 +447,7 @@ def step_work(
             raise ValueError("invalid or duplicate batch request ID")
         seen.add(rid)
         r = requests[rid]
-        start, q, kind, sampled = _member_shape(member, r)
+        start, q, kind, sampled = _member_shape(member, r, verify)
         s = stats[kind]
         s["tokens"] += q
         s["samples"] += sampled

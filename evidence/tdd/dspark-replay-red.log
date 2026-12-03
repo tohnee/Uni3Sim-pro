@@ -1,0 +1,41 @@
+test_free_schedules_prearrival_and_full_width_without_acceptance_lookahead (tests.test_dspark_replay.DSparkReplayTests.test_free_schedules_prearrival_and_full_width_without_acceptance_lookahead) ... FAIL
+test_independent_arm_outputs_and_external_tp (tests.test_dspark_replay.DSparkReplayTests.test_independent_arm_outputs_and_external_tp) ... FAIL
+test_reject_illegal_fixed_shape_extra_round_and_trace_inconsistency (tests.test_dspark_replay.DSparkReplayTests.test_reject_illegal_fixed_shape_extra_round_and_trace_inconsistency) ... FAIL
+test_same_arrivals_and_only_commits_count_in_metrics (tests.test_dspark_replay.DSparkReplayTests.test_same_arrivals_and_only_commits_count_in_metrics) ... FAIL
+
+======================================================================
+FAIL: test_free_schedules_prearrival_and_full_width_without_acceptance_lookahead (tests.test_dspark_replay.DSparkReplayTests.test_free_schedules_prearrival_and_full_width_without_acceptance_lookahead)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 8, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_replay"), "missing four-way replay")
+AssertionError: unexpectedly None : missing four-way replay
+
+======================================================================
+FAIL: test_independent_arm_outputs_and_external_tp (tests.test_dspark_replay.DSparkReplayTests.test_independent_arm_outputs_and_external_tp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 8, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_replay"), "missing four-way replay")
+AssertionError: unexpectedly None : missing four-way replay
+
+======================================================================
+FAIL: test_reject_illegal_fixed_shape_extra_round_and_trace_inconsistency (tests.test_dspark_replay.DSparkReplayTests.test_reject_illegal_fixed_shape_extra_round_and_trace_inconsistency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 8, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_replay"), "missing four-way replay")
+AssertionError: unexpectedly None : missing four-way replay
+
+======================================================================
+FAIL: test_same_arrivals_and_only_commits_count_in_metrics (tests.test_dspark_replay.DSparkReplayTests.test_same_arrivals_and_only_commits_count_in_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 8, in setUp
+    self.assertIsNotNone(find_spec("uni3sim_pro.dspark_replay"), "missing four-way replay")
+AssertionError: unexpectedly None : missing four-way replay
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

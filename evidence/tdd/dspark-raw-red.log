@@ -1,0 +1,14 @@
+...E.
+======================================================================
+ERROR: test_raw_drafter_includes_unscheduled_tail_and_post_completion_work (tests.test_dspark_pair.DSPairTests.test_raw_drafter_includes_unscheduled_tail_and_post_completion_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_pair.py", line 129, in test_raw_drafter_includes_unscheduled_tail_and_post_completion_work
+    joined=self.p.join_on(client(),rows,3,raw_drafts=batches)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: join_on() got an unexpected keyword argument 'raw_drafts'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+FAILED (errors=1)

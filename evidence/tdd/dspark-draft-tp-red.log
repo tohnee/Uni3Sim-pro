@@ -1,0 +1,30 @@
+test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank (tests.dspark_torch_checks.SparkOperatorTests.test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank) ... FAIL
+test_first_mismatch_and_stop_clip_leave_only_committed_rows_visible (tests.dspark_torch_checks.SparkOperatorTests.test_first_mismatch_and_stop_clip_leave_only_committed_rows_visible) ... ok
+test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor (tests.dspark_torch_checks.SparkOperatorTests.test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor) ... ok
+test_decode_micro_primitives_only_for_enabled_spark (tests.test_dspark_cluster.DSparkLaunchTest.test_decode_micro_primitives_only_for_enabled_spark) ... FAIL
+test_paired_launch_changes_only_speculation_and_observer (tests.test_dspark_cluster.DSparkLaunchTest.test_paired_launch_changes_only_speculation_and_observer) ... ok
+test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows (tests.test_dspark_cluster.ObservationTest.test_drafter_sidecar_distinguishes_skipped_chunk_and_finished_rows) ... ok
+test_native_worker_order_pre_stop_ids_and_observed_target_rollback (tests.test_dspark_cluster.ObservationTest.test_native_worker_order_pre_stop_ids_and_observed_target_rollback) ... ok
+test_refuses_an_inconsistent_observed_kv_position (tests.test_dspark_cluster.ObservationTest.test_refuses_an_inconsistent_observed_kv_position) ... ok
+test_rejects_preempted_and_invalid_proposer_prefix (tests.test_dspark_cluster.ObservationTest.test_rejects_preempted_and_invalid_proposer_prefix) ... ok
+
+======================================================================
+FAIL: test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank (tests.dspark_torch_checks.SparkOperatorTests.test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/dspark_torch_checks.py", line 46, in test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank
+    self.assertEqual(ops["dspark_context_projection"]().shape, (2, dims["hidden"]))
+AssertionError: torch.Size([2, 16]) != (2, 64)
+
+======================================================================
+FAIL: test_decode_micro_primitives_only_for_enabled_spark (tests.test_dspark_cluster.DSparkLaunchTest.test_decode_micro_primitives_only_for_enabled_spark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_cluster.py", line 54, in test_decode_micro_primitives_only_for_enabled_spark
+    self.assertIn(op, plan(a)["microbenchmarks"])
+AssertionError: 'dspark_markov_replicated' not found in ['csa2_publish_owner_rows', 'csa2_lower_source_index', 'csa2_source_index', 'csa2_candidate_reindex', 'csa2_reuse_attention', 'engram_host_lookup', 'engram_device_lookup', 'moe_router', 'expert_mlp_shard', 'tp_all_reduce', 'dspark_context_projection', 'dspark_markov_shard', 'dspark_draft_router', 'dspark_verify_greedy', 'dspark_overwrite_suffix']
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.034s
+
+FAILED (failures=2)

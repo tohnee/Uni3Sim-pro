@@ -1,0 +1,50 @@
+test_exact_two_token_distribution_with_conditional_draft_and_target (tests.test_dspark_verifier.DSparkVerifierTests.test_exact_two_token_distribution_with_conditional_draft_and_target) ... FAIL
+test_greedy_oracle_and_invalid_vocabulary_distributions (tests.test_dspark_verifier.DSparkVerifierTests.test_greedy_oracle_and_invalid_vocabulary_distributions) ... FAIL
+test_later_draw_can_accept_entire_block_after_failed_earlier_draw (tests.test_dspark_verifier.DSparkVerifierTests.test_later_draw_can_accept_entire_block_after_failed_earlier_draw) ... FAIL
+test_residual_scales_target_by_previous_prefix_ratio (tests.test_dspark_verifier.DSparkVerifierTests.test_residual_scales_target_by_previous_prefix_ratio) ... FAIL
+test_shipped_scenario_cli_emits_reproducible_verifier_evidence (tests.test_dspark_verifier.DSparkVerifierTests.test_shipped_scenario_cli_emits_reproducible_verifier_evidence) ... FAIL
+
+======================================================================
+FAIL: test_exact_two_token_distribution_with_conditional_draft_and_target (tests.test_dspark_verifier.DSparkVerifierTests.test_exact_two_token_distribution_with_conditional_draft_and_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_verifier.py", line 13, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_verifier"),
+AssertionError: unexpectedly None : missing independent DSpark block verifier
+
+======================================================================
+FAIL: test_greedy_oracle_and_invalid_vocabulary_distributions (tests.test_dspark_verifier.DSparkVerifierTests.test_greedy_oracle_and_invalid_vocabulary_distributions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_verifier.py", line 13, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_verifier"),
+AssertionError: unexpectedly None : missing independent DSpark block verifier
+
+======================================================================
+FAIL: test_later_draw_can_accept_entire_block_after_failed_earlier_draw (tests.test_dspark_verifier.DSparkVerifierTests.test_later_draw_can_accept_entire_block_after_failed_earlier_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_verifier.py", line 13, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_verifier"),
+AssertionError: unexpectedly None : missing independent DSpark block verifier
+
+======================================================================
+FAIL: test_residual_scales_target_by_previous_prefix_ratio (tests.test_dspark_verifier.DSparkVerifierTests.test_residual_scales_target_by_previous_prefix_ratio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_verifier.py", line 13, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_verifier"),
+AssertionError: unexpectedly None : missing independent DSpark block verifier
+
+======================================================================
+FAIL: test_shipped_scenario_cli_emits_reproducible_verifier_evidence (tests.test_dspark_verifier.DSparkVerifierTests.test_shipped_scenario_cli_emits_reproducible_verifier_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_verifier.py", line 13, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_verifier"),
+AssertionError: unexpectedly None : missing independent DSpark block verifier
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

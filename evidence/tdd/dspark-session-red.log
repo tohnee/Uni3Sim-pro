@@ -1,0 +1,23 @@
+test_public_jobs_stream_bursts_then_pair_two_independent_modes (tests.test_dspark_session.SparkSessionTests.test_public_jobs_stream_bursts_then_pair_two_independent_modes) ... FAIL
+
+======================================================================
+FAIL: test_public_jobs_stream_bursts_then_pair_two_independent_modes (tests.test_dspark_session.SparkSessionTests.test_public_jobs_stream_bursts_then_pair_two_independent_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_session.py", line 32, in test_public_jobs_stream_bursts_then_pair_two_independent_modes
+    execute(["bash","scripts/ds41-session.slurm",mode,"h20-sxm-141gb","4",str(folder),
+  File "<project>/tests/test_dspark_session.py", line 28, in execute
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: ds41_session.py [-h] [--engram-placement {auto,host,device}]
+                       [--plan PLAN] [--budget BUDGET] [--cap CAP]
+                       [--max-len MAX_LEN] [--startup-timeout STARTUP_TIMEOUT]
+                       [--port PORT]
+                       {observed,control} {h20-sxm-141gb,h100-sxm-80gb} {4,8}
+                       out
+ds41_session.py: error: unrecognized arguments: --dspark-k 0
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.076s
+
+FAILED (failures=1)

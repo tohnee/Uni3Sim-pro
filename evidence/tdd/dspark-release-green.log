@@ -1,0 +1,6 @@
+test_four_arms_and_rollback_survive_packaging (tests.test_dspark_release.DSparkReleaseTests.test_four_arms_and_rollback_survive_packaging) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK

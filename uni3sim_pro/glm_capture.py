@@ -218,6 +218,7 @@ def main(model=glm_model, family="glm"):
         if family == "ds41" and "UNI3SIM_DS41_SESSION_ID" in os.environ:
             result["session_id"] = os.environ["UNI3SIM_DS41_SESSION_ID"]
             result["workload"]["session_id"] = result["session_id"]
+            result["workload"]["speculative_tokens"] = int(os.environ.get("UNI3SIM_DS41_K", 0))
     save_new(a.out, result)
 
 

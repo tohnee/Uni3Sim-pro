@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_four_arms_and_rollback_survive_packaging (tests.test_dspark_release.DSparkReleaseTests.test_four_arms_and_rollback_survive_packaging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_release.py", line 10, in test_four_arms_and_rollback_survive_packaging
+    self.assertTrue(hasattr(checker,"verify_dspark"),"missing four-arm and KV release verification")
+AssertionError: False is not true : missing four-arm and KV release verification
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1)

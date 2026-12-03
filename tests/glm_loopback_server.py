@@ -4,10 +4,29 @@ import argparse
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from itertools import count
 from pathlib import Path
 from threading import Lock
 
 from uni3sim_pro import glm_model
+
+
+def verification_rounds(prompt_len, output_len, k):
+    """Independent token fixture matching the client stream selected for both arms."""
+    yield 0, prompt_len, [], [8], prompt_len
+    emitted = 1
+    while emitted < output_len:
+        before = prompt_len + emitted - 1
+        remaining = output_len - emitted
+        width = min(remaining - 1, k)
+        candidates = list(range(8 + emitted, 8 + emitted + width))
+        accepted = width
+        if width > 1 and emitted == 1:
+            accepted = 1
+            candidates[accepted] += 100
+        raw = list(range(8 + emitted, 9 + emitted + accepted))
+        yield before, 1 + width, candidates, raw, before + 1 + accepted
+        emitted += len(raw)
 
 
 def main():
@@ -16,6 +35,7 @@ def main():
     p.add_argument("--target")
     p.add_argument("--family", choices=("glm", "ds41"), default="glm")
     p.add_argument("--engram-placement", default="host")
+    p.add_argument("--dspark-k", type=int, choices=range(6), default=0)
     for field in ("tp", "port", "budget", "max-len", "max-seqs"):
         p.add_argument("--" + field, type=int, required=True)
     p.add_argument("--out", type=Path, required=True)
@@ -30,18 +50,23 @@ def main():
                 "pid": os.getpid(),
                 "engram_placement": a.engram_placement,
                 "prefill_policy": "reference",
+                "dspark_k": a.dspark_k,
             }
         )
     )
     journal_path = os.environ.get(f"UNI3SIM_{a.family.upper()}_JOURNAL")
     lock = Lock()
+    sequence = count(1)
 
-    def record(row):
+    def record(row, raw=False):
         if journal_path:
-            with Path(journal_path).open(
-                "x" if row["kind"] == "meta" else "a"
-            ) as journal:
+            path = Path(journal_path)
+            if raw:
+                path = path.with_suffix(".drafts.jsonl")
+            with path.open("x" if row["kind"] == "meta" else "a") as journal:
                 journal.write(json.dumps(row) + "\n")
+            if row["kind"] == "meta" and a.dspark_k and not raw:
+                record(row, raw=True)
 
     record(
         {
@@ -49,6 +74,7 @@ def main():
             "model": model.MODEL,
             "revision": model.REVISION,
             "world_size": a.tp,
+            "dspark_k": a.dspark_k,
             **(
                 {"session_id": os.environ["UNI3SIM_DS41_SESSION_ID"]}
                 if a.family == "ds41"
@@ -99,24 +125,52 @@ def main():
                 self.wfile.flush()
 
             n = len(payload["prompt"])
-            for i in range(payload["max_tokens"]):
+            rounds = list(verification_rounds(n, payload["max_tokens"], a.dspark_k))
+            for index, (before, scheduled, proposed, out_ids, after) in enumerate(
+                rounds
+            ):
                 with lock:
+                    batch_number = next(sequence)
                     record(
                         {
                             "kind": "batch",
                             "members": [
                                 {
                                     "id": req_id,
-                                    "before": 0 if not i else n + i - 1,
-                                    "scheduled": n if not i else 1,
+                                    "before": before,
+                                    "scheduled": scheduled,
+                                    **(
+                                        {
+                                            "proposed_ids": proposed,
+                                            "raw_sampled_ids": out_ids,
+                                            "committed_ids": out_ids,
+                                            "kv_after": after,
+                                        }
+                                        if a.dspark_k
+                                        else {}
+                                    ),
                                 }
                             ],
                         }
                     )
+                    if a.dspark_k:
+                        live = index + 1 < len(rounds)
+                        next_ids = rounds[index + 1][2] if live else [110] * a.dspark_k
+                        record(
+                            {
+                                "kind": "draft",
+                                "after_batch": batch_number,
+                                "id": req_id,
+                                "drafted_ids": next_ids,
+                                "disposition": "next_verify" if live else "terminal",
+                                "eligible_for_next_verify": live,
+                            },
+                            raw=True,
+                        )
                 frame(
                     {
                         "id": name,
-                        "choices": [{"index": 0, "token_ids": [8 + i], "text": "t"}],
+                        "choices": [{"index": 0, "token_ids": out_ids, "text": "t"}],
                     }
                 )
             frame(

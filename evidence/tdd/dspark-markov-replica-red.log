@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_markov_head_runs_each_full_vocab_projection_on_each_rank (tests.test_dspark_replay.DSparkReplayTests.test_markov_head_runs_each_full_vocab_projection_on_each_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 155, in test_markov_head_runs_each_full_vocab_projection_on_each_rank
+    self.assertEqual(w["flops_by_op"]["markov_head"],2*5*256*129280*8)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'markov_head'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+FAILED (errors=1)

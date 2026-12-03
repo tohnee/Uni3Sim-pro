@@ -31,6 +31,9 @@ OPS = (
 
 
 def plan(a):
+    k = getattr(a, "dspark_k", 0)
+    if not 0 <= k <= text_config()["dspark_block_size"]:
+        raise ValueError("DSpark width exceeds the 1017 checkpoint")
     h100 = a.target == "h100-sxm-80gb"
     placement = a.engram_placement
     if placement == "auto":
@@ -76,8 +79,26 @@ def plan(a):
         "--gpu-memory-utilization",
         "0.92",
     ]
+    if k:
+        cmd += [
+            "--speculative-config",
+            json.dumps(
+                {
+                    "method": "dspark",
+                    "num_speculative_tokens": k,
+                    "draft_sample_method": "probabilistic",
+                    "rejection_sample_method": "block",
+                    "enable_adaptive_verification": False,
+                }
+            ),
+        ]
     if os.environ.get("UNI3SIM_DS41_JOURNAL"):
-        cmd += ["--scheduler-cls", "uni3sim_pro.ds41_scheduler.DS41TraceScheduler"]
+        observer = (
+            "uni3sim_pro.dspark_scheduler.DSparkTraceScheduler"
+            if k
+            else "uni3sim_pro.ds41_scheduler.DS41TraceScheduler"
+        )
+        cmd += ["--scheduler-cls", observer]
     return {
         "source_kind": "launch_plan",
         "model": MODEL,
@@ -86,13 +107,14 @@ def plan(a):
         "world_size": a.tp,
         "prefill_policy": "reference",
         "gpu_model_runner": "vllm.v1.worker.gpu.model_runner.GPUModelRunner",
-        "speculative_decoding": False,
+        "speculative_decoding": bool(k),
+        **({"dspark_k": k} if k else {}),
         "nominal_total_GB": a.tp * CATALOG[a.target]["nominal_gb"],
         "published_recipe_GB": 614,
         "engram_placement": placement,
         "full_model_status": status,
         "hardware_run_performed": False,
-        "microbenchmarks": list(OPS),
+        "microbenchmarks": list(OPS) + (list(DRAFT_OPS) if k else []),
         "serve_argv": cmd,
         "serve_env": {
             "VLLM_USE_RUST_FRONTEND": "0",
@@ -194,6 +216,100 @@ def sparse(query, cache, ids):
     return probs.to(query.dtype) @ gathered
 
 
+DRAFT_OPS = (
+    "dspark_context_projection",
+    "dspark_context_wkv",
+    "dspark_markov_replicated",
+    "dspark_draft_router",
+    "dspark_verify_greedy",
+    "dspark_overwrite_suffix",
+)
+
+
+def greedy_prefix_lengths(proposed, target):
+    return proposed.eq(target).int().cumprod(dim=-1).sum(-1)
+
+
+def write_next_kv(pages, accepted, values):
+    """Row zero contains the pending anchor, then come the accepted draft rows."""
+    import torch
+
+    row = torch.arange(len(accepted), device=pages.device)
+    index = accepted + 1
+    pages[row, index] = values
+    return pages[row, index].unsqueeze(1)
+
+
+def draft_fragments(torch, a, cfg, cpu):
+    """Isolate dense, routing, verifier and KV rewrite fragments, with resident buffers."""
+    device = "cpu" if cpu else "cuda"
+    dtype = torch.float32 if cpu else torch.bfloat16
+    hidden = 64 if cpu else cfg["hidden_size"]
+    kv_dim = 16 if cpu else cfg["head_dim"]
+    vocab = 1024 if cpu else cfg["vocab_size"]
+    taps, rank = cfg["dspark_target_layer_ids"], cfg["dspark_markov_rank"]
+    stages = cfg["num_nextn_predict_layers"]
+    b, k = a.rows, a.dspark_k
+    # These four draft operators have replicated weights in vLLM 0.34.0.
+    generator = torch.Generator(device=device).manual_seed(1017)
+
+    def rand(*dims):
+        return torch.randn(dims, device=device, dtype=dtype, generator=generator)
+
+    tap_inputs, proj = (
+        rand(b, len(taps) * hidden),
+        rand(len(taps) * hidden, hidden),
+    )
+    kv_inputs, kv_weight = rand(b, hidden), rand(hidden, stages * kv_dim)
+    markov_ids = torch.arange(b * k, device=device).reshape(b, k) % vocab
+    embedding, markov = rand(vocab, rank), rand(rank, vocab)
+    draft_inputs, gate = (
+        rand(b, k, hidden).float(),
+        rand(hidden, cfg["dspark_n_routed_experts"]).float(),
+    )
+    bias = rand(cfg["dspark_n_routed_experts"]).float()
+    proposed = torch.arange(k, device=device).expand(b, -1)
+    row = torch.arange(b, device=device)
+    end = row % (k + 1)
+    truth = torch.where(proposed < end[:, None], proposed, proposed + 1)
+    # At the first unretained position overwrite with KV from the next round.
+    # This checks and times an indexed local write, not physical allocator release.
+    pages, new_kv = (
+        rand(b, k + 2, kv_dim),
+        torch.zeros(b, kv_dim, dtype=dtype, device=device),
+    )
+
+    ops = {
+        "dspark_context_projection": lambda: tap_inputs @ proj,
+        "dspark_context_wkv": lambda: (kv_inputs @ kv_weight).view(b, stages, kv_dim),
+        "dspark_markov_replicated": lambda: torch.stack(
+            [embedding[markov_ids[:, i]] @ markov for i in range(k)], dim=1
+        ),
+        "dspark_draft_router": lambda: routing(
+            draft_inputs @ gate,
+            bias,
+            cfg["dspark_num_experts_per_tok"],
+            cfg["routed_scaling_factor"],
+        )[1],
+        "dspark_verify_greedy": lambda: greedy_prefix_lengths(proposed, truth),
+        "dspark_overwrite_suffix": lambda: write_next_kv(pages, end, new_kv),
+    }
+    dims = {
+        "tap_layers": taps,
+        "markov_rank": rank,
+        "markov_vocab_per_rank": vocab,
+        "main_proj_shape_per_rank": list(proj.shape),
+        "context_wkv_shape_per_rank": list(kv_weight.shape),
+        "draft_router_shape_per_rank": list(gate.shape),
+        "context_and_markov_dtype": str(dtype),
+        "router_dtype": str(gate.dtype),
+        "hidden": hidden,
+        "kv_dim": kv_dim,
+        "width": k,
+    }
+    return ops, dims
+
+
 def functions(torch, dist, a, cfg, cpu):
     from itertools import cycle
 
@@ -201,7 +317,8 @@ def functions(torch, dist, a, cfg, cpu):
 
     device = torch.device("cpu" if cpu else "cuda")
     dtype = torch.float32 if cpu else torch.bfloat16
-    b, q = a.rows, a.queries if a.phase == "prefill" else 1
+    k = getattr(a, "dspark_k", 0)
+    b, q = a.rows, a.queries if a.phase == "prefill" else 1 + k
     n = a.context
     lower_n = n // 2
     # CPU validation keeps real head counts and shortlist semantics with narrower matrices.
@@ -369,6 +486,9 @@ def functions(torch, dist, a, cfg, cpu):
         "warmup": 0 if cpu else a.warmup,
         "samples": 1 if cpu else a.repeats,
     }
+    if k:
+        extra, dims["dspark"] = draft_fragments(torch, a, cfg, cpu)
+        ops.update(extra)
     return ops, dims, collective
 
 
@@ -395,12 +515,13 @@ def main(argv=None):
     parser.add_argument("--budget", type=int, default=512)
     parser.add_argument("--max-seqs", type=int, default=4)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--dspark-k", type=int, choices=range(6), default=0)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     a = parser.parse_args(argv)
     if (
         min(a.rows, a.queries, a.table_rows, a.repeats, a.max_len, a.max_seqs) < 1
         or a.warmup < 0
-        or a.context <= (a.queries if a.phase == "prefill" else 1)
+        or a.context <= (a.queries if a.phase == "prefill" else 1 + a.dspark_k)
         or a.max_seqs > a.budget
         or not 1 <= a.port <= 65535
     ):
@@ -426,9 +547,11 @@ def main(argv=None):
         import torch
         from vllm import ModelRegistry
 
-        if (
-            version("vllm") != "0.34.0"
-            or "DeepseekV41ForCausalLM" not in ModelRegistry.get_supported_archs()
+        architectures = {"DeepseekV41ForCausalLM"}
+        if a.dspark_k:
+            architectures.add("DSparkV41DraftModel")
+        if version("vllm") != "0.34.0" or not architectures.issubset(
+            ModelRegistry.get_supported_archs()
         ):
             parser.error("use vLLM 0.34.0 with native DeepseekV41ForCausalLM")
         report.update(

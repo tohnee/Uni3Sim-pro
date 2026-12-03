@@ -1,0 +1,9 @@
+test_mid_round_limit_keeps_native_and_emitted_views (tests.test_dspark_pair.DSPairTests.test_mid_round_limit_keeps_native_and_emitted_views) ... ok
+test_native_verifier_before_stop_and_native_kv_watermark (tests.test_dspark_pair.DSPairTests.test_native_verifier_before_stop_and_native_kv_watermark) ... ok
+test_pair_uses_identical_planned_arrivals_and_keeps_both_output_streams (tests.test_dspark_pair.DSPairTests.test_pair_uses_identical_planned_arrivals_and_keeps_both_output_streams) ... ok
+test_rejects_tampered_kv_sample_ids_and_mixed_requests (tests.test_dspark_pair.DSPairTests.test_rejects_tampered_kv_sample_ids_and_mixed_requests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK

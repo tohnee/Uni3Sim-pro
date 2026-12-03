@@ -1,0 +1,50 @@
+test_eos_inside_accepted_prefix_differs_from_sampler_rollback (tests.test_dspark_state.DSparkStateTests.test_eos_inside_accepted_prefix_differs_from_sampler_rollback) ... FAIL
+test_invalid_inputs_do_not_partially_advance (tests.test_dspark_state.DSparkStateTests.test_invalid_inputs_do_not_partially_advance) ... FAIL
+test_length_cap_and_one_token_prefill (tests.test_dspark_state.DSparkStateTests.test_length_cap_and_one_token_prefill) ... FAIL
+test_rejected_suffix_is_never_reused_in_shared_kv_or_ring (tests.test_dspark_state.DSparkStateTests.test_rejected_suffix_is_never_reused_in_shared_kv_or_ring) ... FAIL
+test_rejection_uses_explicit_count_not_token_equality (tests.test_dspark_state.DSparkStateTests.test_rejection_uses_explicit_count_not_token_equality) ... FAIL
+
+======================================================================
+FAIL: test_eos_inside_accepted_prefix_differs_from_sampler_rollback (tests.test_dspark_state.DSparkStateTests.test_eos_inside_accepted_prefix_differs_from_sampler_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_state.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_state"),
+AssertionError: unexpectedly None : missing DSpark commit and rollback implementation
+
+======================================================================
+FAIL: test_invalid_inputs_do_not_partially_advance (tests.test_dspark_state.DSparkStateTests.test_invalid_inputs_do_not_partially_advance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_state.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_state"),
+AssertionError: unexpectedly None : missing DSpark commit and rollback implementation
+
+======================================================================
+FAIL: test_length_cap_and_one_token_prefill (tests.test_dspark_state.DSparkStateTests.test_length_cap_and_one_token_prefill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_state.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_state"),
+AssertionError: unexpectedly None : missing DSpark commit and rollback implementation
+
+======================================================================
+FAIL: test_rejected_suffix_is_never_reused_in_shared_kv_or_ring (tests.test_dspark_state.DSparkStateTests.test_rejected_suffix_is_never_reused_in_shared_kv_or_ring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_state.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_state"),
+AssertionError: unexpectedly None : missing DSpark commit and rollback implementation
+
+======================================================================
+FAIL: test_rejection_uses_explicit_count_not_token_equality (tests.test_dspark_state.DSparkStateTests.test_rejection_uses_explicit_count_not_token_equality)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_state.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.dspark_state"),
+AssertionError: unexpectedly None : missing DSpark commit and rollback implementation
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

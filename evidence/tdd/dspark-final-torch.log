@@ -1,0 +1,12 @@
+test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank (tests.dspark_torch_checks.SparkOperatorTests.test_draft_fragments_use_checkpoint_taps_experts_and_markov_rank) ... ok
+test_first_mismatch_and_stop_clip_leave_only_committed_rows_visible (tests.dspark_torch_checks.SparkOperatorTests.test_first_mismatch_and_stop_clip_leave_only_committed_rows_visible) ... ok
+test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor (tests.dspark_torch_checks.SparkOperatorTests.test_replay_writer_overwrites_first_rejected_row_and_preserves_anchor) ... ok
+test_biased_topk_weights_come_from_unbiased_scores (tests.ds41_torch_checks.ProbeNumerics.test_biased_topk_weights_come_from_unbiased_scores) ... ok
+test_candidate_partial_tail_and_rerank_on_same_k (tests.ds41_torch_checks.ProbeNumerics.test_candidate_partial_tail_and_rerank_on_same_k) ... ok
+test_sparse_attention_is_row_private_and_reuses_published_positions (tests.ds41_torch_checks.ProbeNumerics.test_sparse_attention_is_row_private_and_reuses_published_positions) ... ok
+test_upper_source_has_one_position_per_token_and_lower_one_per_pair (tests.ds41_torch_checks.ProbeNumerics.test_upper_source_has_one_position_per_token_and_lower_one_per_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.090s
+
+OK

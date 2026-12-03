@@ -1,0 +1,11 @@
+{"kind": "meta", "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518", "world_size": 8, "dspark_k": 5, "session_id": "12363f40ce3c4f548f0494c0931d197a"}
+{"kind": "draft", "after_batch": 1, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-a-0", "drafted_ids": [9, 110, 11, 12, 13], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 2, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-a-0", "drafted_ids": [11, 12, 13, 14], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 3, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-a-0", "drafted_ids": [110, 110, 110, 110, 110], "disposition": "terminal", "eligible_for_next_verify": false}
+{"kind": "draft", "after_batch": 4, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-b-0", "drafted_ids": [9, 110, 11, 12, 13], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 5, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-b-0", "drafted_ids": [11, 12, 13, 14, 15], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 6, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-b-0", "drafted_ids": [17, 18], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 7, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-b-0", "drafted_ids": [110, 110, 110, 110, 110], "disposition": "terminal", "eligible_for_next_verify": false}
+{"kind": "draft", "after_batch": 8, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-c-0", "drafted_ids": [9, 110, 11, 12, 13], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 9, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-c-0", "drafted_ids": [11, 12, 13, 14], "disposition": "next_verify", "eligible_for_next_verify": true}
+{"kind": "draft", "after_batch": 10, "id": "cmpl-ds41ecbbf5f327c44e1aa36062a9b2a96271-c-0", "drafted_ids": [110, 110, 110, 110, 110], "disposition": "terminal", "eligible_for_next_verify": false}

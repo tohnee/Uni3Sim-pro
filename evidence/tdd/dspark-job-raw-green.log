@@ -1,0 +1,6 @@
+test_public_jobs_stream_bursts_then_pair_two_independent_modes (tests.test_dspark_session.SparkSessionTests.test_public_jobs_stream_bursts_then_pair_two_independent_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.178s
+
+OK

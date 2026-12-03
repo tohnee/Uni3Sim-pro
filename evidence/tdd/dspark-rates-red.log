@@ -1,0 +1,18 @@
+F
+======================================================================
+FAIL: test_public_jobs_stream_bursts_then_pair_two_independent_modes (tests.test_dspark_session.SparkSessionTests.test_public_jobs_stream_bursts_then_pair_two_independent_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_session.py", line 115, in test_public_jobs_stream_bursts_then_pair_two_independent_modes
+    execute([sys.executable,"-m","uni3sim_pro.dspark_pair","--off",str(run/"off-observed"),
+  File "<project>/tests/test_dspark_session.py", line 60, in execute
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : usage: dspark_pair.py [-h] --off OFF --on ON [--off-control OFF_CONTROL]
+                      [--on-control ON_CONTROL] --out OUT
+dspark_pair.py: error: unrecognized arguments: --rates <temp>
+
+
+----------------------------------------------------------------------
+Ran 1 test in 3.195s
+
+FAILED (failures=1)

@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "modality": "text",
+  "source_kind": "synthetic_fixture",
+  "speculative_tokens": 5,
+  "requests": [
+    {
+      "id": "a",
+      "at_ns": 0,
+      "prompt_ids": [
+        10,
+        11,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "output_ids": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "b",
+      "at_ns": 0,
+      "prompt_ids": [
+        12,
+        13,
+        14
+      ],
+      "output_ids": [
+        40,
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "c",
+      "at_ns": 9000000,
+      "prompt_ids": [
+        14,
+        15
+      ],
+      "output_ids": [
+        52,
+        53
+      ]
+    }
+  ],
+  "drafts": {
+    "a": [
+      {
+        "proposed_ids": [
+          21,
+          90,
+          91,
+          92,
+          93
+        ],
+        "accepted_count": 1,
+        "sampled_id": 22
+      },
+      {
+        "proposed_ids": [
+          23,
+          24,
+          25
+        ],
+        "accepted_count": 3,
+        "sampled_id": 26
+      },
+      {
+        "proposed_ids": [],
+        "accepted_count": 0,
+        "sampled_id": 27
+      }
+    ],
+    "b": [
+      {
+        "proposed_ids": [
+          80,
+          81
+        ],
+        "accepted_count": 0,
+        "sampled_id": 42
+      },
+      {
+        "proposed_ids": [
+          43,
+          44,
+          90
+        ],
+        "accepted_count": 2,
+        "sampled_id": 45
+      }
+    ],
+    "c": [
+      {
+        "proposed_ids": [],
+        "accepted_count": 0,
+        "sampled_id": 53
+      }
+    ]
+  },
+  "drafter_after": {
+    "a": {
+      "7": [
+        21,
+        90,
+        91,
+        92,
+        93
+      ],
+      "9": [
+        23,
+        24,
+        25,
+        35,
+        36
+      ],
+      "14": [
+        68,
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    "b": {
+      "3": [
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "4": [
+        43,
+        44,
+        90,
+        91,
+        92
+      ]
+    },
+    "c": {}
+  },
+  "schedules": {
+    "off": [
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 0,
+            "scheduled": 3
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 3,
+            "scheduled": 4
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 7,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 8,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 9,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 10,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 11,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 12,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 13,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 0,
+            "scheduled": 3
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 3,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 4,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 5,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "c",
+            "before": 0,
+            "scheduled": 2
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "c",
+            "before": 2,
+            "scheduled": 1
+          }
+        ]
+      }
+    ],
+    "on": [
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 0,
+            "scheduled": 3
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 3,
+            "scheduled": 4
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 7,
+            "scheduled": 6
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 9,
+            "scheduled": 4
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "a",
+            "before": 13,
+            "scheduled": 1
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 0,
+            "scheduled": 3
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 3,
+            "scheduled": 3
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "b",
+            "before": 4,
+            "scheduled": 4
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "c",
+            "before": 0,
+            "scheduled": 2
+          }
+        ]
+      },
+      {
+        "members": [
+          {
+            "id": "c",
+            "before": 2,
+            "scheduled": 1
+          }
+        ]
+      }
+    ]
+  }
+}

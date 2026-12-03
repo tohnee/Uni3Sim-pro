@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_public_jobs_stream_bursts_then_pair_two_independent_modes (tests.test_dspark_session.SparkSessionTests.test_public_jobs_stream_bursts_then_pair_two_independent_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_session.py", line 30, in test_public_jobs_stream_bursts_then_pair_two_independent_modes
+    execute(["bash","scripts/dspark-paired.slurm","h20-sxm-141gb","4",str(run),"3",
+  File "<project>/tests/test_dspark_session.py", line 28, in execute
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 127 != 0 : bash: scripts/dspark-paired.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

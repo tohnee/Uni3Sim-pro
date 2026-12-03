@@ -1,5 +1,7 @@
 # Uni3Sim-pro
 
+**DeepSeek-V4.1-Flash-1017 已支持 DSpark 投机解码对照。** 固定到达、prompt 和输出预算，在每个开关下分别执行固定回放和按 token 预算的自由调度。逐请求保留 drafter 回报、实际送验、接受前缀、首拒、bonus／补偿、最终交付及回滚游标。CPU 已运行 TP4/TP8、独立 HTTP 对照和概率验证器。GPU 上的接受率、物理 KV 状态及服务性能留待校准。[四组 CPU 结果](docs/DSpark四组回放.md) · [验证与回滚](docs/DSpark验证与回滚.md) · [四卡／八卡离线作业](docs/DSpark集群校准.md) · [完整工程下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-dspark)
+
 2026-12-03，**DeepSeek-V4.1-Flash-1017** 已接入 TP4/TP8 纯文本、无投机解码回放。固定与自由调度共用逐请求 token 和到达时间，分别核算 prefill、decode、CSA2 共享状态、Engram 主机读取与 MoE 路由。在 CPU 验证了 4/8 进程微基准、跨 chunk 长提示和独立 HTTP 会话。H20/H100 的完整模型容量条件和待测性能列在集群手册中。[CPU 结果与复现](docs/DeepSeek-1017复现与评估.md) · [H20/H100 作业命令](docs/DeepSeek集群环境.md) · [整包下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-deepseek-1017)
 
 2026-12-03，新增 **GLM-5.3-Flash 纯文本、无投机解码** 的 TP4/TP8 固定回放与自由调度，分别建模 KDA、稀疏 MLA、MoE 专家路由。CPU 已验证四/八进程数值通信及 HTTP 请求到调度回放的完整链路。H20 141GB ×4/×8、H100 80GB ×8 提供完整模型作业，H100 ×4 提供微基准。H20/H100 的实际性能待测。[集群命令与判读](docs/GLM-5.3-Flash校准.md) · [CPU 验证证据](evidence/glm) · [导入实测专家路由](docs/GLM路由导入.md) · [DeepSeek-V4.1-Flash 第二阶段](docs/DeepSeek-V4.1-Flash二阶段.md)

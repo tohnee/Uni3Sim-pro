@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_saturated_engine_does_not_admit_a_third_unfinished_request (tests.test_dspark_replay.DSparkReplayTests.test_saturated_engine_does_not_admit_a_third_unfinished_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_dspark_replay.py", line 101, in test_saturated_engine_does_not_admit_a_third_unfinished_request
+    self.assertEqual([m["id"] for m in second],["a"])
+AssertionError: Lists differ: ['a', 'c'] != ['a']
+
+First list contains 1 additional elements.
+First extra element 1:
+'c'
+
+- ['a', 'c']
++ ['a']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.096s
+
+FAILED (failures=1)
