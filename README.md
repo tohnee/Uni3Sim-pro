@@ -1,5 +1,7 @@
 # Uni3Sim-pro
 
+**2026-12-04 三项代码审计。** 报告给出 H20/H100 上机前应修的 Engram 每 rank 查表量、控制组输出配对和 TP2 时间校验，并复现八卡 AllGather 的候选排序反转。[审计结果、CPU 反例与验收顺序](docs/架构存储互联代码审计-2026-12-04.md)
+
 **H20×8 / H100×8 的 DSpark 主机 Engram 校准**已提供离线一键作业，按 rank 记录目标计算、采样与草稿阶段，并把逐轮逻辑 KV 游标与客户端收到的 token 对齐。两款卡分别做训练和独立留出，保留无观察钩子客户端对照。CPU 合成与回环证据已归档，GPU 性能待测。[请求级 TPOT 分解与一键命令](docs/Hopper八卡DSpark校准.md) · [工程下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-dspark-hopper)
 
 **DeepSeek-V4.1-Flash-1017 已支持 DSpark 投机解码对照。** 固定到达、prompt 和输出预算，在每个开关下分别执行固定回放和按 token 预算的自由调度。逐请求保留 drafter 回报、实际送验、接受前缀、首拒、bonus／补偿、最终交付及回滚游标。CPU 已运行 TP4/TP8、独立 HTTP 对照和概率验证器。GPU 上的接受率、物理 KV 状态及服务性能留待校准。[四组 CPU 结果](docs/DSpark四组回放.md) · [验证与回滚](docs/DSpark验证与回滚.md) · [四卡／八卡离线作业](docs/DSpark集群校准.md) · [完整工程下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.03-dspark)
