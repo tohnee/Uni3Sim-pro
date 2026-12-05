@@ -1,0 +1,14 @@
+test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch (tests.test_admission.HookTest.test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch) ... FAIL
+
+======================================================================
+FAIL: test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch (tests.test_admission.HookTest.test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_admission.py", line 48, in test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch
+    self.assertIn("admissions",a)
+AssertionError: 'admissions' not found in {'source_kind': 'native_scheduler', 'model': 'fixture', 'revision': 'rev', 'session_id': 'test', 'clock_domain': '64c0c788-923a-4865-807a-d857b57fd032', 'world_size': 8, 'batch_index': 0, 'members': [{'id': 'a', 'before': 0, 'scheduled': 1}], 'schedule_begin_ns': 4242329634644750, 'schedule_ns': 4242329634644958, 'update_begin_ns': 4242329634652041, 'update_end_ns': 4242329634652291}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

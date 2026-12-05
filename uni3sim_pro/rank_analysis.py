@@ -547,7 +547,19 @@ def analyze_session(folder, small_bytes=65536):
     diag = diagnose(
         bs, ws, rep["fixed"]["steps"], rep["free"]["steps"], issued, origin, small_bytes
     )
+    from . import admission
+
+    enqueues = admission.join(scheduler, client["engine_ids"], issued, origin)
     return dict(
+        **(
+            {
+                "admission": admission.diagnose(
+                    enqueues, bs, cli, trace, rep, opts, origin
+                )
+            }
+            if enqueues
+            else {}
+        ),
         schema=1,
         **meta,
         target=target,
@@ -568,7 +580,11 @@ def analyze_session(folder, small_bytes=65536):
             "overlap": "interval union intersection per rank, scope concurrency only",
             "dispatch": "rank samples per operation, size and observed API backend",
             "ordinal_pairs": "candidate matches only when kind/input/participants sequences agree",
-            "issue_candidates": "client issue times, server admission timestamps unavailable",
+            "issue_candidates": (
+                "client issue times, see admission section for enqueue observations"
+                if enqueues
+                else "client issue times, server admission timestamps unavailable"
+            ),
             "control": "uses independent actual issues, known output IDs and default structural replay",
         },
         diagnosis=diag,

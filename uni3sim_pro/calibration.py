@@ -351,7 +351,7 @@ def free_replay(raw, client, costs, backend, *, price_members=None):
         row.update(chunks=[], steps=[])
         requests.append(
             RequestSpec(
-                row["issue_ns"] / 1e9,
+                row.get("admitted_ns", row["issue_ns"]) / 1e9,
                 r["id"],
                 row["input_tokens"],
                 r["output_tokens"],

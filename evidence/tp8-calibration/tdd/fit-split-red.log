@@ -1,0 +1,38 @@
+test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate) ... ok
+test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch) ... ok
+test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call) ... ok
+test_identical_shapes_freeze_scale_and_outliers_do_not_move_median (tests.test_tp8_fit.ScaleTest.test_identical_shapes_freeze_scale_and_outliers_do_not_move_median) ... ok
+test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price (tests.test_tp8_fit.ScaleTest.test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price) ... ok
+test_scale_fit_requires_multiple_finite_targets (tests.test_tp8_fit.ScaleTest.test_scale_fit_requires_multiple_finite_targets) ... ok
+test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime (tests.test_tp8_fit.SplitTest.test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime) ... ERROR
+test_holdout_prompt_and_session_disjoint_even_after_renaming (tests.test_tp8_fit.SplitTest.test_holdout_prompt_and_session_disjoint_even_after_renaming) ... ERROR
+test_scores_report_deterioration_without_dividing_by_zero (tests.test_tp8_fit.SplitTest.test_scores_report_deterioration_without_dividing_by_zero) ... ERROR
+
+======================================================================
+ERROR: test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime (tests.test_tp8_fit.SplitTest.test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 103, in test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime
+    from uni3sim_pro.tp8_fit import validate_split,seal
+ImportError: cannot import name 'validate_split' from 'uni3sim_pro.tp8_fit' (<project>/uni3sim_pro/tp8_fit.py)
+
+======================================================================
+ERROR: test_holdout_prompt_and_session_disjoint_even_after_renaming (tests.test_tp8_fit.SplitTest.test_holdout_prompt_and_session_disjoint_even_after_renaming)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 116, in test_holdout_prompt_and_session_disjoint_even_after_renaming
+    from uni3sim_pro.tp8_fit import validate_split,seal
+ImportError: cannot import name 'validate_split' from 'uni3sim_pro.tp8_fit' (<project>/uni3sim_pro/tp8_fit.py)
+
+======================================================================
+ERROR: test_scores_report_deterioration_without_dividing_by_zero (tests.test_tp8_fit.SplitTest.test_scores_report_deterioration_without_dividing_by_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 124, in test_scores_report_deterioration_without_dividing_by_zero
+    from uni3sim_pro.tp8_fit import errors
+ImportError: cannot import name 'errors' from 'uni3sim_pro.tp8_fit' (<project>/uni3sim_pro/tp8_fit.py)
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.040s
+
+FAILED (errors=3)

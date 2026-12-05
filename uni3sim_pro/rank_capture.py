@@ -53,6 +53,7 @@ class Recorder:
 
     def configure_profiler(self, batches, folder, factory, annotate):
         self.profile_batches = set(batches)
+        self.meta["profiler_batches"] = sorted(self.profile_batches)
         self.profile_folder = folder
         self.profile_factory = factory
         self.annotate = annotate
@@ -145,6 +146,12 @@ class Recorder:
             path.touch(exist_ok=False)
             self.profile.export_chrome_trace(str(path))
             result["profiler_trace"] = name
+            import hashlib
+
+            with path.open("rb") as stream:
+                result["profiler_sha256"] = hashlib.file_digest(
+                    stream, "sha256"
+                ).hexdigest()
             self.profile = None
         self.start = None
         self.batch_index += 1
@@ -528,6 +535,7 @@ class RankWorkerMixin:
             world_size=tp,
             device_uuid=props.uuid,
         )
+        rec.meta["device_index"] = getattr(self.device, "index", None)
         profiler = os.environ.get("UNI3SIM_RANK_PROFILE_BATCHES")
         if profiler:
             from torch.profiler import ProfilerActivity, profile, record_function

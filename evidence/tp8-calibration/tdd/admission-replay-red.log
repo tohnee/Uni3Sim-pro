@@ -1,0 +1,33 @@
+test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch (tests.test_admission.HookTest.test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch) ... ok
+test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues (tests.test_admission.ReplayTest.test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues) ... FAIL
+test_missing_extra_negative_or_noninteger_delay_is_invalid (tests.test_admission.ReplayTest.test_missing_extra_negative_or_noninteger_delay_is_invalid) ... FAIL
+test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence (tests.test_admission.ReplayTest.test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence) ... FAIL
+
+======================================================================
+FAIL: test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues (tests.test_admission.ReplayTest.test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_admission.py", line 68, in setUp
+    self.assertIsNotNone(util.find_spec("uni3sim_pro.admission"), "missing admission replay")
+AssertionError: unexpectedly None : missing admission replay
+
+======================================================================
+FAIL: test_missing_extra_negative_or_noninteger_delay_is_invalid (tests.test_admission.ReplayTest.test_missing_extra_negative_or_noninteger_delay_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_admission.py", line 68, in setUp
+    self.assertIsNotNone(util.find_spec("uni3sim_pro.admission"), "missing admission replay")
+AssertionError: unexpectedly None : missing admission replay
+
+======================================================================
+FAIL: test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence (tests.test_admission.ReplayTest.test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_admission.py", line 68, in setUp
+    self.assertIsNotNone(util.find_spec("uni3sim_pro.admission"), "missing admission replay")
+AssertionError: unexpectedly None : missing admission replay
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=3)

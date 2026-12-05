@@ -49,6 +49,23 @@ class RankSchedulerMixin:
     _rank_pending = None
     _rank_index = 0
 
+    def _enqueue_waiting_request(self, request):
+        # Both pinned schedulers enqueue a new request before publishing it in
+        # self.requests. Resuming an existing request does not reset admission.
+        if request.request_id in self.requests:
+            return super()._enqueue_waiting_request(request)
+        begin = monotonic_ns()
+        result = super()._enqueue_waiting_request(request)
+        admitted = monotonic_ns()
+        self.__dict__.setdefault("_rank_admissions", []).append(
+            {
+                "id": request.request_id,
+                "enqueue_begin_ns": begin,
+                "admitted_ns": admitted,
+            }
+        )
+        return result
+
     def schedule(self, *args, **kwargs):
         begin = monotonic_ns()
         output = super().schedule(*args, **kwargs)
@@ -58,7 +75,13 @@ class RankSchedulerMixin:
                 raise ValueError(
                     "overlapping schedules exceed synchronous rank contract"
                 )
-            self._rank_pending = (output, members(output), begin, stamp)
+            self._rank_pending = (
+                output,
+                members(output),
+                begin,
+                stamp,
+                self.__dict__.pop("_rank_admissions", []),
+            )
         return output
 
     def update_from_output(self, scheduler_output, model_runner_output):
@@ -66,7 +89,7 @@ class RankSchedulerMixin:
             return super().update_from_output(scheduler_output, model_runner_output)
         if self._rank_pending is None or self._rank_pending[0] is not scheduler_output:
             raise ValueError("batch identity mismatch on scheduler update")
-        _, batch, begin, stamp = self._rank_pending
+        _, batch, begin, stamp, admissions = self._rank_pending
         update_begin = monotonic_ns()
         result = super().update_from_output(scheduler_output, model_runner_output)
         update_end = monotonic_ns()
@@ -80,6 +103,7 @@ class RankSchedulerMixin:
             "world_size": self.vllm_config.parallel_config.tensor_parallel_size,
             "batch_index": self._rank_index,
             "members": batch,
+            "admissions": admissions,
             "schedule_begin_ns": begin,
             "schedule_ns": stamp,
             "update_begin_ns": update_begin,

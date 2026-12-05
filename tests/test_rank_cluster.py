@@ -212,6 +212,15 @@ class Loopback(unittest.TestCase):
                         print(log.read_text())
                 self.assertEqual(task.returncode, 0, task.stderr)
                 obs, control = work / "observed", work / "control"
+                report = read(work / "rank-analysis.json")
+                admissions = report["admission"]["requests"]
+                self.assertEqual(
+                    {r["id"] for r in admissions},
+                    {r["id"] for r in read(obs / "trace.json")["requests"]},
+                )
+                for row in admissions:
+                    self.assertGreaterEqual(row["lag_ns"], 0)
+                    self.assertGreaterEqual(row["queue_ns"], 0)
                 self.assertFalse(
                     read(work / "comparison.json")["hardware_run_performed"]
                 )

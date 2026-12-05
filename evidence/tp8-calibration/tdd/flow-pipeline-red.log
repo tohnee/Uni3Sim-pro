@@ -1,0 +1,14 @@
+test_runs_independent_pairs_and_rejects_swapped_manifests (tests.test_tp8_flow.EndToEnd.test_runs_independent_pairs_and_rejects_swapped_manifests) ... FAIL
+
+======================================================================
+FAIL: test_runs_independent_pairs_and_rejects_swapped_manifests (tests.test_tp8_flow.EndToEnd.test_runs_independent_pairs_and_rejects_swapped_manifests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_flow.py", line 155, in test_runs_independent_pairs_and_rejects_swapped_manifests
+    self.assertTrue((folder/'report.json').is_file())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.122s
+
+FAILED (failures=1)

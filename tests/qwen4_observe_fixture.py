@@ -19,7 +19,10 @@ def make_observations(members):
     h.begin()
     for idxr in idx.values():
         idxr.call(
-            Tensor([blocks(*range(min((p + 1) // 4, 512))) for p in pos]), Tensor(pos)
+            Tensor(
+                [blocks(*range(max(0, (p + 1) // 4 - 512), (p + 1) // 4)) for p in pos]
+            ),
+            Tensor(pos),
         )
     for layer, router in enumerate(routers):
         router.capture_fn(

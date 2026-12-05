@@ -1,0 +1,17 @@
+test_blind_control_uses_frozen_training_lag_not_actual_holdout_lag (tests.test_tp8_fit.CalibrationTest.test_blind_control_uses_frozen_training_lag_not_actual_holdout_lag) ... ok
+test_control_timestamps_never_fit_parameters (tests.test_tp8_fit.CalibrationTest.test_control_timestamps_never_fit_parameters) ... ok
+test_excludes_profiled_training_and_unobserved_admission (tests.test_tp8_fit.CalibrationTest.test_excludes_profiled_training_and_unobserved_admission) ... ok
+test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate) ... ok
+test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch) ... ok
+test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call) ... ok
+test_identical_shapes_freeze_scale_and_outliers_do_not_move_median (tests.test_tp8_fit.ScaleTest.test_identical_shapes_freeze_scale_and_outliers_do_not_move_median) ... ok
+test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price (tests.test_tp8_fit.ScaleTest.test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price) ... ok
+test_scale_fit_requires_multiple_finite_targets (tests.test_tp8_fit.ScaleTest.test_scale_fit_requires_multiple_finite_targets) ... ok
+test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime (tests.test_tp8_fit.SplitTest.test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime) ... ok
+test_holdout_prompt_and_session_disjoint_even_after_renaming (tests.test_tp8_fit.SplitTest.test_holdout_prompt_and_session_disjoint_even_after_renaming) ... ok
+test_scores_report_deterioration_without_dividing_by_zero (tests.test_tp8_fit.SplitTest.test_scores_report_deterioration_without_dividing_by_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.547s
+
+OK

@@ -20,6 +20,22 @@ def message_backend(spec):
     """Build a reusable price function for isolated collective invocations."""
     if spec is None:
         return {"backend": "bandwidth"}, None
+    if isinstance(spec, dict) and spec.get("backend") == "tp8_sizes":
+        if set(spec) != {"backend", "prices"} or not isinstance(spec["prices"], list):
+            raise ValueError("expected exact TP8 prices")
+        lookup = {}
+        group = tuple(range(8))
+        for row in spec["prices"]:
+            key = (row["kind"], integer(row["input_bytes"], "message size", 1))
+            if key[0] not in ("all_reduce", "all_gather") or key in lookup:
+                raise ValueError("unknown or duplicate TP8 price")
+            lookup[key] = integer(row["ns"], "group duration", 1)
+        return (
+            spec,
+            lambda op: (
+                lookup.get((op.kind, op.payload_bytes)) if op.ranks == group else None
+            ),
+        )
     if not isinstance(spec, dict) or set(spec) - {"design", "backend", "seed"}:
         raise ValueError(
             "expected a message model with backend, design and optional seed"
@@ -69,7 +85,9 @@ class StateTimeline:
 
     def price(self, op):
         if self.message_price:
-            return self.message_price(op)
+            value = self.message_price(op)
+            if value is not None:
+                return value
         senders = 1 if op.kind in ("remote_read", "send_recv") else len(op.ranks)
         return ceil(op.logical_tx_bytes / (senders * self.rates["link_gbytes_s"]))
 

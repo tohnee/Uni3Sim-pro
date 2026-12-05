@@ -1,0 +1,6 @@
+test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.447s
+
+OK

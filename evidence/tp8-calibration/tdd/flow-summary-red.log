@@ -1,0 +1,14 @@
+test_writes_summary_from_verified_report_files (tests.test_tp8_flow.Summary.test_writes_summary_from_verified_report_files) ... FAIL
+
+======================================================================
+FAIL: test_writes_summary_from_verified_report_files (tests.test_tp8_flow.Summary.test_writes_summary_from_verified_report_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_flow.py", line 297, in test_writes_summary_from_verified_report_files
+    self.assertTrue(hasattr(c, "summary"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+FAILED (failures=1)

@@ -1,0 +1,54 @@
+test_2052_fixture_exercises_nonprefix_window (tests.test_tp8_acceptance.FixtureTest.test_2052_fixture_exercises_nonprefix_window) ... FAIL
+test_chunks_only_emit_after_prompt (tests.test_tp8_acceptance.FixtureTest.test_chunks_only_emit_after_prompt) ... ERROR
+test_worker_changes_dispatched_backend (tests.test_tp8_acceptance.FixtureTest.test_worker_changes_dispatched_backend) ... ERROR
+test_worker_profiles_correlated_kernels_and_binds_trace (tests.test_tp8_acceptance.FixtureTest.test_worker_profiles_correlated_kernels_and_binds_trace) ... ERROR
+
+======================================================================
+ERROR: test_chunks_only_emit_after_prompt (tests.test_tp8_acceptance.FixtureTest.test_chunks_only_emit_after_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 12, in test_chunks_only_emit_after_prompt
+    rows=list(verification_rounds(2055,4,0,budget=256))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: verification_rounds() got an unexpected keyword argument 'budget'
+
+======================================================================
+ERROR: test_worker_changes_dispatched_backend (tests.test_tp8_acceptance.FixtureTest.test_worker_changes_dispatched_backend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 37, in test_worker_changes_dispatched_backend
+    self.assertEqual(self.run_worker(Path(tmp),off)['events'][0]['backend'],backend)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 31, in run_worker
+    run(2,disabled)
+TypeError: run() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_worker_profiles_correlated_kernels_and_binds_trace (tests.test_tp8_acceptance.FixtureTest.test_worker_profiles_correlated_kernels_and_binds_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 42, in test_worker_profiles_correlated_kernels_and_binds_trace
+    row=self.run_worker(Path(tmp),False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 31, in run_worker
+    run(2,disabled)
+TypeError: run() takes 1 positional argument but 2 were given
+
+======================================================================
+FAIL: test_2052_fixture_exercises_nonprefix_window (tests.test_tp8_acceptance.FixtureTest.test_2052_fixture_exercises_nonprefix_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 21, in test_2052_fixture_exercises_nonprefix_window
+    self.assertEqual(layer[1],list(range(1,513)))
+AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,[2403 chars] 511] != [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13[2405 chars] 512]
+
+First differing element 0:
+0
+1
+
+Diff is 4026 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.036s
+
+FAILED (failures=1, errors=3)

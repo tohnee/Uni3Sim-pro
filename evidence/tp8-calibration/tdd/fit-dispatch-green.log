@@ -1,0 +1,8 @@
+test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate) ... ok
+test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch) ... ok
+test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.043s
+
+OK

@@ -12,9 +12,14 @@ from time import monotonic_ns
 from uni3sim_pro import glm_model
 
 
-def verification_rounds(prompt_len, output_len, k):
+def verification_rounds(prompt_len, output_len, k, *, budget=None):
     """Independent token fixture matching the client stream selected for both arms."""
-    yield 0, prompt_len, [], [8], prompt_len
+    start = 0
+    if budget and not k:
+        while prompt_len - start > budget:
+            yield start, budget, [], [], start + budget
+            start += budget
+    yield start, prompt_len - start, [], [8], prompt_len
     emitted = 1
     while emitted < output_len:
         before = prompt_len + emitted - 1
@@ -64,7 +69,7 @@ def main():
     recorder = None
     if capture_enabled:
         from tests.rank_loopback_workers import Fixture
-        recorder = Fixture(model, a.family)
+        recorder = Fixture(model, a.family, a.disable_custom_all_reduce)
     lock = Lock()
     sequence = count(1)
     timed = bool(
@@ -184,6 +189,9 @@ def main():
                 return
             name = "cmpl-" + self.headers["X-Request-Id"]
             req_id = name + "-0"
+            if recorder:
+                with lock:
+                    recorder.admit(req_id)
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()
@@ -194,7 +202,7 @@ def main():
                 self.wfile.flush()
 
             n = len(payload["prompt"])
-            rounds = list(verification_rounds(n, payload["max_tokens"], a.dspark_k))
+            rounds = list(verification_rounds(n, payload["max_tokens"], a.dspark_k, budget=a.budget))
             for index, (before, scheduled, proposed, out_ids, after) in enumerate(
                 rounds
             ):
@@ -254,6 +262,8 @@ def main():
                             },
                             bool(a.dspark_k),
                         )
+                if not out_ids:
+                    continue
                 frame(
                     {
                         "id": name,

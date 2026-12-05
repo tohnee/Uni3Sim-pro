@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "training": {
+    "contract": {
+      "target": "h20-sxm-141gb",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "hardware_run_performed": false,
+      "world_size": 8,
+      "options": {
+        "budget": 256,
+        "cap": 4,
+        "resource_timeline": true,
+        "rates": {
+          "compute_tflops": 100.0,
+          "hbm_gbytes_s": 1000.0,
+          "link_gbytes_s": 100.0,
+          "step_launch_ns": 1000,
+          "host_gbytes_s": 32.0
+        },
+        "engram_placement": "host",
+        "engram_cache_rows": 0,
+        "prefill_policy": "reference",
+        "state_limit_bytes": null
+      },
+      "disabled": false,
+      "warmup": true,
+      "launch_config_sha256": "aaec163cd052e2c117602cb62812ac750e5fded4cf5d2fcfdbc26d72b3f861dd"
+    },
+    "observed_session": "ab93cf88f17a48f29940858d9fda738f",
+    "control_session": "987e109c063f44f4af68a20c6ca28e77",
+    "plan_digest": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+    "prompt_digests": [
+      "42a43e42f6d93d5afa0cb3e66d2a6de219b5248811ee03b1435ce2f3342c04d2",
+      "a0638a5ac29cee060bee1e503dd985eb525e0e83d58788f6bd8653870174a7ef",
+      "f45c83708eea8dc9e375f9b5535724ac267c32a6620c37fb0254779fbffdf688"
+    ],
+    "workload_sha256": "c41e1abaa510ce2e869cf0422f7a6f53d7e0c1ba4a88899b8d00025d31d0703d",
+    "schedule_sha256": "c0e3ad9479b839f01633a3fe71957d9fdbac88306a3a4cf26903cb10541d6ce2"
+  },
+  "parameters": {
+    "rates": {
+      "compute_tflops": 6399.804693460283,
+      "hbm_gbytes_s": 63998.046934602826,
+      "link_gbytes_s": 100.0,
+      "step_launch_ns": 714794,
+      "host_gbytes_s": 32.0
+    },
+    "message_model": {
+      "backend": "tp8_sizes",
+      "prices": []
+    },
+    "admission_lag_ns": 16295667
+  },
+  "fit": {
+    "gpu_time_scale": 0.015625476837158203,
+    "scale_bounds": [
+      0.015625,
+      64
+    ],
+    "on_boundary": false,
+    "fit_scale": true,
+    "scope": "effective local GPU-time scale and launch on observed scheduler wall; unprofiled",
+    "targets_ns": [
+      3633334,
+      1314292,
+      848083,
+      1558667,
+      589458,
+      468291,
+      889417,
+      380333
+    ],
+    "baseline_ns": [
+      3607786,
+      2478993,
+      6793213,
+      2479171,
+      4689821,
+      2479189,
+      2479051,
+      2479071
+    ],
+    "calibrated_ns": [
+      821923,
+      773544,
+      963956,
+      773544,
+      869539,
+      773544,
+      773544,
+      773544
+    ],
+    "lag_samples": 3,
+    "messages": {
+      "expected_calls": 752,
+      "usable_group_samples": 0,
+      "coverage": []
+    },
+    "projection_max_abs_delta_ns": 0,
+    "target_sha256": "a49e2e39c6b4a77c056fda9d37a192e1424c370ce4ab4758a4819a143cc2d10d",
+    "control_metrics_used": false,
+    "holdout_used": false
+  },
+  "sha256": "7f36a925c9376d538b40a15010adacc02f0620d23efe07859ed139b471849ebd"
+}

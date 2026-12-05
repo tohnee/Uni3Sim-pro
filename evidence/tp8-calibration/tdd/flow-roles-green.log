@@ -1,0 +1,7 @@
+test_rejects_mismatched_arrival_plan_content (tests.test_tp8_flow.Roles.test_rejects_mismatched_arrival_plan_content) ... ok
+test_rejects_reused_session_and_capture_before_freeze (tests.test_tp8_flow.Roles.test_rejects_reused_session_and_capture_before_freeze) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.035s
+
+OK

@@ -1,0 +1,81 @@
+test_changed_sequence_disables_timing_pairs (tests.test_tp8_acceptance.DispatchTest.test_changed_sequence_disables_timing_pairs) ... ERROR
+test_counts_collectives_per_group_and_compares_slowest_rank (tests.test_tp8_acceptance.DispatchTest.test_counts_collectives_per_group_and_compares_slowest_rank) ... ERROR
+test_custom_off_hit_or_incorrect_gather_output_fails (tests.test_tp8_acceptance.DispatchTest.test_custom_off_hit_or_incorrect_gather_output_fails) ... ERROR
+test_default_fallback_does_not_prove_switch (tests.test_tp8_acceptance.DispatchTest.test_default_fallback_does_not_prove_switch) ... ERROR
+test_missing_or_unknown_ag_not_imputed (tests.test_tp8_acceptance.DispatchTest.test_missing_or_unknown_ag_not_imputed) ... ERROR
+test_rank_or_payload_divergence_forbids_pairing (tests.test_tp8_acceptance.DispatchTest.test_rank_or_payload_divergence_forbids_pairing) ... ERROR
+test_2052_fixture_exercises_nonprefix_window (tests.test_tp8_acceptance.FixtureTest.test_2052_fixture_exercises_nonprefix_window) ... ok
+test_chunks_only_emit_after_prompt (tests.test_tp8_acceptance.FixtureTest.test_chunks_only_emit_after_prompt) ... ok
+test_worker_changes_dispatched_backend (tests.test_tp8_acceptance.FixtureTest.test_worker_changes_dispatched_backend) ... ok
+test_worker_profiles_correlated_kernels_and_binds_trace (tests.test_tp8_acceptance.FixtureTest.test_worker_profiles_correlated_kernels_and_binds_trace) ... ok
+
+======================================================================
+ERROR: test_changed_sequence_disables_timing_pairs (tests.test_tp8_acceptance.DispatchTest.test_changed_sequence_disables_timing_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 108, in test_changed_sequence_disables_timing_pairs
+    self.assertEqual(self.run_switch(disabled=b)['first_sequence_mismatch']['index'],0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 62, in run_switch
+    from uni3sim_pro.tp8_acceptance import compare_switch
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_acceptance'
+
+======================================================================
+ERROR: test_counts_collectives_per_group_and_compares_slowest_rank (tests.test_tp8_acceptance.DispatchTest.test_counts_collectives_per_group_and_compares_slowest_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 66, in test_counts_collectives_per_group_and_compares_slowest_rank
+    r=self.run_switch()
+      ^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 62, in run_switch
+    from uni3sim_pro.tp8_acceptance import compare_switch
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_acceptance'
+
+======================================================================
+ERROR: test_custom_off_hit_or_incorrect_gather_output_fails (tests.test_tp8_acceptance.DispatchTest.test_custom_off_hit_or_incorrect_gather_output_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 77, in test_custom_off_hit_or_incorrect_gather_output_fails
+    self.assertEqual(self.run_switch(disabled=bundle())['all_reduce'],'fail')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 62, in run_switch
+    from uni3sim_pro.tp8_acceptance import compare_switch
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_acceptance'
+
+======================================================================
+ERROR: test_default_fallback_does_not_prove_switch (tests.test_tp8_acceptance.DispatchTest.test_default_fallback_does_not_prove_switch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 83, in test_default_fallback_does_not_prove_switch
+    self.assertEqual(self.run_switch(bundle(True))['all_reduce'],'unknown')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 62, in run_switch
+    from uni3sim_pro.tp8_acceptance import compare_switch
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_acceptance'
+
+======================================================================
+ERROR: test_missing_or_unknown_ag_not_imputed (tests.test_tp8_acceptance.DispatchTest.test_missing_or_unknown_ag_not_imputed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 93, in test_missing_or_unknown_ag_not_imputed
+    self.assertEqual(self.run_switch(b)['all_gather'],'unknown')
+                     ^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 62, in run_switch
+    from uni3sim_pro.tp8_acceptance import compare_switch
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_acceptance'
+
+======================================================================
+ERROR: test_rank_or_payload_divergence_forbids_pairing (tests.test_tp8_acceptance.DispatchTest.test_rank_or_payload_divergence_forbids_pairing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 98, in test_rank_or_payload_divergence_forbids_pairing
+    r=self.run_switch(b)
+      ^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 62, in run_switch
+    from uni3sim_pro.tp8_acceptance import compare_switch
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_acceptance'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.050s
+
+FAILED (errors=6)

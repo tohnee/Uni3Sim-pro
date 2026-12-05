@@ -1,0 +1,13 @@
+E
+======================================================================
+ERROR: test_table_shows_units_missing_data_and_signed_regressions (tests.test_tp8_summary.SummaryTest.test_table_shows_units_missing_data_and_signed_regressions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_summary.py", line 5, in test_table_shows_units_missing_data_and_signed_regressions
+    from uni3sim_pro.tp8_summary import render
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_summary'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

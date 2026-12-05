@@ -1,0 +1,24 @@
+test_builds_real_sku_plans_without_starting_servers_or_fitting (tests.test_tp8_flow.DryRun.test_builds_real_sku_plans_without_starting_servers_or_fitting) ... FAIL
+test_rejects_holdout_equality_even_with_new_ids_before_launch (tests.test_tp8_flow.DryRun.test_rejects_holdout_equality_even_with_new_ids_before_launch) ... FAIL
+
+======================================================================
+FAIL: test_builds_real_sku_plans_without_starting_servers_or_fitting (tests.test_tp8_flow.DryRun.test_builds_real_sku_plans_without_starting_servers_or_fitting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_flow.py", line 27, in test_builds_real_sku_plans_without_starting_servers_or_fitting
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 127 != 0 : bash: scripts/tp8-calibrate.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_rejects_holdout_equality_even_with_new_ids_before_launch (tests.test_tp8_flow.DryRun.test_rejects_holdout_equality_even_with_new_ids_before_launch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_flow.py", line 70, in test_rejects_holdout_equality_even_with_new_ids_before_launch
+    self.assertIn('holdout shares',p.stderr)
+AssertionError: 'holdout shares' not found in 'bash: scripts/tp8-calibrate.slurm: No such file or directory\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+FAILED (failures=2)

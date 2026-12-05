@@ -1,0 +1,9 @@
+test_2052_fixture_exercises_nonprefix_window (tests.test_tp8_acceptance.FixtureTest.test_2052_fixture_exercises_nonprefix_window) ... ok
+test_chunks_only_emit_after_prompt (tests.test_tp8_acceptance.FixtureTest.test_chunks_only_emit_after_prompt) ... ok
+test_worker_changes_dispatched_backend (tests.test_tp8_acceptance.FixtureTest.test_worker_changes_dispatched_backend) ... ok
+test_worker_profiles_correlated_kernels_and_binds_trace (tests.test_tp8_acceptance.FixtureTest.test_worker_profiles_correlated_kernels_and_binds_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.044s
+
+OK

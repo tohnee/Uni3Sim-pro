@@ -1,0 +1,42 @@
+test_blind_control_uses_frozen_training_lag_not_actual_holdout_lag (tests.test_tp8_fit.CalibrationTest.test_blind_control_uses_frozen_training_lag_not_actual_holdout_lag) ... ok
+test_control_timestamps_never_fit_parameters (tests.test_tp8_fit.CalibrationTest.test_control_timestamps_never_fit_parameters) ... ok
+test_excludes_profiled_training_and_unobserved_admission (tests.test_tp8_fit.CalibrationTest.test_excludes_profiled_training_and_unobserved_admission) ... ok
+test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate) ... ok
+test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch) ... ok
+test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call) ... ok
+test_end_to_end_known_cost_and_admission_generalize_to_unseen_length (tests.test_tp8_fit.ReplayTest.test_end_to_end_known_cost_and_admission_generalize_to_unseen_length) ... ERROR
+test_frozen_cli_runs_separate_stages_and_never_overwrites (tests.test_tp8_fit.ReplayTest.test_frozen_cli_runs_separate_stages_and_never_overwrites) ... ERROR
+test_identical_shapes_freeze_scale_and_outliers_do_not_move_median (tests.test_tp8_fit.ScaleTest.test_identical_shapes_freeze_scale_and_outliers_do_not_move_median) ... ok
+test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price (tests.test_tp8_fit.ScaleTest.test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price) ... ok
+test_scale_fit_requires_multiple_finite_targets (tests.test_tp8_fit.ScaleTest.test_scale_fit_requires_multiple_finite_targets) ... ok
+test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime (tests.test_tp8_fit.SplitTest.test_frozen_model_does_not_transfer_sku_switch_provenance_or_runtime) ... ok
+test_holdout_prompt_and_session_disjoint_even_after_renaming (tests.test_tp8_fit.SplitTest.test_holdout_prompt_and_session_disjoint_even_after_renaming) ... ok
+test_scores_report_deterioration_without_dividing_by_zero (tests.test_tp8_fit.SplitTest.test_scores_report_deterioration_without_dividing_by_zero) ... ok
+
+======================================================================
+ERROR: test_end_to_end_known_cost_and_admission_generalize_to_unseen_length (tests.test_tp8_fit.ReplayTest.test_end_to_end_known_cost_and_admission_generalize_to_unseen_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 370, in test_end_to_end_known_cost_and_admission_generalize_to_unseen_length
+    from tests.tp8_recovery import recover
+ModuleNotFoundError: No module named 'tests.tp8_recovery'
+
+======================================================================
+ERROR: test_frozen_cli_runs_separate_stages_and_never_overwrites (tests.test_tp8_fit.ReplayTest.test_frozen_cli_runs_separate_stages_and_never_overwrites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 389, in test_frozen_cli_runs_separate_stages_and_never_overwrites
+    art=json.loads(fit.read_text())
+                   ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmpz7oj6nke/fit.json'
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.773s
+
+FAILED (errors=2)

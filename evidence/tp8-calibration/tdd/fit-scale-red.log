@@ -1,0 +1,35 @@
+test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate) ... ok
+test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch) ... ok
+test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call) ... ok
+test_identical_shapes_freeze_scale_and_outliers_do_not_move_median (tests.test_tp8_fit.ScaleTest.test_identical_shapes_freeze_scale_and_outliers_do_not_move_median) ... ERROR
+test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price (tests.test_tp8_fit.ScaleTest.test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price) ... ERROR
+test_scale_fit_requires_multiple_finite_targets (tests.test_tp8_fit.ScaleTest.test_scale_fit_requires_multiple_finite_targets) ... ERROR
+
+======================================================================
+ERROR: test_identical_shapes_freeze_scale_and_outliers_do_not_move_median (tests.test_tp8_fit.ScaleTest.test_identical_shapes_freeze_scale_and_outliers_do_not_move_median)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 83, in test_identical_shapes_freeze_scale_and_outliers_do_not_move_median
+    from uni3sim_pro.tp8_fit import optimize
+ImportError: cannot import name 'optimize' from 'uni3sim_pro.tp8_fit' (<project>/uni3sim_pro/tp8_fit.py)
+
+======================================================================
+ERROR: test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price (tests.test_tp8_fit.ScaleTest.test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 73, in test_recovers_scale_and_launch_with_host_hidden_or_exposed_and_new_message_price
+    from uni3sim_pro.tp8_fit import optimize
+ImportError: cannot import name 'optimize' from 'uni3sim_pro.tp8_fit' (<project>/uni3sim_pro/tp8_fit.py)
+
+======================================================================
+ERROR: test_scale_fit_requires_multiple_finite_targets (tests.test_tp8_fit.ScaleTest.test_scale_fit_requires_multiple_finite_targets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 91, in test_scale_fit_requires_multiple_finite_targets
+    from uni3sim_pro.tp8_fit import optimize
+ImportError: cannot import name 'optimize' from 'uni3sim_pro.tp8_fit' (<project>/uni3sim_pro/tp8_fit.py)
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.029s
+
+FAILED (errors=3)

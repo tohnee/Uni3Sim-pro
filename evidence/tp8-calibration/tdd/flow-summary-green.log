@@ -1,0 +1,6 @@
+test_writes_summary_from_verified_report_files (tests.test_tp8_flow.Summary.test_writes_summary_from_verified_report_files) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.051s
+
+OK

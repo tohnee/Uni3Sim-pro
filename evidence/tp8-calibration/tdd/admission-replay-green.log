@@ -1,0 +1,9 @@
+test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch (tests.test_admission.HookTest.test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch) ... ok
+test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues (tests.test_admission.ReplayTest.test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues) ... ok
+test_missing_extra_negative_or_noninteger_delay_is_invalid (tests.test_admission.ReplayTest.test_missing_extra_negative_or_noninteger_delay_is_invalid) ... ok
+test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence (tests.test_admission.ReplayTest.test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.676s
+
+OK

@@ -1,0 +1,7 @@
+test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses (tests.test_tp8_flow.Capture.test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses) ... ds41 profile
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.091s
+
+OK

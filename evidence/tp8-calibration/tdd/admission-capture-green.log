@@ -1,0 +1,6 @@
+test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch (tests.test_admission.HookTest.test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

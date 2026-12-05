@@ -1,0 +1,35 @@
+test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate) ... ERROR
+test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch) ... ERROR
+test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call) ... ERROR
+
+======================================================================
+ERROR: test_exact_price_and_fallback_to_link_rate (tests.test_tp8_fit.DispatchFitTest.test_exact_price_and_fallback_to_link_rate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 26, in test_exact_price_and_fallback_to_link_rate
+    _,engine.message_price=message_backend(spec)
+                           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/state_timeline.py", line 24, in message_backend
+    raise ValueError(
+ValueError: expected a message model with backend, design and optional seed
+
+======================================================================
+ERROR: test_excludes_unmatched_counts_partial_tp_and_backend_switch (tests.test_tp8_fit.DispatchFitTest.test_excludes_unmatched_counts_partial_tp_and_backend_switch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 48, in test_excludes_unmatched_counts_partial_tp_and_backend_switch
+    from uni3sim_pro.tp8_fit import message_fit
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_fit'
+
+======================================================================
+ERROR: test_samples_are_group_maxima_once_per_matching_call (tests.test_tp8_fit.DispatchFitTest.test_samples_are_group_maxima_once_per_matching_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_fit.py", line 35, in test_samples_are_group_maxima_once_per_matching_call
+    from uni3sim_pro.tp8_fit import message_fit
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_fit'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+FAILED (errors=3)

@@ -1,0 +1,16 @@
+test_same_clock_and_admissions_reveal_policy_mismatch (tests.test_admission.ClockTest.test_same_clock_and_admissions_reveal_policy_mismatch) ... ok
+test_using_observed_clock_eliminates_timing_driven_divergence (tests.test_admission.ClockTest.test_using_observed_clock_eliminates_timing_driven_divergence) ... ok
+test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch (tests.test_admission.HookTest.test_initial_successful_enqueue_only_and_flush_after_first_nonempty_batch) ... ok
+test_initial_enqueue_may_precede_other_members_first_schedule (tests.test_admission.MergeTest.test_initial_enqueue_may_precede_other_members_first_schedule) ... ok
+test_no_admissions_key_means_legacy_but_partial_invalid (tests.test_admission.MergeTest.test_no_admissions_key_means_legacy_but_partial_invalid) ... ok
+test_one_client_cannot_match_two_scheduler_ids (tests.test_admission.MergeTest.test_one_client_cannot_match_two_scheduler_ids) ... ok
+test_reject_duplicate_missing_misbound_control_and_inverted_times (tests.test_admission.MergeTest.test_reject_duplicate_missing_misbound_control_and_inverted_times) ... ok
+test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues (tests.test_admission.ReplayTest.test_eligibility_lag_affects_ttft_in_both_views_without_rewriting_issues) ... ok
+test_missing_extra_negative_or_noninteger_delay_is_invalid (tests.test_admission.ReplayTest.test_missing_extra_negative_or_noninteger_delay_is_invalid) ... ok
+test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence (tests.test_admission.ReplayTest.test_reordered_enqueue_uses_admission_order_and_can_eliminate_divergence) ... ok
+test_decomposes_fixed_first_batch_and_includes_admitted_counterfactual (tests.test_admission.SessionTest.test_decomposes_fixed_first_batch_and_includes_admitted_counterfactual) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.961s
+
+OK

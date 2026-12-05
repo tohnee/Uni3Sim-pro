@@ -241,7 +241,13 @@ def fixed_timeline(schedule, shell, pricer):
     steps = []
     current = 0
     for index, members in enumerate(schedule):
-        start = max(current, *(rows[m["id"]]["issue_ns"] for m in members))
+        start = max(
+            current,
+            *(
+                rows[m["id"]].get("admitted_ns", rows[m["id"]]["issue_ns"])
+                for m in members
+            ),
+        )
         cost = pricer.price(members)
         current = start + cost
         step_id = f"fixed:{index}"
@@ -371,6 +377,7 @@ def simulate_text(
     state_limit_bytes=None,
     client=None,
     message_model=None,
+    admission_lags_ns=None,
 ):
     from .state_timeline import message_backend
 
@@ -398,19 +405,38 @@ def simulate_text(
         )
     req = check_input(data, fixed)
     schedule = fixed_schedule(data["steps"], req, budget, cap) if fixed else None
-    order = sorted(req.values(), key=lambda r: r["at_ns"])
+    if admission_lags_ns is not None:
+        if (
+            not isinstance(admission_lags_ns, dict)
+            or req.keys() != admission_lags_ns.keys()
+        ):
+            raise ValueError("admission lags must cover exactly the workload")
+        for delay in admission_lags_ns.values():
+            integer(delay, "admission lag")
+
+    def eligible(r):
+        return r["at_ns"] + (
+            admission_lags_ns[r["id"]] if admission_lags_ns is not None else 0
+        )
+
+    order = sorted(req.values(), key=eligible)
     shell = {
         "schema": 1,
         "endpoint": "virtual_engine_zero_delivery",
         "allocated_gpus": world,
         "output_denominator_gpus": world,
         "window_start_ns": 0,
-        "final_query_id": max(order, key=lambda r: r["at_ns"])["id"],
+        "final_query_id": max(req.values(), key=lambda r: r["at_ns"])["id"],
         "requests": [
             {
                 "id": r["id"],
                 "input_tokens": len(r["prompt_ids"]),
                 "issue_ns": r["at_ns"],
+                **(
+                    {"admitted_ns": eligible(r)}
+                    if admission_lags_ns is not None
+                    else {}
+                ),
                 "scheduled_ns": r.get("scheduled_at_ns", r["at_ns"]),
                 "chunks": [],
                 "steps": [],
@@ -499,6 +525,11 @@ def simulate_text(
             "max_seqs": cap,
         },
         "workload_sha256": digest(data["requests"]),
+        **(
+            {"admission_lags_sha256": digest(admission_lags_ns)}
+            if admission_lags_ns is not None
+            else {}
+        ),
         "native_stream_sha256": stream_sha,
         "schedule_sha256": digest(data["steps"]) if fixed else None,
         "routes_sha256": digest(data["routes"]) if "routes" in data else None,

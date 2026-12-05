@@ -1,0 +1,15 @@
+test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses (tests.test_tp8_flow.Capture.test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses) ... ds41 profile
+ok
+test_builds_real_sku_plans_without_starting_servers_or_fitting (tests.test_tp8_flow.DryRun.test_builds_real_sku_plans_without_starting_servers_or_fitting) ... ok
+test_rejects_holdout_equality_even_with_new_ids_before_launch (tests.test_tp8_flow.DryRun.test_rejects_holdout_equality_even_with_new_ids_before_launch) ... ok
+test_runs_independent_pairs_and_rejects_swapped_manifests (tests.test_tp8_flow.EndToEnd.test_runs_independent_pairs_and_rejects_swapped_manifests) ... ok
+test_cannot_freeze_after_holdout_exists (tests.test_tp8_flow.Freeze.test_cannot_freeze_after_holdout_exists) ... ok
+test_changes_to_artifacts_or_train_inputs_invalidate_frozen_model (tests.test_tp8_flow.Freeze.test_changes_to_artifacts_or_train_inputs_invalidate_frozen_model) ... ok
+test_rejects_mismatched_arrival_plan_content (tests.test_tp8_flow.Roles.test_rejects_mismatched_arrival_plan_content) ... ok
+test_rejects_reused_session_and_capture_before_freeze (tests.test_tp8_flow.Roles.test_rejects_reused_session_and_capture_before_freeze) ... ok
+test_writes_summary_from_verified_report_files (tests.test_tp8_flow.Summary.test_writes_summary_from_verified_report_files) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 51.914s
+
+OK

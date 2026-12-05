@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "training": {
+    "contract": {
+      "target": "h20-sxm-141gb",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "hardware_run_performed": false,
+      "world_size": 8,
+      "options": {
+        "budget": 256,
+        "cap": 4,
+        "resource_timeline": true,
+        "rates": {
+          "compute_tflops": 100.0,
+          "hbm_gbytes_s": 1000.0,
+          "link_gbytes_s": 100.0,
+          "host_gbytes_s": 32.0,
+          "step_launch_ns": 1000
+        },
+        "ngram_placement": "host",
+        "state_limit_bytes": null
+      },
+      "disabled": true,
+      "warmup": true,
+      "launch_config_sha256": "8aab983b7bf5cf89054bcc4b9c5149e29a59c0b8f0f9a8292a441cee4ccec001"
+    },
+    "observed_session": "d33522455577480fb5a9b54643a982a4",
+    "control_session": "32ecf6ecc9204353858b44ddd2382c88",
+    "plan_digest": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+    "prompt_digests": [
+      "42a43e42f6d93d5afa0cb3e66d2a6de219b5248811ee03b1435ce2f3342c04d2",
+      "a0638a5ac29cee060bee1e503dd985eb525e0e83d58788f6bd8653870174a7ef",
+      "f45c83708eea8dc9e375f9b5535724ac267c32a6620c37fb0254779fbffdf688"
+    ],
+    "workload_sha256": "f59f600e3f50e637d7aea296eba8719b51c81e146206b17337dd7972f04b61ea",
+    "schedule_sha256": "ba644d9a703d60a139ceb4836e299ec8748128696d798fbf3090bbe57e74e267"
+  },
+  "parameters": {
+    "rates": {
+      "compute_tflops": 9.65081758635314,
+      "hbm_gbytes_s": 96.5081758635314,
+      "link_gbytes_s": 100.0,
+      "host_gbytes_s": 32.0,
+      "step_launch_ns": 0
+    },
+    "message_model": {
+      "backend": "tp8_sizes",
+      "prices": []
+    },
+    "admission_lag_ns": 48398875
+  },
+  "fit": {
+    "gpu_time_scale": 10.36181640625,
+    "scale_bounds": [
+      0.015625,
+      64
+    ],
+    "on_boundary": false,
+    "fit_scale": true,
+    "scope": "effective local GPU-time scale and launch on observed scheduler wall; unprofiled",
+    "targets_ns": [
+      61939042,
+      55947500,
+      13195833,
+      18625292,
+      16158541,
+      41930167,
+      11962875,
+      7373625
+    ],
+    "baseline_ns": [
+      3365411,
+      2514962,
+      1569948,
+      2055634,
+      1569898,
+      1569968,
+      1569908,
+      1569928
+    ],
+    "calibrated_ns": [
+      34322952,
+      25731139,
+      16159620,
+      21081488,
+      16158980,
+      16159770,
+      16159160,
+      16159320
+    ],
+    "lag_samples": 3,
+    "messages": {
+      "expected_calls": 664,
+      "usable_group_samples": 0,
+      "coverage": []
+    },
+    "projection_max_abs_delta_ns": 0,
+    "target_sha256": "aca8bb9c135ae2ddced0c54b8ac9fb665100fa84c366bc47ead4337c92a91861",
+    "control_metrics_used": false,
+    "holdout_used": false
+  },
+  "sha256": "38bee9d7319ad5315e96561fe7e8c095c155f33cb523b51684e026ecde606413"
+}

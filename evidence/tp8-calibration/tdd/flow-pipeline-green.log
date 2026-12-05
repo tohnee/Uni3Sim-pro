@@ -1,0 +1,6 @@
+test_runs_independent_pairs_and_rejects_swapped_manifests (tests.test_tp8_flow.EndToEnd.test_runs_independent_pairs_and_rejects_swapped_manifests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 50.835s
+
+OK

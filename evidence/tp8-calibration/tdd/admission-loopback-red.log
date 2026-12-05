@@ -1,0 +1,103 @@
+test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) ...
+  test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='ds41') ... FAIL
+  test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='qwen4') ... FAIL
+
+======================================================================
+FAIL: test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='ds41')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 213, in test_eight_worker_observation_yields_independent_client_and_reusable_analysis
+    self.assertEqual(task.returncode, 0, task.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<project>/scripts/unified_session.py", line 177, in <module>
+    main()
+  File "<project>/scripts/unified_session.py", line 173, in main
+    save_new(folder / "rank-analysis.json", analyze_session(folder))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/rank_analysis.py", line 552, in analyze_session
+    enqueues = admission.join(scheduler,client["engine_ids"],issued,origin)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/admission.py", line 34, in join
+    raise ValueError("member scheduled before recorded admission")
+ValueError: member scheduled before recorded admission
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<project>/scripts/rank_loopback.py", line 82, in <module>
+    main()
+  File "<project>/scripts/rank_loopback.py", line 57, in main
+    subprocess.run(
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', 'scripts/unified-hopper.slurm', 'ds41', 'h20-sxm-141gb', '8', '<temp>/tmp7kok5xi7/ds41', '--rank-capture', '--startup-timeout', '30', '--plan', 'config/rank-smoke-plan.json', '--warmup', '--control-first']' returned non-zero exit status 1.
+
+
+======================================================================
+FAIL: test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='qwen4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 213, in test_eight_worker_observation_yields_independent_client_and_reusable_analysis
+    self.assertEqual(task.returncode, 0, task.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<project>/scripts/unified_session.py", line 177, in <module>
+    main()
+  File "<project>/scripts/unified_session.py", line 173, in main
+    save_new(folder / "rank-analysis.json", analyze_session(folder))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/rank_analysis.py", line 552, in analyze_session
+    enqueues = admission.join(scheduler,client["engine_ids"],issued,origin)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/admission.py", line 34, in join
+    raise ValueError("member scheduled before recorded admission")
+ValueError: member scheduled before recorded admission
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<project>/scripts/rank_loopback.py", line 82, in <module>
+    main()
+  File "<project>/scripts/rank_loopback.py", line 57, in main
+    subprocess.run(
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', 'scripts/unified-hopper.slurm', 'qwen4', 'h20-sxm-141gb', '8', '<temp>/tmp9hcmlm4_/qwen4', '--rank-capture', '--startup-timeout', '30', '--plan', 'config/rank-smoke-plan.json', '--warmup', '--control-first']' returned non-zero exit status 1.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 5.818s
+
+FAILED (failures=2)
+127.0.0.1 - - [05/Dec/2026 22:27:21] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:21] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:21] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:21] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:21] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:21] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:21] "POST /v1/completions HTTP/1.1" 200 -
+
+127.0.0.1 - - [05/Dec/2026 22:27:20] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:20] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:20] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:20] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:20] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:20] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:20] "POST /v1/completions HTTP/1.1" 200 -
+
+127.0.0.1 - - [05/Dec/2026 22:27:24] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:24] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:24] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:24] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:24] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:24] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:24] "POST /v1/completions HTTP/1.1" 200 -
+
+127.0.0.1 - - [05/Dec/2026 22:27:23] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:23] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:23] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:23] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:23] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:23] "POST /v1/completions HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 22:27:23] "POST /v1/completions HTTP/1.1" 200 -

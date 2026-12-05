@@ -1,0 +1,14 @@
+test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses (tests.test_tp8_flow.Capture.test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses) ... FAIL
+
+======================================================================
+FAIL: test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses (tests.test_tp8_flow.Capture.test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_flow.py", line 76, in test_uses_isolated_profiler_and_cpu_source_in_tp8_subprocesses
+    self.assertTrue(hasattr(c,"capture"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+FAILED (failures=1)

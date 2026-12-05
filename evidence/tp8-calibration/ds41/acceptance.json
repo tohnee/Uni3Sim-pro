@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "target": "h20-sxm-141gb",
+  "hardware_run_performed": false,
+  "scope": "evidence availability and integrity, separate from predictive accuracy. Deltas are disabled minus allowed, one pair of sessions is descriptive.",
+  "checks": {
+    "output_identity": "pass",
+    "small_all_reduce_switch": "pass",
+    "small_all_gather_dispatch": "pass",
+    "separate_kernel_overlap": "pass"
+  },
+  "status": "pass",
+  "cases": {
+    "allowed": {
+      "observed_session": "ab93cf88f17a48f29940858d9fda738f",
+      "control_session": "987e109c063f44f4af68a20c6ca28e77",
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "session_order": [
+        "observed",
+        "control"
+      ],
+      "warmup": true
+    },
+    "disabled": {
+      "observed_session": "e8b6547c6f4047cb94a914be35aa022a",
+      "control_session": "918e165114d84a0dbe6a06e722528a91",
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "session_order": [
+        "control",
+        "observed"
+      ],
+      "warmup": true
+    },
+    "profile": {
+      "observed_session": "10d0ad4a6b73497386d48c1f81502542",
+      "control_session": "8a865a1a23ce4de99729d5a7717b7871",
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "session_order": [
+        "observed",
+        "control"
+      ],
+      "warmup": false
+    }
+  },
+  "dispatch": {
+    "status": "pass",
+    "all_reduce": "pass",
+    "all_gather": "pass",
+    "scope": "same batch membership, same ordinal, layer, group, dtype and shape. Medians of maximum per-rank durations across matched calls. Dispatch names identify successful Python API paths.",
+    "small_bytes_inclusive": 65536,
+    "allowed": {
+      "first_violation": null,
+      "group_calls": [
+        {
+          "kind": "all_gather",
+          "backend": "pynccl",
+          "small": true,
+          "count": 8
+        },
+        {
+          "kind": "all_reduce",
+          "backend": "custom",
+          "small": true,
+          "count": 5
+        },
+        {
+          "kind": "all_reduce",
+          "backend": "torch_nccl",
+          "small": false,
+          "count": 1
+        },
+        {
+          "kind": "all_reduce",
+          "backend": "torch_nccl",
+          "small": true,
+          "count": 2
+        }
+      ]
+    },
+    "disabled": {
+      "first_violation": null,
+      "group_calls": [
+        {
+          "kind": "all_gather",
+          "backend": "pynccl",
+          "small": true,
+          "count": 8
+        },
+        {
+          "kind": "all_reduce",
+          "backend": "torch_nccl",
+          "small": false,
+          "count": 1
+        },
+        {
+          "kind": "all_reduce",
+          "backend": "torch_nccl",
+          "small": true,
+          "count": 7
+        }
+      ]
+    },
+    "allowed_batches": 8,
+    "disabled_batches": 8,
+    "matched_batches": 8,
+    "identical_sequence_batches": 8,
+    "first_sequence_mismatch": null,
+    "comparisons": {
+      "all_reduce": [
+        {
+          "input_bytes": 10240,
+          "small": true,
+          "allowed_backend": "custom",
+          "disabled_backend": "torch_nccl",
+          "allowed_median_ns": 10,
+          "disabled_median_ns": 13,
+          "disabled_minus_allowed_ns": 3,
+          "pairs": 5,
+          "allowed_core_median_ns": 2,
+          "disabled_core_median_ns": 3
+        },
+        {
+          "input_bytes": 30720,
+          "small": true,
+          "allowed_backend": "torch_nccl",
+          "disabled_backend": "torch_nccl",
+          "allowed_median_ns": 13,
+          "disabled_median_ns": 13,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 1,
+          "allowed_core_median_ns": 3,
+          "disabled_core_median_ns": 3
+        },
+        {
+          "input_bytes": 51200,
+          "small": true,
+          "allowed_backend": "torch_nccl",
+          "disabled_backend": "torch_nccl",
+          "allowed_median_ns": 13,
+          "disabled_median_ns": 13,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 1,
+          "allowed_core_median_ns": 3,
+          "disabled_core_median_ns": 3
+        },
+        {
+          "input_bytes": 92160,
+          "small": false,
+          "allowed_backend": "torch_nccl",
+          "disabled_backend": "torch_nccl",
+          "allowed_median_ns": 13,
+          "disabled_median_ns": 13,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 1,
+          "allowed_core_median_ns": 3,
+          "disabled_core_median_ns": 3
+        }
+      ],
+      "all_gather": [
+        {
+          "input_bytes": 128,
+          "small": true,
+          "allowed_backend": "pynccl",
+          "disabled_backend": "pynccl",
+          "allowed_median_ns": 18,
+          "disabled_median_ns": 18,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 5,
+          "allowed_core_median_ns": 11,
+          "disabled_core_median_ns": 11
+        },
+        {
+          "input_bytes": 384,
+          "small": true,
+          "allowed_backend": "pynccl",
+          "disabled_backend": "pynccl",
+          "allowed_median_ns": 18,
+          "disabled_median_ns": 18,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 1,
+          "allowed_core_median_ns": 11,
+          "disabled_core_median_ns": 11
+        },
+        {
+          "input_bytes": 640,
+          "small": true,
+          "allowed_backend": "pynccl",
+          "disabled_backend": "pynccl",
+          "allowed_median_ns": 18,
+          "disabled_median_ns": 18,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 1,
+          "allowed_core_median_ns": 11,
+          "disabled_core_median_ns": 11
+        },
+        {
+          "input_bytes": 1152,
+          "small": true,
+          "allowed_backend": "pynccl",
+          "disabled_backend": "pynccl",
+          "allowed_median_ns": 18,
+          "disabled_median_ns": 18,
+          "disabled_minus_allowed_ns": 0,
+          "pairs": 1,
+          "allowed_core_median_ns": 11,
+          "disabled_core_median_ns": 11
+        }
+      ]
+    }
+  },
+  "profile": {
+    "status": "pass",
+    "missing_measured_batches": [],
+    "scope": "per-rank correlated kernel intersections in profiler sessions, includes lookup preparation, excludes memcpy and communication kernels. Pass means observed prefetch and compute on every profiled rank. Partial attribution leaves unmatched kernels and does not measure the complete memory transfer.",
+    "per_rank": [
+      {
+        "rank": 0,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 150,
+        "scope_overlap_ns": 300,
+        "distinct_stream_overlap_excluding_comm_ns": 300,
+        "trace": "kernels-rank-0-batch-0.json",
+        "sha256": "e7df7695e979823c09e7def97ffb6182466ec25efd321244b891e20008b2e841",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 150,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 1,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 152,
+        "scope_overlap_ns": 303,
+        "distinct_stream_overlap_excluding_comm_ns": 303,
+        "trace": "kernels-rank-1-batch-0.json",
+        "sha256": "a114ec54dc9f94fc43fc75a362ae0dc79b456123a1814629aab7f36fa63a4eb1",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 152,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 2,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 153,
+        "scope_overlap_ns": 306,
+        "distinct_stream_overlap_excluding_comm_ns": 306,
+        "trace": "kernels-rank-2-batch-0.json",
+        "sha256": "20ee3965de28c2ec4900df82ddd9a9c022bba8c65953da31a9cac6398f470446",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 153,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 3,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 154,
+        "scope_overlap_ns": 309,
+        "distinct_stream_overlap_excluding_comm_ns": 309,
+        "trace": "kernels-rank-3-batch-0.json",
+        "sha256": "3690ad866289ed2bb8d575f7a1c57fa674a8be9f4be588dc03efeeb1e014d0af",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 154,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 4,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 156,
+        "scope_overlap_ns": 312,
+        "distinct_stream_overlap_excluding_comm_ns": 312,
+        "trace": "kernels-rank-4-batch-0.json",
+        "sha256": "5629429a11eddc4e396cf1de8698ae3d8a8f463353f54b65cf022bf4cf5b78d6",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 156,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 5,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 158,
+        "scope_overlap_ns": 315,
+        "distinct_stream_overlap_excluding_comm_ns": 315,
+        "trace": "kernels-rank-5-batch-0.json",
+        "sha256": "01c0517597e1af1efedfcbcdd8e71b0303e347921ac18793a4fc0d3ec2eaca91",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 158,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 6,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 159,
+        "scope_overlap_ns": 318,
+        "distinct_stream_overlap_excluding_comm_ns": 318,
+        "trace": "kernels-rank-6-batch-0.json",
+        "sha256": "48acf9fa7deb52c1e50c6c8183e59e9120ee1ab456c4127203d3e07416f633b0",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 159,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 7,
+        "batch_index": 0,
+        "status": "pass",
+        "kernel_overlap_ns": 160,
+        "scope_overlap_ns": 321,
+        "distinct_stream_overlap_excluding_comm_ns": 321,
+        "trace": "kernels-rank-7-batch-0.json",
+        "sha256": "1ad038211abd533d6b74a59a61ad7f19625c4cf19905f948add7f25ee5ffc53d",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 160,
+        "compute_kernels_ns": 255,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 0,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-0-batch-1.json",
+        "sha256": "3339fb2f06fc9cec691675ea02141577a7df67962db1a2dd154a9f6d3074f66d",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 150,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 1,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-1-batch-1.json",
+        "sha256": "0206e44689fee51e62afd53d5faa9b0b14d5534d213fbfa97b442205bc7e54cd",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 152,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 2,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-2-batch-1.json",
+        "sha256": "6510ccf9a71a5667c0d34720c88a52e7ccb31713205d7bd7eb24f6c6adf29e58",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 153,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 3,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-3-batch-1.json",
+        "sha256": "49263741d227d08d039da8412ea6229114e7d86a8ca20e6135fb9f754fb0315b",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 154,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 4,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-4-batch-1.json",
+        "sha256": "18410f4511b32fac0a3eb7104d38a38dd9938f6bba5503d4d698928c284fb886",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 156,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 5,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-5-batch-1.json",
+        "sha256": "0b06eb1f74d067ef9d015891905e9f9b1382b9274c5c1708bf8063e57ad78c3e",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 158,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 6,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-6-batch-1.json",
+        "sha256": "db131f6f4a7b1f7f16f54e0be329f39c70b4f594c4953dd2524f3b20ae77bd07",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 159,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      },
+      {
+        "rank": 7,
+        "batch_index": 1,
+        "status": "pass",
+        "kernel_overlap_ns": 135,
+        "scope_overlap_ns": 270,
+        "distinct_stream_overlap_excluding_comm_ns": 270,
+        "trace": "kernels-rank-7-batch-1.json",
+        "sha256": "9490d6349a023178c225d2b620282a0fcb6da72e23696223453470cdd5e7ca74",
+        "attribution": "attributed",
+        "lookup_kernels_ns": 160,
+        "compute_kernels_ns": 135,
+        "classified_kernels": {
+          "prefetch": 1,
+          "compute": 1,
+          "communication": 2,
+          "unassigned": 0
+        }
+      }
+    ]
+  },
+  "long_qwen": null,
+  "reference_sequence": {
+    "allowed": {
+      "matched_sequence_batches": 0,
+      "total_batches": 8,
+      "first_mismatch": {
+        "batch": 0,
+        "index": 1,
+        "left": [
+          "all_reduce",
+          30720,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "right": [
+          "all_gather",
+          384,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ]
+      }
+    },
+    "disabled": {
+      "matched_sequence_batches": 0,
+      "total_batches": 8,
+      "first_mismatch": {
+        "batch": 0,
+        "index": 1,
+        "left": [
+          "all_reduce",
+          92160,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "right": [
+          "all_gather",
+          1152,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "observed_issue_delta_ns": {
+    "a": -27542,
+    "b": 231083,
+    "late": -1582125
+  },
+  "control_issue_delta_ns": {
+    "a": -74292,
+    "b": -718333,
+    "late": -1361500
+  },
+  "control_metric_delta": {
+    "p90_ttft_ns": -410008.0,
+    "p90_tpot_ns": -88595.80000000002,
+    "output_tok_s": -128.54004297683798
+  }
+}
