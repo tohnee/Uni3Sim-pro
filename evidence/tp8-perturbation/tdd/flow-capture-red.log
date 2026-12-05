@@ -1,0 +1,28 @@
+test_same_decision_construction_without_hook_copies (tests.test_perturbation_flow.RunTest.test_same_decision_construction_without_hook_copies) ... ERROR
+test_three_independent_worker_pools_and_scheduler_vs_tensor_observers (tests.test_perturbation_flow.RunTest.test_three_independent_worker_pools_and_scheduler_vs_tensor_observers) ... ERROR
+
+======================================================================
+ERROR: test_same_decision_construction_without_hook_copies (tests.test_perturbation_flow.RunTest.test_same_decision_construction_without_hook_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation_flow.py", line 87, in test_same_decision_construction_without_hook_copies
+    from tests.qwen4_observe_fixture import prepare_observations
+ImportError: cannot import name 'prepare_observations' from 'tests.qwen4_observe_fixture' (<project>/tests/qwen4_observe_fixture.py)
+
+======================================================================
+ERROR: test_three_independent_worker_pools_and_scheduler_vs_tensor_observers (tests.test_perturbation_flow.RunTest.test_three_independent_worker_pools_and_scheduler_vs_tensor_observers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation_flow.py", line 64, in test_three_independent_worker_pools_and_scheduler_vs_tensor_observers
+    capture_phase(a,spec,'qwen4','train')
+  File "<project>/scripts/tp8_perturbation.py", line 110, in capture_phase
+    capture(a,spec,family,phase,idx,level)
+  File "<project>/scripts/tp8_perturbation.py", line 103, in capture
+    serve(opts,launch)
+    ^^^^^
+NameError: name 'serve' is not defined
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.035s
+
+FAILED (errors=2)

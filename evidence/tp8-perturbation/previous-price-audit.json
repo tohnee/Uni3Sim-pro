@@ -1,0 +1,7144 @@
+{
+  "ds41": {
+    "allowed": {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "world_size": 8,
+      "session_id": "ab93cf88f17a48f29940858d9fda738f",
+      "schema": 1,
+      "prices": [],
+      "small_bytes_inclusive": 65536,
+      "by_size": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 128,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                64
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 1024,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 5,
+          "unpredicted_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 384,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                192
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 3072,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 640,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                320
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 5120,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 1152,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                576
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 9216,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 1536,
+          "small": true,
+          "funnel": {
+            "expected_calls": 10,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 10
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 10
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                128
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 4608,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                384
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 6400,
+          "small": true,
+          "funnel": {
+            "expected_calls": 10,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 10
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 10
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                128
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 7680,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 4,
+              "worker_batch_index": 12,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                640
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 13824,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 19200,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                384
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 32000,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 4,
+              "worker_batch_index": 12,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                640
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 57600,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 64640,
+          "small": true,
+          "funnel": {
+            "expected_calls": 8,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "vocab_ag"
+          ],
+          "reference_call_sites": {
+            "vocab_ag": 8
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 8
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 1,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                384
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 8,
+          "small": true,
+          "funnel": {
+            "expected_calls": 6,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 6
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 6
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                30720
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 12,
+          "small": true,
+          "funnel": {
+            "expected_calls": 6,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 6
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 6
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 6,
+              "worker_batch_index": 14,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 16,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 20,
+          "small": true,
+          "funnel": {
+            "expected_calls": 6,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 6
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 6
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 3,
+              "worker_batch_index": 11,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 24,
+          "small": true,
+          "funnel": {
+            "expected_calls": 13,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 13
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 13
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                30720
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 28,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 7,
+              "worker_batch_index": 15,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 3,
+              "worker_batch_index": 11,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 44,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 5,
+              "worker_batch_index": 13,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 60,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 4,
+              "worker_batch_index": 12,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                51200
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 80,
+          "small": true,
+          "funnel": {
+            "expected_calls": 3,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 3
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 3
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                92160
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 180,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                92160
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "small": true,
+          "funnel": {
+            "expected_calls": 405,
+            "size_present_on_all_ranks": 405,
+            "full_group_on_all_ranks": 405,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 5,
+            "L*.attention_ar": 200,
+            "L*.moe_ar": 200
+          },
+          "observed_backend_rank_samples": {
+            "custom": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "custom",
+              "backend_api": "SimpleNamespace.custom_all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                5120
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 10240,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 405
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 30720,
+          "small": true,
+          "funnel": {
+            "expected_calls": 81,
+            "size_present_on_all_ranks": 81,
+            "full_group_on_all_ranks": 81,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 1,
+            "L*.attention_ar": 40,
+            "L*.moe_ar": 40
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                15360
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 30720,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 81
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                30720
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 51200,
+          "small": true,
+          "funnel": {
+            "expected_calls": 81,
+            "size_present_on_all_ranks": 81,
+            "full_group_on_all_ranks": 81,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 1,
+            "L*.attention_ar": 40,
+            "L*.moe_ar": 40
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                25600
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 51200,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 81
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 4,
+              "worker_batch_index": 12,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                51200
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 92160,
+          "small": false,
+          "funnel": {
+            "expected_calls": 81,
+            "size_present_on_all_ranks": 81,
+            "full_group_on_all_ranks": 81,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 1,
+            "L*.attention_ar": 40,
+            "L*.moe_ar": 40
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                46080
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 92160,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 81
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                92160
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        }
+      ],
+      "by_kind": {
+        "all_reduce": {
+          "total": {
+            "expected_calls": 712,
+            "funnel": {
+              "expected_calls": 712,
+              "size_present_on_all_ranks": 648,
+              "full_group_on_all_ranks": 648,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 64,
+              "count_mismatch": 648
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 631,
+            "funnel": {
+              "expected_calls": 631,
+              "size_present_on_all_ranks": 567,
+              "full_group_on_all_ranks": 567,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 64,
+              "count_mismatch": 567
+            },
+            "usable_group_samples": 0
+          }
+        },
+        "all_gather": {
+          "total": {
+            "expected_calls": 40,
+            "funnel": {
+              "expected_calls": 40,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 40
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 40,
+            "funnel": {
+              "expected_calls": 40,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 40
+            },
+            "usable_group_samples": 0
+          }
+        }
+      },
+      "other_observed_collectives": {},
+      "total": {
+        "expected_calls": 752,
+        "funnel": {
+          "expected_calls": 752,
+          "size_present_on_all_ranks": 648,
+          "full_group_on_all_ranks": 648,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 104,
+          "count_mismatch": 648
+        },
+        "usable_group_samples": 0
+      },
+      "small": {
+        "expected_calls": 671,
+        "funnel": {
+          "expected_calls": 671,
+          "size_present_on_all_ranks": 567,
+          "full_group_on_all_ranks": 567,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 104,
+          "count_mismatch": 567
+        },
+        "usable_group_samples": 0
+      },
+      "target": "h20-sxm-141gb",
+      "hardware_run_performed": false,
+      "disable_custom_all_reduce": false,
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "workload_sha256": "c41e1abaa510ce2e869cf0422f7a6f53d7e0c1ba4a88899b8d00025d31d0703d",
+      "schedule_sha256": "c0e3ad9479b839f01633a3fe71957d9fdbac88306a3a4cf26903cb10541d6ce2",
+      "batch_count": 8,
+      "excluded_batches": 8,
+      "raw_zip_sha256": "56fdc3a1c95fc136ad4b6744e710e8cffbd6a025fc96ce80cc5dc9b975db32ab",
+      "fit_sha256": "7f36a925c9376d538b40a15010adacc02f0620d23efe07859ed139b471849ebd",
+      "frozen_price_check": "equal"
+    },
+    "disabled": {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "world_size": 8,
+      "session_id": "e8b6547c6f4047cb94a914be35aa022a",
+      "schema": 1,
+      "prices": [],
+      "small_bytes_inclusive": 65536,
+      "by_size": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 128,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                64
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 1024,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 5,
+          "unpredicted_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 384,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                192
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 3072,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 640,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                320
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 5120,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 1152,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                576
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 9216,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 1536,
+          "small": true,
+          "funnel": {
+            "expected_calls": 10,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 10
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 10
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                128
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 4608,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 6,
+              "worker_batch_index": 14,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                384
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 6400,
+          "small": true,
+          "funnel": {
+            "expected_calls": 10,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 10
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 10
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                128
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 7680,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                640
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 13824,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_heads_ag",
+            "L14.engram_heads_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_heads_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 19200,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 6,
+              "worker_batch_index": 14,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                384
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 32000,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                640
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 57600,
+          "small": true,
+          "funnel": {
+            "expected_calls": 2,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L01.engram_wkv_ag",
+            "L14.engram_wkv_ag"
+          ],
+          "reference_call_sites": {
+            "L*.engram_wkv_ag": 2
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 2
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 2,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 64640,
+          "small": true,
+          "funnel": {
+            "expected_calls": 8,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "vocab_ag"
+          ],
+          "reference_call_sites": {
+            "vocab_ag": 8
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 8
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 1,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 8,
+          "small": true,
+          "funnel": {
+            "expected_calls": 6,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 6
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 6
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 6,
+              "worker_batch_index": 14,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                30720
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 12,
+          "small": true,
+          "funnel": {
+            "expected_calls": 6,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 6
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 6
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 4,
+              "worker_batch_index": 12,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 16,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 7,
+              "worker_batch_index": 15,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 20,
+          "small": true,
+          "funnel": {
+            "expected_calls": 6,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 6
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 6
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 24,
+          "small": true,
+          "funnel": {
+            "expected_calls": 13,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar",
+            "L20.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 13
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 13
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                51200
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 28,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 5,
+              "worker_batch_index": 13,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 40,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 44,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 3,
+              "worker_batch_index": 11,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 60,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                51200
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 80,
+          "small": true,
+          "funnel": {
+            "expected_calls": 3,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L02.index_ar",
+            "L08.index_ar",
+            "L14.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 3
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 3
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 3,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                92160
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 180,
+          "small": true,
+          "funnel": {
+            "expected_calls": 5,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "L20.index_ar",
+            "L24.index_ar",
+            "L28.index_ar",
+            "L32.index_ar"
+          ],
+          "reference_call_sites": {
+            "L*.index_ar": 5
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 5
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 5,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                92160
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 10240,
+          "small": true,
+          "funnel": {
+            "expected_calls": 405,
+            "size_present_on_all_ranks": 405,
+            "full_group_on_all_ranks": 405,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 5,
+            "L*.attention_ar": 200,
+            "L*.moe_ar": 200
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                5120
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 10240,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 405
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                10240
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 30720,
+          "small": true,
+          "funnel": {
+            "expected_calls": 81,
+            "size_present_on_all_ranks": 81,
+            "full_group_on_all_ranks": 81,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 1,
+            "L*.attention_ar": 40,
+            "L*.moe_ar": 40
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                15360
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 30720,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 81
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 6,
+              "worker_batch_index": 14,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                30720
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 51200,
+          "small": true,
+          "funnel": {
+            "expected_calls": 81,
+            "size_present_on_all_ranks": 81,
+            "full_group_on_all_ranks": 81,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 1,
+            "L*.attention_ar": 40,
+            "L*.moe_ar": 40
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                25600
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 51200,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 81
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                51200
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 92160,
+          "small": false,
+          "funnel": {
+            "expected_calls": 81,
+            "size_present_on_all_ranks": 81,
+            "full_group_on_all_ranks": 81,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_ar",
+            "L00.attention_ar",
+            "L00.moe_ar",
+            "L01.attention_ar"
+          ],
+          "reference_call_sites": {
+            "embedding_ar": 1,
+            "L*.attention_ar": 40,
+            "L*.moe_ar": 40
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                46080
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 92160,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 81
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 81,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                92160
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        }
+      ],
+      "by_kind": {
+        "all_reduce": {
+          "total": {
+            "expected_calls": 712,
+            "funnel": {
+              "expected_calls": 712,
+              "size_present_on_all_ranks": 648,
+              "full_group_on_all_ranks": 648,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 64,
+              "count_mismatch": 648
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 631,
+            "funnel": {
+              "expected_calls": 631,
+              "size_present_on_all_ranks": 567,
+              "full_group_on_all_ranks": 567,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 64,
+              "count_mismatch": 567
+            },
+            "usable_group_samples": 0
+          }
+        },
+        "all_gather": {
+          "total": {
+            "expected_calls": 40,
+            "funnel": {
+              "expected_calls": 40,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 40
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 40,
+            "funnel": {
+              "expected_calls": 40,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 40
+            },
+            "usable_group_samples": 0
+          }
+        }
+      },
+      "other_observed_collectives": {},
+      "total": {
+        "expected_calls": 752,
+        "funnel": {
+          "expected_calls": 752,
+          "size_present_on_all_ranks": 648,
+          "full_group_on_all_ranks": 648,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 104,
+          "count_mismatch": 648
+        },
+        "usable_group_samples": 0
+      },
+      "small": {
+        "expected_calls": 671,
+        "funnel": {
+          "expected_calls": 671,
+          "size_present_on_all_ranks": 567,
+          "full_group_on_all_ranks": 567,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 104,
+          "count_mismatch": 567
+        },
+        "usable_group_samples": 0
+      },
+      "target": "h20-sxm-141gb",
+      "hardware_run_performed": false,
+      "disable_custom_all_reduce": true,
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "workload_sha256": "8d5599263b9b05f50f0084a1ea4d413aecbd8a683262b2883abc6af4d2b965c8",
+      "schedule_sha256": "3dc6f3131e2f91a2a8268e1d952131485b90ef72e5ca5dbb4158a85dad7afa9c",
+      "batch_count": 8,
+      "excluded_batches": 8,
+      "raw_zip_sha256": "56fdc3a1c95fc136ad4b6744e710e8cffbd6a025fc96ce80cc5dc9b975db32ab",
+      "fit_sha256": "d6839b230f69068f46ef8ff1782d80e17e12291cf8444de663b4c70eba48c8b5",
+      "frozen_price_check": "equal"
+    }
+  },
+  "qwen4": {
+    "allowed": {
+      "model": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "world_size": 8,
+      "session_id": "747bf60dc5ec42f88ff61546dda08f5c",
+      "schema": 1,
+      "prices": [],
+      "small_bytes_inclusive": 65536,
+      "by_size": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 128,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                64
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 1024,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 5,
+          "unpredicted_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 384,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                192
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 3072,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 640,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                320
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 5120,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 1152,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                576
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 9216,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 62080,
+          "small": true,
+          "funnel": {
+            "expected_calls": 8,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "logits_gather"
+          ],
+          "reference_call_sites": {
+            "logits_gather": 8
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 8
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 1,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 4096,
+          "small": true,
+          "funnel": {
+            "expected_calls": 410,
+            "size_present_on_all_ranks": 410,
+            "full_group_on_all_ranks": 410,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 5,
+            "L*.attention_reduce": 200,
+            "L*.moe_reduce": 200,
+            "L*.ple_reduce": 5
+          },
+          "observed_backend_rank_samples": {
+            "custom": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "custom",
+              "backend_api": "SimpleNamespace.custom_all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                2048
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 4096,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 410
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                4096
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 12288,
+          "small": true,
+          "funnel": {
+            "expected_calls": 82,
+            "size_present_on_all_ranks": 82,
+            "full_group_on_all_ranks": 82,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 1,
+            "L*.attention_reduce": 40,
+            "L*.moe_reduce": 40,
+            "L*.ple_reduce": 1
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                6144
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 12288,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 82
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 4,
+              "worker_batch_index": 12,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                12288
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 20480,
+          "small": true,
+          "funnel": {
+            "expected_calls": 82,
+            "size_present_on_all_ranks": 82,
+            "full_group_on_all_ranks": 82,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 1,
+            "L*.attention_reduce": 40,
+            "L*.moe_reduce": 40,
+            "L*.ple_reduce": 1
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                10240
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 20480,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 82
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                20480
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 36864,
+          "small": true,
+          "funnel": {
+            "expected_calls": 82,
+            "size_present_on_all_ranks": 82,
+            "full_group_on_all_ranks": 82,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 1,
+            "L*.attention_reduce": 40,
+            "L*.moe_reduce": 40,
+            "L*.ple_reduce": 1
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                18432
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 36864,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 82
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                36864
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        }
+      ],
+      "by_kind": {
+        "all_reduce": {
+          "total": {
+            "expected_calls": 656,
+            "funnel": {
+              "expected_calls": 656,
+              "size_present_on_all_ranks": 656,
+              "full_group_on_all_ranks": 656,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "count_mismatch": 656
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 656,
+            "funnel": {
+              "expected_calls": 656,
+              "size_present_on_all_ranks": 656,
+              "full_group_on_all_ranks": 656,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "count_mismatch": 656
+            },
+            "usable_group_samples": 0
+          }
+        },
+        "all_gather": {
+          "total": {
+            "expected_calls": 8,
+            "funnel": {
+              "expected_calls": 8,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 8
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 8,
+            "funnel": {
+              "expected_calls": 8,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 8
+            },
+            "usable_group_samples": 0
+          }
+        }
+      },
+      "other_observed_collectives": {},
+      "total": {
+        "expected_calls": 664,
+        "funnel": {
+          "expected_calls": 664,
+          "size_present_on_all_ranks": 656,
+          "full_group_on_all_ranks": 656,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 8,
+          "count_mismatch": 656
+        },
+        "usable_group_samples": 0
+      },
+      "small": {
+        "expected_calls": 664,
+        "funnel": {
+          "expected_calls": 664,
+          "size_present_on_all_ranks": 656,
+          "full_group_on_all_ranks": 656,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 8,
+          "count_mismatch": 656
+        },
+        "usable_group_samples": 0
+      },
+      "target": "h20-sxm-141gb",
+      "hardware_run_performed": false,
+      "disable_custom_all_reduce": false,
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "workload_sha256": "4e7bf266f8c68cd3a1254d51d1c375d6cd3b2b16696e023fa2f60b3f28765693",
+      "schedule_sha256": "524cb60d4905740b0acead16f02e5878fe47d44eaf639a3f5b7dba1704a250eb",
+      "batch_count": 8,
+      "excluded_batches": 8,
+      "raw_zip_sha256": "6678f6534958801fa20beff4cca8e11214196b032a7602176ece9c044a0248d5",
+      "fit_sha256": "9ae77bf5f5f7b7bd2812978e6445df8ecb8a6c1af96b3d5fe5bb01c84879eeb9",
+      "frozen_price_check": "equal"
+    },
+    "disabled": {
+      "model": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "world_size": 8,
+      "session_id": "d33522455577480fb5a9b54643a982a4",
+      "schema": 1,
+      "prices": [],
+      "small_bytes_inclusive": 65536,
+      "by_size": [
+        {
+          "kind": "all_gather",
+          "input_bytes": 128,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                64
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 1024,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 5,
+          "unpredicted_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 384,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                192
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 3072,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 640,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                320
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 5120,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 1152,
+          "small": true,
+          "funnel": {
+            "expected_calls": 0,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [],
+          "reference_call_sites": {},
+          "observed_backend_rank_samples": {
+            "pynccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_gather",
+              "backend": "pynccl",
+              "backend_api": "SimpleNamespace.all_gather",
+              "group": "tp:0",
+              "input_shape": [
+                576
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 9216,
+              "dim": 0
+            }
+          ],
+          "unpredicted_batches": 1,
+          "unpredicted_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {},
+          "first_by_reason": {},
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_gather",
+          "input_bytes": 62080,
+          "small": true,
+          "funnel": {
+            "expected_calls": 8,
+            "size_present_on_all_ranks": 0,
+            "full_group_on_all_ranks": 0,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "logits_gather"
+          ],
+          "reference_call_sites": {
+            "logits_gather": 8
+          },
+          "observed_backend_rank_samples": {},
+          "observed_examples": [],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "size_absent": 8
+          },
+          "first_by_reason": {
+            "size_absent": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 1,
+              "observed_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "full_group_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observed_sizes_same_kind": [
+                1152
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 4096,
+          "small": true,
+          "funnel": {
+            "expected_calls": 410,
+            "size_present_on_all_ranks": 410,
+            "full_group_on_all_ranks": 410,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 5,
+            "L*.attention_reduce": 200,
+            "L*.moe_reduce": 200,
+            "L*.ple_reduce": 5
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 40
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                2048
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 4096,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 410
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 2,
+              "worker_batch_index": 10,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                4096
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 12288,
+          "small": true,
+          "funnel": {
+            "expected_calls": 82,
+            "size_present_on_all_ranks": 82,
+            "full_group_on_all_ranks": 82,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 1,
+            "L*.attention_reduce": 40,
+            "L*.moe_reduce": 40,
+            "L*.ple_reduce": 1
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                6144
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 12288,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 82
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 3,
+              "worker_batch_index": 11,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                12288
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 20480,
+          "small": true,
+          "funnel": {
+            "expected_calls": 82,
+            "size_present_on_all_ranks": 82,
+            "full_group_on_all_ranks": 82,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 1,
+            "L*.attention_reduce": 40,
+            "L*.moe_reduce": 40,
+            "L*.ple_reduce": 1
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                10240
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 20480,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 82
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 1,
+              "worker_batch_index": 9,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                20480
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        },
+        {
+          "kind": "all_reduce",
+          "input_bytes": 36864,
+          "small": true,
+          "funnel": {
+            "expected_calls": 82,
+            "size_present_on_all_ranks": 82,
+            "full_group_on_all_ranks": 82,
+            "equal_count": 0,
+            "known_consistent_backend": 0,
+            "positive_duration": 0,
+            "usable_group_samples": 0
+          },
+          "expected_example_names": [
+            "embedding_reduce",
+            "L0.attention_reduce",
+            "L0.moe_reduce",
+            "L1.ple_reduce"
+          ],
+          "reference_call_sites": {
+            "embedding_reduce": 1,
+            "L*.attention_reduce": 40,
+            "L*.moe_reduce": 40,
+            "L*.ple_reduce": 1
+          },
+          "observed_backend_rank_samples": {
+            "torch_nccl": 8
+          },
+          "observed_examples": [
+            {
+              "layer": null,
+              "api": "SimpleNamespace.all_reduce",
+              "backend": "torch_nccl",
+              "backend_api": "SimpleNamespace.all_reduce",
+              "group": "tp:0",
+              "input_shape": [
+                18432
+              ],
+              "dtype": "bfloat16",
+              "output_bytes": 36864,
+              "dim": null
+            }
+          ],
+          "unpredicted_batches": 0,
+          "unpredicted_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "full_group_rank_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "partial_group_rank_calls": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "excluded_calls": {
+            "count_mismatch": 82
+          },
+          "first_by_reason": {
+            "count_mismatch": {
+              "batch_index": 0,
+              "worker_batch_index": 8,
+              "predicted_count": 82,
+              "observed_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "full_group_counts": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "observed_sizes_same_kind": [
+                36864
+              ]
+            }
+          },
+          "price_ns": null,
+          "usable_group_samples": 0
+        }
+      ],
+      "by_kind": {
+        "all_reduce": {
+          "total": {
+            "expected_calls": 656,
+            "funnel": {
+              "expected_calls": 656,
+              "size_present_on_all_ranks": 656,
+              "full_group_on_all_ranks": 656,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "count_mismatch": 656
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 656,
+            "funnel": {
+              "expected_calls": 656,
+              "size_present_on_all_ranks": 656,
+              "full_group_on_all_ranks": 656,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "count_mismatch": 656
+            },
+            "usable_group_samples": 0
+          }
+        },
+        "all_gather": {
+          "total": {
+            "expected_calls": 8,
+            "funnel": {
+              "expected_calls": 8,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 8
+            },
+            "usable_group_samples": 0
+          },
+          "small": {
+            "expected_calls": 8,
+            "funnel": {
+              "expected_calls": 8,
+              "size_present_on_all_ranks": 0,
+              "full_group_on_all_ranks": 0,
+              "equal_count": 0,
+              "known_consistent_backend": 0,
+              "positive_duration": 0,
+              "usable_group_samples": 0
+            },
+            "excluded_calls": {
+              "size_absent": 8
+            },
+            "usable_group_samples": 0
+          }
+        }
+      },
+      "other_observed_collectives": {},
+      "total": {
+        "expected_calls": 664,
+        "funnel": {
+          "expected_calls": 664,
+          "size_present_on_all_ranks": 656,
+          "full_group_on_all_ranks": 656,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 8,
+          "count_mismatch": 656
+        },
+        "usable_group_samples": 0
+      },
+      "small": {
+        "expected_calls": 664,
+        "funnel": {
+          "expected_calls": 664,
+          "size_present_on_all_ranks": 656,
+          "full_group_on_all_ranks": 656,
+          "equal_count": 0,
+          "known_consistent_backend": 0,
+          "positive_duration": 0,
+          "usable_group_samples": 0
+        },
+        "excluded_calls": {
+          "size_absent": 8,
+          "count_mismatch": 656
+        },
+        "usable_group_samples": 0
+      },
+      "target": "h20-sxm-141gb",
+      "hardware_run_performed": false,
+      "disable_custom_all_reduce": true,
+      "plan_sha256": "40a16f24bd38193d95facc1bff9a3487c3146ebf8fa9a6b467c72789f374c352",
+      "workload_sha256": "f59f600e3f50e637d7aea296eba8719b51c81e146206b17337dd7972f04b61ea",
+      "schedule_sha256": "ba644d9a703d60a139ceb4836e299ec8748128696d798fbf3090bbe57e74e267",
+      "batch_count": 8,
+      "excluded_batches": 8,
+      "raw_zip_sha256": "6678f6534958801fa20beff4cca8e11214196b032a7602176ece9c044a0248d5",
+      "fit_sha256": "38bee9d7319ad5315e96561fe7e8c095c155f33cb523b51684e026ecde606413",
+      "frozen_price_check": "equal"
+    }
+  }
+}

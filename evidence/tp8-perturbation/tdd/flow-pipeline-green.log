@@ -1,0 +1,26 @@
+test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected (tests.test_perturbation_flow.FreezeTest.test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected) ... ok
+test_real_start_finish_time_on_correct_side_of_freeze (tests.test_perturbation_flow.FreezeTest.test_real_start_finish_time_on_correct_side_of_freeze) ... ok
+test_wrong_hook_mode_detected_in_launch_args (tests.test_perturbation_flow.FreezeTest.test_wrong_hook_mode_detected_in_launch_args) ... ok
+test_runs_three_levels_in_order_and_recomputes_raw_archive (tests.test_perturbation_flow.PipelineTest.test_runs_three_levels_in_order_and_recomputes_raw_archive) ... ds41 train-0 none
+ds41 train-0 light
+ds41 train-0 full
+ds41 fitting
+ds41 holdout-0 full
+ds41 holdout-0 light
+ds41 holdout-0 none
+<temp>/tmpvivyopgk/data/ds41/summary.md
+ds41 verified
+ds41 verified
+ok
+test_balanced_modes_and_no_extraneous_hooks (tests.test_perturbation_flow.PlanTest.test_balanced_modes_and_no_extraneous_hooks) ... ok
+test_leaked_prompt_or_bad_rounds_rejected_before_output (tests.test_perturbation_flow.PlanTest.test_leaked_prompt_or_bad_rounds_rejected_before_output) ... ok
+test_same_decision_construction_without_hook_copies (tests.test_perturbation_flow.RunTest.test_same_decision_construction_without_hook_copies) ... ok
+test_three_independent_worker_pools_and_scheduler_vs_tensor_observers (tests.test_perturbation_flow.RunTest.test_three_independent_worker_pools_and_scheduler_vs_tensor_observers) ... qwen4 train-0 none
+qwen4 train-0 light
+qwen4 train-0 full
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 19.897s
+
+OK

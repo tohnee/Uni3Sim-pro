@@ -1,0 +1,41 @@
+test_lack_of_tpot_does_not_suggest_zero_overhead (tests.test_perturbation.EstimandTest.test_lack_of_tpot_does_not_suggest_zero_overhead) ... ERROR
+test_objective_scale_invariant_and_stable_for_zero (tests.test_perturbation.EstimandTest.test_objective_scale_invariant_and_stable_for_zero) ... ERROR
+test_paired_differences_keep_negative_values_without_pooling_requests (tests.test_perturbation.EstimandTest.test_paired_differences_keep_negative_values_without_pooling_requests) ... ERROR
+test_unmatched_batches_do_not_provide_cost_deltas (tests.test_perturbation.EstimandTest.test_unmatched_batches_do_not_provide_cost_deltas) ... ERROR
+
+======================================================================
+ERROR: test_lack_of_tpot_does_not_suggest_zero_overhead (tests.test_perturbation.EstimandTest.test_lack_of_tpot_does_not_suggest_zero_overhead)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 21, in test_lack_of_tpot_does_not_suggest_zero_overhead
+    from uni3sim_pro.perturbation import contrasts
+ModuleNotFoundError: No module named 'uni3sim_pro.perturbation'
+
+======================================================================
+ERROR: test_objective_scale_invariant_and_stable_for_zero (tests.test_perturbation.EstimandTest.test_objective_scale_invariant_and_stable_for_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 28, in test_objective_scale_invariant_and_stable_for_zero
+    from uni3sim_pro.perturbation import loss,choose
+ModuleNotFoundError: No module named 'uni3sim_pro.perturbation'
+
+======================================================================
+ERROR: test_paired_differences_keep_negative_values_without_pooling_requests (tests.test_perturbation.EstimandTest.test_paired_differences_keep_negative_values_without_pooling_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 10, in test_paired_differences_keep_negative_values_without_pooling_requests
+    from uni3sim_pro.perturbation import contrasts
+ModuleNotFoundError: No module named 'uni3sim_pro.perturbation'
+
+======================================================================
+ERROR: test_unmatched_batches_do_not_provide_cost_deltas (tests.test_perturbation.EstimandTest.test_unmatched_batches_do_not_provide_cost_deltas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 39, in test_unmatched_batches_do_not_provide_cost_deltas
+    from uni3sim_pro.perturbation import paired_batches
+ModuleNotFoundError: No module named 'uni3sim_pro.perturbation'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (errors=4)

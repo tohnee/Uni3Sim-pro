@@ -1,0 +1,32 @@
+test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected (tests.test_perturbation_flow.FreezeTest.test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected) ... ERROR
+test_real_start_finish_time_on_correct_side_of_freeze (tests.test_perturbation_flow.FreezeTest.test_real_start_finish_time_on_correct_side_of_freeze) ... ERROR
+test_wrong_hook_mode_detected_in_launch_args (tests.test_perturbation_flow.FreezeTest.test_wrong_hook_mode_detected_in_launch_args) ... ERROR
+
+======================================================================
+ERROR: test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected (tests.test_perturbation_flow.FreezeTest.test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation_flow.py", line 107, in test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected
+    from scripts.tp8_perturbation import arguments,prepare,seal,unseal
+ImportError: cannot import name 'seal' from 'scripts.tp8_perturbation' (<project>/scripts/tp8_perturbation.py)
+
+======================================================================
+ERROR: test_real_start_finish_time_on_correct_side_of_freeze (tests.test_perturbation_flow.FreezeTest.test_real_start_finish_time_on_correct_side_of_freeze)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation_flow.py", line 130, in test_real_start_finish_time_on_correct_side_of_freeze
+    from scripts.tp8_perturbation import verify_time
+ImportError: cannot import name 'verify_time' from 'scripts.tp8_perturbation' (<project>/scripts/tp8_perturbation.py)
+
+======================================================================
+ERROR: test_wrong_hook_mode_detected_in_launch_args (tests.test_perturbation_flow.FreezeTest.test_wrong_hook_mode_detected_in_launch_args)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation_flow.py", line 140, in test_wrong_hook_mode_detected_in_launch_args
+    from scripts.tp8_perturbation import check_hooks
+ImportError: cannot import name 'check_hooks' from 'scripts.tp8_perturbation' (<project>/scripts/tp8_perturbation.py)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.030s
+
+FAILED (errors=3)

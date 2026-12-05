@@ -1,0 +1,6 @@
+test_quantifies_unobserved_captured_and_serialized_decisions_on_real_worker_inputs (tests.test_fixture_profile.WorkerCost.test_quantifies_unobserved_captured_and_serialized_decisions_on_real_worker_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.259s
+
+OK

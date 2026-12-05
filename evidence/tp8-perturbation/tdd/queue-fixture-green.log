@@ -1,0 +1,6 @@
+test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

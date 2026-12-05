@@ -1,0 +1,32 @@
+test_none_never_has_scheduler_light_has_no_workers_full_requires_eight (tests.test_perturbation.ContractTest.test_none_never_has_scheduler_light_has_no_workers_full_requires_eight) ... ok
+test_phase_rejects_reused_sessions_and_mismatched_outputs (tests.test_perturbation.ContractTest.test_phase_rejects_reused_sessions_and_mismatched_outputs) ... ok
+test_profile_contamination_and_stale_replay_are_rejected (tests.test_perturbation.ContractTest.test_profile_contamination_and_stale_replay_are_rejected) ... ok
+test_lack_of_tpot_does_not_suggest_zero_overhead (tests.test_perturbation.EstimandTest.test_lack_of_tpot_does_not_suggest_zero_overhead) ... ok
+test_objective_scale_invariant_and_stable_for_zero (tests.test_perturbation.EstimandTest.test_objective_scale_invariant_and_stable_for_zero) ... ok
+test_paired_differences_keep_negative_values_without_pooling_requests (tests.test_perturbation.EstimandTest.test_paired_differences_keep_negative_values_without_pooling_requests) ... ok
+test_unmatched_batches_do_not_provide_cost_deltas (tests.test_perturbation.EstimandTest.test_unmatched_batches_do_not_provide_cost_deltas) ... ok
+test_fit_uses_only_training_lags_and_freezes_selection_before_holdout (tests.test_perturbation.ExperimentTest.test_fit_uses_only_training_lags_and_freezes_selection_before_holdout) ... ok
+test_previously_captured_holdout_or_shared_prompts_rejected (tests.test_perturbation.ExperimentTest.test_previously_captured_holdout_or_shared_prompts_rejected) ... ok
+test_contribution_decomposes_increase_in_absolute_error_including_interaction (tests.test_perturbation.ReportTest.test_contribution_decomposes_increase_in_absolute_error_including_interaction) ... ERROR
+test_summary_renders_error_magnitude_before_aggregation (tests.test_perturbation.ReportTest.test_summary_renders_error_magnitude_before_aggregation) ... ERROR
+
+======================================================================
+ERROR: test_contribution_decomposes_increase_in_absolute_error_including_interaction (tests.test_perturbation.ReportTest.test_contribution_decomposes_increase_in_absolute_error_including_interaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 178, in test_contribution_decomposes_increase_in_absolute_error_including_interaction
+    from uni3sim_pro.perturbation import contributions
+ImportError: cannot import name 'contributions' from 'uni3sim_pro.perturbation' (<project>/uni3sim_pro/perturbation.py)
+
+======================================================================
+ERROR: test_summary_renders_error_magnitude_before_aggregation (tests.test_perturbation.ReportTest.test_summary_renders_error_magnitude_before_aggregation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 186, in test_summary_renders_error_magnitude_before_aggregation
+    from uni3sim_pro.perturbation import render,contrasts
+ImportError: cannot import name 'render' from 'uni3sim_pro.perturbation' (<project>/uni3sim_pro/perturbation.py)
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.018s
+
+FAILED (errors=2)

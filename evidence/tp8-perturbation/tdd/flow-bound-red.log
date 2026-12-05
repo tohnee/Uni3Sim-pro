@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_shifted_windows_and_absolute_errors (__main__.TestAblation.test_shifted_windows_and_absolute_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/check_light_ablation.py", line 13, in test_shifted_windows_and_absolute_errors
+    self.assertLess(s["admission_upper_bound_ns"]["delta"],data["lag_ns"])
+                    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'admission_upper_bound_ns'
+
+----------------------------------------------------------------------
+Ran 1 test in 3.654s
+
+FAILED (errors=1)

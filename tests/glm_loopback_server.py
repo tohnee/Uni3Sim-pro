@@ -53,11 +53,25 @@ def main():
     elif a.family == "qwen4":
         from uni3sim_pro import qwen4_model as model
     capture_enabled = os.getenv("UNI3SIM_RANK_CAPTURE") == "1"
+    journal_path = os.environ.get(f"UNI3SIM_{a.family.upper()}_JOURNAL")
+    recorder = None
+    if capture_enabled or os.getenv("UNI3SIM_TRIO_CPU"):
+        from tests.rank_loopback_workers import BaselineFixture, Fixture
+
+        cls = Fixture if journal_path else BaselineFixture
+        recorder = cls(
+            model,
+            a.family,
+            a.disable_custom_all_reduce,
+            budget=a.budget,
+            cap=a.max_seqs,
+        )
     a.out.write_text(
         json.dumps(
             {
                 "source_kind": "synthetic_fixture",
                 "rank_capture": capture_enabled,
+                "worker_pids": [p.pid for p in recorder.pool] if recorder else [],
                 "pid": os.getpid(),
                 "engram_placement": a.engram_placement,
                 "prefill_policy": "reference",
@@ -65,11 +79,6 @@ def main():
             }
         )
     )
-    journal_path = os.environ.get(f"UNI3SIM_{a.family.upper()}_JOURNAL")
-    recorder = None
-    if capture_enabled:
-        from tests.rank_loopback_workers import Fixture
-        recorder = Fixture(model, a.family, a.disable_custom_all_reduce)
     lock = Lock()
     sequence = count(1)
     timed = bool(
@@ -191,7 +200,9 @@ def main():
             req_id = name + "-0"
             if recorder:
                 with lock:
-                    recorder.admit(req_id)
+                    recorder.admit(
+                        req_id, len(payload["prompt"]), payload["max_tokens"]
+                    )
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()

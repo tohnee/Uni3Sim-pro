@@ -1,0 +1,342 @@
+{
+  "commit": "c03143f6818ce9aff153c07259b7b899f237f994",
+  "models": {
+    "ds41": {
+      "allowed": {
+        "metrics": {
+          "p90_ttft_ns": {
+            "actual": {
+              "train": {
+                "observed": 24154866.4,
+                "control": 8739600.0
+              },
+              "holdout": {
+                "observed": 81430345.60000001,
+                "control": 18011670.5
+              }
+            },
+            "signed_errors": {
+              "baseline": 1896154.4000000022,
+              "lag_only": 18191821.4,
+              "cost_only": -16335936.9,
+              "calibrated": -40269.89999999851
+            },
+            "attribution": {
+              "absolute_error_change": -1855884.5000000037,
+              "lag": -2.7939677238464355e-09,
+              "cost": -1855884.500000001
+            }
+          },
+          "p90_tpot_ns": {
+            "actual": {
+              "train": {
+                "observed": 2141670.8,
+                "control": 104833.20000000001
+              },
+              "holdout": {
+                "observed": 19314773.200000003,
+                "control": 181464.35000000003
+              }
+            },
+            "signed_errors": {
+              "baseline": 12296072.750000002,
+              "lag_only": 12296072.750000002,
+              "cost_only": 721838.7,
+              "calibrated": 721838.7
+            },
+            "attribution": {
+              "absolute_error_change": -11574234.050000003,
+              "lag": 0.0,
+              "cost": -11574234.050000003
+            }
+          },
+          "output_tok_s": {
+            "actual": {
+              "train": {
+                "observed": 260.06885843164696,
+                "control": 848.8551808496574
+              },
+              "holdout": {
+                "observed": 115.83505447331669,
+                "control": 443.73023597795816
+              }
+            },
+            "signed_errors": {
+              "baseline": -139.76721936083197,
+              "lag_only": -228.5768156320395,
+              "cost_only": 449.76777896728527,
+              "calibrated": -40.0435946383671
+            },
+            "attribution": {
+              "absolute_error_change": -99.72362472246488,
+              "lag": -160.4572940288553,
+              "cost": 60.73366930639044
+            }
+          }
+        },
+        "training_lag_ns": 16295667,
+        "gpu_time_scale": 0.015625476837158203,
+        "step_launch_ns": 714794,
+        "prices_used": 0,
+        "fixed_mae_ns": {
+          "baseline": 2617870.6666666665,
+          "lag_only": 2617870.6666666665,
+          "cost_only": 4221555.25,
+          "calibrated": 4221555.25
+        }
+      },
+      "disabled": {
+        "metrics": {
+          "p90_ttft_ns": {
+            "actual": {
+              "train": {
+                "observed": 15332724.8,
+                "control": 8329592.0
+              },
+              "holdout": {
+                "observed": 670516396.1,
+                "control": 12602441.100000001
+              }
+            },
+            "signed_errors": {
+              "baseline": 8336273.199999999,
+              "lag_only": 14847606.2,
+              "cost_only": -10760718.500000002,
+              "calibrated": -4249385.500000002
+            },
+            "attribution": {
+              "absolute_error_change": -4086887.6999999974,
+              "lag": 0.0,
+              "cost": -4086887.6999999974
+            }
+          },
+          "p90_tpot_ns": {
+            "actual": {
+              "train": {
+                "observed": 1992725.1,
+                "control": 16237.400000000001
+              },
+              "holdout": {
+                "observed": 267742723.15,
+                "control": 12193.75
+              }
+            },
+            "signed_errors": {
+              "baseline": 9027687.05,
+              "lag_only": 9027687.05,
+              "cost_only": 966354.3500000001,
+              "calibrated": 966354.3500000001
+            },
+            "attribution": {
+              "absolute_error_change": -8061332.700000001,
+              "lag": 0.0,
+              "cost": -8061332.700000001
+            }
+          },
+          "output_tok_s": {
+            "actual": {
+              "train": {
+                "observed": 419.15173434246907,
+                "control": 720.3151378728194
+              },
+              "holdout": {
+                "observed": 12.593413177063097,
+                "control": 392.34811321754097
+              }
+            },
+            "signed_errors": {
+              "baseline": -154.96021569568072,
+              "lag_only": -182.04873259653425,
+              "cost_only": 81.89701697657944,
+              "calibrated": -15.164016920932454
+            },
+            "attribution": {
+              "absolute_error_change": -139.79619877474826,
+              "lag": -19.822241577396724,
+              "cost": -119.97395719735154
+            }
+          }
+        },
+        "training_lag_ns": 6511333,
+        "gpu_time_scale": 0.08075332641601562,
+        "step_launch_ns": 425090,
+        "prices_used": 0,
+        "fixed_mae_ns": {
+          "baseline": 3512599.8333333335,
+          "lag_only": 3512599.8333333335,
+          "cost_only": 1082140.5833333333,
+          "calibrated": 1082140.5833333333
+        }
+      }
+    },
+    "qwen4": {
+      "allowed": {
+        "metrics": {
+          "p90_ttft_ns": {
+            "actual": {
+              "train": {
+                "observed": 92514700.4,
+                "control": 10384758.2
+              },
+              "holdout": {
+                "observed": 310863575.20000005,
+                "control": 28793533.3
+              }
+            },
+            "signed_errors": {
+              "baseline": -21143555.4,
+              "lag_only": 27500486.599999998,
+              "cost_only": 43236853.5,
+              "calibrated": 91880895.5
+            },
+            "attribution": {
+              "absolute_error_change": 70737340.1,
+              "lag": 27500486.6,
+              "cost": 43236853.5
+            }
+          },
+          "p90_tpot_ns": {
+            "actual": {
+              "train": {
+                "observed": 21183600.0,
+                "control": 12767.0
+              },
+              "holdout": {
+                "observed": 126368256.25000003,
+                "control": 146674.95
+              }
+            },
+            "signed_errors": {
+              "baseline": 3000293.9499999997,
+              "lag_only": 3000293.9499999997,
+              "cost_only": 31921279.650000002,
+              "calibrated": 31921279.650000002
+            },
+            "attribution": {
+              "absolute_error_change": 28920985.700000003,
+              "lag": 0.0,
+              "cost": 28920985.700000003
+            }
+          },
+          "output_tok_s": {
+            "actual": {
+              "train": {
+                "observed": 66.86591762852801,
+                "control": 652.8902471907764
+              },
+              "holdout": {
+                "observed": 30.368826205539527,
+                "control": 356.37566307033137
+              }
+            },
+            "signed_errors": {
+              "baseline": 185.3011788453449,
+              "lag_only": -186.87808552970958,
+              "cost_only": -256.88341842447335,
+              "calibrated": -285.4773343341835
+            },
+            "attribution": {
+              "absolute_error_change": 100.17615548883862,
+              "lag": 15.085411297037425,
+              "cost": 85.09074419180119
+            }
+          }
+        },
+        "training_lag_ns": 48644042,
+        "gpu_time_scale": 7.6826171875,
+        "step_launch_ns": 0,
+        "prices_used": 0,
+        "fixed_mae_ns": {
+          "baseline": 27972154.666666668,
+          "lag_only": 27972154.666666668,
+          "cost_only": 14407499.916666666,
+          "calibrated": 14407499.916666666
+        }
+      },
+      "disabled": {
+        "metrics": {
+          "p90_ttft_ns": {
+            "actual": {
+              "train": {
+                "observed": 136651892.0,
+                "control": 21739908.0
+              },
+              "holdout": {
+                "observed": 181429146.3,
+                "control": 9020937.6
+              }
+            },
+            "signed_errors": {
+              "baseline": -1823602.3999999994,
+              "lag_only": 46575272.6,
+              "cost_only": 89199476.4,
+              "calibrated": 137598351.4
+            },
+            "attribution": {
+              "absolute_error_change": 135774749.0,
+              "lag": 46575272.6,
+              "cost": 89199476.4
+            }
+          },
+          "p90_tpot_ns": {
+            "actual": {
+              "train": {
+                "observed": 72515204.3,
+                "control": 13225.4
+              },
+              "holdout": {
+                "observed": 60499568.900000006,
+                "control": 11399.95
+              }
+            },
+            "signed_errors": {
+              "baseline": 4616307.05,
+              "lag_only": 4616307.05,
+              "cost_only": 43195370.5,
+              "calibrated": 43195370.5
+            },
+            "attribution": {
+              "absolute_error_change": 38579063.45,
+              "lag": 0.0,
+              "cost": 38579063.45
+            }
+          },
+          "output_tok_s": {
+            "actual": {
+              "train": {
+                "observed": 31.00653006437533,
+                "control": 356.54265578284554
+              },
+              "holdout": {
+                "observed": 47.28684347020412,
+                "control": 758.4815780310362
+              }
+            },
+            "signed_errors": {
+              "baseline": -191.1956794111719,
+              "lag_only": -585.9493673456275,
+              "cost_only": -684.0934224702278,
+              "calibrated": -701.2610314621874
+            },
+            "attribution": {
+              "absolute_error_change": 510.06535205101545,
+              "lag": 205.96064846320758,
+              "cost": 304.1047035878079
+            }
+          }
+        },
+        "training_lag_ns": 48398875,
+        "gpu_time_scale": 10.36181640625,
+        "step_launch_ns": 0,
+        "prices_used": 0,
+        "fixed_mae_ns": {
+          "baseline": 17384759.0,
+          "lag_only": 17384759.0,
+          "cost_only": 11057057.416666666,
+          "calibrated": 11057057.416666666
+        }
+      }
+    }
+  },
+  "interpretation": "arithmetic decomposition of change in absolute error in the simulator; CPU fixture with asymmetric worker processes"
+}

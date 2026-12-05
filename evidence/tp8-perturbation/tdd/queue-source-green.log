@@ -1,0 +1,7 @@
+test_ds41 (tests.check_queue_sources.SourceTest.test_ds41) ... ok
+test_qwen4 (tests.check_queue_sources.SourceTest.test_qwen4) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.028s
+
+OK

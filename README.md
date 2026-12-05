@@ -1,5 +1,7 @@
 # Uni3Sim-pro
 
+**2026-12-05 TP8 三档采集扰动与独立验证。** 对 DeepSeek-1017 和 Qwen4 以同一计划轮换无钩子、轻量调度采集和完整逐 rank 采集。新增首批队列与预算快照、通信定价样本排除审计、训练期参数选择与独立无钩子留出。36 个 CPU 会话已运行，修正了旧回环两组 worker 工作不对称的问题。Qwen4 轻量参数改善延迟预测，吞吐误差仍扩大。真实 GPU 扰动待测。[一键运行](docs/三档采集复现.md) · [回归归因](docs/采集扰动与留出误差.md) · [首批队列](docs/首批队列与预算.md) · [通信审计](docs/消息定价样本审计.md) · [CPU 结果与日志](evidence/tp8-perturbation/README.md) · [公开下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.05-tp8-perturbation)
+
 **2026-12-05 TP8 一键校准与独立留出。** 一个作业在同一 SKU 上顺序采 DeepSeek-1017 和 Qwen4，记录服务端请求接纳，验收小消息派发、独立内核轨迹和长提示选块与路由。按模型和 custom AllReduce 开关分别训练，参数冻结后才启动留出，用无钩子客户端比较原始与校准后的 TTFT、TPOT、吞吐误差。已验证 CPU 八进程全流程与两种 SKU 的启动计划，真实 GPU 精度待测。[一键集群命令](docs/一键校准.md) · [接纳与分歧](docs/请求接纳与分歧.md) · [观测验收](docs/观测验收.md) · [拟合方法](docs/拟合与独立留出.md) · [原始日志和结果](evidence/tp8-calibration/README.md) · [完整下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.05-tp8-calibration)
 
 **2026-12-05 八卡逐 rank 服务观测。** DeepSeek-1017 与 Qwen4-35B-A3B 的纯文本 TP8 路径关闭投机，可采小消息实际派发、主机查表与计算的流区间，选批采集内核轨迹。Qwen 增加逐 token 选块与专家 ID，支持在覆盖完整时进行条件回放。报告区分固定逐批误差、自由首个分歧和独立无钩子客户端。八进程 CPU 回环、Gloo 和源码测试已通过，两款卡的实际派发与性能待测。[H20×8/H100×8 命令](docs/逐rank集群复现.md) · [采集点](docs/逐rank采集.md) · [QSA 与 MoE](docs/Qwen4选块与路由.md) · [诊断口径](docs/逐rank回放诊断.md) · [原始记录与结果](evidence/rank-observation/README.md) · [下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.05-rank-observation)

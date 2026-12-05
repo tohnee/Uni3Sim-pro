@@ -1,0 +1,125 @@
+.........EE......EEEE..
+======================================================================
+ERROR: test_worker_changes_dispatched_backend (tests.test_tp8_acceptance.FixtureTest.test_worker_changes_dispatched_backend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 49, in test_worker_changes_dispatched_backend
+    self.run_worker(Path(tmp), off)["events"][0]["backend"], backend
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 43, in run_worker
+    return json.loads((tmp / "rank-2.jsonl").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmpxapb4ga1/rank-2.jsonl'
+
+======================================================================
+ERROR: test_worker_profiles_correlated_kernels_and_binds_trace (tests.test_tp8_acceptance.FixtureTest.test_worker_profiles_correlated_kernels_and_binds_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 56, in test_worker_profiles_correlated_kernels_and_binds_trace
+    row = self.run_worker(Path(tmp), False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 43, in run_worker
+    return json.loads((tmp / "rank-2.jsonl").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmpp_rf3570/rank-2.jsonl'
+
+======================================================================
+ERROR: test_absent_rank_precludes_profile_acceptance (tests.test_tp8_acceptance.ProfileTest.test_absent_rank_precludes_profile_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 195, in test_absent_rank_precludes_profile_acceptance
+    row, p = self.sample(Path(temp))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 155, in sample
+    row = FixtureTest.run_worker(self, tmp, False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 43, in run_worker
+    return json.loads((tmp / "rank-2.jsonl").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmpvw6x3b3z/rank-2.jsonl'
+
+======================================================================
+ERROR: test_kernel_window_distinct_from_synthetic_calls (tests.test_tp8_acceptance.ProfileTest.test_kernel_window_distinct_from_synthetic_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 164, in test_kernel_window_distinct_from_synthetic_calls
+    row, p = self.sample(Path(temp))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 155, in sample
+    row = FixtureTest.run_worker(self, tmp, False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 43, in run_worker
+    return json.loads((tmp / "rank-2.jsonl").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmp_cl8mkk_/rank-2.jsonl'
+
+======================================================================
+ERROR: test_missing_kernel_evidence_is_unknown (tests.test_tp8_acceptance.ProfileTest.test_missing_kernel_evidence_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 174, in test_missing_kernel_evidence_is_unknown
+    row, p = self.sample(Path(temp))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 155, in sample
+    row = FixtureTest.run_worker(self, tmp, False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 43, in run_worker
+    return json.loads((tmp / "rank-2.jsonl").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmpzrd525fs/rank-2.jsonl'
+
+======================================================================
+ERROR: test_wrong_rank_name_or_digest_is_rejected (tests.test_tp8_acceptance.ProfileTest.test_wrong_rank_name_or_digest_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_acceptance.py", line 185, in test_wrong_rank_name_or_digest_is_rejected
+    row, p = self.sample(Path(temp))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 155, in sample
+    row = FixtureTest.run_worker(self, tmp, False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_tp8_acceptance.py", line 43, in run_worker
+    return json.loads((tmp / "rank-2.jsonl").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmp3ee4zacz/rank-2.jsonl'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.913s
+
+FAILED (errors=6)

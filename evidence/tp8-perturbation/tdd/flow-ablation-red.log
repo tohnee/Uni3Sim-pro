@@ -1,0 +1,13 @@
+E
+======================================================================
+ERROR: test_shifted_windows_and_absolute_errors (__main__.TestAblation.test_shifted_windows_and_absolute_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/check_light_ablation.py", line 7, in test_shifted_windows_and_absolute_errors
+    from scripts.qwen4_light_ablation import report
+ModuleNotFoundError: No module named 'scripts.qwen4_light_ablation'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

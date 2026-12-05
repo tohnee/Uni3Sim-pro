@@ -1,0 +1,8 @@
+test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected (tests.test_perturbation_flow.FreezeTest.test_fit_inputs_and_artifact_tamper_or_early_holdout_rejected) ... ok
+test_real_start_finish_time_on_correct_side_of_freeze (tests.test_perturbation_flow.FreezeTest.test_real_start_finish_time_on_correct_side_of_freeze) ... ok
+test_wrong_hook_mode_detected_in_launch_args (tests.test_perturbation_flow.FreezeTest.test_wrong_hook_mode_detected_in_launch_args) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.055s
+
+OK

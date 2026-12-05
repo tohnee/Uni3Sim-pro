@@ -1,0 +1,36 @@
+test_none_never_has_scheduler_light_has_no_workers_full_requires_eight (tests.test_perturbation.ContractTest.test_none_never_has_scheduler_light_has_no_workers_full_requires_eight) ... ERROR
+test_phase_rejects_reused_sessions_and_mismatched_outputs (tests.test_perturbation.ContractTest.test_phase_rejects_reused_sessions_and_mismatched_outputs) ... ERROR
+test_profile_contamination_and_stale_replay_are_rejected (tests.test_perturbation.ContractTest.test_profile_contamination_and_stale_replay_are_rejected) ... ERROR
+test_lack_of_tpot_does_not_suggest_zero_overhead (tests.test_perturbation.EstimandTest.test_lack_of_tpot_does_not_suggest_zero_overhead) ... ok
+test_objective_scale_invariant_and_stable_for_zero (tests.test_perturbation.EstimandTest.test_objective_scale_invariant_and_stable_for_zero) ... ok
+test_paired_differences_keep_negative_values_without_pooling_requests (tests.test_perturbation.EstimandTest.test_paired_differences_keep_negative_values_without_pooling_requests) ... ok
+test_unmatched_batches_do_not_provide_cost_deltas (tests.test_perturbation.EstimandTest.test_unmatched_batches_do_not_provide_cost_deltas) ... ok
+
+======================================================================
+ERROR: test_none_never_has_scheduler_light_has_no_workers_full_requires_eight (tests.test_perturbation.ContractTest.test_none_never_has_scheduler_light_has_no_workers_full_requires_eight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 114, in test_none_never_has_scheduler_light_has_no_workers_full_requires_eight
+    from uni3sim_pro.perturbation import load
+ImportError: cannot import name 'load' from 'uni3sim_pro.perturbation' (<project>/uni3sim_pro/perturbation.py)
+
+======================================================================
+ERROR: test_phase_rejects_reused_sessions_and_mismatched_outputs (tests.test_perturbation.ContractTest.test_phase_rejects_reused_sessions_and_mismatched_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 135, in test_phase_rejects_reused_sessions_and_mismatched_outputs
+    from uni3sim_pro.perturbation import phase
+ImportError: cannot import name 'phase' from 'uni3sim_pro.perturbation' (<project>/uni3sim_pro/perturbation.py)
+
+======================================================================
+ERROR: test_profile_contamination_and_stale_replay_are_rejected (tests.test_perturbation.ContractTest.test_profile_contamination_and_stale_replay_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_perturbation.py", line 125, in test_profile_contamination_and_stale_replay_are_rejected
+    from uni3sim_pro.perturbation import load
+ImportError: cannot import name 'load' from 'uni3sim_pro.perturbation' (<project>/uni3sim_pro/perturbation.py)
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.940s
+
+FAILED (errors=3)

@@ -1,0 +1,9 @@
+test_lack_of_tpot_does_not_suggest_zero_overhead (tests.test_perturbation.EstimandTest.test_lack_of_tpot_does_not_suggest_zero_overhead) ... ok
+test_objective_scale_invariant_and_stable_for_zero (tests.test_perturbation.EstimandTest.test_objective_scale_invariant_and_stable_for_zero) ... ok
+test_paired_differences_keep_negative_values_without_pooling_requests (tests.test_perturbation.EstimandTest.test_paired_differences_keep_negative_values_without_pooling_requests) ... ok
+test_unmatched_batches_do_not_provide_cost_deltas (tests.test_perturbation.EstimandTest.test_unmatched_batches_do_not_provide_cost_deltas) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK

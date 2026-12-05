@@ -7,6 +7,7 @@ from time import monotonic_ns
 
 from .glm_capture import members
 from .phasecal_clock import clock_domain
+from .tp8_queue import QUEUES, snapshot
 
 SCHEDULERS = {
     "ds41": "uni3sim_pro.rank_scheduler.DS41RankScheduler",
@@ -17,7 +18,11 @@ WORKER = "uni3sim_pro.rank_worker.RankWorker"
 
 def configure_hooks(argv, family, tp):
     """Called by both the dry run and real service subprocess."""
-    if os.getenv("UNI3SIM_RANK_CAPTURE") != "1":
+    worker = os.getenv("UNI3SIM_RANK_CAPTURE") == "1"
+    light = os.getenv("UNI3SIM_LIGHT_CAPTURE") == "1"
+    if worker and light:
+        raise ValueError("ambiguous collection mode")
+    if not worker and not light:
         return False
     if (
         tp != 8
@@ -31,13 +36,19 @@ def configure_hooks(argv, family, tp):
             "rank capture requires observed host-table TP8 without speculation"
         )
     argv[argv.index("--scheduler-cls") + 1] = SCHEDULERS[family]
-    argv.extend(["--worker-cls", WORKER])
-    return True
+    if worker:
+        argv.extend(["--worker-cls", WORKER])
+    return worker
 
 
-def rank_env(env, enabled, family):
+def rank_env(env, enabled, family, light=False):
+    env.pop("UNI3SIM_LIGHT_CAPTURE", None)
+    if light and enabled:
+        raise ValueError("ambiguous collection mode")
     env.pop("UNI3SIM_RANK_CAPTURE", None)
     env.pop("UNI3SIM_RANK_FAMILY", None)
+    if light:
+        env.update(UNI3SIM_LIGHT_CAPTURE="1", UNI3SIM_RANK_FAMILY=family)
     if enabled:
         env.update(UNI3SIM_RANK_CAPTURE="1", UNI3SIM_RANK_FAMILY=family)
 
@@ -68,6 +79,17 @@ class RankSchedulerMixin:
 
     def schedule(self, *args, **kwargs):
         begin = monotonic_ns()
+        queue = snapshot(self)
+        if queue is not None:
+            queue.update(
+                throttle_prefills=bool(
+                    kwargs.get(
+                        "throttle_prefills",
+                        args[0] if args and type(args[0]) is bool else False,
+                    )
+                ),
+                snapshot_end_ns=monotonic_ns(),
+            )
         output = super().schedule(*args, **kwargs)
         stamp = monotonic_ns()
         if output.num_scheduled_tokens:
@@ -75,7 +97,16 @@ class RankSchedulerMixin:
                 raise ValueError(
                     "overlapping schedules exceed synchronous rank contract"
                 )
+            if queue is not None:
+                queue["after_counts"] = {k: len(getattr(self, k)) for k in QUEUES}
+                used = sum(output.num_scheduled_tokens.values())
+                queue.update(
+                    used=used,
+                    scheduled_left=queue["scheduled_limit"] - used,
+                    input_left=queue["input_limit"] - used,
+                )
             self._rank_pending = (
+                queue,
                 output,
                 members(output),
                 begin,
@@ -87,9 +118,9 @@ class RankSchedulerMixin:
     def update_from_output(self, scheduler_output, model_runner_output):
         if not scheduler_output.num_scheduled_tokens:
             return super().update_from_output(scheduler_output, model_runner_output)
-        if self._rank_pending is None or self._rank_pending[0] is not scheduler_output:
+        if self._rank_pending is None or self._rank_pending[1] is not scheduler_output:
             raise ValueError("batch identity mismatch on scheduler update")
-        _, batch, begin, stamp, admissions = self._rank_pending
+        queue, _, batch, begin, stamp, admissions = self._rank_pending
         update_begin = monotonic_ns()
         result = super().update_from_output(scheduler_output, model_runner_output)
         update_end = monotonic_ns()
@@ -104,6 +135,7 @@ class RankSchedulerMixin:
             "batch_index": self._rank_index,
             "members": batch,
             "admissions": admissions,
+            **({"decision_queue": queue} if queue is not None else {}),
             "schedule_begin_ns": begin,
             "schedule_ns": stamp,
             "update_begin_ns": update_begin,

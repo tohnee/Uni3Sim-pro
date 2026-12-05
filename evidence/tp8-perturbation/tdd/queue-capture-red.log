@@ -1,0 +1,25 @@
+test_active_admission_snapshot_includes_alternate_queues (tests.test_tp8_queue.CaptureTest.test_active_admission_snapshot_includes_alternate_queues) ... ERROR
+test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup (tests.test_tp8_queue.CaptureTest.test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup) ... ERROR
+test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order) ... ok
+
+======================================================================
+ERROR: test_active_admission_snapshot_includes_alternate_queues (tests.test_tp8_queue.CaptureTest.test_active_admission_snapshot_includes_alternate_queues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 79, in test_active_admission_snapshot_includes_alternate_queues
+    from uni3sim_pro.tp8_queue import snapshot
+ModuleNotFoundError: No module named 'uni3sim_pro.tp8_queue'
+
+======================================================================
+ERROR: test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup (tests.test_tp8_queue.CaptureTest.test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 59, in test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup
+    q=b["decision_queue"]
+      ~^^^^^^^^^^^^^^^^^^
+KeyError: 'decision_queue'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+FAILED (errors=2)

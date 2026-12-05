@@ -1,0 +1,9 @@
+test_invalid_or_misordered_ranks_are_rejected (tests.test_tp8_price_audit.FunnelTest.test_invalid_or_misordered_ranks_are_rejected) ... ok
+test_operation_absent_gather_is_not_allgather (tests.test_tp8_price_audit.FunnelTest.test_operation_absent_gather_is_not_allgather) ... ok
+test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples (tests.test_tp8_price_audit.FunnelTest.test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples) ... ok
+test_type_size_and_multiplicity_failures_are_separate (tests.test_tp8_price_audit.FunnelTest.test_type_size_and_multiplicity_failures_are_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

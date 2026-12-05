@@ -1,0 +1,62 @@
+test_active_admission_snapshot_includes_alternate_queues (tests.test_tp8_queue.CaptureTest.test_active_admission_snapshot_includes_alternate_queues) ... ok
+test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup (tests.test_tp8_queue.CaptureTest.test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup) ... ok
+test_active_slots_distinguished_from_token_budget (tests.test_tp8_queue.DiagnosisTest.test_active_slots_distinguished_from_token_budget) ... ERROR
+test_actually_observed_priority_queue_order_preserved (tests.test_tp8_queue.DiagnosisTest.test_actually_observed_priority_queue_order_preserved) ... ERROR
+test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap (tests.test_tp8_queue.DiagnosisTest.test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap) ... ERROR
+test_legacy_partial_and_unexplained (tests.test_tp8_queue.DiagnosisTest.test_legacy_partial_and_unexplained) ... ERROR
+test_partial_first_prefill_explained_by_lower_real_token_budget (tests.test_tp8_queue.DiagnosisTest.test_partial_first_prefill_explained_by_lower_real_token_budget) ... ERROR
+test_tampered_limits_or_snapshot_leave_no_valid_diagnosis (tests.test_tp8_queue.DiagnosisTest.test_tampered_limits_or_snapshot_leave_no_valid_diagnosis) ... ERROR
+test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order) ... ok
+
+======================================================================
+ERROR: test_active_slots_distinguished_from_token_budget (tests.test_tp8_queue.DiagnosisTest.test_active_slots_distinguished_from_token_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 124, in test_active_slots_distinguished_from_token_budget
+    from uni3sim_pro.tp8_queue import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.tp8_queue' (<project>/uni3sim_pro/tp8_queue.py)
+
+======================================================================
+ERROR: test_actually_observed_priority_queue_order_preserved (tests.test_tp8_queue.DiagnosisTest.test_actually_observed_priority_queue_order_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 145, in test_actually_observed_priority_queue_order_preserved
+    from uni3sim_pro.tp8_queue import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.tp8_queue' (<project>/uni3sim_pro/tp8_queue.py)
+
+======================================================================
+ERROR: test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap (tests.test_tp8_queue.DiagnosisTest.test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 133, in test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap
+    from uni3sim_pro.tp8_queue import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.tp8_queue' (<project>/uni3sim_pro/tp8_queue.py)
+
+======================================================================
+ERROR: test_legacy_partial_and_unexplained (tests.test_tp8_queue.DiagnosisTest.test_legacy_partial_and_unexplained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 157, in test_legacy_partial_and_unexplained
+    from uni3sim_pro.tp8_queue import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.tp8_queue' (<project>/uni3sim_pro/tp8_queue.py)
+
+======================================================================
+ERROR: test_partial_first_prefill_explained_by_lower_real_token_budget (tests.test_tp8_queue.DiagnosisTest.test_partial_first_prefill_explained_by_lower_real_token_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 112, in test_partial_first_prefill_explained_by_lower_real_token_budget
+    from uni3sim_pro.tp8_queue import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.tp8_queue' (<project>/uni3sim_pro/tp8_queue.py)
+
+======================================================================
+ERROR: test_tampered_limits_or_snapshot_leave_no_valid_diagnosis (tests.test_tp8_queue.DiagnosisTest.test_tampered_limits_or_snapshot_leave_no_valid_diagnosis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 166, in test_tampered_limits_or_snapshot_leave_no_valid_diagnosis
+    from uni3sim_pro.tp8_queue import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.tp8_queue' (<project>/uni3sim_pro/tp8_queue.py)
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+FAILED (errors=6)

@@ -1,0 +1,12 @@
+test_balanced_modes_and_no_extraneous_hooks (tests.test_perturbation_flow.PlanTest.test_balanced_modes_and_no_extraneous_hooks) ... ok
+test_leaked_prompt_or_bad_rounds_rejected_before_output (tests.test_perturbation_flow.PlanTest.test_leaked_prompt_or_bad_rounds_rejected_before_output) ... ok
+test_same_decision_construction_without_hook_copies (tests.test_perturbation_flow.RunTest.test_same_decision_construction_without_hook_copies) ... ok
+test_three_independent_worker_pools_and_scheduler_vs_tensor_observers (tests.test_perturbation_flow.RunTest.test_three_independent_worker_pools_and_scheduler_vs_tensor_observers) ... qwen4 train-0 none
+qwen4 train-0 light
+qwen4 train-0 full
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.653s
+
+OK

@@ -1,0 +1,14 @@
+test_active_admission_snapshot_includes_alternate_queues (tests.test_tp8_queue.CaptureTest.test_active_admission_snapshot_includes_alternate_queues) ... ok
+test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup (tests.test_tp8_queue.CaptureTest.test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup) ... ok
+test_active_slots_distinguished_from_token_budget (tests.test_tp8_queue.DiagnosisTest.test_active_slots_distinguished_from_token_budget) ... ok
+test_actually_observed_priority_queue_order_preserved (tests.test_tp8_queue.DiagnosisTest.test_actually_observed_priority_queue_order_preserved) ... ok
+test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap (tests.test_tp8_queue.DiagnosisTest.test_handler_policy_explains_unconsumed_budget_and_explicit_threshold_explains_cap) ... ok
+test_legacy_partial_and_unexplained (tests.test_tp8_queue.DiagnosisTest.test_legacy_partial_and_unexplained) ... ok
+test_partial_first_prefill_explained_by_lower_real_token_budget (tests.test_tp8_queue.DiagnosisTest.test_partial_first_prefill_explained_by_lower_real_token_budget) ... ok
+test_tampered_limits_or_snapshot_leave_no_valid_diagnosis (tests.test_tp8_queue.DiagnosisTest.test_tampered_limits_or_snapshot_leave_no_valid_diagnosis) ... ok
+test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.284s
+
+OK

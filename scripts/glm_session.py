@@ -99,13 +99,27 @@ def session(args):
     if family != "ds41" or args.mode != "observed":
         env.pop("UNI3SIM_PHASECAL", None)
     from uni3sim_pro.rank_launch import rank_env
-    rank_session = getattr(args, "rank_capture", False)
-    rank_capture = rank_session and args.mode == "observed"
-    rank_env(env, rank_capture, family)
+
+    level = getattr(args, "capture_level", None)
+    rank_session = getattr(args, "rank_capture", False) or level is not None
+    rank_capture = getattr(args, "rank_capture", False) and args.mode == "observed"
+    rank_env(env, rank_capture, family, light=level == "light")
     env.pop("UNI3SIM_RANK_SESSION", None)
     if rank_session:
         env["UNI3SIM_RANK_SESSION"] = "1"  # client clock metadata only
     session_metadata = {"rank_capture": rank_capture}
+    if level is not None:
+        from time import monotonic_ns
+
+        session_metadata.update(
+            capture_level=level,
+            started_ns=monotonic_ns(),
+            budget=args.budget,
+            cap=args.cap,
+            max_len=args.max_len,
+            warmup=args.warmup,
+            disable_custom_all_reduce=args.disable_custom_all_reduce,
+        )
     if family == "ds41":
         session_metadata["session_id"] = uuid4().hex
         session_metadata["dspark_k"] = args.dspark_k
@@ -185,6 +199,8 @@ def session(args):
                 raise RuntimeError("server exited during measurement")
         finally:
             stop_group(server)
+    if level is not None:
+        session_metadata["finished_ns"] = monotonic_ns()
     manifest = json.loads((out / "server.json").read_text())
     if rank_session and manifest.get("rank_capture") is not rank_capture:
         raise ValueError("server rank capture differs from planned session")

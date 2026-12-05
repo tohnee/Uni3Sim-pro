@@ -1,0 +1,41 @@
+test_invalid_or_misordered_ranks_are_rejected (tests.test_tp8_price_audit.FunnelTest.test_invalid_or_misordered_ranks_are_rejected) ... FAIL
+test_operation_absent_gather_is_not_allgather (tests.test_tp8_price_audit.FunnelTest.test_operation_absent_gather_is_not_allgather) ... FAIL
+test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples (tests.test_tp8_price_audit.FunnelTest.test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples) ... FAIL
+test_type_size_and_multiplicity_failures_are_separate (tests.test_tp8_price_audit.FunnelTest.test_type_size_and_multiplicity_failures_are_separate) ... FAIL
+
+======================================================================
+FAIL: test_invalid_or_misordered_ranks_are_rejected (tests.test_tp8_price_audit.FunnelTest.test_invalid_or_misordered_ranks_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 36, in setUp
+    self.assertIsNotNone(audit_prices, "missing TP8 price audit interface")
+AssertionError: unexpectedly None : missing TP8 price audit interface
+
+======================================================================
+FAIL: test_operation_absent_gather_is_not_allgather (tests.test_tp8_price_audit.FunnelTest.test_operation_absent_gather_is_not_allgather)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 36, in setUp
+    self.assertIsNotNone(audit_prices, "missing TP8 price audit interface")
+AssertionError: unexpectedly None : missing TP8 price audit interface
+
+======================================================================
+FAIL: test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples (tests.test_tp8_price_audit.FunnelTest.test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 36, in setUp
+    self.assertIsNotNone(audit_prices, "missing TP8 price audit interface")
+AssertionError: unexpectedly None : missing TP8 price audit interface
+
+======================================================================
+FAIL: test_type_size_and_multiplicity_failures_are_separate (tests.test_tp8_price_audit.FunnelTest.test_type_size_and_multiplicity_failures_are_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 36, in setUp
+    self.assertIsNotNone(audit_prices, "missing TP8 price audit interface")
+AssertionError: unexpectedly None : missing TP8 price audit interface
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

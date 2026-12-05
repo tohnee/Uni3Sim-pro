@@ -1,0 +1,63 @@
+test_differential_agreement_with_fitter_and_reason_conservation (tests.test_tp8_price_audit.FunnelTest.test_differential_agreement_with_fitter_and_reason_conservation) ... ERROR
+test_invalid_or_misordered_ranks_are_rejected (tests.test_tp8_price_audit.FunnelTest.test_invalid_or_misordered_ranks_are_rejected) ... ok
+test_missing_ranks_and_subgroup_calls_are_identified_separately (tests.test_tp8_price_audit.FunnelTest.test_missing_ranks_and_subgroup_calls_are_identified_separately) ... FAIL
+test_one_failed_call_invalidates_all_others_only_for_that_size (tests.test_tp8_price_audit.FunnelTest.test_one_failed_call_invalidates_all_others_only_for_that_size) ... FAIL
+test_operation_absent_gather_is_not_allgather (tests.test_tp8_price_audit.FunnelTest.test_operation_absent_gather_is_not_allgather) ... ok
+test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples (tests.test_tp8_price_audit.FunnelTest.test_success_prices_match_max_over_ranks_then_ceil_median_over_group_samples) ... ok
+test_type_size_and_multiplicity_failures_are_separate (tests.test_tp8_price_audit.FunnelTest.test_type_size_and_multiplicity_failures_are_separate) ... ok
+test_unknown_backend_across_rank_and_across_call_rejections_and_zero_time (tests.test_tp8_price_audit.FunnelTest.test_unknown_backend_across_rank_and_across_call_rejections_and_zero_time) ... FAIL
+test_unpredicted_extra_batch_does_not_change_price (tests.test_tp8_price_audit.FunnelTest.test_unpredicted_extra_batch_does_not_change_price) ... ERROR
+
+======================================================================
+ERROR: test_differential_agreement_with_fitter_and_reason_conservation (tests.test_tp8_price_audit.FunnelTest.test_differential_agreement_with_fitter_and_reason_conservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 141, in test_differential_agreement_with_fitter_and_reason_conservation
+    self.assertEqual(result['prices'],spec['prices'])
+                     ~~~~~~^^^^^^^^^^
+KeyError: 'prices'
+
+======================================================================
+ERROR: test_unpredicted_extra_batch_does_not_change_price (tests.test_tp8_price_audit.FunnelTest.test_unpredicted_extra_batch_does_not_change_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 122, in test_unpredicted_extra_batch_does_not_change_price
+    self.assertEqual(result['prices'],[{'kind':AR,'input_bytes':4096,'ns':10}])
+                     ~~~~~~^^^^^^^^^^
+KeyError: 'prices'
+
+======================================================================
+FAIL: test_missing_ranks_and_subgroup_calls_are_identified_separately (tests.test_tp8_price_audit.FunnelTest.test_missing_ranks_and_subgroup_calls_are_identified_separately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 86, in test_missing_ranks_and_subgroup_calls_are_identified_separately
+    self.assertEqual(result['total']['excluded_calls'],{'rank_absent':1,'participant_mismatch':1})
+AssertionError: {'count_mismatch': 2} != {'rank_absent': 1, 'participant_mismatch': 1}
+- {'count_mismatch': 2}
++ {'participant_mismatch': 1, 'rank_absent': 1}
+
+======================================================================
+FAIL: test_one_failed_call_invalidates_all_others_only_for_that_size (tests.test_tp8_price_audit.FunnelTest.test_one_failed_call_invalidates_all_others_only_for_that_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 95, in test_one_failed_call_invalidates_all_others_only_for_that_size
+    self.assertEqual(r['excluded_calls'],{'count_mismatch':1,'size_invalidated':2})
+AssertionError: Counter({'count_mismatch': 1}) != {'count_mismatch': 1, 'size_invalidated': 2}
+
+======================================================================
+FAIL: test_unknown_backend_across_rank_and_across_call_rejections_and_zero_time (tests.test_tp8_price_audit.FunnelTest.test_unknown_backend_across_rank_and_across_call_rejections_and_zero_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_price_audit.py", line 109, in test_unknown_backend_across_rank_and_across_call_rejections_and_zero_time
+    self.assertEqual(result['total']['excluded_calls'],{
+AssertionError: {} != {'unknown_backend': 1, 'backend_differs_by[62 chars]': 2}
+- {}
++ {'backend_differs_by_rank': 1,
++  'backend_varies_for_size': 2,
++  'nonpositive_duration': 1,
++  'unknown_backend': 1}
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+FAILED (failures=3, errors=2)

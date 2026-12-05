@@ -1,0 +1,7 @@
+test_balanced_modes_and_no_extraneous_hooks (tests.test_perturbation_flow.PlanTest.test_balanced_modes_and_no_extraneous_hooks) ... ok
+test_leaked_prompt_or_bad_rounds_rejected_before_output (tests.test_perturbation_flow.PlanTest.test_leaked_prompt_or_bad_rounds_rejected_before_output) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.398s
+
+OK

@@ -1,0 +1,6 @@
+test_real_cpu_collectives_are_accepted_when_the_byte_schedule_matches (tests.check_tp8_price_gloo.GlooPriceTest.test_real_cpu_collectives_are_accepted_when_the_byte_schedule_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.551s
+
+OK

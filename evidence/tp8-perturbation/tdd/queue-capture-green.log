@@ -1,0 +1,8 @@
+test_active_admission_snapshot_includes_alternate_queues (tests.test_tp8_queue.CaptureTest.test_active_admission_snapshot_includes_alternate_queues) ... ok
+test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup (tests.test_tp8_queue.CaptureTest.test_snapshot_is_captured_before_schedule_mutates_queue_across_warmup) ... ok
+test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+OK

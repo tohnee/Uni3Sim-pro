@@ -1,0 +1,23 @@
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.895s
+
+OK
+...ds41 train-0 none
+ds41 train-0 light
+ds41 train-0 full
+ds41 fitting
+ds41 holdout-0 full
+ds41 holdout-0 light
+ds41 holdout-0 none
+<temp>/tmpywzdr3na/data/ds41/summary.md
+ds41 verified
+ds41 verified
+....qwen4 train-0 none
+qwen4 train-0 light
+qwen4 train-0 full
+.
+----------------------------------------------------------------------
+Ran 8 tests in 20.825s
+
+OK

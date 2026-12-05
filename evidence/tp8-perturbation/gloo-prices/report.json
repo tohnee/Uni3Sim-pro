@@ -1,0 +1,819 @@
+{
+  "source_kind": "cpu_gloo",
+  "gpu_run_performed": false,
+  "models": {
+    "ds41": {
+      "batch_index": 1,
+      "members": [
+        {
+          "id": "b",
+          "before": 3,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "schedule_sha256": "c0e3ad9479b839f01633a3fe71957d9fdbac88306a3a4cf26903cb10541d6ce2",
+      "audit": {
+        "schema": 1,
+        "prices": [
+          {
+            "kind": "all_gather",
+            "input_bytes": 1536,
+            "ns": 8222709
+          },
+          {
+            "kind": "all_gather",
+            "input_bytes": 6400,
+            "ns": 7987479
+          },
+          {
+            "kind": "all_gather",
+            "input_bytes": 64640,
+            "ns": 9731625
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 8,
+            "ns": 8862375
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 16,
+            "ns": 16994542
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 10240,
+            "ns": 16127417
+          }
+        ],
+        "small_bytes_inclusive": 65536,
+        "by_size": [
+          {
+            "kind": "all_gather",
+            "input_bytes": 1536,
+            "small": true,
+            "funnel": {
+              "expected_calls": 2,
+              "size_present_on_all_ranks": 2,
+              "full_group_on_all_ranks": 2,
+              "equal_count": 2,
+              "known_consistent_backend": 2,
+              "positive_duration": 2,
+              "usable_group_samples": 2
+            },
+            "expected_example_names": [
+              "L01.engram_heads_ag",
+              "L14.engram_heads_ag"
+            ],
+            "reference_call_sites": {
+              "L*.engram_heads_ag": 2
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 16
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 8222709,
+            "usable_group_samples": 2,
+            "backend": "torch_gloo"
+          },
+          {
+            "kind": "all_gather",
+            "input_bytes": 6400,
+            "small": true,
+            "funnel": {
+              "expected_calls": 2,
+              "size_present_on_all_ranks": 2,
+              "full_group_on_all_ranks": 2,
+              "equal_count": 2,
+              "known_consistent_backend": 2,
+              "positive_duration": 2,
+              "usable_group_samples": 2
+            },
+            "expected_example_names": [
+              "L01.engram_wkv_ag",
+              "L14.engram_wkv_ag"
+            ],
+            "reference_call_sites": {
+              "L*.engram_wkv_ag": 2
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 16
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 7987479,
+            "usable_group_samples": 2,
+            "backend": "torch_gloo"
+          },
+          {
+            "kind": "all_gather",
+            "input_bytes": 64640,
+            "small": true,
+            "funnel": {
+              "expected_calls": 1,
+              "size_present_on_all_ranks": 1,
+              "full_group_on_all_ranks": 1,
+              "equal_count": 1,
+              "known_consistent_backend": 1,
+              "positive_duration": 1,
+              "usable_group_samples": 1
+            },
+            "expected_example_names": [
+              "vocab_ag"
+            ],
+            "reference_call_sites": {
+              "vocab_ag": 1
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 8
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 9731625,
+            "usable_group_samples": 1,
+            "backend": "torch_gloo"
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 8,
+            "small": true,
+            "funnel": {
+              "expected_calls": 3,
+              "size_present_on_all_ranks": 3,
+              "full_group_on_all_ranks": 3,
+              "equal_count": 3,
+              "known_consistent_backend": 3,
+              "positive_duration": 3,
+              "usable_group_samples": 3
+            },
+            "expected_example_names": [
+              "L02.index_ar",
+              "L08.index_ar",
+              "L14.index_ar"
+            ],
+            "reference_call_sites": {
+              "L*.index_ar": 3
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 24
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 8862375,
+            "usable_group_samples": 3,
+            "backend": "torch_gloo"
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 16,
+            "small": true,
+            "funnel": {
+              "expected_calls": 5,
+              "size_present_on_all_ranks": 5,
+              "full_group_on_all_ranks": 5,
+              "equal_count": 5,
+              "known_consistent_backend": 5,
+              "positive_duration": 5,
+              "usable_group_samples": 5
+            },
+            "expected_example_names": [
+              "L20.index_ar",
+              "L24.index_ar",
+              "L28.index_ar",
+              "L32.index_ar"
+            ],
+            "reference_call_sites": {
+              "L*.index_ar": 5
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 40
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 16994542,
+            "usable_group_samples": 5,
+            "backend": "torch_gloo"
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 10240,
+            "small": true,
+            "funnel": {
+              "expected_calls": 81,
+              "size_present_on_all_ranks": 81,
+              "full_group_on_all_ranks": 81,
+              "equal_count": 81,
+              "known_consistent_backend": 81,
+              "positive_duration": 81,
+              "usable_group_samples": 81
+            },
+            "expected_example_names": [
+              "embedding_ar",
+              "L00.attention_ar",
+              "L00.moe_ar",
+              "L01.attention_ar"
+            ],
+            "reference_call_sites": {
+              "embedding_ar": 1,
+              "L*.attention_ar": 40,
+              "L*.moe_ar": 40
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 648
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              81,
+              81,
+              81,
+              81,
+              81,
+              81,
+              81,
+              81
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 16127417,
+            "usable_group_samples": 81,
+            "backend": "torch_gloo"
+          }
+        ],
+        "by_kind": {
+          "all_reduce": {
+            "total": {
+              "expected_calls": 89,
+              "funnel": {
+                "expected_calls": 89,
+                "size_present_on_all_ranks": 89,
+                "full_group_on_all_ranks": 89,
+                "equal_count": 89,
+                "known_consistent_backend": 89,
+                "positive_duration": 89,
+                "usable_group_samples": 89
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 89
+            },
+            "small": {
+              "expected_calls": 89,
+              "funnel": {
+                "expected_calls": 89,
+                "size_present_on_all_ranks": 89,
+                "full_group_on_all_ranks": 89,
+                "equal_count": 89,
+                "known_consistent_backend": 89,
+                "positive_duration": 89,
+                "usable_group_samples": 89
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 89
+            }
+          },
+          "all_gather": {
+            "total": {
+              "expected_calls": 5,
+              "funnel": {
+                "expected_calls": 5,
+                "size_present_on_all_ranks": 5,
+                "full_group_on_all_ranks": 5,
+                "equal_count": 5,
+                "known_consistent_backend": 5,
+                "positive_duration": 5,
+                "usable_group_samples": 5
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 5
+            },
+            "small": {
+              "expected_calls": 5,
+              "funnel": {
+                "expected_calls": 5,
+                "size_present_on_all_ranks": 5,
+                "full_group_on_all_ranks": 5,
+                "equal_count": 5,
+                "known_consistent_backend": 5,
+                "positive_duration": 5,
+                "usable_group_samples": 5
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 5
+            }
+          }
+        },
+        "other_observed_collectives": {},
+        "total": {
+          "expected_calls": 94,
+          "funnel": {
+            "expected_calls": 94,
+            "size_present_on_all_ranks": 94,
+            "full_group_on_all_ranks": 94,
+            "equal_count": 94,
+            "known_consistent_backend": 94,
+            "positive_duration": 94,
+            "usable_group_samples": 94
+          },
+          "excluded_calls": {},
+          "usable_group_samples": 94
+        },
+        "small": {
+          "expected_calls": 94,
+          "funnel": {
+            "expected_calls": 94,
+            "size_present_on_all_ranks": 94,
+            "full_group_on_all_ranks": 94,
+            "equal_count": 94,
+            "known_consistent_backend": 94,
+            "positive_duration": 94,
+            "usable_group_samples": 94
+          },
+          "excluded_calls": {},
+          "usable_group_samples": 94
+        }
+      },
+      "all_tensors_verified": true
+    },
+    "qwen4": {
+      "batch_index": 1,
+      "members": [
+        {
+          "id": "a",
+          "before": 9,
+          "scheduled": 1,
+          "phase": "decode",
+          "generated": 1
+        }
+      ],
+      "model": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "schedule_sha256": "524cb60d4905740b0acead16f02e5878fe47d44eaf639a3f5b7dba1704a250eb",
+      "audit": {
+        "schema": 1,
+        "prices": [
+          {
+            "kind": "all_gather",
+            "input_bytes": 62080,
+            "ns": 10467625
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 4096,
+            "ns": 16223729
+          }
+        ],
+        "small_bytes_inclusive": 65536,
+        "by_size": [
+          {
+            "kind": "all_gather",
+            "input_bytes": 62080,
+            "small": true,
+            "funnel": {
+              "expected_calls": 1,
+              "size_present_on_all_ranks": 1,
+              "full_group_on_all_ranks": 1,
+              "equal_count": 1,
+              "known_consistent_backend": 1,
+              "positive_duration": 1,
+              "usable_group_samples": 1
+            },
+            "expected_example_names": [
+              "logits_gather"
+            ],
+            "reference_call_sites": {
+              "logits_gather": 1
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 8
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 10467625,
+            "usable_group_samples": 1,
+            "backend": "torch_gloo"
+          },
+          {
+            "kind": "all_reduce",
+            "input_bytes": 4096,
+            "small": true,
+            "funnel": {
+              "expected_calls": 82,
+              "size_present_on_all_ranks": 82,
+              "full_group_on_all_ranks": 82,
+              "equal_count": 82,
+              "known_consistent_backend": 82,
+              "positive_duration": 82,
+              "usable_group_samples": 82
+            },
+            "expected_example_names": [
+              "embedding_reduce",
+              "L0.attention_reduce",
+              "L0.moe_reduce",
+              "L1.ple_reduce"
+            ],
+            "reference_call_sites": {
+              "embedding_reduce": 1,
+              "L*.attention_reduce": 40,
+              "L*.moe_reduce": 40,
+              "L*.ple_reduce": 1
+            },
+            "observed_backend_rank_samples": {
+              "torch_gloo": 656
+            },
+            "observed_examples": [
+              {
+                "backend": "torch_gloo",
+                "dtype": "uint8"
+              }
+            ],
+            "unpredicted_batches": 0,
+            "unpredicted_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_group_rank_calls": [
+              82,
+              82,
+              82,
+              82,
+              82,
+              82,
+              82,
+              82
+            ],
+            "partial_group_rank_calls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "excluded_calls": {},
+            "first_by_reason": {},
+            "price_ns": 16223729,
+            "usable_group_samples": 82,
+            "backend": "torch_gloo"
+          }
+        ],
+        "by_kind": {
+          "all_reduce": {
+            "total": {
+              "expected_calls": 82,
+              "funnel": {
+                "expected_calls": 82,
+                "size_present_on_all_ranks": 82,
+                "full_group_on_all_ranks": 82,
+                "equal_count": 82,
+                "known_consistent_backend": 82,
+                "positive_duration": 82,
+                "usable_group_samples": 82
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 82
+            },
+            "small": {
+              "expected_calls": 82,
+              "funnel": {
+                "expected_calls": 82,
+                "size_present_on_all_ranks": 82,
+                "full_group_on_all_ranks": 82,
+                "equal_count": 82,
+                "known_consistent_backend": 82,
+                "positive_duration": 82,
+                "usable_group_samples": 82
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 82
+            }
+          },
+          "all_gather": {
+            "total": {
+              "expected_calls": 1,
+              "funnel": {
+                "expected_calls": 1,
+                "size_present_on_all_ranks": 1,
+                "full_group_on_all_ranks": 1,
+                "equal_count": 1,
+                "known_consistent_backend": 1,
+                "positive_duration": 1,
+                "usable_group_samples": 1
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 1
+            },
+            "small": {
+              "expected_calls": 1,
+              "funnel": {
+                "expected_calls": 1,
+                "size_present_on_all_ranks": 1,
+                "full_group_on_all_ranks": 1,
+                "equal_count": 1,
+                "known_consistent_backend": 1,
+                "positive_duration": 1,
+                "usable_group_samples": 1
+              },
+              "excluded_calls": {},
+              "usable_group_samples": 1
+            }
+          }
+        },
+        "other_observed_collectives": {},
+        "total": {
+          "expected_calls": 83,
+          "funnel": {
+            "expected_calls": 83,
+            "size_present_on_all_ranks": 83,
+            "full_group_on_all_ranks": 83,
+            "equal_count": 83,
+            "known_consistent_backend": 83,
+            "positive_duration": 83,
+            "usable_group_samples": 83
+          },
+          "excluded_calls": {},
+          "usable_group_samples": 83
+        },
+        "small": {
+          "expected_calls": 83,
+          "funnel": {
+            "expected_calls": 83,
+            "size_present_on_all_ranks": 83,
+            "full_group_on_all_ranks": 83,
+            "equal_count": 83,
+            "known_consistent_backend": 83,
+            "positive_duration": 83,
+            "usable_group_samples": 83
+          },
+          "excluded_calls": {},
+          "usable_group_samples": 83
+        }
+      },
+      "all_tensors_verified": true
+    }
+  },
+  "platform": "Darwin",
+  "machine": "arm64",
+  "torch": "2.12.1",
+  "scope": "structure-driven byte tensors, each distinct pair of operation and size warmed once, host wall time",
+  "process_count": 8
+}

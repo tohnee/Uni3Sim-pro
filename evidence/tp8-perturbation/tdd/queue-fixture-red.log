@@ -1,0 +1,15 @@
+test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order) ... ERROR
+
+======================================================================
+ERROR: test_http_handler_owns_decision_and_queue_tracks_its_order (tests.test_tp8_queue.FixtureTest.test_http_handler_owns_decision_and_queue_tracks_its_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_tp8_queue.py", line 10, in test_http_handler_owns_decision_and_queue_tracks_its_order
+    s.init_queue(32,3)
+    ^^^^^^^^^^^^
+AttributeError: '_Scheduler' object has no attribute 'init_queue'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
