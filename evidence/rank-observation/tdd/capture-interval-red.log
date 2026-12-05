@@ -1,0 +1,23 @@
+test_stream_local_intervals (tests.test_rank_capture.TestCapture.test_stream_local_intervals) ... ERROR
+test_unjoined_stream_rejected (tests.test_rank_capture.TestCapture.test_unjoined_stream_rejected) ... ERROR
+
+======================================================================
+ERROR: test_stream_local_intervals (tests.test_rank_capture.TestCapture.test_stream_local_intervals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 48, in setUp
+    from uni3sim_pro.rank_capture import Recorder
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_capture'
+
+======================================================================
+ERROR: test_unjoined_stream_rejected (tests.test_rank_capture.TestCapture.test_unjoined_stream_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 48, in setUp
+    from uni3sim_pro.rank_capture import Recorder
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_capture'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)

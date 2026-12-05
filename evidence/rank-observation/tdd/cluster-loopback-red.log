@@ -1,0 +1,26 @@
+test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) ...
+  test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='ds41') ... FAIL
+  test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='qwen4') ... FAIL
+
+======================================================================
+FAIL: test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='ds41')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 127, in test_eight_worker_observation_yields_independent_client_and_reusable_analysis
+    self.assertEqual(task.returncode,0,task.stderr)
+AssertionError: 1 != 0 : <project>/.venv/bin/python: No module named scripts.rank_loopback
+
+
+======================================================================
+FAIL: test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='qwen4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 127, in test_eight_worker_observation_yields_independent_client_and_reusable_analysis
+    self.assertEqual(task.returncode,0,task.stderr)
+AssertionError: 1 != 0 : <project>/.venv/bin/python: No module named scripts.rank_loopback
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.052s
+
+FAILED (failures=2)

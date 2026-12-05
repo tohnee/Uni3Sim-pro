@@ -1,0 +1,6 @@
+test_snapshot_preserves_actual_ids_across_scratch_reuse_and_truncation (tests.check_qwen4_rank_tensors.HookTest.test_snapshot_preserves_actual_ids_across_scratch_reuse_and_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK

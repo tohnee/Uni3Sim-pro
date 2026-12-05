@@ -1,0 +1,11 @@
+test_biased_topk_weights_come_from_unbiased_scores (tests.ds41_torch_checks.ProbeNumerics.test_biased_topk_weights_come_from_unbiased_scores) ... ok
+test_candidate_partial_tail_and_rerank_on_same_k (tests.ds41_torch_checks.ProbeNumerics.test_candidate_partial_tail_and_rerank_on_same_k) ... ok
+test_engram_host_and_device_issue_only_owned_bucket_lookups (tests.ds41_torch_checks.ProbeNumerics.test_engram_host_and_device_issue_only_owned_bucket_lookups) ... ok
+test_sparse_attention_is_row_private_and_reuses_published_positions (tests.ds41_torch_checks.ProbeNumerics.test_sparse_attention_is_row_private_and_reuses_published_positions) ... ok
+test_upper_source_has_one_position_per_token_and_lower_one_per_pair (tests.ds41_torch_checks.ProbeNumerics.test_upper_source_has_one_position_per_token_and_lower_one_per_pair) ... ok
+test_snapshot_preserves_actual_ids_across_scratch_reuse_and_truncation (tests.check_qwen4_rank_tensors.HookTest.test_snapshot_preserves_actual_ids_across_scratch_reuse_and_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.426s
+
+OK

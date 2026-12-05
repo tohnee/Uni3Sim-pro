@@ -1,0 +1,59 @@
+test_hook_clones_output_at_creation_and_keeps_row_order (tests.test_qwen4_observe.WorkerTest.test_hook_clones_output_at_creation_and_keeps_row_order) ... ERROR
+test_monolithic_supported_sink_callback (tests.test_qwen4_observe.WorkerTest.test_monolithic_supported_sink_callback) ... ERROR
+test_raw_observation_preserves_nonmaximal_count_for_diagnosis (tests.test_qwen4_observe.WorkerTest.test_raw_observation_preserves_nonmaximal_count_for_diagnosis) ... ERROR
+test_repeated_layer_in_one_forward_is_ambiguous (tests.test_qwen4_observe.WorkerTest.test_repeated_layer_in_one_forward_is_ambiguous) ... ERROR
+test_unaligned_or_invalid_expert_rejected (tests.test_qwen4_observe.WorkerTest.test_unaligned_or_invalid_expert_rejected) ... ERROR
+test_unaligned_or_noncausal_selection_never_published (tests.test_qwen4_observe.WorkerTest.test_unaligned_or_noncausal_selection_never_published) ... ERROR
+
+======================================================================
+ERROR: test_hook_clones_output_at_creation_and_keeps_row_order (tests.test_qwen4_observe.WorkerTest.test_hook_clones_output_at_creation_and_keeps_row_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_observe.py", line 60, in setUp
+    from uni3sim_pro.qwen4_observe import install_qwen
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_observe'
+
+======================================================================
+ERROR: test_monolithic_supported_sink_callback (tests.test_qwen4_observe.WorkerTest.test_monolithic_supported_sink_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_observe.py", line 60, in setUp
+    from uni3sim_pro.qwen4_observe import install_qwen
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_observe'
+
+======================================================================
+ERROR: test_raw_observation_preserves_nonmaximal_count_for_diagnosis (tests.test_qwen4_observe.WorkerTest.test_raw_observation_preserves_nonmaximal_count_for_diagnosis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_observe.py", line 60, in setUp
+    from uni3sim_pro.qwen4_observe import install_qwen
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_observe'
+
+======================================================================
+ERROR: test_repeated_layer_in_one_forward_is_ambiguous (tests.test_qwen4_observe.WorkerTest.test_repeated_layer_in_one_forward_is_ambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_observe.py", line 60, in setUp
+    from uni3sim_pro.qwen4_observe import install_qwen
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_observe'
+
+======================================================================
+ERROR: test_unaligned_or_invalid_expert_rejected (tests.test_qwen4_observe.WorkerTest.test_unaligned_or_invalid_expert_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_observe.py", line 60, in setUp
+    from uni3sim_pro.qwen4_observe import install_qwen
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_observe'
+
+======================================================================
+ERROR: test_unaligned_or_noncausal_selection_never_published (tests.test_qwen4_observe.WorkerTest.test_unaligned_or_noncausal_selection_never_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_observe.py", line 60, in setUp
+    from uni3sim_pro.qwen4_observe import install_qwen
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_observe'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (errors=6)

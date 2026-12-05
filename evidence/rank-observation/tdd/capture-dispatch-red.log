@@ -1,0 +1,37 @@
+test_direct_collective_and_dist_group_isolation (tests.test_rank_capture.TestCapture.test_direct_collective_and_dist_group_isolation) ... ERROR
+test_only_successful_dispatch_counts_and_costs_are_separate (tests.test_rank_capture.TestCapture.test_only_successful_dispatch_counts_and_costs_are_separate) ... ERROR
+test_stream_local_intervals (tests.test_rank_capture.TestCapture.test_stream_local_intervals) ... ok
+test_unjoined_stream_rejected (tests.test_rank_capture.TestCapture.test_unjoined_stream_rejected) ... ok
+test_unknown_dispatch_left_unresolved (tests.test_rank_capture.TestCapture.test_unknown_dispatch_left_unresolved) ... ERROR
+
+======================================================================
+ERROR: test_direct_collective_and_dist_group_isolation (tests.test_rank_capture.TestCapture.test_direct_collective_and_dist_group_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 119, in test_direct_collective_and_dist_group_isolation
+    r.install_group(group,dist)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'Recorder' object has no attribute 'install_group'
+
+======================================================================
+ERROR: test_only_successful_dispatch_counts_and_costs_are_separate (tests.test_rank_capture.TestCapture.test_only_successful_dispatch_counts_and_costs_are_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 96, in test_only_successful_dispatch_counts_and_costs_are_separate
+    r.install_group(group,dist)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'Recorder' object has no attribute 'install_group'
+
+======================================================================
+ERROR: test_unknown_dispatch_left_unresolved (tests.test_rank_capture.TestCapture.test_unknown_dispatch_left_unresolved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 137, in test_unknown_dispatch_left_unresolved
+    r.install_group(group,dist)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'Recorder' object has no attribute 'install_group'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+FAILED (errors=3)

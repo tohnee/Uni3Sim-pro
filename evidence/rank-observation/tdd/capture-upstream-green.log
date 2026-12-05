@@ -1,0 +1,11 @@
+test_inline_and_background_engram (tests.check_rank_sources.SourceContract.test_inline_and_background_engram) ... ok
+test_qwen_ple_prefetch_side_stream (tests.check_rank_sources.SourceContract.test_qwen_ple_prefetch_side_stream) ... ok
+test_two_coordinators_and_dispatchers (tests.check_rank_sources.SourceContract.test_two_coordinators_and_dispatchers) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.348s
+
+OK
+v0.34.0 GroupCoordinator -> CudaCommunicator ['custom', 'pynccl', 'pynccl']
+0905896b6656eb0669771b5ef999c44a6e74a77b GroupCoordinator -> CudaCommunicator ['custom', 'pynccl', 'pynccl']
+f247de72ba79b767ef778ec3b8ae042f77f56c13 GroupCoordinator -> CudaCommunicator ['custom', 'pynccl', 'pynccl']

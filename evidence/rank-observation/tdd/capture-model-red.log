@@ -1,0 +1,30 @@
+test_direct_collective_and_dist_group_isolation (tests.test_rank_capture.TestCapture.test_direct_collective_and_dist_group_isolation) ... ok
+test_only_successful_dispatch_counts_and_costs_are_separate (tests.test_rank_capture.TestCapture.test_only_successful_dispatch_counts_and_costs_are_separate) ... ok
+test_stream_local_intervals (tests.test_rank_capture.TestCapture.test_stream_local_intervals) ... ok
+test_unjoined_stream_rejected (tests.test_rank_capture.TestCapture.test_unjoined_stream_rejected) ... ok
+test_unknown_dispatch_left_unresolved (tests.test_rank_capture.TestCapture.test_unknown_dispatch_left_unresolved) ... ok
+test_inside_actual_stream_context (tests.test_rank_capture.TestModelHooks.test_inside_actual_stream_context) ... ERROR
+test_missing_sites_detected (tests.test_rank_capture.TestModelHooks.test_missing_sites_detected) ... ERROR
+
+======================================================================
+ERROR: test_inside_actual_stream_context (tests.test_rank_capture.TestModelHooks.test_inside_actual_stream_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 213, in test_inside_actual_stream_context
+    r.install_model(m)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'Recorder' object has no attribute 'install_model'
+
+======================================================================
+ERROR: test_missing_sites_detected (tests.test_rank_capture.TestModelHooks.test_missing_sites_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_capture.py", line 232, in test_missing_sites_detected
+    r.install_model(NS(named_modules=lambda:[]))
+    ^^^^^^^^^^^^^^^
+AttributeError: 'Recorder' object has no attribute 'install_model'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.017s
+
+FAILED (errors=2)

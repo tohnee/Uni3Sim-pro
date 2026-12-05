@@ -1,0 +1,4319 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "world_size": 8,
+  "session_id": "25de2b86604043a0a1af0e6837122db8",
+  "target": "h20-sxm-141gb",
+  "hardware_run_performed": false,
+  "source_kind": "cpu_fixture",
+  "control_session": "1e8ecd0a597447f5a9014c94af6f72b4",
+  "workload_sha256": "f466cc864d153b4c11cfe356aa289a6685e715f348dadf7c9c6fc1b74067a31f",
+  "schedule_sha256": "9872166c8a6d493ae92fd123b53a9a90297a0df596820c687a356f3c533165ae",
+  "batch_count": 8,
+  "excluded_untracked_batches": 8,
+  "small_bytes_inclusive": 65536,
+  "dispatch_profile": [
+    {
+      "kind": "all_gather",
+      "input_bytes": 128,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 40,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 40,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 40,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_gather",
+      "input_bytes": 384,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_gather",
+      "input_bytes": 640,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_gather",
+      "input_bytes": 1152,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 10240,
+      "backend": "custom",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 40,
+        "median": 10.0,
+        "max": 10
+      },
+      "core_ns": {
+        "samples": 40,
+        "median": 2.0,
+        "max": 2
+      },
+      "outside_core_ns": {
+        "samples": 40,
+        "median": 8.0,
+        "max": 8
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 30720,
+      "backend": "torch_nccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 13.0,
+        "max": 13
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 3.0,
+        "max": 3
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 10.0,
+        "max": 10
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 51200,
+      "backend": "torch_nccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 13.0,
+        "max": 13
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 3.0,
+        "max": 3
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 10.0,
+        "max": 10
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 92160,
+      "backend": "torch_nccl",
+      "size_class": "large",
+      "outer_ns": {
+        "samples": 8,
+        "median": 13.0,
+        "max": 13
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 3.0,
+        "max": 3
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 10.0,
+        "max": 10
+      }
+    }
+  ],
+  "qwen_observations": null,
+  "scopes": {
+    "duration": "scheduler entry to update return, includes observation overhead",
+    "overlap": "interval union intersection per rank, scope concurrency only",
+    "dispatch": "rank samples per operation, size and observed API backend",
+    "ordinal_pairs": "candidate matches only when kind/input/participants sequences agree",
+    "issue_candidates": "client issue times, server admission timestamps unavailable",
+    "control": "uses independent actual issues, known output IDs and default structural replay"
+  },
+  "diagnosis": {
+    "batches": [
+      {
+        "index": 0,
+        "worker_batch_index": 8,
+        "members": [
+          {
+            "id": "a",
+            "before": 0,
+            "scheduled": 9
+          }
+        ],
+        "observed_start_ns": 6505291,
+        "observed_end_ns": 6939250,
+        "observed_wall_ns": 433959,
+        "scheduler_ns": 1750,
+        "dispatch_to_update_ns": 431375,
+        "update_ns": 834,
+        "previous_gap_ns": 6505291,
+        "predicted_ns": 6793213,
+        "signed_cost_error_ns": 6359254,
+        "relative_error": 14.6540433543261,
+        "start_drift_ns": -6408375,
+        "end_drift_ns": -49121,
+        "max_worker_duration_ns": 541,
+        "predicted_minus_max_worker_ns": 6792672,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 300,
+            "distinct_stream_overlap_excluding_comm_ns": 300,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 303,
+            "distinct_stream_overlap_excluding_comm_ns": 303,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 306,
+            "distinct_stream_overlap_excluding_comm_ns": 306,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 309,
+            "distinct_stream_overlap_excluding_comm_ns": 309,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 312,
+            "distinct_stream_overlap_excluding_comm_ns": 312,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 315,
+            "distinct_stream_overlap_excluding_comm_ns": 315,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 318,
+            "distinct_stream_overlap_excluding_comm_ns": 318,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 321,
+            "distinct_stream_overlap_excluding_comm_ns": 321,
+            "prefetch_outside_compute_scope_ns": 0
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 1,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              92160,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              1152,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 13824,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 1936,
+              "min_ns": 968,
+              "max_ns": 968
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 57600,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 8064,
+              "min_ns": 4032,
+              "max_ns": 4032
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 80,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 6,
+              "min_ns": 2,
+              "max_ns": 2
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 180,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 20,
+              "min_ns": 4,
+              "max_ns": 4
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 92160,
+              "backend": "unknown",
+              "small": false,
+              "count": 81,
+              "sum_ns": 130653,
+              "min_ns": 1613,
+              "max_ns": 1613
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 92160,
+                "backend": "torch_nccl",
+                "small": false,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 1,
+        "worker_batch_index": 9,
+        "members": [
+          {
+            "id": "a",
+            "before": 9,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 7159125,
+        "observed_end_ns": 7406833,
+        "observed_wall_ns": 247708,
+        "scheduler_ns": 458,
+        "dispatch_to_update_ns": 245792,
+        "update_ns": 1458,
+        "previous_gap_ns": 219875,
+        "predicted_ns": 2479171,
+        "signed_cost_error_ns": 2231463,
+        "relative_error": 9.00844139066966,
+        "start_drift_ns": -268996,
+        "end_drift_ns": 1962467,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 2478822,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              10240,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 1536,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 216,
+              "min_ns": 108,
+              "max_ns": 108
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 6400,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 896,
+              "min_ns": 448,
+              "max_ns": 448
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 20,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 40,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 5,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 10240,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 14580,
+              "min_ns": 180,
+              "max_ns": 180
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 2,
+        "worker_batch_index": 10,
+        "members": [
+          {
+            "id": "a",
+            "before": 10,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 7695166,
+        "observed_end_ns": 8024041,
+        "observed_wall_ns": 328875,
+        "scheduler_ns": 667,
+        "dispatch_to_update_ns": 327250,
+        "update_ns": 958,
+        "previous_gap_ns": 288333,
+        "predicted_ns": 2479189,
+        "signed_cost_error_ns": 2150314,
+        "relative_error": 6.538393006461422,
+        "start_drift_ns": 1674134,
+        "end_drift_ns": 3824448,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 2478840,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              10240,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 1536,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 216,
+              "min_ns": 108,
+              "max_ns": 108
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 6400,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 896,
+              "min_ns": 448,
+              "max_ns": 448
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 20,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 44,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 5,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 10240,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 14580,
+              "min_ns": 180,
+              "max_ns": 180
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 3,
+        "worker_batch_index": 11,
+        "members": [
+          {
+            "id": "b",
+            "before": 0,
+            "scheduled": 3
+          }
+        ],
+        "observed_start_ns": 10926500,
+        "observed_end_ns": 11436708,
+        "observed_wall_ns": 510208,
+        "scheduler_ns": 833,
+        "dispatch_to_update_ns": 508000,
+        "update_ns": 1375,
+        "previous_gap_ns": 2902459,
+        "predicted_ns": 3607786,
+        "signed_cost_error_ns": 3097578,
+        "relative_error": 6.071206253135976,
+        "start_drift_ns": 921989,
+        "end_drift_ns": 4019567,
+        "max_worker_duration_ns": 361,
+        "predicted_minus_max_worker_ns": 3607425,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 300,
+            "distinct_stream_overlap_excluding_comm_ns": 300,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 303,
+            "distinct_stream_overlap_excluding_comm_ns": 303,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 306,
+            "distinct_stream_overlap_excluding_comm_ns": 306,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 309,
+            "distinct_stream_overlap_excluding_comm_ns": 309,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 312,
+            "distinct_stream_overlap_excluding_comm_ns": 312,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 315,
+            "distinct_stream_overlap_excluding_comm_ns": 315,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 318,
+            "distinct_stream_overlap_excluding_comm_ns": 318,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 321,
+            "distinct_stream_overlap_excluding_comm_ns": 321,
+            "prefetch_outside_compute_scope_ns": 0
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              30720,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              384,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 4608,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 646,
+              "min_ns": 323,
+              "max_ns": 323
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 19200,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 2688,
+              "min_ns": 1344,
+              "max_ns": 1344
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 8,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 24,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 5,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 30720,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 43578,
+              "min_ns": 538,
+              "max_ns": 538
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 30720,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 4,
+        "worker_batch_index": 12,
+        "members": [
+          {
+            "id": "late",
+            "before": 0,
+            "scheduled": 5
+          }
+        ],
+        "observed_start_ns": 11703583,
+        "observed_end_ns": 12125291,
+        "observed_wall_ns": 421708,
+        "scheduler_ns": 958,
+        "dispatch_to_update_ns": 419750,
+        "update_ns": 1000,
+        "previous_gap_ns": 266875,
+        "predicted_ns": 4689821,
+        "signed_cost_error_ns": 4268113,
+        "relative_error": 10.121015015128952,
+        "start_drift_ns": 3752692,
+        "end_drift_ns": 8020805,
+        "max_worker_duration_ns": 421,
+        "predicted_minus_max_worker_ns": 4689400,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 300,
+            "distinct_stream_overlap_excluding_comm_ns": 300,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 303,
+            "distinct_stream_overlap_excluding_comm_ns": 303,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 306,
+            "distinct_stream_overlap_excluding_comm_ns": 306,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 309,
+            "distinct_stream_overlap_excluding_comm_ns": 309,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 312,
+            "distinct_stream_overlap_excluding_comm_ns": 312,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 315,
+            "distinct_stream_overlap_excluding_comm_ns": 315,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 318,
+            "distinct_stream_overlap_excluding_comm_ns": 318,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 321,
+            "distinct_stream_overlap_excluding_comm_ns": 321,
+            "prefetch_outside_compute_scope_ns": 0
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              51200,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              640,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 7680,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 1076,
+              "min_ns": 538,
+              "max_ns": 538
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 32000,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 4480,
+              "min_ns": 2240,
+              "max_ns": 2240
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 24,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 60,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 10,
+              "min_ns": 2,
+              "max_ns": 2
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 51200,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 72576,
+              "min_ns": 896,
+              "max_ns": 896
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 51200,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 5,
+        "worker_batch_index": 13,
+        "members": [
+          {
+            "id": "b",
+            "before": 3,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 12565833,
+        "observed_end_ns": 13153375,
+        "observed_wall_ns": 587542,
+        "scheduler_ns": 1417,
+        "dispatch_to_update_ns": 584708,
+        "update_ns": 1417,
+        "previous_gap_ns": 440542,
+        "predicted_ns": 2478993,
+        "signed_cost_error_ns": 1891451,
+        "relative_error": 3.219260920921398,
+        "start_drift_ns": 7580263,
+        "end_drift_ns": 9471714,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 2478644,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              10240,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 1536,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 216,
+              "min_ns": 108,
+              "max_ns": 108
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 6400,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 896,
+              "min_ns": 448,
+              "max_ns": 448
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 8,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 16,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 5,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 10240,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 14580,
+              "min_ns": 180,
+              "max_ns": 180
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 6,
+        "worker_batch_index": 14,
+        "members": [
+          {
+            "id": "late",
+            "before": 5,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 13577708,
+        "observed_end_ns": 14254541,
+        "observed_wall_ns": 676833,
+        "scheduler_ns": 1208,
+        "dispatch_to_update_ns": 674584,
+        "update_ns": 1041,
+        "previous_gap_ns": 424333,
+        "predicted_ns": 2479051,
+        "signed_cost_error_ns": 1802218,
+        "relative_error": 2.6627218235517476,
+        "start_drift_ns": 9047381,
+        "end_drift_ns": 10849599,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 2478702,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              10240,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 1536,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 216,
+              "min_ns": 108,
+              "max_ns": 108
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 6400,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 896,
+              "min_ns": 448,
+              "max_ns": 448
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 12,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 24,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 5,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 10240,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 14580,
+              "min_ns": 180,
+              "max_ns": 180
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 7,
+        "worker_batch_index": 15,
+        "members": [
+          {
+            "id": "late",
+            "before": 6,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 14491708,
+        "observed_end_ns": 14776833,
+        "observed_wall_ns": 285125,
+        "scheduler_ns": 875,
+        "dispatch_to_update_ns": 282583,
+        "update_ns": 1667,
+        "previous_gap_ns": 237167,
+        "predicted_ns": 2479071,
+        "signed_cost_error_ns": 2193946,
+        "relative_error": 7.69468128014029,
+        "start_drift_ns": 10612432,
+        "end_drift_ns": 12806378,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 2478722,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 94,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              10240,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 1536,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 216,
+              "min_ns": 108,
+              "max_ns": 108
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 6400,
+              "backend": "unknown",
+              "small": true,
+              "count": 2,
+              "sum_ns": 896,
+              "min_ns": 448,
+              "max_ns": 448
+            },
+            {
+              "kind": "all_gather",
+              "input_bytes": 64640,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4525,
+              "min_ns": 4525,
+              "max_ns": 4525
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 12,
+              "backend": "unknown",
+              "small": true,
+              "count": 3,
+              "sum_ns": 3,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 28,
+              "backend": "unknown",
+              "small": true,
+              "count": 5,
+              "sum_ns": 5,
+              "min_ns": 1,
+              "max_ns": 1
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 10240,
+              "backend": "unknown",
+              "small": true,
+              "count": 81,
+              "sum_ns": 14580,
+              "min_ns": 180,
+              "max_ns": 180
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 10240,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      }
+    ],
+    "mae_ns": 2999292.125,
+    "wape": 6.8713131715788105,
+    "worst_absolute_batch_error_index": 0,
+    "first_free_divergence": {
+      "index": 1,
+      "fixed": [
+        [
+          "a",
+          9,
+          1
+        ]
+      ],
+      "free": [
+        [
+          "a",
+          9,
+          1
+        ],
+        [
+          "b",
+          0,
+          3
+        ],
+        [
+          "late",
+          0,
+          5
+        ]
+      ],
+      "observed_start_ns": 7159125,
+      "free_start_ns": 6890129,
+      "prefix_cost_error_ns": 6359254,
+      "prefix_end_drift_ns": -49121,
+      "client_issues_between_boundaries": []
+    }
+  },
+  "independent_control": {
+    "matched_output_ids": true,
+    "issue_minus_observed_ns": {
+      "a": 37918,
+      "b": 106209,
+      "late": -74499
+    },
+    "paired_relative_errors": {
+      "fixed": {
+        "inferencex": {
+          "p90_ttft_ns": 0.7498817147706156,
+          "p90_tpot_ns": 537.9492392543111,
+          "p99_ttft_ns": 0.7546595470693425,
+          "p99_tpot_ns": 577.8716647737325,
+          "output_tok_s": -0.5500508624612268
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": 0.789317026294178,
+          "p90_tpot_ns": 162.39177207977207,
+          "p99_ttft_ns": 0.789317026294178,
+          "p99_tpot_ns": 162.39177207977207,
+          "output_tok_s": -0.552206449060626
+        }
+      },
+      "free": {
+        "inferencex": {
+          "p90_ttft_ns": 0.3640500768016155,
+          "p90_tpot_ns": 405.21337481594855,
+          "p99_ttft_ns": 0.4086490701916874,
+          "p99_tpot_ns": 420.23073141180816,
+          "output_tok_s": -0.372065049003906
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": 0.38527124087537956,
+          "p90_tpot_ns": 117.46896866096866,
+          "p99_ttft_ns": 0.38527124087537956,
+          "p99_tpot_ns": 117.46896866096866,
+          "output_tok_s": -0.37507331827866364
+        }
+      },
+      "observed": {
+        "inferencex": {
+          "p90_ttft_ns": 0.16841212928450977,
+          "p90_tpot_ns": 144.83696999442645,
+          "p99_ttft_ns": 0.19744332163993183,
+          "p99_tpot_ns": 150.82639579091898,
+          "output_tok_s": -0.18427785172993816
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": 0.18136676672496832,
+          "p90_tpot_ns": 44.92784045584045,
+          "p99_ttft_ns": 0.18136676672496832,
+          "p99_tpot_ns": 44.92784045584045,
+          "output_tok_s": -0.1846982133252998
+        }
+      }
+    },
+    "scores": {
+      "fixed": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 27583211,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 108.76181166869948,
+          "output_tok_s": 290.03149778319863,
+          "total_tok_s": 906.3484305724957,
+          "output_tok_s_per_allocated_gpu": 36.25393722289983,
+          "output_tok_s_per_source_gpu": 36.25393722289983,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 6793213,
+              "tpot_ns": 2479180.0,
+              "last_chunk_ns": 11848489,
+              "complete_ns": 11848489
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 15145317,
+              "tpot_ns": 7168814.0,
+              "last_chunk_ns": 22625089,
+              "complete_ns": 22625089
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 16577263,
+              "tpot_ns": 3718557.5,
+              "last_chunk_ns": 27583211,
+              "complete_ns": 27583211
+            }
+          ],
+          "p90_ttft_ns": 16290873.8,
+          "p90_tpot_ns": 6478762.7,
+          "p99_ttft_ns": 16548624.08,
+          "p99_tpot_ns": 7099808.87,
+          "p90_interactivity_tok_s": 154.3504595406774
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 27583211,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 72.50787444579966,
+          "output_tok_s": 290.03149778319863,
+          "total_tok_s": 906.3484305724957,
+          "output_tok_s_per_allocated_gpu": 36.25393722289983,
+          "output_tok_s_per_source_gpu": 36.25393722289983,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 6890129,
+              "tpot_ns": 2479180,
+              "last_chunk_ns": 11848489,
+              "complete_ns": 11848489
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 15456275,
+              "tpot_ns": 7168814,
+              "last_chunk_ns": 22625089,
+              "complete_ns": 22625089
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 17646096,
+              "tpot_ns": 3718557,
+              "last_chunk_ns": 27583211,
+              "complete_ns": 27583211
+            }
+          ],
+          "p90_ttft_ns": 17646096,
+          "p90_tpot_ns": 7168814,
+          "p99_ttft_ns": 17646096,
+          "p99_tpot_ns": 7168814,
+          "p90_interactivity_tok_s": null
+        },
+        "mlperf-offline": {
+          "available": false,
+          "reason": "Offline requires one simultaneously scheduled query",
+          "official_result": false
+        }
+      },
+      "free": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 19764853,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 151.78458448438752,
+          "output_tok_s": 404.7588919583667,
+          "total_tok_s": 1264.871537369896,
+          "output_tok_s_per_allocated_gpu": 50.594861494795836,
+          "output_tok_s_per_source_gpu": 50.594861494795836,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 6793213,
+              "tpot_ns": 5197826.5,
+              "last_chunk_ns": 17285782,
+              "complete_ns": 17285782
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 13350472,
+              "tpot_ns": 3624352.0,
+              "last_chunk_ns": 17285782,
+              "complete_ns": 17285782
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 10092597,
+              "tpot_ns": 3051711.5,
+              "last_chunk_ns": 19764853,
+              "complete_ns": 19764853
+            }
+          ],
+          "p90_ttft_ns": 12698897.0,
+          "p90_tpot_ns": 4883131.6,
+          "p99_ttft_ns": 13285314.5,
+          "p99_tpot_ns": 5166357.01,
+          "p90_interactivity_tok_s": 204.78661685054732
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 19764853,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 101.18972298959167,
+          "output_tok_s": 404.7588919583667,
+          "total_tok_s": 1264.871537369896,
+          "output_tok_s_per_allocated_gpu": 50.594861494795836,
+          "output_tok_s_per_source_gpu": 50.594861494795836,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 6890129,
+              "tpot_ns": 5197826,
+              "last_chunk_ns": 17285782,
+              "complete_ns": 17285782
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 13661430,
+              "tpot_ns": 3624352,
+              "last_chunk_ns": 17285782,
+              "complete_ns": 17285782
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 11161430,
+              "tpot_ns": 3051711,
+              "last_chunk_ns": 19764853,
+              "complete_ns": 19764853
+            }
+          ],
+          "p90_ttft_ns": 13661430,
+          "p90_tpot_ns": 5197826,
+          "p99_ttft_ns": 13661430,
+          "p99_tpot_ns": 5197826,
+          "p90_interactivity_tok_s": null
+        },
+        "mlperf-offline": {
+          "available": false,
+          "reason": "Offline requires one simultaneously scheduled query",
+          "official_result": false
+        }
+      },
+      "observed": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 15214791,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 197.17655010837808,
+          "output_tok_s": 525.8041336223416,
+          "total_tok_s": 1643.1379175698173,
+          "output_tok_s_per_allocated_gpu": 65.7255167027927,
+          "output_tok_s_per_source_gpu": 65.7255167027927,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 7116167,
+              "tpot_ns": 581646.0,
+              "last_chunk_ns": 4239179276705750,
+              "complete_ns": 4239179276720958
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 11339583,
+              "tpot_ns": 1874250.0,
+              "last_chunk_ns": 4239179281854166,
+              "complete_ns": 4239179281995000
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 9029500,
+              "tpot_ns": 1268604.0,
+              "last_chunk_ns": 4239179283464916,
+              "complete_ns": 4239179283479083
+            }
+          ],
+          "p90_ttft_ns": 10877566.4,
+          "p90_tpot_ns": 1753120.8,
+          "p99_ttft_ns": 11293381.34,
+          "p99_tpot_ns": 1862137.08,
+          "p90_interactivity_tok_s": 570.4113487216625
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 15149708,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 132.0157457820309,
+          "output_tok_s": 528.0629831281236,
+          "total_tok_s": 1650.1968222753865,
+          "output_tok_s_per_allocated_gpu": 66.00787289101545,
+          "output_tok_s_per_source_gpu": 66.00787289101545,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 7213083,
+              "tpot_ns": 589250,
+              "last_chunk_ns": 4239179276705750,
+              "complete_ns": 4239179276720958
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 11650541,
+              "tpot_ns": 2015084,
+              "last_chunk_ns": 4239179281854166,
+              "complete_ns": 4239179281995000
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 10098333,
+              "tpot_ns": 1275687,
+              "last_chunk_ns": 4239179283464916,
+              "complete_ns": 4239179283479083
+            }
+          ],
+          "p90_ttft_ns": 11650541,
+          "p90_tpot_ns": 2015084,
+          "p99_ttft_ns": 11650541,
+          "p99_tpot_ns": 2015084,
+          "p90_interactivity_tok_s": null
+        }
+      },
+      "control": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 12411042,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 241.72023589961262,
+          "output_tok_s": 644.5872957323003,
+          "total_tok_s": 2014.3352991634385,
+          "output_tok_s_per_allocated_gpu": 80.57341196653753,
+          "output_tok_s_per_source_gpu": 80.57341196653753,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 7434333,
+              "tpot_ns": 10937.5,
+              "last_chunk_ns": 4239178692312083,
+              "complete_ns": 4239178692321916
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 9444750,
+              "tpot_ns": 12292.0,
+              "last_chunk_ns": 4239178694595250,
+              "complete_ns": 4239178694608083
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 8769500,
+              "tpot_ns": 7770.5,
+              "last_chunk_ns": 4239178697000416,
+              "complete_ns": 4239178697072625
+            }
+          ],
+          "p90_ttft_ns": 9309700.0,
+          "p90_tpot_ns": 12021.1,
+          "p99_ttft_ns": 9431245.0,
+          "p99_tpot_ns": 12264.91,
+          "p90_interactivity_tok_s": 83187.06274800142
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 12351584,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 161.92255179578586,
+          "output_tok_s": 647.6902071831435,
+          "total_tok_s": 2024.0318974473234,
+          "output_tok_s_per_allocated_gpu": 80.96127589789293,
+          "output_tok_s_per_source_gpu": 80.96127589789293,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 7569167,
+              "tpot_ns": 15854,
+              "last_chunk_ns": 4239178692312083,
+              "complete_ns": 4239178692321916
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 9861917,
+              "tpot_ns": 25125,
+              "last_chunk_ns": 4239178694595250,
+              "complete_ns": 4239178694608083
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 9763834,
+              "tpot_ns": 43875,
+              "last_chunk_ns": 4239178697000416,
+              "complete_ns": 4239178697072625
+            }
+          ],
+          "p90_ttft_ns": 9861917,
+          "p90_tpot_ns": 43875,
+          "p99_ttft_ns": 9861917,
+          "p99_tpot_ns": 43875,
+          "p90_interactivity_tok_s": null
+        }
+      }
+    },
+    "free_on_control_arrivals": {
+      "first_batch_start_ns": 134834,
+      "workload_sha256": "84c6bb34c57c6ff96dd70516e6f7b9df9549bf7942609e750f21ec6ea0c7fd48",
+      "scores": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 19802771,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 151.49395001335924,
+          "output_tok_s": 403.9838667022913,
+          "total_tok_s": 1262.4495834446604,
+          "output_tok_s_per_allocated_gpu": 50.497983337786415,
+          "output_tok_s_per_source_gpu": 50.497983337786415,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 6793213,
+              "tpot_ns": 5197826.5,
+              "last_chunk_ns": 17323700,
+              "complete_ns": 17323700
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 13282181,
+              "tpot_ns": 3624352.0,
+              "last_chunk_ns": 17323700,
+              "complete_ns": 17323700
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 10205014,
+              "tpot_ns": 3051711.5,
+              "last_chunk_ns": 19802771,
+              "complete_ns": 19802771
+            }
+          ],
+          "p90_ttft_ns": 12666747.6,
+          "p90_tpot_ns": 4883131.6,
+          "p99_ttft_ns": 13220637.66,
+          "p99_tpot_ns": 5166357.01,
+          "p90_interactivity_tok_s": 204.78661685054732
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 19802771,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 100.99596667557283,
+          "output_tok_s": 403.9838667022913,
+          "total_tok_s": 1262.4495834446604,
+          "output_tok_s_per_allocated_gpu": 50.497983337786415,
+          "output_tok_s_per_source_gpu": 50.497983337786415,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 6928047,
+              "tpot_ns": 5197826,
+              "last_chunk_ns": 17323700,
+              "complete_ns": 17323700
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 13699348,
+              "tpot_ns": 3624352,
+              "last_chunk_ns": 17323700,
+              "complete_ns": 17323700
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 11199348,
+              "tpot_ns": 3051711,
+              "last_chunk_ns": 19802771,
+              "complete_ns": 19802771
+            }
+          ],
+          "p90_ttft_ns": 13699348,
+          "p90_tpot_ns": 5197826,
+          "p99_ttft_ns": 13699348,
+          "p99_tpot_ns": 5197826,
+          "p90_interactivity_tok_s": null
+        },
+        "mlperf-offline": {
+          "available": false,
+          "reason": "Offline requires one simultaneously scheduled query",
+          "official_result": false
+        }
+      },
+      "errors": {
+        "inferencex": {
+          "p90_ttft_ns": {
+            "signed": 3357047.5999999996,
+            "percent": 36.05967539233272
+          },
+          "p90_tpot_ns": {
+            "signed": 4871110.5,
+            "percent": 40521.33748159486
+          },
+          "p99_ttft_ns": {
+            "signed": 3789392.66,
+            "percent": 40.17913499225182
+          },
+          "p99_tpot_ns": {
+            "signed": 5154092.1,
+            "percent": 42023.07314118081
+          },
+          "output_tok_s": {
+            "signed": -240.60342903000895,
+            "percent": -37.32674078794326
+          },
+          "output_tok_s_per_allocated_gpu": {
+            "signed": -30.07542862875112,
+            "percent": -37.32674078794326
+          }
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": {
+            "signed": 3837431,
+            "percent": 38.9116132289493
+          },
+          "p90_tpot_ns": {
+            "signed": 5153951,
+            "percent": 11746.896866096866
+          },
+          "p99_ttft_ns": {
+            "signed": 3837431,
+            "percent": 38.9116132289493
+          },
+          "p99_tpot_ns": {
+            "signed": 5153951,
+            "percent": 11746.896866096866
+          },
+          "output_tok_s": {
+            "signed": -243.70634048085213,
+            "percent": -37.62699169727307
+          },
+          "output_tok_s_per_allocated_gpu": {
+            "signed": -30.463292560106517,
+            "percent": -37.62699169727307
+          }
+        }
+      }
+    }
+  }
+}

@@ -98,7 +98,14 @@ def session(args):
     env = dict(os.environ)
     if family != "ds41" or args.mode != "observed":
         env.pop("UNI3SIM_PHASECAL", None)
-    session_metadata = {}
+    from uni3sim_pro.rank_launch import rank_env
+    rank_session = getattr(args, "rank_capture", False)
+    rank_capture = rank_session and args.mode == "observed"
+    rank_env(env, rank_capture, family)
+    env.pop("UNI3SIM_RANK_SESSION", None)
+    if rank_session:
+        env["UNI3SIM_RANK_SESSION"] = "1"  # client clock metadata only
+    session_metadata = {"rank_capture": rank_capture}
     if family == "ds41":
         session_metadata["session_id"] = uuid4().hex
         session_metadata["dspark_k"] = args.dspark_k
@@ -139,6 +146,8 @@ def session(args):
         launch.extend(["--engram-placement", args.engram_placement])
         if args.dspark_k:
             launch.extend(["--dspark-k", str(args.dspark_k)])
+    if getattr(args, "disable_custom_all_reduce", False):
+        launch.append("--disable-custom-all-reduce")
     capture = [sys.executable, "-m", f"uni3sim_pro.{family}_capture"]
     client = out / "client.json"
     with (out / "server.log").open("x") as log:
@@ -151,29 +160,34 @@ def session(args):
         )
         try:
             wait_ready(server, port, args.startup_timeout, model)
-            subprocess.run(
-                [
-                    *capture,
-                    "client",
-                    "--port",
-                    str(port),
-                    "--world-size",
-                    world,
-                    "--max-len",
-                    str(args.max_len),
-                    "--plan",
-                    str(out / "plan.json"),
-                    "--out",
-                    str(client),
-                ],
-                check=True,
-                env=env,
-            )
+            warmup = getattr(args, "warmup", False)
+            paths = [out / "warmup-client.json", client] if warmup else [client]
+            for path in paths:
+                subprocess.run(
+                    [
+                        *capture,
+                        "client",
+                        "--port",
+                        str(port),
+                        "--world-size",
+                        world,
+                        "--max-len",
+                        str(args.max_len),
+                        "--plan",
+                        str(out / "plan.json"),
+                        "--out",
+                        str(path),
+                    ],
+                    check=True,
+                    env=env,
+                )
             if server.poll() is not None:
                 raise RuntimeError("server exited during measurement")
         finally:
             stop_group(server)
     manifest = json.loads((out / "server.json").read_text())
+    if rank_session and manifest.get("rank_capture") is not rank_capture:
+        raise ValueError("server rank capture differs from planned session")
     replay_options = []
     if family == "ds41":
         if (

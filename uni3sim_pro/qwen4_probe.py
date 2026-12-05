@@ -58,7 +58,13 @@ def plan(a):
     ]
     if os.getenv("UNI3SIM_QWEN4_JOURNAL"):
         cmd += ["--scheduler-cls", "uni3sim_pro.qwen4_scheduler.Qwen4TraceScheduler"]
+    from .rank_launch import configure_hooks
+
+    if getattr(a, "disable_custom_all_reduce", False):
+        cmd += ["--disable-custom-all-reduce"]
+    rank_capture = configure_hooks(cmd, "qwen4", a.tp)
     return {
+        "rank_capture": rank_capture,
         "source_kind": "launch_plan",
         "model": MODEL,
         "revision": REVISION,
@@ -111,6 +117,7 @@ def main():
     parser.add_argument("--tp", type=int, choices=(4, 8), required=True)
     for name in ("port", "max-len", "budget", "max-seqs"):
         parser.add_argument("--" + name, type=int, required=True)
+    parser.add_argument("--disable-custom-all-reduce", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     a = parser.parse_args()
     report = plan(a)

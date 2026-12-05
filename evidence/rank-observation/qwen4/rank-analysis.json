@@ -1,0 +1,6234 @@
+{
+  "schema": 1,
+  "model": "Qwen/Qwen4-35B-A3B",
+  "revision": "849378c8db0d4537b7c6731738147378729d8920",
+  "world_size": 8,
+  "session_id": "796da6d2d64141fd8d84677e13364e0d",
+  "target": "h20-sxm-141gb",
+  "hardware_run_performed": false,
+  "source_kind": "cpu_fixture",
+  "control_session": "9e906307c26d47848c1aaba01fadf952",
+  "workload_sha256": "d5c662dabf43cd789bb978c79d40ce33ff29d953333f501a114b5dbfe7a894d9",
+  "schedule_sha256": "1a058a8471b6fa311e6a08da4080a24827c596729a61c8b91a07cca07d383114",
+  "batch_count": 8,
+  "excluded_untracked_batches": 8,
+  "small_bytes_inclusive": 65536,
+  "dispatch_profile": [
+    {
+      "kind": "all_gather",
+      "input_bytes": 128,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 40,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 40,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 40,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_gather",
+      "input_bytes": 384,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_gather",
+      "input_bytes": 640,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_gather",
+      "input_bytes": 1152,
+      "backend": "pynccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 18.0,
+        "max": 18
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 11.0,
+        "max": 11
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 7.0,
+        "max": 7
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 4096,
+      "backend": "custom",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 40,
+        "median": 10.0,
+        "max": 10
+      },
+      "core_ns": {
+        "samples": 40,
+        "median": 2.0,
+        "max": 2
+      },
+      "outside_core_ns": {
+        "samples": 40,
+        "median": 8.0,
+        "max": 8
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 12288,
+      "backend": "torch_nccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 13.0,
+        "max": 13
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 3.0,
+        "max": 3
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 10.0,
+        "max": 10
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 20480,
+      "backend": "torch_nccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 13.0,
+        "max": 13
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 3.0,
+        "max": 3
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 10.0,
+        "max": 10
+      }
+    },
+    {
+      "kind": "all_reduce",
+      "input_bytes": 36864,
+      "backend": "torch_nccl",
+      "size_class": "small",
+      "outer_ns": {
+        "samples": 8,
+        "median": 13.0,
+        "max": 13
+      },
+      "core_ns": {
+        "samples": 8,
+        "median": 3.0,
+        "max": 3
+      },
+      "outside_core_ns": {
+        "samples": 8,
+        "median": 10.0,
+        "max": 10
+      }
+    }
+  ],
+  "qwen_observations": {
+    "coverage": {
+      "qsa": {
+        "rows": 1760,
+        "missing_layer_batches": 0,
+        "first_missing": null,
+        "rank_mismatches": 0,
+        "first_rank_mismatch": null,
+        "order_only_mismatches": 0,
+        "cardinality_mismatches": 0,
+        "first_cardinality_mismatch": null,
+        "budget_limited_rows": 0,
+        "selected_blocks": 1360,
+        "expected_rows": 1760,
+        "imported": true,
+        "by_phase_layer": {
+          "prefill": {
+            "3": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "7": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "11": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "15": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "19": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "23": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "27": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "31": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "35": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            },
+            "39": {
+              "token_rows": 17,
+              "selected_blocks": 10,
+              "visible_blocks": 10,
+              "tail_tokens": 26,
+              "budget_limited_rows": 0
+            }
+          },
+          "decode": {
+            "3": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "7": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "11": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "15": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "19": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "23": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "27": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "31": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "35": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            },
+            "39": {
+              "token_rows": 5,
+              "selected_blocks": 7,
+              "visible_blocks": 7,
+              "tail_tokens": 10,
+              "budget_limited_rows": 0
+            }
+          }
+        }
+      },
+      "moe": {
+        "rows": 7040,
+        "missing_layer_batches": 0,
+        "first_missing": null,
+        "rank_mismatches": 0,
+        "first_rank_mismatch": null,
+        "order_only_mismatches": 0,
+        "expected_rows": 7040,
+        "imported": true,
+        "by_phase_layer": {
+          "prefill": {
+            "0": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "0": 3,
+                "1": 6,
+                "2": 9,
+                "3": 11,
+                "4": 13,
+                "5": 14,
+                "6": 15,
+                "7": 16,
+                "8": 14,
+                "9": 11,
+                "10": 8,
+                "11": 6,
+                "12": 4,
+                "13": 3,
+                "14": 2,
+                "15": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "1": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "1": 3,
+                "2": 6,
+                "3": 9,
+                "4": 11,
+                "5": 13,
+                "6": 14,
+                "7": 15,
+                "8": 16,
+                "9": 14,
+                "10": 11,
+                "11": 8,
+                "12": 6,
+                "13": 4,
+                "14": 3,
+                "15": 2,
+                "16": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "2": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "2": 3,
+                "3": 6,
+                "4": 9,
+                "5": 11,
+                "6": 13,
+                "7": 14,
+                "8": 15,
+                "9": 16,
+                "10": 14,
+                "11": 11,
+                "12": 8,
+                "13": 6,
+                "14": 4,
+                "15": 3,
+                "16": 2,
+                "17": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "3": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "3": 3,
+                "4": 6,
+                "5": 9,
+                "6": 11,
+                "7": 13,
+                "8": 14,
+                "9": 15,
+                "10": 16,
+                "11": 14,
+                "12": 11,
+                "13": 8,
+                "14": 6,
+                "15": 4,
+                "16": 3,
+                "17": 2,
+                "18": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "4": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "4": 3,
+                "5": 6,
+                "6": 9,
+                "7": 11,
+                "8": 13,
+                "9": 14,
+                "10": 15,
+                "11": 16,
+                "12": 14,
+                "13": 11,
+                "14": 8,
+                "15": 6,
+                "16": 4,
+                "17": 3,
+                "18": 2,
+                "19": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "5": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "5": 3,
+                "6": 6,
+                "7": 9,
+                "8": 11,
+                "9": 13,
+                "10": 14,
+                "11": 15,
+                "12": 16,
+                "13": 14,
+                "14": 11,
+                "15": 8,
+                "16": 6,
+                "17": 4,
+                "18": 3,
+                "19": 2,
+                "20": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "6": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "6": 3,
+                "7": 6,
+                "8": 9,
+                "9": 11,
+                "10": 13,
+                "11": 14,
+                "12": 15,
+                "13": 16,
+                "14": 14,
+                "15": 11,
+                "16": 8,
+                "17": 6,
+                "18": 4,
+                "19": 3,
+                "20": 2,
+                "21": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "7": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "7": 3,
+                "8": 6,
+                "9": 9,
+                "10": 11,
+                "11": 13,
+                "12": 14,
+                "13": 15,
+                "14": 16,
+                "15": 14,
+                "16": 11,
+                "17": 8,
+                "18": 6,
+                "19": 4,
+                "20": 3,
+                "21": 2,
+                "22": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "8": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "8": 3,
+                "9": 6,
+                "10": 9,
+                "11": 11,
+                "12": 13,
+                "13": 14,
+                "14": 15,
+                "15": 16,
+                "16": 14,
+                "17": 11,
+                "18": 8,
+                "19": 6,
+                "20": 4,
+                "21": 3,
+                "22": 2,
+                "23": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "9": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "9": 3,
+                "10": 6,
+                "11": 9,
+                "12": 11,
+                "13": 13,
+                "14": 14,
+                "15": 15,
+                "16": 16,
+                "17": 14,
+                "18": 11,
+                "19": 8,
+                "20": 6,
+                "21": 4,
+                "22": 3,
+                "23": 2,
+                "24": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "10": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "10": 3,
+                "11": 6,
+                "12": 9,
+                "13": 11,
+                "14": 13,
+                "15": 14,
+                "16": 15,
+                "17": 16,
+                "18": 14,
+                "19": 11,
+                "20": 8,
+                "21": 6,
+                "22": 4,
+                "23": 3,
+                "24": 2,
+                "25": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "11": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "11": 3,
+                "12": 6,
+                "13": 9,
+                "14": 11,
+                "15": 13,
+                "16": 14,
+                "17": 15,
+                "18": 16,
+                "19": 14,
+                "20": 11,
+                "21": 8,
+                "22": 6,
+                "23": 4,
+                "24": 3,
+                "25": 2,
+                "26": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "12": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "12": 3,
+                "13": 6,
+                "14": 9,
+                "15": 11,
+                "16": 13,
+                "17": 14,
+                "18": 15,
+                "19": 16,
+                "20": 14,
+                "21": 11,
+                "22": 8,
+                "23": 6,
+                "24": 4,
+                "25": 3,
+                "26": 2,
+                "27": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "13": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "13": 3,
+                "14": 6,
+                "15": 9,
+                "16": 11,
+                "17": 13,
+                "18": 14,
+                "19": 15,
+                "20": 16,
+                "21": 14,
+                "22": 11,
+                "23": 8,
+                "24": 6,
+                "25": 4,
+                "26": 3,
+                "27": 2,
+                "28": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "14": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "14": 3,
+                "15": 6,
+                "16": 9,
+                "17": 11,
+                "18": 13,
+                "19": 14,
+                "20": 15,
+                "21": 16,
+                "22": 14,
+                "23": 11,
+                "24": 8,
+                "25": 6,
+                "26": 4,
+                "27": 3,
+                "28": 2,
+                "29": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "15": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "15": 3,
+                "16": 6,
+                "17": 9,
+                "18": 11,
+                "19": 13,
+                "20": 14,
+                "21": 15,
+                "22": 16,
+                "23": 14,
+                "24": 11,
+                "25": 8,
+                "26": 6,
+                "27": 4,
+                "28": 3,
+                "29": 2,
+                "30": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "16": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "16": 3,
+                "17": 6,
+                "18": 9,
+                "19": 11,
+                "20": 13,
+                "21": 14,
+                "22": 15,
+                "23": 16,
+                "24": 14,
+                "25": 11,
+                "26": 8,
+                "27": 6,
+                "28": 4,
+                "29": 3,
+                "30": 2,
+                "31": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "17": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "17": 3,
+                "18": 6,
+                "19": 9,
+                "20": 11,
+                "21": 13,
+                "22": 14,
+                "23": 15,
+                "24": 16,
+                "25": 14,
+                "26": 11,
+                "27": 8,
+                "28": 6,
+                "29": 4,
+                "30": 3,
+                "31": 2,
+                "32": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "18": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "18": 3,
+                "19": 6,
+                "20": 9,
+                "21": 11,
+                "22": 13,
+                "23": 14,
+                "24": 15,
+                "25": 16,
+                "26": 14,
+                "27": 11,
+                "28": 8,
+                "29": 6,
+                "30": 4,
+                "31": 3,
+                "32": 2,
+                "33": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "19": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "19": 3,
+                "20": 6,
+                "21": 9,
+                "22": 11,
+                "23": 13,
+                "24": 14,
+                "25": 15,
+                "26": 16,
+                "27": 14,
+                "28": 11,
+                "29": 8,
+                "30": 6,
+                "31": 4,
+                "32": 3,
+                "33": 2,
+                "34": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "20": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "20": 3,
+                "21": 6,
+                "22": 9,
+                "23": 11,
+                "24": 13,
+                "25": 14,
+                "26": 15,
+                "27": 16,
+                "28": 14,
+                "29": 11,
+                "30": 8,
+                "31": 6,
+                "32": 4,
+                "33": 3,
+                "34": 2,
+                "35": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "21": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "21": 3,
+                "22": 6,
+                "23": 9,
+                "24": 11,
+                "25": 13,
+                "26": 14,
+                "27": 15,
+                "28": 16,
+                "29": 14,
+                "30": 11,
+                "31": 8,
+                "32": 6,
+                "33": 4,
+                "34": 3,
+                "35": 2,
+                "36": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "22": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "22": 3,
+                "23": 6,
+                "24": 9,
+                "25": 11,
+                "26": 13,
+                "27": 14,
+                "28": 15,
+                "29": 16,
+                "30": 14,
+                "31": 11,
+                "32": 8,
+                "33": 6,
+                "34": 4,
+                "35": 3,
+                "36": 2,
+                "37": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "23": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "23": 3,
+                "24": 6,
+                "25": 9,
+                "26": 11,
+                "27": 13,
+                "28": 14,
+                "29": 15,
+                "30": 16,
+                "31": 14,
+                "32": 11,
+                "33": 8,
+                "34": 6,
+                "35": 4,
+                "36": 3,
+                "37": 2,
+                "38": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "24": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "24": 3,
+                "25": 6,
+                "26": 9,
+                "27": 11,
+                "28": 13,
+                "29": 14,
+                "30": 15,
+                "31": 16,
+                "32": 14,
+                "33": 11,
+                "34": 8,
+                "35": 6,
+                "36": 4,
+                "37": 3,
+                "38": 2,
+                "39": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "25": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "25": 3,
+                "26": 6,
+                "27": 9,
+                "28": 11,
+                "29": 13,
+                "30": 14,
+                "31": 15,
+                "32": 16,
+                "33": 14,
+                "34": 11,
+                "35": 8,
+                "36": 6,
+                "37": 4,
+                "38": 3,
+                "39": 2,
+                "40": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "26": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "26": 3,
+                "27": 6,
+                "28": 9,
+                "29": 11,
+                "30": 13,
+                "31": 14,
+                "32": 15,
+                "33": 16,
+                "34": 14,
+                "35": 11,
+                "36": 8,
+                "37": 6,
+                "38": 4,
+                "39": 3,
+                "40": 2,
+                "41": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "27": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "27": 3,
+                "28": 6,
+                "29": 9,
+                "30": 11,
+                "31": 13,
+                "32": 14,
+                "33": 15,
+                "34": 16,
+                "35": 14,
+                "36": 11,
+                "37": 8,
+                "38": 6,
+                "39": 4,
+                "40": 3,
+                "41": 2,
+                "42": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "28": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "28": 3,
+                "29": 6,
+                "30": 9,
+                "31": 11,
+                "32": 13,
+                "33": 14,
+                "34": 15,
+                "35": 16,
+                "36": 14,
+                "37": 11,
+                "38": 8,
+                "39": 6,
+                "40": 4,
+                "41": 3,
+                "42": 2,
+                "43": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "29": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "29": 3,
+                "30": 6,
+                "31": 9,
+                "32": 11,
+                "33": 13,
+                "34": 14,
+                "35": 15,
+                "36": 16,
+                "37": 14,
+                "38": 11,
+                "39": 8,
+                "40": 6,
+                "41": 4,
+                "42": 3,
+                "43": 2,
+                "44": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "30": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "30": 3,
+                "31": 6,
+                "32": 9,
+                "33": 11,
+                "34": 13,
+                "35": 14,
+                "36": 15,
+                "37": 16,
+                "38": 14,
+                "39": 11,
+                "40": 8,
+                "41": 6,
+                "42": 4,
+                "43": 3,
+                "44": 2,
+                "45": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "31": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "31": 3,
+                "32": 6,
+                "33": 9,
+                "34": 11,
+                "35": 13,
+                "36": 14,
+                "37": 15,
+                "38": 16,
+                "39": 14,
+                "40": 11,
+                "41": 8,
+                "42": 6,
+                "43": 4,
+                "44": 3,
+                "45": 2,
+                "46": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "32": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "32": 3,
+                "33": 6,
+                "34": 9,
+                "35": 11,
+                "36": 13,
+                "37": 14,
+                "38": 15,
+                "39": 16,
+                "40": 14,
+                "41": 11,
+                "42": 8,
+                "43": 6,
+                "44": 4,
+                "45": 3,
+                "46": 2,
+                "47": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "33": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "33": 3,
+                "34": 6,
+                "35": 9,
+                "36": 11,
+                "37": 13,
+                "38": 14,
+                "39": 15,
+                "40": 16,
+                "41": 14,
+                "42": 11,
+                "43": 8,
+                "44": 6,
+                "45": 4,
+                "46": 3,
+                "47": 2,
+                "48": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "34": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "34": 3,
+                "35": 6,
+                "36": 9,
+                "37": 11,
+                "38": 13,
+                "39": 14,
+                "40": 15,
+                "41": 16,
+                "42": 14,
+                "43": 11,
+                "44": 8,
+                "45": 6,
+                "46": 4,
+                "47": 3,
+                "48": 2,
+                "49": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "35": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "35": 3,
+                "36": 6,
+                "37": 9,
+                "38": 11,
+                "39": 13,
+                "40": 14,
+                "41": 15,
+                "42": 16,
+                "43": 14,
+                "44": 11,
+                "45": 8,
+                "46": 6,
+                "47": 4,
+                "48": 3,
+                "49": 2,
+                "50": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "36": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "36": 3,
+                "37": 6,
+                "38": 9,
+                "39": 11,
+                "40": 13,
+                "41": 14,
+                "42": 15,
+                "43": 16,
+                "44": 14,
+                "45": 11,
+                "46": 8,
+                "47": 6,
+                "48": 4,
+                "49": 3,
+                "50": 2,
+                "51": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "37": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "37": 3,
+                "38": 6,
+                "39": 9,
+                "40": 11,
+                "41": 13,
+                "42": 14,
+                "43": 15,
+                "44": 16,
+                "45": 14,
+                "46": 11,
+                "47": 8,
+                "48": 6,
+                "49": 4,
+                "50": 3,
+                "51": 2,
+                "52": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "38": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "38": 3,
+                "39": 6,
+                "40": 9,
+                "41": 11,
+                "42": 13,
+                "43": 14,
+                "44": 15,
+                "45": 16,
+                "46": 14,
+                "47": 11,
+                "48": 8,
+                "49": 6,
+                "50": 4,
+                "51": 3,
+                "52": 2,
+                "53": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            },
+            "39": {
+              "token_rows": 17,
+              "expert_histogram": {
+                "39": 3,
+                "40": 6,
+                "41": 9,
+                "42": 11,
+                "43": 13,
+                "44": 14,
+                "45": 15,
+                "46": 16,
+                "47": 14,
+                "48": 11,
+                "49": 8,
+                "50": 6,
+                "51": 4,
+                "52": 3,
+                "53": 2,
+                "54": 1
+              },
+              "assignments": 136,
+              "active_experts": 16
+            }
+          },
+          "decode": {
+            "0": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "9": 4,
+                "10": 5,
+                "11": 4,
+                "12": 4,
+                "13": 3,
+                "14": 2,
+                "15": 2,
+                "16": 2,
+                "17": 1,
+                "3": 1,
+                "4": 1,
+                "5": 2,
+                "6": 3,
+                "7": 3,
+                "8": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "1": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "10": 4,
+                "11": 5,
+                "12": 4,
+                "13": 4,
+                "14": 3,
+                "15": 2,
+                "16": 2,
+                "17": 2,
+                "18": 1,
+                "4": 1,
+                "5": 1,
+                "6": 2,
+                "7": 3,
+                "8": 3,
+                "9": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "2": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "11": 4,
+                "12": 5,
+                "13": 4,
+                "14": 4,
+                "15": 3,
+                "16": 2,
+                "17": 2,
+                "18": 2,
+                "19": 1,
+                "5": 1,
+                "6": 1,
+                "7": 2,
+                "8": 3,
+                "9": 3,
+                "10": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "3": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "12": 4,
+                "13": 5,
+                "14": 4,
+                "15": 4,
+                "16": 3,
+                "17": 2,
+                "18": 2,
+                "19": 2,
+                "20": 1,
+                "6": 1,
+                "7": 1,
+                "8": 2,
+                "9": 3,
+                "10": 3,
+                "11": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "4": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "13": 4,
+                "14": 5,
+                "15": 4,
+                "16": 4,
+                "17": 3,
+                "18": 2,
+                "19": 2,
+                "20": 2,
+                "21": 1,
+                "7": 1,
+                "8": 1,
+                "9": 2,
+                "10": 3,
+                "11": 3,
+                "12": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "5": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "14": 4,
+                "15": 5,
+                "16": 4,
+                "17": 4,
+                "18": 3,
+                "19": 2,
+                "20": 2,
+                "21": 2,
+                "22": 1,
+                "8": 1,
+                "9": 1,
+                "10": 2,
+                "11": 3,
+                "12": 3,
+                "13": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "6": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "15": 4,
+                "16": 5,
+                "17": 4,
+                "18": 4,
+                "19": 3,
+                "20": 2,
+                "21": 2,
+                "22": 2,
+                "23": 1,
+                "9": 1,
+                "10": 1,
+                "11": 2,
+                "12": 3,
+                "13": 3,
+                "14": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "7": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "16": 4,
+                "17": 5,
+                "18": 4,
+                "19": 4,
+                "20": 3,
+                "21": 2,
+                "22": 2,
+                "23": 2,
+                "24": 1,
+                "10": 1,
+                "11": 1,
+                "12": 2,
+                "13": 3,
+                "14": 3,
+                "15": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "8": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "17": 4,
+                "18": 5,
+                "19": 4,
+                "20": 4,
+                "21": 3,
+                "22": 2,
+                "23": 2,
+                "24": 2,
+                "25": 1,
+                "11": 1,
+                "12": 1,
+                "13": 2,
+                "14": 3,
+                "15": 3,
+                "16": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "9": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "18": 4,
+                "19": 5,
+                "20": 4,
+                "21": 4,
+                "22": 3,
+                "23": 2,
+                "24": 2,
+                "25": 2,
+                "26": 1,
+                "12": 1,
+                "13": 1,
+                "14": 2,
+                "15": 3,
+                "16": 3,
+                "17": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "10": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "19": 4,
+                "20": 5,
+                "21": 4,
+                "22": 4,
+                "23": 3,
+                "24": 2,
+                "25": 2,
+                "26": 2,
+                "27": 1,
+                "13": 1,
+                "14": 1,
+                "15": 2,
+                "16": 3,
+                "17": 3,
+                "18": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "11": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "20": 4,
+                "21": 5,
+                "22": 4,
+                "23": 4,
+                "24": 3,
+                "25": 2,
+                "26": 2,
+                "27": 2,
+                "28": 1,
+                "14": 1,
+                "15": 1,
+                "16": 2,
+                "17": 3,
+                "18": 3,
+                "19": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "12": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "21": 4,
+                "22": 5,
+                "23": 4,
+                "24": 4,
+                "25": 3,
+                "26": 2,
+                "27": 2,
+                "28": 2,
+                "29": 1,
+                "15": 1,
+                "16": 1,
+                "17": 2,
+                "18": 3,
+                "19": 3,
+                "20": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "13": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "22": 4,
+                "23": 5,
+                "24": 4,
+                "25": 4,
+                "26": 3,
+                "27": 2,
+                "28": 2,
+                "29": 2,
+                "30": 1,
+                "16": 1,
+                "17": 1,
+                "18": 2,
+                "19": 3,
+                "20": 3,
+                "21": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "14": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "23": 4,
+                "24": 5,
+                "25": 4,
+                "26": 4,
+                "27": 3,
+                "28": 2,
+                "29": 2,
+                "30": 2,
+                "31": 1,
+                "17": 1,
+                "18": 1,
+                "19": 2,
+                "20": 3,
+                "21": 3,
+                "22": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "15": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "24": 4,
+                "25": 5,
+                "26": 4,
+                "27": 4,
+                "28": 3,
+                "29": 2,
+                "30": 2,
+                "31": 2,
+                "32": 1,
+                "18": 1,
+                "19": 1,
+                "20": 2,
+                "21": 3,
+                "22": 3,
+                "23": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "16": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "25": 4,
+                "26": 5,
+                "27": 4,
+                "28": 4,
+                "29": 3,
+                "30": 2,
+                "31": 2,
+                "32": 2,
+                "33": 1,
+                "19": 1,
+                "20": 1,
+                "21": 2,
+                "22": 3,
+                "23": 3,
+                "24": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "17": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "26": 4,
+                "27": 5,
+                "28": 4,
+                "29": 4,
+                "30": 3,
+                "31": 2,
+                "32": 2,
+                "33": 2,
+                "34": 1,
+                "20": 1,
+                "21": 1,
+                "22": 2,
+                "23": 3,
+                "24": 3,
+                "25": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "18": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "27": 4,
+                "28": 5,
+                "29": 4,
+                "30": 4,
+                "31": 3,
+                "32": 2,
+                "33": 2,
+                "34": 2,
+                "35": 1,
+                "21": 1,
+                "22": 1,
+                "23": 2,
+                "24": 3,
+                "25": 3,
+                "26": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "19": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "28": 4,
+                "29": 5,
+                "30": 4,
+                "31": 4,
+                "32": 3,
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "22": 1,
+                "23": 1,
+                "24": 2,
+                "25": 3,
+                "26": 3,
+                "27": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "20": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "29": 4,
+                "30": 5,
+                "31": 4,
+                "32": 4,
+                "33": 3,
+                "34": 2,
+                "35": 2,
+                "36": 2,
+                "37": 1,
+                "23": 1,
+                "24": 1,
+                "25": 2,
+                "26": 3,
+                "27": 3,
+                "28": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "21": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "30": 4,
+                "31": 5,
+                "32": 4,
+                "33": 4,
+                "34": 3,
+                "35": 2,
+                "36": 2,
+                "37": 2,
+                "38": 1,
+                "24": 1,
+                "25": 1,
+                "26": 2,
+                "27": 3,
+                "28": 3,
+                "29": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "22": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "31": 4,
+                "32": 5,
+                "33": 4,
+                "34": 4,
+                "35": 3,
+                "36": 2,
+                "37": 2,
+                "38": 2,
+                "39": 1,
+                "25": 1,
+                "26": 1,
+                "27": 2,
+                "28": 3,
+                "29": 3,
+                "30": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "23": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "32": 4,
+                "33": 5,
+                "34": 4,
+                "35": 4,
+                "36": 3,
+                "37": 2,
+                "38": 2,
+                "39": 2,
+                "40": 1,
+                "26": 1,
+                "27": 1,
+                "28": 2,
+                "29": 3,
+                "30": 3,
+                "31": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "24": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "33": 4,
+                "34": 5,
+                "35": 4,
+                "36": 4,
+                "37": 3,
+                "38": 2,
+                "39": 2,
+                "40": 2,
+                "41": 1,
+                "27": 1,
+                "28": 1,
+                "29": 2,
+                "30": 3,
+                "31": 3,
+                "32": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "25": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "34": 4,
+                "35": 5,
+                "36": 4,
+                "37": 4,
+                "38": 3,
+                "39": 2,
+                "40": 2,
+                "41": 2,
+                "42": 1,
+                "28": 1,
+                "29": 1,
+                "30": 2,
+                "31": 3,
+                "32": 3,
+                "33": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "26": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "35": 4,
+                "36": 5,
+                "37": 4,
+                "38": 4,
+                "39": 3,
+                "40": 2,
+                "41": 2,
+                "42": 2,
+                "43": 1,
+                "29": 1,
+                "30": 1,
+                "31": 2,
+                "32": 3,
+                "33": 3,
+                "34": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "27": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "36": 4,
+                "37": 5,
+                "38": 4,
+                "39": 4,
+                "40": 3,
+                "41": 2,
+                "42": 2,
+                "43": 2,
+                "44": 1,
+                "30": 1,
+                "31": 1,
+                "32": 2,
+                "33": 3,
+                "34": 3,
+                "35": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "28": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "37": 4,
+                "38": 5,
+                "39": 4,
+                "40": 4,
+                "41": 3,
+                "42": 2,
+                "43": 2,
+                "44": 2,
+                "45": 1,
+                "31": 1,
+                "32": 1,
+                "33": 2,
+                "34": 3,
+                "35": 3,
+                "36": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "29": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "38": 4,
+                "39": 5,
+                "40": 4,
+                "41": 4,
+                "42": 3,
+                "43": 2,
+                "44": 2,
+                "45": 2,
+                "46": 1,
+                "32": 1,
+                "33": 1,
+                "34": 2,
+                "35": 3,
+                "36": 3,
+                "37": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "30": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "39": 4,
+                "40": 5,
+                "41": 4,
+                "42": 4,
+                "43": 3,
+                "44": 2,
+                "45": 2,
+                "46": 2,
+                "47": 1,
+                "33": 1,
+                "34": 1,
+                "35": 2,
+                "36": 3,
+                "37": 3,
+                "38": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "31": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "40": 4,
+                "41": 5,
+                "42": 4,
+                "43": 4,
+                "44": 3,
+                "45": 2,
+                "46": 2,
+                "47": 2,
+                "48": 1,
+                "34": 1,
+                "35": 1,
+                "36": 2,
+                "37": 3,
+                "38": 3,
+                "39": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "32": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "41": 4,
+                "42": 5,
+                "43": 4,
+                "44": 4,
+                "45": 3,
+                "46": 2,
+                "47": 2,
+                "48": 2,
+                "49": 1,
+                "35": 1,
+                "36": 1,
+                "37": 2,
+                "38": 3,
+                "39": 3,
+                "40": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "33": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "42": 4,
+                "43": 5,
+                "44": 4,
+                "45": 4,
+                "46": 3,
+                "47": 2,
+                "48": 2,
+                "49": 2,
+                "50": 1,
+                "36": 1,
+                "37": 1,
+                "38": 2,
+                "39": 3,
+                "40": 3,
+                "41": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "34": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "43": 4,
+                "44": 5,
+                "45": 4,
+                "46": 4,
+                "47": 3,
+                "48": 2,
+                "49": 2,
+                "50": 2,
+                "51": 1,
+                "37": 1,
+                "38": 1,
+                "39": 2,
+                "40": 3,
+                "41": 3,
+                "42": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "35": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "44": 4,
+                "45": 5,
+                "46": 4,
+                "47": 4,
+                "48": 3,
+                "49": 2,
+                "50": 2,
+                "51": 2,
+                "52": 1,
+                "38": 1,
+                "39": 1,
+                "40": 2,
+                "41": 3,
+                "42": 3,
+                "43": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "36": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "45": 4,
+                "46": 5,
+                "47": 4,
+                "48": 4,
+                "49": 3,
+                "50": 2,
+                "51": 2,
+                "52": 2,
+                "53": 1,
+                "39": 1,
+                "40": 1,
+                "41": 2,
+                "42": 3,
+                "43": 3,
+                "44": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "37": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "46": 4,
+                "47": 5,
+                "48": 4,
+                "49": 4,
+                "50": 3,
+                "51": 2,
+                "52": 2,
+                "53": 2,
+                "54": 1,
+                "40": 1,
+                "41": 1,
+                "42": 2,
+                "43": 3,
+                "44": 3,
+                "45": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "38": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "47": 4,
+                "48": 5,
+                "49": 4,
+                "50": 4,
+                "51": 3,
+                "52": 2,
+                "53": 2,
+                "54": 2,
+                "55": 1,
+                "41": 1,
+                "42": 1,
+                "43": 2,
+                "44": 3,
+                "45": 3,
+                "46": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            },
+            "39": {
+              "token_rows": 5,
+              "expert_histogram": {
+                "48": 4,
+                "49": 5,
+                "50": 4,
+                "51": 4,
+                "52": 3,
+                "53": 2,
+                "54": 2,
+                "55": 2,
+                "56": 1,
+                "42": 1,
+                "43": 1,
+                "44": 2,
+                "45": 3,
+                "46": 3,
+                "47": 3
+              },
+              "assignments": 40,
+              "active_experts": 15
+            }
+          }
+        }
+      },
+      "policy": "replay conditioned on given token IDs and rank-agreed observed sets",
+      "source_kind": "cpu_fixture",
+      "status": "complete"
+    },
+    "replay": {
+      "scope": "conditional on the captured per-token decisions in the observed session",
+      "provenance": {
+        "model": "Qwen/Qwen4-35B-A3B",
+        "revision": "849378c8db0d4537b7c6731738147378729d8920",
+        "world_size": 8,
+        "session_id": "796da6d2d64141fd8d84677e13364e0d",
+        "workload_sha256": "d5c662dabf43cd789bb978c79d40ce33ff29d953333f501a114b5dbfe7a894d9",
+        "schedule_sha256": "1a058a8471b6fa311e6a08da4080a24827c596729a61c8b91a07cca07d383114",
+        "source_kind": "cpu_fixture",
+        "digests": {
+          "qsa_blocks": "15f3a74260e68d91604bfa55642d526e8613b74bdee93ab639593831377dd14f",
+          "routes": "cf2da90731ed421c1987f7e5d3afecb49ea47c6be45589084134962bc90ddf63"
+        }
+      },
+      "routes_sha256": "cf2da90731ed421c1987f7e5d3afecb49ea47c6be45589084134962bc90ddf63",
+      "first_shape_difference": {
+        "index": 1,
+        "fixed": [
+          [
+            "b",
+            0,
+            3
+          ]
+        ],
+        "free": [
+          [
+            "a",
+            9,
+            1
+          ],
+          [
+            "b",
+            0,
+            3
+          ]
+        ]
+      },
+      "fixed_cost_ns": [
+        1860973,
+        1636460,
+        1569898,
+        1569948,
+        1569968,
+        1711227,
+        1569908,
+        1569928
+      ],
+      "scores": {
+        "fixed": {
+          "inferencex": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 13237144,
+            "completed_count": 3,
+            "failed_count": 0,
+            "input_tokens": 17,
+            "output_tokens": 8,
+            "tpot_sample_count": 3,
+            "completed_sample_s": 226.63499014591062,
+            "output_tok_s": 604.3599737224283,
+            "total_tok_s": 1888.6249178825885,
+            "output_tok_s_per_allocated_gpu": 75.54499671530354,
+            "output_tok_s_per_source_gpu": 75.54499671530354,
+            "per_request": [
+              {
+                "id": "a",
+                "output_tokens": 3,
+                "ttft_ns": 1860973,
+                "tpot_ns": 3173137.0,
+                "last_chunk_ns": 8386081,
+                "complete_ns": 8386081
+              },
+              {
+                "id": "b",
+                "output_tokens": 2,
+                "ttft_ns": 3327975,
+                "tpot_ns": 1569898.0,
+                "last_chunk_ns": 5246165,
+                "complete_ns": 5246165
+              },
+              {
+                "id": "late",
+                "output_tokens": 3,
+                "ttft_ns": 6570974,
+                "tpot_ns": 1569918.0,
+                "last_chunk_ns": 13237144,
+                "complete_ns": 13237144
+              }
+            ],
+            "p90_ttft_ns": 5922374.2,
+            "p90_tpot_ns": 2852493.2,
+            "p99_ttft_ns": 6506114.02,
+            "p99_tpot_ns": 3141072.62,
+            "p90_interactivity_tok_s": 350.57051143890544
+          },
+          "mlperf-server": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 13237144,
+            "completed_count": 3,
+            "failed_count": 0,
+            "input_tokens": 17,
+            "output_tokens": 8,
+            "tpot_sample_count": 3,
+            "completed_sample_s": 151.08999343060708,
+            "output_tok_s": 604.3599737224283,
+            "total_tok_s": 1888.6249178825885,
+            "output_tok_s_per_allocated_gpu": 75.54499671530354,
+            "output_tok_s_per_source_gpu": 75.54499671530354,
+            "per_request": [
+              {
+                "id": "a",
+                "output_tokens": 3,
+                "ttft_ns": 2039807,
+                "tpot_ns": 3173137,
+                "last_chunk_ns": 8386081,
+                "complete_ns": 8386081
+              },
+              {
+                "id": "b",
+                "output_tokens": 2,
+                "ttft_ns": 3676267,
+                "tpot_ns": 1569898,
+                "last_chunk_ns": 5246165,
+                "complete_ns": 5246165
+              },
+              {
+                "id": "late",
+                "output_tokens": 3,
+                "ttft_ns": 7597308,
+                "tpot_ns": 1569918,
+                "last_chunk_ns": 13237144,
+                "complete_ns": 13237144
+              }
+            ],
+            "p90_ttft_ns": 7597308,
+            "p90_tpot_ns": 3173137,
+            "p99_ttft_ns": 7597308,
+            "p99_tpot_ns": 3173137,
+            "p90_interactivity_tok_s": null
+          },
+          "mlperf-offline": {
+            "available": false,
+            "reason": "Offline requires one simultaneously scheduled query",
+            "official_result": false
+          }
+        },
+        "free": {
+          "inferencex": {
+            "profile": "inferencex",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 9016392,
+            "completed_count": 3,
+            "failed_count": 0,
+            "input_tokens": 17,
+            "output_tokens": 8,
+            "tpot_sample_count": 3,
+            "completed_sample_s": 332.7273259636449,
+            "output_tok_s": 887.2728692363863,
+            "total_tok_s": 2772.7277163637073,
+            "output_tok_s_per_allocated_gpu": 110.90910865454829,
+            "output_tok_s_per_source_gpu": 110.90910865454829,
+            "per_request": [
+              {
+                "id": "a",
+                "output_tokens": 3,
+                "ttft_ns": 1860973,
+                "tpot_ns": 1918374.5,
+                "last_chunk_ns": 5876556,
+                "complete_ns": 5876556
+              },
+              {
+                "id": "b",
+                "output_tokens": 2,
+                "ttft_ns": 3574879,
+                "tpot_ns": 1953385.0,
+                "last_chunk_ns": 5876556,
+                "complete_ns": 5876556
+              },
+              {
+                "id": "late",
+                "output_tokens": 3,
+                "ttft_ns": 2350222,
+                "tpot_ns": 1569918.0,
+                "last_chunk_ns": 9016392,
+                "complete_ns": 9016392
+              }
+            ],
+            "p90_ttft_ns": 3329947.6,
+            "p90_tpot_ns": 1946382.9,
+            "p99_ttft_ns": 3550385.86,
+            "p99_tpot_ns": 1952684.79,
+            "p90_interactivity_tok_s": 513.7735231849807
+          },
+          "mlperf-server": {
+            "profile": "mlperf-server",
+            "endpoint": "virtual_engine_zero_delivery",
+            "official_result": false,
+            "duration_ns": 9016392,
+            "completed_count": 3,
+            "failed_count": 0,
+            "input_tokens": 17,
+            "output_tokens": 8,
+            "tpot_sample_count": 3,
+            "completed_sample_s": 221.81821730909658,
+            "output_tok_s": 887.2728692363863,
+            "total_tok_s": 2772.7277163637073,
+            "output_tok_s_per_allocated_gpu": 110.90910865454829,
+            "output_tok_s_per_source_gpu": 110.90910865454829,
+            "per_request": [
+              {
+                "id": "a",
+                "output_tokens": 3,
+                "ttft_ns": 2039807,
+                "tpot_ns": 1918374,
+                "last_chunk_ns": 5876556,
+                "complete_ns": 5876556
+              },
+              {
+                "id": "b",
+                "output_tokens": 2,
+                "ttft_ns": 3923171,
+                "tpot_ns": 1953385,
+                "last_chunk_ns": 5876556,
+                "complete_ns": 5876556
+              },
+              {
+                "id": "late",
+                "output_tokens": 3,
+                "ttft_ns": 3376556,
+                "tpot_ns": 1569918,
+                "last_chunk_ns": 9016392,
+                "complete_ns": 9016392
+              }
+            ],
+            "p90_ttft_ns": 3923171,
+            "p90_tpot_ns": 1953385,
+            "p99_ttft_ns": 3923171,
+            "p99_tpot_ns": 1953385,
+            "p90_interactivity_tok_s": null
+          },
+          "mlperf-offline": {
+            "available": false,
+            "reason": "Offline requires one simultaneously scheduled query",
+            "official_result": false
+          }
+        }
+      }
+    }
+  },
+  "scopes": {
+    "duration": "scheduler entry to update return, includes observation overhead",
+    "overlap": "interval union intersection per rank, scope concurrency only",
+    "dispatch": "rank samples per operation, size and observed API backend",
+    "ordinal_pairs": "candidate matches only when kind/input/participants sequences agree",
+    "issue_candidates": "client issue times, server admission timestamps unavailable",
+    "control": "uses independent actual issues, known output IDs and default structural replay"
+  },
+  "diagnosis": {
+    "batches": [
+      {
+        "index": 0,
+        "worker_batch_index": 8,
+        "members": [
+          {
+            "id": "a",
+            "before": 0,
+            "scheduled": 9
+          }
+        ],
+        "observed_start_ns": 7772834,
+        "observed_end_ns": 37608084,
+        "observed_wall_ns": 29835250,
+        "scheduler_ns": 1916,
+        "dispatch_to_update_ns": 29830250,
+        "update_ns": 3084,
+        "previous_gap_ns": 7772834,
+        "predicted_ns": 3365411,
+        "signed_cost_error_ns": -26469839,
+        "relative_error": -0.8872001742904786,
+        "start_drift_ns": -7594000,
+        "end_drift_ns": -34063839,
+        "max_worker_duration_ns": 541,
+        "predicted_minus_max_worker_ns": 3364870,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 300,
+            "distinct_stream_overlap_excluding_comm_ns": 300,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 303,
+            "distinct_stream_overlap_excluding_comm_ns": 303,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 306,
+            "distinct_stream_overlap_excluding_comm_ns": 306,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 309,
+            "distinct_stream_overlap_excluding_comm_ns": 309,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 312,
+            "distinct_stream_overlap_excluding_comm_ns": 312,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 315,
+            "distinct_stream_overlap_excluding_comm_ns": 315,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 318,
+            "distinct_stream_overlap_excluding_comm_ns": 318,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 541,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 510,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 321,
+            "distinct_stream_overlap_excluding_comm_ns": 321,
+            "prefetch_outside_compute_scope_ns": 0
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              36864,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              1152,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 36864,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 52972,
+              "min_ns": 646,
+              "max_ns": 646
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 1152,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 36864,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 1,
+        "worker_batch_index": 9,
+        "members": [
+          {
+            "id": "b",
+            "before": 0,
+            "scheduled": 3
+          }
+        ],
+        "observed_start_ns": 38189250,
+        "observed_end_ns": 56762667,
+        "observed_wall_ns": 18573417,
+        "scheduler_ns": 1209,
+        "dispatch_to_update_ns": 18570291,
+        "update_ns": 1917,
+        "previous_gap_ns": 581166,
+        "predicted_ns": 2055634,
+        "signed_cost_error_ns": -16517783,
+        "relative_error": -0.8893238653932123,
+        "start_drift_ns": -34645005,
+        "end_drift_ns": -51162788,
+        "max_worker_duration_ns": 361,
+        "predicted_minus_max_worker_ns": 2055273,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 300,
+            "distinct_stream_overlap_excluding_comm_ns": 300,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 303,
+            "distinct_stream_overlap_excluding_comm_ns": 303,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 306,
+            "distinct_stream_overlap_excluding_comm_ns": 306,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 309,
+            "distinct_stream_overlap_excluding_comm_ns": 309,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 312,
+            "distinct_stream_overlap_excluding_comm_ns": 312,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 315,
+            "distinct_stream_overlap_excluding_comm_ns": 315,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 318,
+            "distinct_stream_overlap_excluding_comm_ns": 318,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 361,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 330,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 321,
+            "distinct_stream_overlap_excluding_comm_ns": 321,
+            "prefetch_outside_compute_scope_ns": 0
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              12288,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              384,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 12288,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 17712,
+              "min_ns": 216,
+              "max_ns": 216
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 384,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 12288,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 2,
+        "worker_batch_index": 10,
+        "members": [
+          {
+            "id": "b",
+            "before": 3,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 57129375,
+        "observed_end_ns": 63707709,
+        "observed_wall_ns": 6578334,
+        "scheduler_ns": 1084,
+        "dispatch_to_update_ns": 6574916,
+        "update_ns": 2334,
+        "previous_gap_ns": 366708,
+        "predicted_ns": 1569898,
+        "signed_cost_error_ns": -5008436,
+        "relative_error": -0.7613532544866223,
+        "start_drift_ns": -51529496,
+        "end_drift_ns": -56537932,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 1569549,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              4096,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 4096,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 5904,
+              "min_ns": 72,
+              "max_ns": 72
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 3,
+        "worker_batch_index": 11,
+        "members": [
+          {
+            "id": "a",
+            "before": 9,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 64091542,
+        "observed_end_ns": 71598250,
+        "observed_wall_ns": 7506708,
+        "scheduler_ns": 1250,
+        "dispatch_to_update_ns": 7502917,
+        "update_ns": 2541,
+        "previous_gap_ns": 383833,
+        "predicted_ns": 1569948,
+        "signed_cost_error_ns": -5936760,
+        "relative_error": -0.7908606542308559,
+        "start_drift_ns": -56921765,
+        "end_drift_ns": -62858525,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 1569599,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              4096,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 4096,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 5904,
+              "min_ns": 72,
+              "max_ns": 72
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 4,
+        "worker_batch_index": 12,
+        "members": [
+          {
+            "id": "a",
+            "before": 10,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 72317917,
+        "observed_end_ns": 78460000,
+        "observed_wall_ns": 6142083,
+        "scheduler_ns": 1292,
+        "dispatch_to_update_ns": 6139083,
+        "update_ns": 1708,
+        "previous_gap_ns": 719667,
+        "predicted_ns": 1569968,
+        "signed_cost_error_ns": -4572115,
+        "relative_error": -0.7443916013508772,
+        "start_drift_ns": -63578192,
+        "end_drift_ns": -68150307,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 1569619,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              4096,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 4096,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 5904,
+              "min_ns": 72,
+              "max_ns": 72
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 5,
+        "worker_batch_index": 13,
+        "members": [
+          {
+            "id": "late",
+            "before": 0,
+            "scheduled": 5
+          }
+        ],
+        "observed_start_ns": 79022375,
+        "observed_end_ns": 103471834,
+        "observed_wall_ns": 24449459,
+        "scheduler_ns": 1959,
+        "dispatch_to_update_ns": 24445041,
+        "update_ns": 2459,
+        "previous_gap_ns": 562375,
+        "predicted_ns": 2514962,
+        "signed_cost_error_ns": -21934497,
+        "relative_error": -0.8971362924635674,
+        "start_drift_ns": -68712682,
+        "end_drift_ns": -90647179,
+        "max_worker_duration_ns": 421,
+        "predicted_minus_max_worker_ns": 2514541,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 300,
+            "distinct_stream_overlap_excluding_comm_ns": 300,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 303,
+            "distinct_stream_overlap_excluding_comm_ns": 303,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 306,
+            "distinct_stream_overlap_excluding_comm_ns": 306,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 309,
+            "distinct_stream_overlap_excluding_comm_ns": 309,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 312,
+            "distinct_stream_overlap_excluding_comm_ns": 312,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 315,
+            "distinct_stream_overlap_excluding_comm_ns": 315,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 318,
+            "distinct_stream_overlap_excluding_comm_ns": 318,
+            "prefetch_outside_compute_scope_ns": 0
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 421,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 390,
+            "comm_scope_ns": 31,
+            "scope_overlap_ns": 321,
+            "distinct_stream_overlap_excluding_comm_ns": 321,
+            "prefetch_outside_compute_scope_ns": 0
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              20480,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              640,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 20480,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 29438,
+              "min_ns": 359,
+              "max_ns": 359
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 640,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 20480,
+                "backend": "torch_nccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 13,
+                "min_ns": 13,
+                "max_ns": 13
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 6,
+        "worker_batch_index": 14,
+        "members": [
+          {
+            "id": "late",
+            "before": 5,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 104211709,
+        "observed_end_ns": 109506584,
+        "observed_wall_ns": 5294875,
+        "scheduler_ns": 1458,
+        "dispatch_to_update_ns": 5290958,
+        "update_ns": 2459,
+        "previous_gap_ns": 739875,
+        "predicted_ns": 1569908,
+        "signed_cost_error_ns": -3724967,
+        "relative_error": -0.7035042375882339,
+        "start_drift_ns": -91387054,
+        "end_drift_ns": -95112021,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 1569559,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              4096,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 4096,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 5904,
+              "min_ns": 72,
+              "max_ns": 72
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      },
+      {
+        "index": 7,
+        "worker_batch_index": 15,
+        "members": [
+          {
+            "id": "late",
+            "before": 6,
+            "scheduled": 1
+          }
+        ],
+        "observed_start_ns": 109950834,
+        "observed_end_ns": 113352750,
+        "observed_wall_ns": 3401916,
+        "scheduler_ns": 2000,
+        "dispatch_to_update_ns": 3397750,
+        "update_ns": 2166,
+        "previous_gap_ns": 444250,
+        "predicted_ns": 1569928,
+        "signed_cost_error_ns": -1831988,
+        "relative_error": -0.5385165300965691,
+        "start_drift_ns": -95556271,
+        "end_drift_ns": -97388259,
+        "max_worker_duration_ns": 349,
+        "predicted_minus_max_worker_ns": 1569579,
+        "worker_exceeds_wall": false,
+        "per_rank": [
+          {
+            "rank": 0,
+            "device_uuid": "CPU-FAKE-0",
+            "worker_ns": 328,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 300,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 30
+          },
+          {
+            "rank": 1,
+            "device_uuid": "CPU-FAKE-1",
+            "worker_ns": 331,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 303,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 33
+          },
+          {
+            "rank": 2,
+            "device_uuid": "CPU-FAKE-2",
+            "worker_ns": 334,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 306,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 36
+          },
+          {
+            "rank": 3,
+            "device_uuid": "CPU-FAKE-3",
+            "worker_ns": 337,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 309,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 39
+          },
+          {
+            "rank": 4,
+            "device_uuid": "CPU-FAKE-4",
+            "worker_ns": 340,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 312,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 42
+          },
+          {
+            "rank": 5,
+            "device_uuid": "CPU-FAKE-5",
+            "worker_ns": 343,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 315,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 45
+          },
+          {
+            "rank": 6,
+            "device_uuid": "CPU-FAKE-6",
+            "worker_ns": 346,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 318,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 48
+          },
+          {
+            "rank": 7,
+            "device_uuid": "CPU-FAKE-7",
+            "worker_ns": 349,
+            "scope_counts": {
+              "comm": 2,
+              "prefetch": 1,
+              "compute": 1
+            },
+            "prefetch_ns": 321,
+            "compute_scope_ns": 270,
+            "comm_scope_ns": 28,
+            "scope_overlap_ns": 270,
+            "distinct_stream_overlap_excluding_comm_ns": 270,
+            "prefetch_outside_compute_scope_ns": 51
+          }
+        ],
+        "messages": {
+          "expected_calls": 83,
+          "group_calls": 2,
+          "small_group_calls": 2,
+          "first_rank_mismatch": null,
+          "first_reference_mismatch": {
+            "index": 1,
+            "left": [
+              "all_reduce",
+              4096,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "right": [
+              "all_gather",
+              128,
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ]
+          },
+          "reference_histogram": [
+            {
+              "kind": "all_gather",
+              "input_bytes": 62080,
+              "backend": "unknown",
+              "small": true,
+              "count": 1,
+              "sum_ns": 4346,
+              "min_ns": 4346,
+              "max_ns": 4346
+            },
+            {
+              "kind": "all_reduce",
+              "input_bytes": 4096,
+              "backend": "unknown",
+              "small": true,
+              "count": 82,
+              "sum_ns": 5904,
+              "min_ns": 72,
+              "max_ns": 72
+            }
+          ],
+          "per_rank_histograms": [
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ],
+            [
+              {
+                "kind": "all_gather",
+                "input_bytes": 128,
+                "backend": "pynccl",
+                "small": true,
+                "count": 1,
+                "sum_ns": 18,
+                "min_ns": 18,
+                "max_ns": 18
+              },
+              {
+                "kind": "all_reduce",
+                "input_bytes": 4096,
+                "backend": "custom",
+                "small": true,
+                "count": 1,
+                "sum_ns": 10,
+                "min_ns": 10,
+                "max_ns": 10
+              }
+            ]
+          ],
+          "ordinal_pairs": []
+        }
+      }
+    ],
+    "mae_ns": 10749548.125,
+    "wape": 0.8449072479799531,
+    "worst_absolute_batch_error_index": 0,
+    "first_free_divergence": {
+      "index": 1,
+      "fixed": [
+        [
+          "b",
+          0,
+          3
+        ]
+      ],
+      "free": [
+        [
+          "a",
+          9,
+          1
+        ],
+        [
+          "b",
+          0,
+          3
+        ],
+        [
+          "late",
+          0,
+          5
+        ]
+      ],
+      "observed_start_ns": 38189250,
+      "free_start_ns": 3544245,
+      "prefix_cost_error_ns": -26469839,
+      "prefix_end_drift_ns": -34063839,
+      "client_issues_between_boundaries": []
+    }
+  },
+  "independent_control": {
+    "matched_output_ids": true,
+    "issue_minus_observed_ns": {
+      "a": -62084,
+      "b": -5958,
+      "late": -708000
+    },
+    "paired_relative_errors": {
+      "fixed": {
+        "inferencex": {
+          "p90_ttft_ns": -0.3328629278354639,
+          "p90_tpot_ns": 66.7418680495431,
+          "p99_ttft_ns": -0.3073604097708006,
+          "p99_tpot_ns": 64.07208321528596,
+          "output_tok_s": -0.1046091604173287
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": -0.24718605880530087,
+          "p90_tpot_ns": 5.852238452236022,
+          "p99_ttft_ns": -0.24718605880530087,
+          "p99_tpot_ns": 5.852238452236022,
+          "output_tok_s": -0.3837469043015528
+        }
+      },
+      "free": {
+        "inferencex": {
+          "p90_ttft_ns": -0.5313890793266662,
+          "p90_tpot_ns": 57.777841079863805,
+          "p99_ttft_ns": -0.5089371469916067,
+          "p99_tpot_ns": 52.23676004222678,
+          "output_tok_s": 0.34651891669277535
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": -0.4934846059899014,
+          "p90_tpot_ns": 4.572266325275945,
+          "p99_ttft_ns": -0.4934846059899014,
+          "p99_tpot_ns": 4.572266325275945,
+          "output_tok_s": -0.07325782870952924
+        }
+      },
+      "observed": {
+        "inferencex": {
+          "p90_ttft_ns": 6.220320923377726,
+          "p90_tpot_ns": 393.6827743061319,
+          "p99_ttft_ns": 6.495891583244078,
+          "p99_tpot_ns": 373.7801985296077,
+          "output_tok_s": -0.8745347119899606
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": 6.41202901985089,
+          "p90_tpot_ns": 38.44874176317234,
+          "p99_ttft_ns": 6.41202901985089,
+          "p99_tpot_ns": 38.44874176317234,
+          "output_tok_s": -0.9135701397509692
+        }
+      }
+    },
+    "scores": {
+      "fixed": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 15964491,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 187.91704665059476,
+          "output_tok_s": 501.112124401586,
+          "total_tok_s": 1565.9753887549562,
+          "output_tok_s_per_allocated_gpu": 62.63901555019825,
+          "output_tok_s_per_source_gpu": 62.63901555019825,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 3365411,
+              "tpot_ns": 3382724.0,
+              "last_chunk_ns": 10309693,
+              "complete_ns": 10309693
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 5251587,
+              "tpot_ns": 1569898.0,
+              "last_chunk_ns": 7169777,
+              "complete_ns": 7169777
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 9298321,
+              "tpot_ns": 1569918.0,
+              "last_chunk_ns": 15964491,
+              "complete_ns": 15964491
+            }
+          ],
+          "p90_ttft_ns": 8488974.2,
+          "p90_tpot_ns": 3020162.8,
+          "p99_ttft_ns": 9217386.32,
+          "p99_tpot_ns": 3346467.88,
+          "p90_interactivity_tok_s": 331.1079786824737
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 15964491,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 125.2780311003965,
+          "output_tok_s": 501.112124401586,
+          "total_tok_s": 1565.9753887549562,
+          "output_tok_s_per_allocated_gpu": 62.63901555019825,
+          "output_tok_s_per_source_gpu": 62.63901555019825,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 3544245,
+              "tpot_ns": 3382724,
+              "last_chunk_ns": 10309693,
+              "complete_ns": 10309693
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 5599879,
+              "tpot_ns": 1569898,
+              "last_chunk_ns": 7169777,
+              "complete_ns": 7169777
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 10324655,
+              "tpot_ns": 1569918,
+              "last_chunk_ns": 15964491,
+              "complete_ns": 15964491
+            }
+          ],
+          "p90_ttft_ns": 10324655,
+          "p90_tpot_ns": 3382724,
+          "p99_ttft_ns": 10324655,
+          "p99_tpot_ns": 3382724,
+          "p90_interactivity_tok_s": null
+        },
+        "mlperf-offline": {
+          "available": false,
+          "reason": "Offline requires one simultaneously scheduled query",
+          "official_result": false
+        }
+      },
+      "free": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 10615862,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 282.59598702394584,
+          "output_tok_s": 753.5892987305223,
+          "total_tok_s": 2354.966558532882,
+          "output_tok_s_per_allocated_gpu": 94.19866234131528,
+          "output_tok_s_per_source_gpu": 94.19866234131528,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 3365411,
+              "tpot_ns": 2750844.5,
+              "last_chunk_ns": 9045934,
+              "complete_ns": 9045934
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 6598440,
+              "tpot_ns": 2099202.0,
+              "last_chunk_ns": 9045934,
+              "complete_ns": 9045934
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 3420398,
+              "tpot_ns": 1834565.0,
+              "last_chunk_ns": 10615862,
+              "complete_ns": 10615862
+            }
+          ],
+          "p90_ttft_ns": 5962831.6,
+          "p90_tpot_ns": 2620516.0,
+          "p99_ttft_ns": 6534879.16,
+          "p99_tpot_ns": 2737811.65,
+          "p90_interactivity_tok_s": 381.60423367001005
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 10615862,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 188.39732468263057,
+          "output_tok_s": 753.5892987305223,
+          "total_tok_s": 2354.966558532882,
+          "output_tok_s_per_allocated_gpu": 94.19866234131528,
+          "output_tok_s_per_source_gpu": 94.19866234131528,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 3544245,
+              "tpot_ns": 2750844,
+              "last_chunk_ns": 9045934,
+              "complete_ns": 9045934
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 6946732,
+              "tpot_ns": 2099202,
+              "last_chunk_ns": 9045934,
+              "complete_ns": 9045934
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 4446732,
+              "tpot_ns": 1834565,
+              "last_chunk_ns": 10615862,
+              "complete_ns": 10615862
+            }
+          ],
+          "p90_ttft_ns": 6946732,
+          "p90_tpot_ns": 2750844,
+          "p99_ttft_ns": 6946732,
+          "p99_tpot_ns": 2750844,
+          "p90_interactivity_tok_s": null
+        },
+        "mlperf-offline": {
+          "available": false,
+          "reason": "Offline requires one simultaneously scheduled query",
+          "official_result": false
+        }
+      },
+      "observed": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 113931584,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 26.331592124621036,
+          "output_tok_s": 70.21757899898942,
+          "total_tok_s": 219.42993437184197,
+          "output_tok_s_per_allocated_gpu": 8.777197374873678,
+          "output_tok_s_per_source_gpu": 8.777197374873678,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 40103041,
+              "tpot_ns": 19460250.0,
+              "last_chunk_ns": 4239183043521916,
+              "complete_ns": 4239183043550500
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 56863083,
+              "tpot_ns": 10140500.0,
+              "last_chunk_ns": 4239183031671416,
+              "complete_ns": 4239183031697583
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 100627791,
+              "tpot_ns": 4823562.5,
+              "last_chunk_ns": 4239183078120791,
+              "complete_ns": 4239183078147875
+            }
+          ],
+          "p90_ttft_ns": 91874849.4,
+          "p90_tpot_ns": 17596300.0,
+          "p99_ttft_ns": 99752496.84,
+          "p99_tpot_ns": 19273855.0,
+          "p90_interactivity_tok_s": 56.8301290612231
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 113828334,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 17.57031777342889,
+          "output_tok_s": 70.28127109371556,
+          "total_tok_s": 219.62897216786112,
+          "output_tok_s_per_allocated_gpu": 8.785158886714445,
+          "output_tok_s_per_source_gpu": 8.785158886714445,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 40281875,
+              "tpot_ns": 19474542,
+              "last_chunk_ns": 4239183043521916,
+              "complete_ns": 4239183043550500
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 57211375,
+              "tpot_ns": 10166667,
+              "last_chunk_ns": 4239183031671416,
+              "complete_ns": 4239183031697583
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 101654125,
+              "tpot_ns": 4837104,
+              "last_chunk_ns": 4239183078120791,
+              "complete_ns": 4239183078147875
+            }
+          ],
+          "p90_ttft_ns": 101654125,
+          "p90_tpot_ns": 19474542,
+          "p99_ttft_ns": 101654125,
+          "p99_tpot_ns": 19474542,
+          "p90_interactivity_tok_s": null
+        }
+      },
+      "control": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 14294459,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 209.87153133952114,
+          "output_tok_s": 559.6574169053897,
+          "total_tok_s": 1748.9294278293428,
+          "output_tok_s_per_allocated_gpu": 69.95717711317371,
+          "output_tok_s_per_source_gpu": 69.95717711317371,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 10132750,
+              "tpot_ns": 52187.5,
+              "last_chunk_ns": 4239181964340291,
+              "complete_ns": 4239181964402916
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 13372416,
+              "tpot_ns": 14167.0,
+              "last_chunk_ns": 4239181967715333,
+              "complete_ns": 4239181968194833
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 6984750,
+              "tpot_ns": 12583.0,
+              "last_chunk_ns": 4239181963814666,
+              "complete_ns": 4239181963824583
+            }
+          ],
+          "p90_ttft_ns": 12724482.8,
+          "p90_tpot_ns": 44583.4,
+          "p99_ttft_ns": 13307622.68,
+          "p99_tpot_ns": 51427.09,
+          "p90_interactivity_tok_s": 22429.873002059063
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "client",
+          "official_result": false,
+          "duration_ns": 9838167,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 203.28990146233542,
+          "output_tok_s": 813.1596058493417,
+          "total_tok_s": 2541.1237682791925,
+          "output_tok_s_per_allocated_gpu": 101.64495073116771,
+          "output_tok_s_per_source_gpu": 101.64495073116771,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 10249500,
+              "tpot_ns": 83500,
+              "last_chunk_ns": 4239181964340291,
+              "complete_ns": 4239181964402916
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 13714750,
+              "tpot_ns": 493667,
+              "last_chunk_ns": 4239181967715333,
+              "complete_ns": 4239181968194833
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 7303084,
+              "tpot_ns": 17541,
+              "last_chunk_ns": 4239181963814666,
+              "complete_ns": 4239181963824583
+            }
+          ],
+          "p90_ttft_ns": 13714750,
+          "p90_tpot_ns": 493667,
+          "p99_ttft_ns": 13714750,
+          "p99_tpot_ns": 493667,
+          "p90_interactivity_tok_s": null
+        }
+      }
+    },
+    "free_on_control_arrivals": {
+      "first_batch_start_ns": 116750,
+      "workload_sha256": "9257a0964e4bf3fe5dc6cd47d31377899fccea33c700415689207a53540dda38",
+      "scores": {
+        "inferencex": {
+          "profile": "inferencex",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 10553778,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 284.2583954295798,
+          "output_tok_s": 758.0223878122129,
+          "total_tok_s": 2368.819961913165,
+          "output_tok_s_per_allocated_gpu": 94.7527984765266,
+          "output_tok_s_per_source_gpu": 94.7527984765266,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 3365411,
+              "tpot_ns": 2750844.5,
+              "last_chunk_ns": 8983850,
+              "complete_ns": 8983850
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 6542314,
+              "tpot_ns": 2099202.0,
+              "last_chunk_ns": 8983850,
+              "complete_ns": 8983850
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 4066314,
+              "tpot_ns": 1834565.0,
+              "last_chunk_ns": 10553778,
+              "complete_ns": 10553778
+            }
+          ],
+          "p90_ttft_ns": 6047114.0,
+          "p90_tpot_ns": 2620516.0,
+          "p99_ttft_ns": 6492794.0,
+          "p99_tpot_ns": 2737811.65,
+          "p90_interactivity_tok_s": 381.60423367001005
+        },
+        "mlperf-server": {
+          "profile": "mlperf-server",
+          "endpoint": "virtual_engine_zero_delivery",
+          "official_result": false,
+          "duration_ns": 10553778,
+          "completed_count": 3,
+          "failed_count": 0,
+          "input_tokens": 17,
+          "output_tokens": 8,
+          "tpot_sample_count": 3,
+          "completed_sample_s": 189.5055969530532,
+          "output_tok_s": 758.0223878122129,
+          "total_tok_s": 2368.819961913165,
+          "output_tok_s_per_allocated_gpu": 94.7527984765266,
+          "output_tok_s_per_source_gpu": 94.7527984765266,
+          "per_request": [
+            {
+              "id": "a",
+              "output_tokens": 3,
+              "ttft_ns": 3482161,
+              "tpot_ns": 2750844,
+              "last_chunk_ns": 8983850,
+              "complete_ns": 8983850
+            },
+            {
+              "id": "b",
+              "output_tokens": 2,
+              "ttft_ns": 6884648,
+              "tpot_ns": 2099202,
+              "last_chunk_ns": 8983850,
+              "complete_ns": 8983850
+            },
+            {
+              "id": "late",
+              "output_tokens": 3,
+              "ttft_ns": 4384648,
+              "tpot_ns": 1834565,
+              "last_chunk_ns": 10553778,
+              "complete_ns": 10553778
+            }
+          ],
+          "p90_ttft_ns": 6884648,
+          "p90_tpot_ns": 2750844,
+          "p99_ttft_ns": 6884648,
+          "p99_tpot_ns": 2750844,
+          "p90_interactivity_tok_s": null
+        },
+        "mlperf-offline": {
+          "available": false,
+          "reason": "Offline requires one simultaneously scheduled query",
+          "official_result": false
+        }
+      },
+      "errors": {
+        "inferencex": {
+          "p90_ttft_ns": {
+            "signed": -6677368.800000001,
+            "percent": -52.476543879645945
+          },
+          "p90_tpot_ns": {
+            "signed": 2575932.6,
+            "percent": 5777.78410798638
+          },
+          "p99_ttft_ns": {
+            "signed": -6814828.68,
+            "percent": -51.209963220868836
+          },
+          "p99_tpot_ns": {
+            "signed": 2686384.56,
+            "percent": 5223.676004222678
+          },
+          "output_tok_s": {
+            "signed": 198.36497090682315,
+            "percent": 35.443999295797205
+          },
+          "output_tok_s_per_allocated_gpu": {
+            "signed": 24.795621363352893,
+            "percent": 35.443999295797205
+          }
+        },
+        "mlperf-server": {
+          "p90_ttft_ns": {
+            "signed": -6830102,
+            "percent": -49.8011411072021
+          },
+          "p90_tpot_ns": {
+            "signed": 2257177,
+            "percent": 457.2266325275945
+          },
+          "p99_ttft_ns": {
+            "signed": -6830102,
+            "percent": -49.8011411072021
+          },
+          "p99_tpot_ns": {
+            "signed": 2257177,
+            "percent": 457.2266325275945
+          },
+          "output_tok_s": {
+            "signed": -55.13721803712883,
+            "percent": -6.78061448705857
+          },
+          "output_tok_s_per_allocated_gpu": {
+            "signed": -6.892152254641104,
+            "percent": -6.78061448705857
+          }
+        }
+      }
+    }
+  }
+}

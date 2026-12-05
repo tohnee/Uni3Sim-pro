@@ -35,6 +35,7 @@ def main():
     p.add_argument("action", choices=["serve"])
     p.add_argument("--target")
     p.add_argument("--family", choices=("glm", "ds41", "qwen4"), default="glm")
+    p.add_argument("--disable-custom-all-reduce", action="store_true")
     p.add_argument("--engram-placement", default="host")
     p.add_argument("--dspark-k", type=int, choices=range(6), default=0)
     for field in ("tp", "port", "budget", "max-len", "max-seqs"):
@@ -46,10 +47,12 @@ def main():
         from uni3sim_pro import ds41_model as model
     elif a.family == "qwen4":
         from uni3sim_pro import qwen4_model as model
+    capture_enabled = os.getenv("UNI3SIM_RANK_CAPTURE") == "1"
     a.out.write_text(
         json.dumps(
             {
                 "source_kind": "synthetic_fixture",
+                "rank_capture": capture_enabled,
                 "pid": os.getpid(),
                 "engram_placement": a.engram_placement,
                 "prefill_policy": "reference",
@@ -58,6 +61,10 @@ def main():
         )
     )
     journal_path = os.environ.get(f"UNI3SIM_{a.family.upper()}_JOURNAL")
+    recorder = None
+    if capture_enabled:
+        from tests.rank_loopback_workers import Fixture
+        recorder = Fixture(model, a.family)
     lock = Lock()
     sequence = count(1)
     timed = bool(
@@ -230,6 +237,8 @@ def main():
                             },
                             raw=True,
                         )
+                    if recorder:
+                        recorder.step(req_id,before,scheduled)
                     if timed:
                         phases(
                             batch_number,

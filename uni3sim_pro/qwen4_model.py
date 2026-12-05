@@ -234,7 +234,7 @@ def _ngram(p, members, requests, placement, tp, layer):
     return info
 
 
-def _qsa(p, c, members, n, layer, tp, row):
+def _qsa(p, c, members, n, layer, tp, row, qsa_blocks):
     ratio = c["indexer_compress_ratio"]
     slots = blocks = published = tails = 0
     previous, written, current = [], [], []
@@ -252,6 +252,11 @@ def _qsa(p, c, members, n, layer, tp, row):
             current.append((rid, "qsa_index", layer, -1, b))
         for visible in range(start + 1, end + 1):
             full, count = qsa_geometry(visible)
+            if qsa_blocks is not None:
+                from .qwen4_observe import get_selected
+
+                selection = get_selected(qsa_blocks, rid, visible - 1, layer)
+                count = len(selection) * ratio + visible % ratio
             slots += count
             blocks += full
     h, d = c["hidden_size"], c["head_dim"]
@@ -277,7 +282,12 @@ def _qsa(p, c, members, n, layer, tp, row):
         tp * blocks * row["qsa_index"],
         reads=current,
         writes=selected,
-        meta={"scored_blocks": blocks, "selection": "causal_cardinality_only"},
+        meta={
+            "scored_blocks": blocks,
+            "selection": "provided_blocks"
+            if qsa_blocks is not None
+            else "causal_cardinality_only",
+        },
     )
     p.add(
         "qsa_attention",
@@ -328,7 +338,9 @@ def _moe(p, c, members, n, layer, tp, routes):
     )
 
 
-def step_work(members, tp, *, requests, routes=None, ngram_placement="host"):
+def step_work(
+    members, tp, *, requests, routes=None, qsa_blocks=None, ngram_placement="host"
+):
     """Logical costs and dependencies of a TP-only mixed batch, MTP disabled."""
     _tp(tp)
     if ngram_placement not in ("host", "device"):
@@ -385,7 +397,7 @@ def step_work(members, tp, *, requests, routes=None, ngram_placement="host"):
         if kind == "linear_attention":
             _gdn(p, c, members, n, layer, tp, row)
         else:
-            _qsa(p, c, members, n, layer, tp, row)
+            _qsa(p, c, members, n, layer, tp, row, qsa_blocks)
         p.collective("attention_reduce", 2 * n * h)
         p.linear("hc_ffn", n, mix + inject)
         _moe(p, c, members, n, layer, tp, routes)

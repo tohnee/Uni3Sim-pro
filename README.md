@@ -1,5 +1,7 @@
 # Uni3Sim-pro
 
+**2026-12-05 八卡逐 rank 服务观测。** DeepSeek-1017 与 Qwen4-35B-A3B 的纯文本 TP8 路径关闭投机，可采小消息实际派发、主机查表与计算的流区间，选批采集内核轨迹。Qwen 增加逐 token 选块与专家 ID，支持在覆盖完整时进行条件回放。报告区分固定逐批误差、自由首个分歧和独立无钩子客户端。八进程 CPU 回环、Gloo 和源码测试已通过，两款卡的实际派发与性能待测。[H20×8/H100×8 命令](docs/逐rank集群复现.md) · [采集点](docs/逐rank采集.md) · [QSA 与 MoE](docs/Qwen4选块与路由.md) · [诊断口径](docs/逐rank回放诊断.md) · [原始记录与结果](evidence/rank-observation/README.md) · [下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.05-rank-observation)
+
 **2026-12-05 统一状态与依赖时间线。** DeepSeek-V4.1-Flash-1017 的 CSA2 共享 KV、主机 Engram 和逐条通信，以及 Qwen4-35B-A3B 的 GDN、QSA、主机 n-gram 和 MoE 已接入同一资源调度器。纯文本，关闭投机解码。CPU 已验证 TP4/TP8 固定与自由回放、长提示、主机压力和 TP8 包级通信。H20/H100 真机校准待执行。[架构综述 PDF](docs/Uni3Sim-pro技术架构综述.pdf) · [可检索原文](docs/Uni3Sim-pro技术架构综述.md) · [接口与同轨迹结果](docs/统一状态与依赖时间线.md) · [集群命令](docs/统一时间线离线复现.md) · [完整下载](https://github.com/tohnee/Uni3Sim-pro/releases/tag/v2026.12.05-state-timeline)
 
 **2026-12-04 三项代码审计。** 报告给出 H20/H100 上机前应修的 Engram 每 rank 查表量、控制组输出配对和 TP2 时间校验，并复现八卡 AllGather 的候选排序反转。[审计结果、CPU 反例与验收顺序](docs/架构存储互联代码审计-2026-12-04.md)

@@ -1,0 +1,91 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B",
+  "revision": "849378c8db0d4537b7c6731738147378729d8920",
+  "world_size": 8,
+  "target": "h100-sxm-80gb",
+  "warmup": 10,
+  "repeats": 50,
+  "scope_notes": "Single recurrent step, block selection only, cached balanced host rows plus copy, synthetic message sizes. CUDA events include stream idle between submissions. No serving kernels or measured route IDs.",
+  "source_kind": "cpu_reference_gloo",
+  "hardware_run_performed": false,
+  "sample_scope": "isolated eager operator fragments",
+  "dimensions": {
+    "context": 2052,
+    "index_blocks": 513,
+    "select_blocks": 512,
+    "state_shape": [
+      1,
+      4,
+      128,
+      128
+    ],
+    "index_query_shape": [
+      1,
+      4,
+      128
+    ],
+    "ngram_rows_per_rank": 2,
+    "ngram_row_bytes": 256,
+    "ngram_table_rows": 65536,
+    "ar_input_bytes": 4096,
+    "ag_input_bytes": 512
+  },
+  "raw_device_ns_by_rank": [
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    },
+    {
+      "gdn_update": [],
+      "qsa_score_topk": [],
+      "ngram_row_copy": [],
+      "tp_all_reduce": [],
+      "tp_all_gather": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+test_error_separates_batch_durations_from_accumulated_clock_drift (tests.test_rank_analysis.DiagnosisTest.test_error_separates_batch_durations_from_accumulated_clock_drift) ... ERROR
+test_first_difference_reports_prior_error_and_arrival_candidates (tests.test_rank_analysis.DiagnosisTest.test_first_difference_reports_prior_error_and_arrival_candidates) ... ERROR
+test_fixed_members_must_match_measured_steps_and_arrivals (tests.test_rank_analysis.DiagnosisTest.test_fixed_members_must_match_measured_steps_and_arrivals) ... ERROR
+test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps (tests.test_rank_analysis.MergeTest.test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps) ... ok
+test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests (tests.test_rank_analysis.MergeTest.test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests) ... ok
+test_warmup_is_excluded_and_worker_order_preserved (tests.test_rank_analysis.MergeTest.test_warmup_is_excluded_and_worker_order_preserved) ... ok
+test_group_counts_once_and_retains_input_bytes_for_gather (tests.test_rank_analysis.MessageTest.test_group_counts_once_and_retains_input_bytes_for_gather) ... ok
+test_rank_or_reference_mismatch_disables_ordinal_timing_pairing (tests.test_rank_analysis.MessageTest.test_rank_or_reference_mismatch_disables_ordinal_timing_pairing) ... ok
+test_refuses_cross_clock_and_out_of_bounds_intervals (tests.test_rank_analysis.TimeTest.test_refuses_cross_clock_and_out_of_bounds_intervals) ... ok
+test_same_stream_nesting_is_not_concurrent_and_absence_is_unknown (tests.test_rank_analysis.TimeTest.test_same_stream_nesting_is_not_concurrent_and_absence_is_unknown) ... ok
+test_union_overlap_excludes_comm_and_ignores_duplicate_compute_windows (tests.test_rank_analysis.TimeTest.test_union_overlap_excludes_comm_and_ignores_duplicate_compute_windows) ... ok
+
+======================================================================
+ERROR: test_error_separates_batch_durations_from_accumulated_clock_drift (tests.test_rank_analysis.DiagnosisTest.test_error_separates_batch_durations_from_accumulated_clock_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 139, in test_error_separates_batch_durations_from_accumulated_clock_drift
+    from uni3sim_pro.rank_analysis import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.rank_analysis' (<project>/uni3sim_pro/rank_analysis.py)
+
+======================================================================
+ERROR: test_first_difference_reports_prior_error_and_arrival_candidates (tests.test_rank_analysis.DiagnosisTest.test_first_difference_reports_prior_error_and_arrival_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 154, in test_first_difference_reports_prior_error_and_arrival_candidates
+    from uni3sim_pro.rank_analysis import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.rank_analysis' (<project>/uni3sim_pro/rank_analysis.py)
+
+======================================================================
+ERROR: test_fixed_members_must_match_measured_steps_and_arrivals (tests.test_rank_analysis.DiagnosisTest.test_fixed_members_must_match_measured_steps_and_arrivals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 166, in test_fixed_members_must_match_measured_steps_and_arrivals
+    from uni3sim_pro.rank_analysis import diagnose
+ImportError: cannot import name 'diagnose' from 'uni3sim_pro.rank_analysis' (<project>/uni3sim_pro/rank_analysis.py)
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.006s
+
+FAILED (errors=3)

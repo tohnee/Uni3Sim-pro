@@ -1,0 +1,81 @@
+test_existing_unobserved_service_does_not_inherit_rank_hooks (tests.test_rank_cluster.RankLaunch.test_existing_unobserved_service_does_not_inherit_rank_hooks) ... ERROR
+test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) ...
+  test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='ds41', sku='h20-sxm-141gb') ... FAIL
+  test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='ds41', sku='h100-sxm-80gb') ... FAIL
+  test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='qwen4', sku='h20-sxm-141gb') ... FAIL
+  test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='qwen4', sku='h100-sxm-80gb') ... FAIL
+test_rejects_incompatible_tp (tests.test_rank_cluster.RankLaunch.test_rejects_incompatible_tp) ... FAIL
+
+======================================================================
+ERROR: test_existing_unobserved_service_does_not_inherit_rank_hooks (tests.test_rank_cluster.RankLaunch.test_existing_unobserved_service_does_not_inherit_rank_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 45, in test_existing_unobserved_service_does_not_inherit_rank_hooks
+    self.assertFalse(read(dest/'launch.json')[mode]['rank_capture'])
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'rank_capture'
+
+======================================================================
+FAIL: test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='ds41', sku='h20-sxm-141gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 19, in test_journal_and_worker_are_only_on_the_observed_server
+    self.assertEqual(0,p.returncode,p.stderr)
+AssertionError: 0 != 2 : usage: unified_session.py [-h] [--plan PLAN] [--dry-run] [--budget BUDGET]
+                          [--cap CAP] [--max-len MAX_LEN]
+                          [--startup-timeout STARTUP_TIMEOUT]
+                          {qwen4,ds41} {h20-sxm-141gb,h100-sxm-80gb} {4,8} out
+unified_session.py: error: unrecognized arguments: --rank-capture --control-first
+
+
+======================================================================
+FAIL: test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='ds41', sku='h100-sxm-80gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 19, in test_journal_and_worker_are_only_on_the_observed_server
+    self.assertEqual(0,p.returncode,p.stderr)
+AssertionError: 0 != 2 : usage: unified_session.py [-h] [--plan PLAN] [--dry-run] [--budget BUDGET]
+                          [--cap CAP] [--max-len MAX_LEN]
+                          [--startup-timeout STARTUP_TIMEOUT]
+                          {qwen4,ds41} {h20-sxm-141gb,h100-sxm-80gb} {4,8} out
+unified_session.py: error: unrecognized arguments: --rank-capture --control-first
+
+
+======================================================================
+FAIL: test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='qwen4', sku='h20-sxm-141gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 19, in test_journal_and_worker_are_only_on_the_observed_server
+    self.assertEqual(0,p.returncode,p.stderr)
+AssertionError: 0 != 2 : usage: unified_session.py [-h] [--plan PLAN] [--dry-run] [--budget BUDGET]
+                          [--cap CAP] [--max-len MAX_LEN]
+                          [--startup-timeout STARTUP_TIMEOUT]
+                          {qwen4,ds41} {h20-sxm-141gb,h100-sxm-80gb} {4,8} out
+unified_session.py: error: unrecognized arguments: --rank-capture --control-first
+
+
+======================================================================
+FAIL: test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) (model='qwen4', sku='h100-sxm-80gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 19, in test_journal_and_worker_are_only_on_the_observed_server
+    self.assertEqual(0,p.returncode,p.stderr)
+AssertionError: 0 != 2 : usage: unified_session.py [-h] [--plan PLAN] [--dry-run] [--budget BUDGET]
+                          [--cap CAP] [--max-len MAX_LEN]
+                          [--startup-timeout STARTUP_TIMEOUT]
+                          {qwen4,ds41} {h20-sxm-141gb,h100-sxm-80gb} {4,8} out
+unified_session.py: error: unrecognized arguments: --rank-capture --control-first
+
+
+======================================================================
+FAIL: test_rejects_incompatible_tp (tests.test_rank_cluster.RankLaunch.test_rejects_incompatible_tp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 38, in test_rejects_incompatible_tp
+    self.assertIn('TP8',p.stderr)
+AssertionError: 'TP8' not found in 'usage: unified_session.py [-h] [--plan PLAN] [--dry-run] [--budget BUDGET]\n                          [--cap CAP] [--max-len MAX_LEN]\n                          [--startup-timeout STARTUP_TIMEOUT]\n                          {qwen4,ds41} {h20-sxm-141gb,h100-sxm-80gb} {4,8} out\nunified_session.py: error: unrecognized arguments: --rank-capture\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.505s
+
+FAILED (failures=5, errors=1)

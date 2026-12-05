@@ -33,6 +33,9 @@ def check_input(data, fixed):
 
 
 def simulate(data, world, *, ngram_placement="host", resource_timeline=True, **options):
+    from .qwen4_observe import check_provenance
+
+    check_provenance(data, world)
     if resource_timeline is not True:
         raise ValueError("Qwen4 requires resource_timeline=True")
 
@@ -42,6 +45,7 @@ def simulate(data, world, *, ngram_placement="host", resource_timeline=True, **o
             tp=tp,
             requests=req,
             routes=data.get("routes"),
+            qsa_blocks=data.get("qsa_blocks"),
             ngram_placement=ngram_placement,
         )
         return text_replay.BatchCosts(
@@ -65,6 +69,11 @@ def simulate(data, world, *, ngram_placement="host", resource_timeline=True, **o
         gdn="FP32 state and BF16 conv, recurrent-equivalent arithmetic",
         parallelism="TP only, replicated HC, ring collectives, BF16 logits gather",
     )
+    if "rank_observation_provenance" in data:
+        report["rank_observation_provenance"] = data["rank_observation_provenance"]
+        report["assumptions"]["rank_observation_policy"] = (
+            "conditional replay assuming batch-invariant choices for the given token IDs"
+        )
     return report
 
 

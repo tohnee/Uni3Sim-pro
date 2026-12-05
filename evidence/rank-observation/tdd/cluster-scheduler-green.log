@@ -1,0 +1,7 @@
+test_empty_and_ordinary_batches_keep_returned_values_and_host_times (tests.test_rank_cluster.SchedulerTiming.test_empty_and_ordinary_batches_keep_returned_values_and_host_times) ... ok
+test_mismatched_updates_and_overlapping_schedules_refused (tests.test_rank_cluster.SchedulerTiming.test_mismatched_updates_and_overlapping_schedules_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+OK

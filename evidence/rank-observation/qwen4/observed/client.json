@@ -1,0 +1,361 @@
+{
+  "workload": {
+    "schema": 1,
+    "model": "Qwen/Qwen4-35B-A3B",
+    "revision": "849378c8db0d4537b7c6731738147378729d8920",
+    "modality": "text",
+    "speculative_tokens": 0,
+    "source_kind": "external_workload",
+    "requests": [
+      {
+        "id": "a",
+        "at_ns": 178834,
+        "scheduled_at_ns": 0,
+        "prompt_ids": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "output_ids": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "b",
+        "at_ns": 348292,
+        "scheduled_at_ns": 0,
+        "prompt_ids": [
+          70,
+          71,
+          72
+        ],
+        "output_ids": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": "late",
+        "at_ns": 3526334,
+        "scheduled_at_ns": 2500000,
+        "prompt_ids": [
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "output_ids": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "session_id": "796da6d2d64141fd8d84677e13364e0d"
+  },
+  "world_size": 8,
+  "engine_ids": {
+    "a": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-a-0",
+    "b": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-b-0",
+    "late": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-late-0"
+  },
+  "client_trace": {
+    "schema": 1,
+    "endpoint": "client",
+    "window_start_ns": 4239182964319541,
+    "window_end_ns": 4239183078251125,
+    "final_query_id": "late",
+    "allocated_gpus": 8,
+    "output_denominator_gpus": 8,
+    "requests": [
+      {
+        "id": "a",
+        "status": "ok",
+        "scheduled_ns": 4239182964319541,
+        "issue_ns": 4239182964498375,
+        "complete_ns": 4239183043550500,
+        "input_tokens": 9,
+        "infx_first_choice_ns": 4239183004601416,
+        "infx_last_choice_ns": 4239183043521916,
+        "chunks": [
+          [
+            4239183004601416,
+            1
+          ],
+          [
+            4239183036909958,
+            1
+          ],
+          [
+            4239183043521916,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "status": "ok",
+        "scheduled_ns": 4239182964319541,
+        "issue_ns": 4239182964667833,
+        "complete_ns": 4239183031697583,
+        "input_tokens": 3,
+        "infx_first_choice_ns": 4239183021530916,
+        "infx_last_choice_ns": 4239183031671416,
+        "chunks": [
+          [
+            4239183021530916,
+            1
+          ],
+          [
+            4239183031671416,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "late",
+        "status": "ok",
+        "scheduled_ns": 4239182966819541,
+        "issue_ns": 4239182967845875,
+        "complete_ns": 4239183078147875,
+        "input_tokens": 5,
+        "infx_first_choice_ns": 4239183068473666,
+        "infx_last_choice_ns": 4239183078120791,
+        "chunks": [
+          [
+            4239183068473666,
+            1
+          ],
+          [
+            4239183074262125,
+            1
+          ],
+          [
+            4239183078120791,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "scores": {
+    "inferencex": {
+      "profile": "inferencex",
+      "endpoint": "client",
+      "official_result": false,
+      "duration_ns": 113931584,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 17,
+      "output_tokens": 8,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 26.331592124621036,
+      "output_tok_s": 70.21757899898942,
+      "total_tok_s": 219.42993437184197,
+      "output_tok_s_per_allocated_gpu": 8.777197374873678,
+      "output_tok_s_per_source_gpu": 8.777197374873678,
+      "per_request": [
+        {
+          "id": "a",
+          "output_tokens": 3,
+          "ttft_ns": 40103041,
+          "tpot_ns": 19460250.0,
+          "last_chunk_ns": 4239183043521916,
+          "complete_ns": 4239183043550500
+        },
+        {
+          "id": "b",
+          "output_tokens": 2,
+          "ttft_ns": 56863083,
+          "tpot_ns": 10140500.0,
+          "last_chunk_ns": 4239183031671416,
+          "complete_ns": 4239183031697583
+        },
+        {
+          "id": "late",
+          "output_tokens": 3,
+          "ttft_ns": 100627791,
+          "tpot_ns": 4823562.5,
+          "last_chunk_ns": 4239183078120791,
+          "complete_ns": 4239183078147875
+        }
+      ],
+      "p90_ttft_ns": 91874849.4,
+      "p90_tpot_ns": 17596300.0,
+      "p99_ttft_ns": 99752496.84,
+      "p99_tpot_ns": 19273855.0,
+      "p90_interactivity_tok_s": 56.8301290612231
+    },
+    "mlperf-server": {
+      "profile": "mlperf-server",
+      "endpoint": "client",
+      "official_result": false,
+      "duration_ns": 113828334,
+      "completed_count": 3,
+      "failed_count": 0,
+      "input_tokens": 17,
+      "output_tokens": 8,
+      "tpot_sample_count": 3,
+      "completed_sample_s": 17.57031777342889,
+      "output_tok_s": 70.28127109371556,
+      "total_tok_s": 219.62897216786112,
+      "output_tok_s_per_allocated_gpu": 8.785158886714445,
+      "output_tok_s_per_source_gpu": 8.785158886714445,
+      "per_request": [
+        {
+          "id": "a",
+          "output_tokens": 3,
+          "ttft_ns": 40281875,
+          "tpot_ns": 19474542,
+          "last_chunk_ns": 4239183043521916,
+          "complete_ns": 4239183043550500
+        },
+        {
+          "id": "b",
+          "output_tokens": 2,
+          "ttft_ns": 57211375,
+          "tpot_ns": 10166667,
+          "last_chunk_ns": 4239183031671416,
+          "complete_ns": 4239183031697583
+        },
+        {
+          "id": "late",
+          "output_tokens": 3,
+          "ttft_ns": 101654125,
+          "tpot_ns": 4837104,
+          "last_chunk_ns": 4239183078120791,
+          "complete_ns": 4239183078147875
+        }
+      ],
+      "p90_ttft_ns": 101654125,
+      "p90_tpot_ns": 19474542,
+      "p99_ttft_ns": 101654125,
+      "p99_tpot_ns": 19474542,
+      "p90_interactivity_tok_s": null
+    }
+  },
+  "token_chunks": {
+    "window_start_ns": 4239182964319541,
+    "window_end_ns": 4239183078251125,
+    "requests": [
+      {
+        "id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-a-0",
+        "chunks": [
+          [
+            4239183004601416,
+            [
+              8
+            ]
+          ],
+          [
+            4239183036909958,
+            [
+              9
+            ]
+          ],
+          [
+            4239183043521916,
+            [
+              10
+            ]
+          ]
+        ],
+        "first_choice_ns": 4239183004601416,
+        "last_choice_ns": 4239183043521916,
+        "complete_ns": 4239183043550500,
+        "output_tokens": 3,
+        "prompt_tokens": 9,
+        "prompt_ids": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "scheduled_ns": 4239182964319541,
+        "issue_ns": 4239182964498375
+      },
+      {
+        "id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-b-0",
+        "chunks": [
+          [
+            4239183021530916,
+            [
+              8
+            ]
+          ],
+          [
+            4239183031671416,
+            [
+              9
+            ]
+          ]
+        ],
+        "first_choice_ns": 4239183021530916,
+        "last_choice_ns": 4239183031671416,
+        "complete_ns": 4239183031697583,
+        "output_tokens": 2,
+        "prompt_tokens": 3,
+        "prompt_ids": [
+          70,
+          71,
+          72
+        ],
+        "scheduled_ns": 4239182964319541,
+        "issue_ns": 4239182964667833
+      },
+      {
+        "id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-late-0",
+        "chunks": [
+          [
+            4239183068473666,
+            [
+              8
+            ]
+          ],
+          [
+            4239183074262125,
+            [
+              9
+            ]
+          ],
+          [
+            4239183078120791,
+            [
+              10
+            ]
+          ]
+        ],
+        "first_choice_ns": 4239183068473666,
+        "last_choice_ns": 4239183078120791,
+        "complete_ns": 4239183078147875,
+        "output_tokens": 3,
+        "prompt_tokens": 5,
+        "prompt_ids": [
+          77,
+          78,
+          79,
+          80,
+          81
+        ],
+        "scheduled_ns": 4239182966819541,
+        "issue_ns": 4239182967845875
+      }
+    ]
+  },
+  "session_id": "796da6d2d64141fd8d84677e13364e0d",
+  "clock_domain": "cpu-loopback-host"
+}

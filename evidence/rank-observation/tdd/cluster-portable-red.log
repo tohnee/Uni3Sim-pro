@@ -1,0 +1,28 @@
+test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) ...
+  test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='ds41') ... FAIL
+  test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='qwen4') ... FAIL
+
+======================================================================
+FAIL: test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='ds41')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 211, in test_eight_worker_observation_yields_independent_client_and_reusable_analysis
+    self.assertEqual(task.returncode, 0, task.stderr)
+AssertionError: 2 != 0 : usage: rank_loopback.py [-h] [--control-first] {ds41,qwen4} out
+rank_loopback.py: error: unrecognized arguments: --warmup --portable
+
+
+======================================================================
+FAIL: test_eight_worker_observation_yields_independent_client_and_reusable_analysis (tests.test_rank_cluster.Loopback.test_eight_worker_observation_yields_independent_client_and_reusable_analysis) (family='qwen4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 211, in test_eight_worker_observation_yields_independent_client_and_reusable_analysis
+    self.assertEqual(task.returncode, 0, task.stderr)
+AssertionError: 2 != 0 : usage: rank_loopback.py [-h] [--control-first] {ds41,qwen4} out
+rank_loopback.py: error: unrecognized arguments: --warmup --portable
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.087s
+
+FAILED (failures=2)

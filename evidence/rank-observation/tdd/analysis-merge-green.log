@@ -1,0 +1,8 @@
+test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps (tests.test_rank_analysis.MergeTest.test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps) ... ok
+test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests (tests.test_rank_analysis.MergeTest.test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests) ... ok
+test_warmup_is_excluded_and_worker_order_preserved (tests.test_rank_analysis.MergeTest.test_warmup_is_excluded_and_worker_order_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK

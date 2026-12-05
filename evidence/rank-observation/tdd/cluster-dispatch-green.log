@@ -1,0 +1,7 @@
+test_custom_disabled_in_both_sessions_with_same_warmup (tests.test_rank_cluster.ControlledDispatch.test_custom_disabled_in_both_sessions_with_same_warmup) ... ok
+test_warmup_and_measurement_have_disjoint_engine_ids (tests.test_rank_cluster.ControlledDispatch.test_warmup_and_measurement_have_disjoint_engine_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.834s
+
+OK

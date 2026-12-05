@@ -1,0 +1,10 @@
+test_direct_collective_and_dist_group_isolation (tests.test_rank_capture.TestCapture.test_direct_collective_and_dist_group_isolation) ... ok
+test_only_successful_dispatch_counts_and_costs_are_separate (tests.test_rank_capture.TestCapture.test_only_successful_dispatch_counts_and_costs_are_separate) ... ok
+test_stream_local_intervals (tests.test_rank_capture.TestCapture.test_stream_local_intervals) ... ok
+test_unjoined_stream_rejected (tests.test_rank_capture.TestCapture.test_unjoined_stream_rejected) ... ok
+test_unknown_dispatch_left_unresolved (tests.test_rank_capture.TestCapture.test_unknown_dispatch_left_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+OK

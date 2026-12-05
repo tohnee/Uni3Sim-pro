@@ -1,0 +1,10 @@
+test_missing_launch_link_is_unavailable (tests.test_rank_profile.TestProfile.test_missing_launch_link_is_unavailable) ... ok
+test_multi_device_rejected (tests.test_rank_profile.TestProfile.test_multi_device_rejected) ... ok
+test_physical_kernel_overlap_excludes_comm (tests.test_rank_profile.TestProfile.test_physical_kernel_overlap_excludes_comm) ... ok
+test_profiler_lifecycle_only_for_selected_batch (tests.test_rank_profile.TestProfile.test_profiler_lifecycle_only_for_selected_batch) ... ok
+test_same_stream_does_not_count_as_parallel (tests.test_rank_profile.TestProfile.test_same_stream_does_not_count_as_parallel) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.028s
+
+OK

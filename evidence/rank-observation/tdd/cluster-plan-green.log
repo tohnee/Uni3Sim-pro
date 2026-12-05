@@ -1,0 +1,8 @@
+test_existing_unobserved_service_does_not_inherit_rank_hooks (tests.test_rank_cluster.RankLaunch.test_existing_unobserved_service_does_not_inherit_rank_hooks) ... ok
+test_journal_and_worker_are_only_on_the_observed_server (tests.test_rank_cluster.RankLaunch.test_journal_and_worker_are_only_on_the_observed_server) ... ok
+test_rejects_incompatible_tp (tests.test_rank_cluster.RankLaunch.test_rejects_incompatible_tp) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.554s
+
+OK

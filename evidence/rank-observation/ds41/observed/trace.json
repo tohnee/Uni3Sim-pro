@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "modality": "text",
+  "speculative_tokens": 0,
+  "source_kind": "external_schedule",
+  "requests": [
+    {
+      "id": "a",
+      "at_ns": 96916,
+      "scheduled_at_ns": 0,
+      "prompt_ids": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "output_ids": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "b",
+      "at_ns": 310958,
+      "scheduled_at_ns": 0,
+      "prompt_ids": [
+        70,
+        71,
+        72
+      ],
+      "output_ids": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "late",
+      "at_ns": 3568833,
+      "scheduled_at_ns": 2500000,
+      "prompt_ids": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "output_ids": [
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "session_id": "25de2b86604043a0a1af0e6837122db8",
+  "steps": [
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 0,
+          "scheduled": 9
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 9,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "a",
+          "before": 10,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 0,
+          "scheduled": 3
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "late",
+          "before": 0,
+          "scheduled": 5
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "b",
+          "before": 3,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "late",
+          "before": 5,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "late",
+          "before": 6,
+          "scheduled": 1
+        }
+      ]
+    }
+  ],
+  "world_size": 8
+}

@@ -1,0 +1,23 @@
+test_empty_and_ordinary_batches_keep_returned_values_and_host_times (tests.test_rank_cluster.SchedulerTiming.test_empty_and_ordinary_batches_keep_returned_values_and_host_times) ... ERROR
+test_mismatched_updates_and_overlapping_schedules_refused (tests.test_rank_cluster.SchedulerTiming.test_mismatched_updates_and_overlapping_schedules_refused) ... ERROR
+
+======================================================================
+ERROR: test_empty_and_ordinary_batches_keep_returned_values_and_host_times (tests.test_rank_cluster.SchedulerTiming.test_empty_and_ordinary_batches_keep_returned_values_and_host_times)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 67, in setUp
+    from uni3sim_pro.rank_launch import RankSchedulerMixin
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_launch'
+
+======================================================================
+ERROR: test_mismatched_updates_and_overlapping_schedules_refused (tests.test_rank_cluster.SchedulerTiming.test_mismatched_updates_and_overlapping_schedules_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 67, in setUp
+    from uni3sim_pro.rank_launch import RankSchedulerMixin
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_launch'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)

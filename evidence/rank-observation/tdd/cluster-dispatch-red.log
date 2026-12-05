@@ -1,0 +1,39 @@
+test_custom_disabled_in_both_sessions_with_same_warmup (tests.test_rank_cluster.ControlledDispatch.test_custom_disabled_in_both_sessions_with_same_warmup) ... FAIL
+test_warmup_and_measurement_have_disjoint_engine_ids (tests.test_rank_cluster.ControlledDispatch.test_warmup_and_measurement_have_disjoint_engine_ids) ... ERROR
+
+======================================================================
+ERROR: test_warmup_and_measurement_have_disjoint_engine_ids (tests.test_rank_cluster.ControlledDispatch.test_warmup_and_measurement_have_disjoint_engine_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 178, in test_warmup_and_measurement_have_disjoint_engine_ids
+    first,second=read(out/'warmup-client.json'),read(out/'client.json')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_unified_offline.py", line 31, in read
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.7/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temp>/tmpcthdra4i/control/warmup-client.json'
+
+======================================================================
+FAIL: test_custom_disabled_in_both_sessions_with_same_warmup (tests.test_rank_cluster.ControlledDispatch.test_custom_disabled_in_both_sessions_with_same_warmup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_cluster.py", line 159, in test_custom_disabled_in_both_sessions_with_same_warmup
+    self.assertEqual(0,proc.returncode,proc.stderr)
+AssertionError: 0 != 2 : usage: unified_session.py [-h] [--plan PLAN] [--dry-run] [--budget BUDGET]
+                          [--cap CAP] [--max-len MAX_LEN]
+                          [--startup-timeout STARTUP_TIMEOUT] [--rank-capture]
+                          [--control-first]
+                          {qwen4,ds41} {h20-sxm-141gb,h100-sxm-80gb} {4,8} out
+unified_session.py: error: unrecognized arguments: --disable-custom-all-reduce --warmup
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.857s
+
+FAILED (failures=1, errors=1)

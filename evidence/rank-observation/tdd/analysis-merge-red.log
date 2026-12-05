@@ -1,0 +1,32 @@
+test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps (tests.test_rank_analysis.MergeTest.test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps) ... ERROR
+test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests (tests.test_rank_analysis.MergeTest.test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests) ... ERROR
+test_warmup_is_excluded_and_worker_order_preserved (tests.test_rank_analysis.MergeTest.test_warmup_is_excluded_and_worker_order_preserved) ... ERROR
+
+======================================================================
+ERROR: test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps (tests.test_rank_analysis.MergeTest.test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 34, in test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps
+    from uni3sim_pro.rank_analysis import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_analysis'
+
+======================================================================
+ERROR: test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests (tests.test_rank_analysis.MergeTest.test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 46, in test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests
+    from uni3sim_pro.rank_analysis import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_analysis'
+
+======================================================================
+ERROR: test_warmup_is_excluded_and_worker_order_preserved (tests.test_rank_analysis.MergeTest.test_warmup_is_excluded_and_worker_order_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 26, in test_warmup_is_excluded_and_worker_order_preserved
+    from uni3sim_pro.rank_analysis import merge
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_analysis'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (errors=3)

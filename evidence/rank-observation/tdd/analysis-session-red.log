@@ -1,0 +1,43 @@
+test_error_separates_batch_durations_from_accumulated_clock_drift (tests.test_rank_analysis.DiagnosisTest.test_error_separates_batch_durations_from_accumulated_clock_drift) ... ok
+test_first_difference_reports_prior_error_and_arrival_candidates (tests.test_rank_analysis.DiagnosisTest.test_first_difference_reports_prior_error_and_arrival_candidates) ... ok
+test_fixed_members_must_match_measured_steps_and_arrivals (tests.test_rank_analysis.DiagnosisTest.test_fixed_members_must_match_measured_steps_and_arrivals) ... ok
+test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps (tests.test_rank_analysis.MergeTest.test_rejects_missing_duplicate_or_misattributed_ranks_and_stale_steps) ... ok
+test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests (tests.test_rank_analysis.MergeTest.test_rejects_overlapping_scheduler_windows_clock_mismatch_and_mixed_requests) ... ok
+test_warmup_is_excluded_and_worker_order_preserved (tests.test_rank_analysis.MergeTest.test_warmup_is_excluded_and_worker_order_preserved) ... ok
+test_group_counts_once_and_retains_input_bytes_for_gather (tests.test_rank_analysis.MessageTest.test_group_counts_once_and_retains_input_bytes_for_gather) ... ok
+test_rank_or_reference_mismatch_disables_ordinal_timing_pairing (tests.test_rank_analysis.MessageTest.test_rank_or_reference_mismatch_disables_ordinal_timing_pairing) ... ok
+test_control_with_sidecar_or_stale_replay_rejected (tests.test_rank_analysis.SessionTest.test_control_with_sidecar_or_stale_replay_rejected) ... ERROR
+test_different_output_ids_are_reported_as_unpaired (tests.test_rank_analysis.SessionTest.test_different_output_ids_are_reported_as_unpaired) ... ERROR
+test_free_for_control_uses_its_actual_issues_and_no_observed_ledger (tests.test_rank_analysis.SessionTest.test_free_for_control_uses_its_actual_issues_and_no_observed_ledger) ... ERROR
+test_refuses_cross_clock_and_out_of_bounds_intervals (tests.test_rank_analysis.TimeTest.test_refuses_cross_clock_and_out_of_bounds_intervals) ... ok
+test_same_stream_nesting_is_not_concurrent_and_absence_is_unknown (tests.test_rank_analysis.TimeTest.test_same_stream_nesting_is_not_concurrent_and_absence_is_unknown) ... ok
+test_union_overlap_excludes_comm_and_ignores_duplicate_compute_windows (tests.test_rank_analysis.TimeTest.test_union_overlap_excludes_comm_and_ignores_duplicate_compute_windows) ... ok
+
+======================================================================
+ERROR: test_control_with_sidecar_or_stale_replay_rejected (tests.test_rank_analysis.SessionTest.test_control_with_sidecar_or_stale_replay_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 239, in test_control_with_sidecar_or_stale_replay_rejected
+    from uni3sim_pro.rank_analysis import analyze_session
+ImportError: cannot import name 'analyze_session' from 'uni3sim_pro.rank_analysis' (<project>/uni3sim_pro/rank_analysis.py)
+
+======================================================================
+ERROR: test_different_output_ids_are_reported_as_unpaired (tests.test_rank_analysis.SessionTest.test_different_output_ids_are_reported_as_unpaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 250, in test_different_output_ids_are_reported_as_unpaired
+    from uni3sim_pro.rank_analysis import analyze_session
+ImportError: cannot import name 'analyze_session' from 'uni3sim_pro.rank_analysis' (<project>/uni3sim_pro/rank_analysis.py)
+
+======================================================================
+ERROR: test_free_for_control_uses_its_actual_issues_and_no_observed_ledger (tests.test_rank_analysis.SessionTest.test_free_for_control_uses_its_actual_issues_and_no_observed_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_analysis.py", line 228, in test_free_for_control_uses_its_actual_issues_and_no_observed_ledger
+    from uni3sim_pro.rank_analysis import analyze_session
+ImportError: cannot import name 'analyze_session' from 'uni3sim_pro.rank_analysis' (<project>/uni3sim_pro/rank_analysis.py)
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.632s
+
+FAILED (errors=3)

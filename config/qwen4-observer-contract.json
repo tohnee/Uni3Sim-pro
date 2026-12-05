@@ -1,0 +1,104 @@
+{
+  "inspected_date": "2026-12-05",
+  "platform": "linux/amd64",
+  "image": "vllm/vllm-openai@sha256:5db74326d369be645e368454e81e0fd46e5bc0b383996254838bd776ebcd88ae",
+  "oci_revision": "f247de72ba79b767ef778ec3b8ae042f77f56c13",
+  "layer_index": 30,
+  "layer_digest": "sha256:bd5b5a3d2a3a73eb250041f821be1e681afbba9f113bd66dec26af723556d825",
+  "layer_bytes": 251859073,
+  "source_root": "vllm",
+  "files": {
+    "models/qwen4_exp/nvidia/model.py": {
+      "sha256": "7231086ca7f183da3806f30ffc9eb4f9e697c81e6471c206a715fcd2dd8a18cb",
+      "symbol_lines": {
+        "Qwen4ExpDecoderLayer.__init__": [
+          269,
+          365
+        ]
+      }
+    },
+    "models/qwen4_exp/nvidia/qsa.py": {
+      "sha256": "a62db57d12bd854d0d7057d3d6c14fbbab30cbeea53e5f466ed159a476f8b8a6",
+      "symbol_lines": {
+        "Qwen4ExpQSAAttention._run_qsa": [
+          994,
+          1117
+        ]
+      }
+    },
+    "models/qwen4_exp/nvidia/qsa_indexer.py": {
+      "sha256": "25b3568b555e7aa9df70136217968484cbf075ce0158145ecccb7b82731c320f",
+      "symbol_lines": {
+        "QSAIndexer._metadata": [
+          208,
+          220
+        ],
+        "QSAIndexer.forward": [
+          222,
+          441
+        ]
+      }
+    },
+    "models/qwen4_exp/common/qsa_indexer.py": {
+      "sha256": "cd5487246ac85da1f4f9d0545aae2fc7023a54d37d77ccae67a2f8a5767bf3aa",
+      "symbol_lines": {
+        "QSAIndexerMetadata": [
+          604,
+          632
+        ]
+      }
+    },
+    "models/qwen4_exp/nvidia/ops/qsa_indexer.py": {
+      "sha256": "797514a28795df414cf9d7266c6156d6e36485a149445abf1462ac0f115a69d6",
+      "symbol_lines": {
+        "qsa_selection_count": [
+          236,
+          244
+        ],
+        "qsa_selected_tokens": [
+          248,
+          281
+        ],
+        "qsa_select_paged_decode": [
+          613,
+          690
+        ],
+        "qsa_select_paged_prefill": [
+          693,
+          768
+        ]
+      }
+    },
+    "model_executor/layers/fused_moe/router/base_router.py": {
+      "sha256": "ecc25fd904498d16e8658cd22f642f2d7600d0d5a7be8d07273664e69aef9043",
+      "symbol_lines": {
+        "BaseRouter._select_experts": [
+          248,
+          293
+        ]
+      }
+    },
+    "model_executor/layers/fused_moe/routed_experts_capturer.py": {
+      "sha256": "ed6e3ac50cb1c8b9c7cd4d1558b3db58a7795b44720ffdee1825d09889e54bba",
+      "symbol_lines": {
+        "RoutedExpertsSink": [
+          201,
+          215
+        ],
+        "bind_routed_experts_capturer": [
+          218,
+          269
+        ]
+      }
+    },
+    "model_executor/models/qwen3_next.py": {
+      "sha256": "102c7dbd87cb1216b5668db141a9197d46f1c14a2ee57c6570d755bb09d6bc36",
+      "symbol_lines": {
+        "Qwen3NextSparseMoeBlock.__init__": [
+          140,
+          265
+        ]
+      }
+    }
+  }
+}

@@ -218,7 +218,7 @@ def main(model=glm_model, family="glm"):
         sid_key = f"UNI3SIM_{family.upper()}_SESSION_ID"
         if family in ("ds41", "qwen4") and sid_key in os.environ:
             result["session_id"] = os.environ[sid_key]
-            if os.environ.get("UNI3SIM_PHASECAL") == "1":
+            if os.environ.get("UNI3SIM_PHASECAL") == "1" or os.environ.get("UNI3SIM_RANK_SESSION") == "1":
                 from .phasecal_clock import clock_domain
                 result["clock_domain"] = clock_domain(result["session_id"])
             result["workload"]["session_id"] = result["session_id"]

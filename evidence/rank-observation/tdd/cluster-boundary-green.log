@@ -1,0 +1,6 @@
+test_shape_plan_crosses_sparse_budget_in_both_models (tests.test_rank_cluster.ContextPlans.test_shape_plan_crosses_sparse_budget_in_both_models) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+OK

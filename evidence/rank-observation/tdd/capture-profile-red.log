@@ -1,0 +1,51 @@
+test_missing_launch_link_is_unavailable (tests.test_rank_profile.TestProfile.test_missing_launch_link_is_unavailable) ... ERROR
+test_multi_device_rejected (tests.test_rank_profile.TestProfile.test_multi_device_rejected) ... ERROR
+test_physical_kernel_overlap_excludes_comm (tests.test_rank_profile.TestProfile.test_physical_kernel_overlap_excludes_comm) ... ERROR
+test_profiler_lifecycle_only_for_selected_batch (tests.test_rank_profile.TestProfile.test_profiler_lifecycle_only_for_selected_batch) ... ERROR
+test_same_stream_does_not_count_as_parallel (tests.test_rank_profile.TestProfile.test_same_stream_does_not_count_as_parallel) ... ERROR
+
+======================================================================
+ERROR: test_missing_launch_link_is_unavailable (tests.test_rank_profile.TestProfile.test_missing_launch_link_is_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_profile.py", line 32, in test_missing_launch_link_is_unavailable
+    from uni3sim_pro.rank_profile import summarize
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_profile'
+
+======================================================================
+ERROR: test_multi_device_rejected (tests.test_rank_profile.TestProfile.test_multi_device_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_profile.py", line 40, in test_multi_device_rejected
+    from uni3sim_pro.rank_profile import summarize
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_profile'
+
+======================================================================
+ERROR: test_physical_kernel_overlap_excludes_comm (tests.test_rank_profile.TestProfile.test_physical_kernel_overlap_excludes_comm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_profile.py", line 23, in test_physical_kernel_overlap_excludes_comm
+    from uni3sim_pro.rank_profile import summarize
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_profile'
+
+======================================================================
+ERROR: test_profiler_lifecycle_only_for_selected_batch (tests.test_rank_profile.TestProfile.test_profiler_lifecycle_only_for_selected_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_profile.py", line 72, in test_profiler_lifecycle_only_for_selected_batch
+    r.configure_profiler({1},Path(d),Profile,scope)
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Recorder' object has no attribute 'configure_profiler'
+
+======================================================================
+ERROR: test_same_stream_does_not_count_as_parallel (tests.test_rank_profile.TestProfile.test_same_stream_does_not_count_as_parallel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_rank_profile.py", line 47, in test_same_stream_does_not_count_as_parallel
+    from uni3sim_pro.rank_profile import summarize
+ModuleNotFoundError: No module named 'uni3sim_pro.rank_profile'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+FAILED (errors=5)

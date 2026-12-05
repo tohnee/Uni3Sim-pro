@@ -1,0 +1,17 @@
+{"kind": "meta", "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518", "world_size": 8, "dspark_k": 0, "session_id": "25de2b86604043a0a1af0e6837122db8"}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-a-0", "before": 0, "scheduled": 9}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-b-0", "before": 0, "scheduled": 3}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-late-0", "before": 0, "scheduled": 5}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-a-0", "before": 9, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-b-0", "before": 3, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-late-0", "before": 5, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-a-0", "before": 10, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds41481611ae94464fffb74e567c04a39d6b-late-0", "before": 6, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-a-0", "before": 0, "scheduled": 9}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-a-0", "before": 9, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-a-0", "before": 10, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-b-0", "before": 0, "scheduled": 3}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-late-0", "before": 0, "scheduled": 5}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-b-0", "before": 3, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-late-0", "before": 5, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-ds419680380e5631453e98ac25459041ef0d-late-0", "before": 6, "scheduled": 1}]}

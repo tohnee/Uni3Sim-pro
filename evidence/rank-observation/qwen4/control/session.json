@@ -1,0 +1,12 @@
+{
+  "rank_capture": false,
+  "session_id": "9e906307c26d47848c1aaba01fadf952",
+  "mode": "control",
+  "model": "Qwen/Qwen4-35B-A3B",
+  "world_size": 8,
+  "target": "h20-sxm-141gb",
+  "source_kind": "synthetic_fixture",
+  "hardware_run_performed": false,
+  "scheduler_observed": false,
+  "completed": true
+}

@@ -110,7 +110,13 @@ def plan(a):
             )
             cmd += ["--worker-cls", "uni3sim_pro.phasecal_worker.PhaseWorker"]
         cmd += ["--scheduler-cls", observer]
+    from .rank_launch import configure_hooks
+
+    if getattr(a, "disable_custom_all_reduce", False):
+        cmd += ["--disable-custom-all-reduce"]
+    rank_capture = configure_hooks(cmd, "ds41", a.tp)
     return {
+        "rank_capture": rank_capture,
         "source_kind": "launch_plan",
         "model": MODEL,
         "revision": REVISION,
@@ -508,6 +514,7 @@ def main(argv=None):
     parser.add_argument("action", choices=("plan", "micro", "cpu", "serve"))
     parser.add_argument("--target", choices=tuple(CATALOG), required=True)
     parser.add_argument("--tp", type=int, choices=(4, 8), required=True)
+    parser.add_argument("--disable-custom-all-reduce", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
         "--engram-placement", choices=("auto", "device", "host"), default="auto"

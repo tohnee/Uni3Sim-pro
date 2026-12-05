@@ -1,0 +1,17 @@
+{"kind": "meta", "model": "Qwen/Qwen4-35B-A3B", "revision": "849378c8db0d4537b7c6731738147378729d8920", "world_size": 8, "dspark_k": 0, "session_id": "796da6d2d64141fd8d84677e13364e0d"}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-b-0", "before": 0, "scheduled": 3}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-a-0", "before": 0, "scheduled": 9}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-late-0", "before": 0, "scheduled": 5}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-b-0", "before": 3, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-a-0", "before": 9, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-a-0", "before": 10, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-late-0", "before": 5, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen4580c85488d4f4e9ba69a615713c802de-late-0", "before": 6, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-a-0", "before": 0, "scheduled": 9}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-b-0", "before": 0, "scheduled": 3}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-b-0", "before": 3, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-a-0", "before": 9, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-a-0", "before": 10, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-late-0", "before": 0, "scheduled": 5}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-late-0", "before": 5, "scheduled": 1}]}
+{"kind": "batch", "members": [{"id": "cmpl-qwen40a50278c38344b62b2ab1e51d4d7754b-late-0", "before": 6, "scheduled": 1}]}

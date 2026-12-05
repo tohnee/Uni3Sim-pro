@@ -10,6 +10,7 @@ from scripts.measure_collectives import save_new
 from uni3sim_pro import ds41_probe, qwen4_probe
 from uni3sim_pro.calibration import METRICS
 from uni3sim_pro.metrics import score
+from uni3sim_pro.rank_launch import rank_env
 from uni3sim_pro.text_replay import digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,7 +119,16 @@ def main():
     p.add_argument("--cap", type=int, default=4)
     p.add_argument("--max-len", type=int, default=2048)
     p.add_argument("--startup-timeout", type=int, default=3600)
+    p.add_argument("--rank-capture", action="store_true", help="collect each TP8 rank")
+    p.add_argument(
+        "--warmup", action="store_true", help="repeat plan before each measurement"
+    )
+    p.add_argument("--disable-custom-all-reduce", action="store_true")
+    p.add_argument("--control-first", action="store_true")
     a = p.parse_args()
+    if a.rank_capture and a.tp != 8:
+        p.error("rank capture supports TP8")
+    order = MODES[::-1] if a.control_first else MODES
     if min(a.budget, a.cap, a.max_len, a.startup_timeout) < 1 or a.budget < a.cap:
         p.error("invalid scheduler limits")
     folder = a.out.resolve()
@@ -133,6 +143,9 @@ def main():
         "plan_sha256": digest(plan),
         "dry_run": a.dry_run,
         "resource_timeline": True,
+        "session_order": list(order),
+        "warmup": a.warmup,
+        "disable_custom_all_reduce": a.disable_custom_all_reduce,
     }
     probe = ds41_probe if a.family == "ds41" else qwen4_probe
     key = f"UNI3SIM_{a.family.upper()}_JOURNAL"
@@ -141,6 +154,7 @@ def main():
         os.environ.pop(key, None)
         if mode == "observed":
             os.environ[key] = str(folder / mode / "scheduler.jsonl")
+        rank_env(os.environ, a.rank_capture and mode == "observed", a.family)
         launch[mode] = probe.plan(a)
         if launch[mode]["full_model_status"] == "unsupported":
             p.error("unsupported full-model placement")
@@ -149,10 +163,14 @@ def main():
     save_new(folder / "launch.json", launch)
     if a.dry_run:
         return
-    for mode in MODES:
+    for mode in order:
         a.out, a.mode = folder / mode, mode
         session(a)
     save_new(folder / "comparison.json", summarize(folder))
+    if a.rank_capture:
+        from uni3sim_pro.rank_analysis import analyze_session
+
+        save_new(folder / "rank-analysis.json", analyze_session(folder))
 
 
 if __name__ == "__main__":

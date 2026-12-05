@@ -1,0 +1,20 @@
+test_direct_collective_and_dist_group_isolation (tests.test_rank_capture.TestCapture.test_direct_collective_and_dist_group_isolation) ... ok
+test_only_successful_dispatch_counts_and_costs_are_separate (tests.test_rank_capture.TestCapture.test_only_successful_dispatch_counts_and_costs_are_separate) ... ok
+test_stream_local_intervals (tests.test_rank_capture.TestCapture.test_stream_local_intervals) ... ok
+test_unjoined_stream_rejected (tests.test_rank_capture.TestCapture.test_unjoined_stream_rejected) ... ok
+test_unknown_dispatch_left_unresolved (tests.test_rank_capture.TestCapture.test_unknown_dispatch_left_unresolved) ... ok
+test_inside_actual_stream_context (tests.test_rank_capture.TestModelHooks.test_inside_actual_stream_context) ... ok
+test_missing_sites_detected (tests.test_rank_capture.TestModelHooks.test_missing_sites_detected) ... ok
+test_host_table_placement_and_source_fingerprinted (tests.test_rank_capture.TestWorker.test_host_table_placement_and_source_fingerprinted) ... ok
+test_import_path_and_real_setup_wrap_registered_communicator (tests.test_rank_capture.TestWorker.test_import_path_and_real_setup_wrap_registered_communicator) ... ok
+test_runner_order_observations_emitted_in_rank_log (tests.test_rank_capture.TestWorker.test_runner_order_observations_emitted_in_rank_log) ... ok
+test_missing_launch_link_is_unavailable (tests.test_rank_profile.TestProfile.test_missing_launch_link_is_unavailable) ... ok
+test_multi_device_rejected (tests.test_rank_profile.TestProfile.test_multi_device_rejected) ... ok
+test_physical_kernel_overlap_excludes_comm (tests.test_rank_profile.TestProfile.test_physical_kernel_overlap_excludes_comm) ... ok
+test_profiler_lifecycle_only_for_selected_batch (tests.test_rank_profile.TestProfile.test_profiler_lifecycle_only_for_selected_batch) ... ok
+test_same_stream_does_not_count_as_parallel (tests.test_rank_profile.TestProfile.test_same_stream_does_not_count_as_parallel) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.074s
+
+OK
