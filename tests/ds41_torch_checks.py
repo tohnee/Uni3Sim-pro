@@ -8,7 +8,7 @@ from uni3sim_pro import ds41_probe as p
 
 
 class ProbeNumerics(unittest.TestCase):
-    def test_upper_source_has_one_position_per_token_and_lower_one_per_pair(self):
+    def probe(self, tp):
         import argparse
         import json
 
@@ -23,7 +23,7 @@ class ProbeNumerics(unittest.TestCase):
             "text_config"
         ]
         a = argparse.Namespace(
-            tp=4,
+            tp=tp,
             phase="prefill",
             context=19,
             queries=4,
@@ -33,7 +33,18 @@ class ProbeNumerics(unittest.TestCase):
             table_rows=16,
             lookup_pattern="hot",
         )
-        ops, dims, _ = p.functions(torch, Local(), a, cfg, True)
+        return p.functions(torch, Local(), a, cfg, True)
+
+    def test_engram_host_and_device_issue_only_owned_bucket_lookups(self):
+        for tp, owned in [(4, 24), (8, 12)]:
+            with self.subTest(tp=tp):
+                ops, dims, _ = self.probe(tp)
+                self.assertEqual(ops["engram_host_lookup"]().shape, (owned, 264))
+                self.assertEqual(ops["engram_device_lookup"]().shape, (owned, 264))
+                self.assertEqual(dims["engram_owned_lookups_per_rank"], owned)
+
+    def test_upper_source_has_one_position_per_token_and_lower_one_per_pair(self):
+        ops, dims, _ = self.probe(4)
         self.assertEqual(dims["upper_owner_positions"], 19)
         self.assertEqual(dims["lower_owner_positions"], 9)
         self.assertEqual(ops["csa2_lower_source_index"]().shape, (1, 4, 9))

@@ -215,13 +215,14 @@ def main(model=glm_model, family="glm"):
         )
         raw = collect_workload(a.port, plan, family + uuid4().hex, model=model.MODEL)
         result = client_report(raw, plan, a.world_size, model=model)
-        if family == "ds41" and "UNI3SIM_DS41_SESSION_ID" in os.environ:
-            result["session_id"] = os.environ["UNI3SIM_DS41_SESSION_ID"]
+        sid_key = f"UNI3SIM_{family.upper()}_SESSION_ID"
+        if family in ("ds41", "qwen4") and sid_key in os.environ:
+            result["session_id"] = os.environ[sid_key]
             if os.environ.get("UNI3SIM_PHASECAL") == "1":
                 from .phasecal_clock import clock_domain
                 result["clock_domain"] = clock_domain(result["session_id"])
             result["workload"]["session_id"] = result["session_id"]
-            result["workload"]["speculative_tokens"] = int(os.environ.get("UNI3SIM_DS41_K", 0))
+            result["workload"]["speculative_tokens"] = int(os.environ.get("UNI3SIM_DS41_K", 0)) if family == "ds41" else 0
     save_new(a.out, result)
 
 

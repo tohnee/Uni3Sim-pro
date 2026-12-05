@@ -1,0 +1,11 @@
+test_both_cards_launch_pure_text_host_offload_tp8_without_speculation (tests.test_unified_offline.OfflinePlanTests.test_both_cards_launch_pure_text_host_offload_tp8_without_speculation) ... ok
+test_qwen_snapshot_rejects_same_size_tokenizer_and_wrong_shard (tests.test_unified_offline.OfflinePlanTests.test_qwen_snapshot_rejects_same_size_tokenizer_and_wrong_shard) ... ok
+test_reject_ds41_h100_tp4_before_launch (tests.test_unified_offline.OfflinePlanTests.test_reject_ds41_h100_tp4_before_launch) ... ok
+test_loopback_pair_preserves_observed_schedule_and_fresh_control (tests.test_unified_offline.OfflineSessionTests.test_loopback_pair_preserves_observed_schedule_and_fresh_control) ... ok
+test_no_speculative_cpu_session_reaches_both_replays_and_independent_control (tests.test_ds41_session.DSSessionTests.test_no_speculative_cpu_session_reaches_both_replays_and_independent_control) ... ok
+test_public_ds41_command_has_distinct_model_entry (tests.test_ds41_session.DSSessionTests.test_public_ds41_command_has_distinct_model_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.058s
+
+OK

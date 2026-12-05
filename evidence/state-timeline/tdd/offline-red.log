@@ -1,0 +1,75 @@
+FFFFEFFF
+======================================================================
+ERROR: test_qwen_snapshot_rejects_same_size_tokenizer_and_wrong_shard (tests.test_unified_offline.OfflinePlanTests.test_qwen_snapshot_rejects_same_size_tokenizer_and_wrong_shard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 64, in test_qwen_snapshot_rejects_same_size_tokenizer_and_wrong_shard
+    from uni3sim_pro.qwen4_probe import verify_files
+ModuleNotFoundError: No module named 'uni3sim_pro.qwen4_probe'
+
+======================================================================
+FAIL: test_both_cards_launch_pure_text_host_offload_tp8_without_speculation (tests.test_unified_offline.OfflinePlanTests.test_both_cards_launch_pure_text_host_offload_tp8_without_speculation) (family='ds41', target='h20-sxm-141gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 40, in test_both_cards_launch_pure_text_host_offload_tp8_without_speculation
+    self.assertEqual(0, p.returncode, p.stderr)
+AssertionError: 0 != 127 : bash: scripts/unified-hopper.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_both_cards_launch_pure_text_host_offload_tp8_without_speculation (tests.test_unified_offline.OfflinePlanTests.test_both_cards_launch_pure_text_host_offload_tp8_without_speculation) (family='ds41', target='h100-sxm-80gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 40, in test_both_cards_launch_pure_text_host_offload_tp8_without_speculation
+    self.assertEqual(0, p.returncode, p.stderr)
+AssertionError: 0 != 127 : bash: scripts/unified-hopper.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_both_cards_launch_pure_text_host_offload_tp8_without_speculation (tests.test_unified_offline.OfflinePlanTests.test_both_cards_launch_pure_text_host_offload_tp8_without_speculation) (family='qwen4', target='h20-sxm-141gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 40, in test_both_cards_launch_pure_text_host_offload_tp8_without_speculation
+    self.assertEqual(0, p.returncode, p.stderr)
+AssertionError: 0 != 127 : bash: scripts/unified-hopper.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_both_cards_launch_pure_text_host_offload_tp8_without_speculation (tests.test_unified_offline.OfflinePlanTests.test_both_cards_launch_pure_text_host_offload_tp8_without_speculation) (family='qwen4', target='h100-sxm-80gb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 40, in test_both_cards_launch_pure_text_host_offload_tp8_without_speculation
+    self.assertEqual(0, p.returncode, p.stderr)
+AssertionError: 0 != 127 : bash: scripts/unified-hopper.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_reject_ds41_h100_tp4_before_launch (tests.test_unified_offline.OfflinePlanTests.test_reject_ds41_h100_tp4_before_launch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 61, in test_reject_ds41_h100_tp4_before_launch
+    self.assertIn("unsupported", p.stderr)
+AssertionError: 'unsupported' not found in 'bash: scripts/unified-hopper.slurm: No such file or directory\n'
+
+======================================================================
+FAIL: test_loopback_pair_preserves_observed_schedule_and_fresh_control (tests.test_unified_offline.OfflineSessionTests.test_loopback_pair_preserves_observed_schedule_and_fresh_control) (family='ds41')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 102, in test_loopback_pair_preserves_observed_schedule_and_fresh_control
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 127 != 0 : bash: scripts/unified-hopper.slurm: No such file or directory
+
+
+======================================================================
+FAIL: test_loopback_pair_preserves_observed_schedule_and_fresh_control (tests.test_unified_offline.OfflineSessionTests.test_loopback_pair_preserves_observed_schedule_and_fresh_control) (family='qwen4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unified_offline.py", line 102, in test_loopback_pair_preserves_observed_schedule_and_fresh_control
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 127 != 0 : bash: scripts/unified-hopper.slurm: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.224s
+
+FAILED (failures=7, errors=1)

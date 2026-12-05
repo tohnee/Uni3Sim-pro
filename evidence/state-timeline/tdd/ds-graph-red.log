@@ -1,0 +1,38 @@
+FFF..
+======================================================================
+FAIL: test_consumer_reads_last_completed_owner_rows_across_chunks (tests.test_ds41_graph.DeepSeekTimelineTests.test_consumer_reads_last_completed_owner_rows_across_chunks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 97, in test_consumer_reads_last_completed_owner_rows_across_chunks
+    a, b, c = self.trace(8, [2, 1, 1])
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_ds41_graph.py", line 70, in trace
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.ds41_graph"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_early_ced_only_produces_boundary_kv_and_then_consumers_start (tests.test_ds41_graph.DeepSeekTimelineTests.test_early_ced_only_produces_boundary_kv_and_then_consumers_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 125, in test_early_ced_only_produces_boundary_kv_and_then_consumers_start
+    a,b = self.trace(4, [13, 4], prompt=142, policy="ced_bounded", placement="device")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_ds41_graph.py", line 70, in trace
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.ds41_graph"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_engram_host_issue_join_and_separate_gathers (tests.test_ds41_graph.DeepSeekTimelineTests.test_engram_host_issue_join_and_separate_gathers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 109, in test_engram_host_issue_join_and_separate_gathers
+    trace, = self.trace(tp, [8])
+             ^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_ds41_graph.py", line 70, in trace
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.ds41_graph"))
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.320s
+
+FAILED (failures=3)

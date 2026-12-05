@@ -1,0 +1,32 @@
+test_invalid_resource_charge_and_unknown_predecessor (tests.test_state_timeline.StateTimelineTest.test_invalid_resource_charge_and_unknown_predecessor) ... FAIL
+test_join_waits_for_host_and_gpu_then_charges_one_gather (tests.test_state_timeline.StateTimelineTest.test_join_waits_for_host_and_gpu_then_charges_one_gather) ... FAIL
+test_two_ready_fetches_queue_on_shared_host_bus (tests.test_state_timeline.StateTimelineTest.test_two_ready_fetches_queue_on_shared_host_bus) ... FAIL
+
+======================================================================
+FAIL: test_invalid_resource_charge_and_unknown_predecessor (tests.test_state_timeline.StateTimelineTest.test_invalid_resource_charge_and_unknown_predecessor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 12, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.state_timeline"),
+AssertionError: unexpectedly None : missing state and dependency timeline
+
+======================================================================
+FAIL: test_join_waits_for_host_and_gpu_then_charges_one_gather (tests.test_state_timeline.StateTimelineTest.test_join_waits_for_host_and_gpu_then_charges_one_gather)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 12, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.state_timeline"),
+AssertionError: unexpectedly None : missing state and dependency timeline
+
+======================================================================
+FAIL: test_two_ready_fetches_queue_on_shared_host_bus (tests.test_state_timeline.StateTimelineTest.test_two_ready_fetches_queue_on_shared_host_bus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 12, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.state_timeline"),
+AssertionError: unexpectedly None : missing state and dependency timeline
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

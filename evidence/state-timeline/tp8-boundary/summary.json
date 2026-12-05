@@ -1,0 +1,231 @@
+{
+  "world_size": 8,
+  "source": "synthetic",
+  "hardware_run_performed": false,
+  "timing_source": "uncalibrated_resource_timeline",
+  "metric_view": "inferencex",
+  "models": {
+    "ds41": {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "assumptions": {
+        "per_rank_rates": {
+          "compute_tflops": 100.0,
+          "hbm_gbytes_s": 1000.0,
+          "link_gbytes_s": 100.0,
+          "step_launch_ns": 1000
+        },
+        "messages": {
+          "backend": "bandwidth"
+        },
+        "step_duration": "launch + makespan on TP-group GPU, shared host and fabric",
+        "state_budget": "full-backbone logical attention state plus occupied Engram cache rows on the busiest rank; conservative for unfinished bounded-CED prompts; excludes weights, allocator padding and workspaces",
+        "state_limit_bytes": null,
+        "max_batched_tokens": 512,
+        "max_seqs": 4,
+        "prefill_policy": "reference",
+        "engram_placement": "host",
+        "engram_cache_rows": 0,
+        "host_bandwidth_scope": "all TP ranks share one assumed effective host read bandwidth",
+        "per_node_rates": {
+          "host_gbytes_s": 32.0
+        }
+      },
+      "first_shape_difference": {
+        "index": 0,
+        "fixed": [
+          [
+            "long",
+            0,
+            511
+          ]
+        ],
+        "free": [
+          [
+            "long",
+            0,
+            512
+          ]
+        ]
+      },
+      "fixed": {
+        "duration_ns": 255522938,
+        "output_tokens": 8,
+        "p90_ttft_ns": 248810506.0,
+        "p90_tpot_ns": 7534395.0,
+        "output_tok_s": 31.308343832521214,
+        "batches": 9,
+        "resource_summary": {
+          "busy_ns": {
+            "gpu": 222265466,
+            "host": 817344,
+            "fabric": 33248472
+          },
+          "critical_ns": {
+            "gpu": 222265466,
+            "host": 0,
+            "fabric": 33248472,
+            "launch": 9000
+          },
+          "totals": {
+            "flops": 84457234915328,
+            "hbm_bytes": 1486341903104,
+            "host_bytes": 26155008,
+            "logical_tx_bytes": 26598402152
+          },
+          "messages": {
+            "all_reduce": 801,
+            "all_gather": 41
+          },
+          "priced_ns": 255522938,
+          "event_count": 2422
+        }
+      },
+      "free": {
+        "duration_ns": 250994796,
+        "output_tokens": 8,
+        "p90_ttft_ns": 244296585.0,
+        "p90_tpot_ns": 3577162.7,
+        "output_tok_s": 31.873170788768068,
+        "batches": 7,
+        "resource_summary": {
+          "busy_ns": {
+            "gpu": 217739410,
+            "host": 817344,
+            "fabric": 33248386
+          },
+          "critical_ns": {
+            "gpu": 217739410,
+            "host": 0,
+            "fabric": 33248386,
+            "launch": 7000
+          },
+          "totals": {
+            "flops": 84457234915328,
+            "hbm_bytes": 1449972769536,
+            "host_bytes": 26155008,
+            "logical_tx_bytes": 26598402152
+          },
+          "messages": {
+            "all_reduce": 623,
+            "all_gather": 31
+          },
+          "priced_ns": 250994796,
+          "event_count": 1882
+        }
+      }
+    },
+    "qwen4": {
+      "model": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "assumptions": {
+        "per_rank_rates": {
+          "compute_tflops": 100.0,
+          "hbm_gbytes_s": 1000.0,
+          "link_gbytes_s": 100.0,
+          "host_gbytes_s": 32.0,
+          "step_launch_ns": 1000
+        },
+        "messages": {
+          "backend": "bandwidth"
+        },
+        "step_duration": "launch + makespan on TP-group GPU, shared host and fabric",
+        "state_budget": "resident logical bytes per rank, checked before release",
+        "state_limit_bytes": null,
+        "max_batched_tokens": 512,
+        "max_seqs": 4,
+        "mtp": false,
+        "ngram_placement": "host",
+        "ngram_policy": "exact hashed keys, cold logical rows, early lookup",
+        "qsa": "replicated BF16 KV and index, cardinality of selected blocks plus tail",
+        "gdn": "FP32 state and BF16 conv, recurrent-equivalent arithmetic",
+        "parallelism": "TP only, replicated HC, ring collectives, BF16 logits gather"
+      },
+      "first_shape_difference": {
+        "index": 0,
+        "fixed": [
+          [
+            "long",
+            0,
+            511
+          ]
+        ],
+        "free": [
+          [
+            "long",
+            0,
+            512
+          ]
+        ]
+      },
+      "fixed": {
+        "duration_ns": 101501843,
+        "output_tokens": 8,
+        "p90_ttft_ns": 97350001.8,
+        "p90_tpot_ns": 4194023.4000000004,
+        "output_tok_s": 78.81630287245129,
+        "batches": 9,
+        "resource_summary": {
+          "busy_ns": {
+            "gpu": 89325930,
+            "host": 264192,
+            "fabric": 12166913
+          },
+          "critical_ns": {
+            "gpu": 89325930,
+            "host": 0,
+            "fabric": 12166913,
+            "launch": 9000
+          },
+          "totals": {
+            "flops": 23986337038336,
+            "hbm_bytes": 563678642176,
+            "host_bytes": 8454144,
+            "logical_tx_bytes": 9733169152
+          },
+          "messages": {
+            "all_reduce": 738,
+            "all_gather": 5
+          },
+          "priced_ns": 101501843,
+          "event_count": 3484
+        }
+      },
+      "free": {
+        "duration_ns": 98531597,
+        "output_tokens": 8,
+        "p90_ttft_ns": 94542046.0,
+        "p90_tpot_ns": 2099181.5,
+        "output_tok_s": 81.19222912828664,
+        "batches": 7,
+        "resource_summary": {
+          "busy_ns": {
+            "gpu": 86357685,
+            "host": 264192,
+            "fabric": 12166912
+          },
+          "critical_ns": {
+            "gpu": 86357685,
+            "host": 0,
+            "fabric": 12166912,
+            "launch": 7000
+          },
+          "totals": {
+            "flops": 23986337038336,
+            "hbm_bytes": 539843608576,
+            "host_bytes": 8454144,
+            "logical_tx_bytes": 9733169152
+          },
+          "messages": {
+            "all_reduce": 574,
+            "all_gather": 3
+          },
+          "priced_ns": 98531597,
+          "event_count": 2708
+        }
+      }
+    }
+  },
+  "workload_sha256": "a4351104baddd445752a27ecb31932daf1d69890327c642119aeb41aeea5d7c7",
+  "schedule_sha256": "85828ad682224759ba66f8af5ca9d4c28b2e99bc23c89c5912fb11e5922fcb26"
+}

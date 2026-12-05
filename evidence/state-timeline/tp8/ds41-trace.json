@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "source_kind": "synthetic_fixture",
+  "modality": "text",
+  "speculative_tokens": 0,
+  "requests": [
+    {
+      "id": "long",
+      "at_ns": 0,
+      "prompt_ids": [
+        61,
+        62,
+        63,
+        64,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "output_ids": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "id": "short",
+      "at_ns": 0,
+      "prompt_ids": [
+        61,
+        62,
+        63
+      ],
+      "output_ids": [
+        81,
+        82
+      ]
+    },
+    {
+      "id": "later",
+      "at_ns": 100000,
+      "prompt_ids": [
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "output_ids": [
+        73,
+        92,
+        93
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 0,
+          "scheduled": 4
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 4,
+          "scheduled": 5
+        },
+        {
+          "id": "short",
+          "before": 0,
+          "scheduled": 3
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 9,
+          "scheduled": 1
+        },
+        {
+          "id": "later",
+          "before": 0,
+          "scheduled": 2
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "long",
+          "before": 10,
+          "scheduled": 1
+        },
+        {
+          "id": "short",
+          "before": 3,
+          "scheduled": 1
+        },
+        {
+          "id": "later",
+          "before": 2,
+          "scheduled": 3
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "later",
+          "before": 5,
+          "scheduled": 1
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "id": "later",
+          "before": 6,
+          "scheduled": 1
+        }
+      ]
+    }
+  ]
+}

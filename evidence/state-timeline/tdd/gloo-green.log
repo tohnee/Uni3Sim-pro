@@ -1,0 +1,16 @@
+test_biased_topk_weights_come_from_unbiased_scores (tests.ds41_torch_checks.ProbeNumerics.test_biased_topk_weights_come_from_unbiased_scores) ... ok
+test_candidate_partial_tail_and_rerank_on_same_k (tests.ds41_torch_checks.ProbeNumerics.test_candidate_partial_tail_and_rerank_on_same_k) ... ok
+test_engram_host_and_device_issue_only_owned_bucket_lookups (tests.ds41_torch_checks.ProbeNumerics.test_engram_host_and_device_issue_only_owned_bucket_lookups) ... ok
+test_sparse_attention_is_row_private_and_reuses_published_positions (tests.ds41_torch_checks.ProbeNumerics.test_sparse_attention_is_row_private_and_reuses_published_positions) ... ok
+test_upper_source_has_one_position_per_token_and_lower_one_per_pair (tests.ds41_torch_checks.ProbeNumerics.test_upper_source_has_one_position_per_token_and_lower_one_per_pair) ... ok
+test_four_rank_gloo_rows (tests.check_qwen4_micro.ProbeTest.test_four_rank_gloo_rows) ... W1205 21:02:36.654000 35365 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+*****************************************
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.006s
+
+OK

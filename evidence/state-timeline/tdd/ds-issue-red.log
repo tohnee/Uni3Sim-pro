@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_engram_host_issue_join_and_separate_gathers (tests.test_ds41_graph.DeepSeekTimelineTests.test_engram_host_issue_join_and_separate_gathers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 160, in test_engram_host_issue_join_and_separate_gathers
+    self.assertEqual(
+AssertionError: 1000 != 2250
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (failures=1)

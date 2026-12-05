@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "check": "passed",
+  "scope": "Internal event, state, work, critical path and token timeline consistency. Packet prices are not independently rerun. Hardware accuracy is untested.",
+  "total": {
+    "batches": 112,
+    "events": 36800,
+    "reads": 25020,
+    "writes": 16462,
+    "messages": 9888,
+    "dependencies": 47747,
+    "reader_waits": 0,
+    "remaining_state_keys": 0,
+    "released_requests": 60,
+    "flops": 225443973300224,
+    "hbm_bytes": 6070857359168,
+    "host_bytes": 72169472,
+    "logical_tx_bytes": 75647904720
+  },
+  "archives": {
+    "tp4/ds41.json.gz": {
+      "sha256": "907b01eb277ed7cc2b313f21d3feaa1fc260d5fa907899f23326f8765804b8cb",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 1618,
+          "reads": 1649,
+          "writes": 668,
+          "messages": 563,
+          "dependencies": 2431,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 760203788288,
+          "hbm_bytes": 167542744672,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 130293168
+        },
+        "free": {
+          "batches": 4,
+          "events": 1080,
+          "reads": 1297,
+          "writes": 532,
+          "messages": 376,
+          "dependencies": 1581,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 760203788288,
+          "hbm_bytes": 141548058208,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 130293168
+        }
+      }
+    },
+    "tp4/qwen4.json.gz": {
+      "sha256": "46627d61c3e7e556ea8c03b0bbf676339aa283f64ee63686d957c744041bdf5b",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 2326,
+          "reads": 867,
+          "writes": 960,
+          "messages": 497,
+          "dependencies": 2738,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 187790434304,
+          "hbm_bytes": 83593480192,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 56254464
+        },
+        "free": {
+          "batches": 4,
+          "events": 1552,
+          "reads": 643,
+          "writes": 766,
+          "messages": 332,
+          "dependencies": 1788,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 187790434304,
+          "hbm_bytes": 68030605312,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 56254464
+        }
+      }
+    },
+    "tp8/ds41.json.gz": {
+      "sha256": "09a831e87bd40d3ad3628cab2687175e7a80186023694e955917e43bea2211c6",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 1618,
+          "reads": 1729,
+          "writes": 748,
+          "messages": 563,
+          "dependencies": 2431,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 850544902144,
+          "hbm_bytes": 185571740864,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 304017392
+        },
+        "free": {
+          "batches": 4,
+          "events": 1080,
+          "reads": 1361,
+          "writes": 596,
+          "messages": 376,
+          "dependencies": 1581,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 850544902144,
+          "hbm_bytes": 153572138176,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 304017392
+        }
+      }
+    },
+    "tp8/qwen4.json.gz": {
+      "sha256": "ca56fa9d38a3098ac5a383796c0209901036c0a1e045dde6234045bcf05fdb96",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 2326,
+          "reads": 867,
+          "writes": 960,
+          "messages": 497,
+          "dependencies": 2738,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 259595255808,
+          "hbm_bytes": 103192113152,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 131260416
+        },
+        "free": {
+          "batches": 4,
+          "events": 1552,
+          "reads": 643,
+          "writes": 766,
+          "messages": 332,
+          "dependencies": 1788,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 259595255808,
+          "hbm_bytes": 81099190272,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 131260416
+        }
+      }
+    },
+    "tp8-packet/ds41.json.gz": {
+      "sha256": "1f7274032869a04984139b90390c0668fb81887a889be7ea80c10a16690f78e8",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 1618,
+          "reads": 1729,
+          "writes": 748,
+          "messages": 563,
+          "dependencies": 2431,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 850544902144,
+          "hbm_bytes": 185571740864,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 304017392
+        },
+        "free": {
+          "batches": 4,
+          "events": 1080,
+          "reads": 1361,
+          "writes": 596,
+          "messages": 376,
+          "dependencies": 1581,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 850544902144,
+          "hbm_bytes": 153572138176,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 304017392
+        }
+      }
+    },
+    "tp8-packet/qwen4.json.gz": {
+      "sha256": "acb784c68d7ef92a41ed269412f1ef9b6839c1b132241aa882af662df46c6582",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 2326,
+          "reads": 867,
+          "writes": 960,
+          "messages": 497,
+          "dependencies": 2738,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 259595255808,
+          "hbm_bytes": 103192113152,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 131260416
+        },
+        "free": {
+          "batches": 4,
+          "events": 1552,
+          "reads": 643,
+          "writes": 766,
+          "messages": 332,
+          "dependencies": 1788,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 259595255808,
+          "hbm_bytes": 81099190272,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 131260416
+        }
+      }
+    },
+    "tp8-boundary/ds41.json.gz": {
+      "sha256": "63a47066abcc4d6d695fb103fa61808d475dd547e004a2d8d91adfef35a698b3",
+      "branches": {
+        "fixed": {
+          "batches": 9,
+          "events": 2422,
+          "reads": 2293,
+          "writes": 976,
+          "messages": 842,
+          "dependencies": 3628,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 84457234915328,
+          "hbm_bytes": 1486341903104,
+          "host_bytes": 26155008,
+          "logical_tx_bytes": 26598402152
+        },
+        "free": {
+          "batches": 7,
+          "events": 1882,
+          "reads": 2097,
+          "writes": 900,
+          "messages": 654,
+          "dependencies": 2755,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 84457234915328,
+          "hbm_bytes": 1449972769536,
+          "host_bytes": 26155008,
+          "logical_tx_bytes": 26598402152
+        }
+      }
+    },
+    "tp8-boundary/qwen4.json.gz": {
+      "sha256": "4c2f414afeaa722baa64879d8ece39bdc9c46c6edab74f32c0710ef43e25d414",
+      "branches": {
+        "fixed": {
+          "batches": 9,
+          "events": 3484,
+          "reads": 1243,
+          "writes": 1276,
+          "messages": 743,
+          "dependencies": 4072,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 23986337038336,
+          "hbm_bytes": 563678642176,
+          "host_bytes": 8454144,
+          "logical_tx_bytes": 9733169152
+        },
+        "free": {
+          "batches": 7,
+          "events": 2708,
+          "reads": 1131,
+          "writes": 1174,
+          "messages": 577,
+          "dependencies": 3140,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 23986337038336,
+          "hbm_bytes": 539843608576,
+          "host_bytes": 8454144,
+          "logical_tx_bytes": 9733169152
+        }
+      }
+    },
+    "tp8-host-stress/ds41.json.gz": {
+      "sha256": "104fb445da381c57ece5b37abc0fc855d17675ba426c8e0382438e16d8cbd05b",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 1618,
+          "reads": 1729,
+          "writes": 748,
+          "messages": 563,
+          "dependencies": 2431,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 850544902144,
+          "hbm_bytes": 185571740864,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 304017392
+        },
+        "free": {
+          "batches": 4,
+          "events": 1080,
+          "reads": 1361,
+          "writes": 596,
+          "messages": 376,
+          "dependencies": 1581,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 850544902144,
+          "hbm_bytes": 153572138176,
+          "host_bytes": 278784,
+          "logical_tx_bytes": 304017392
+        }
+      }
+    },
+    "tp8-host-stress/qwen4.json.gz": {
+      "sha256": "630feb01a811f6001c428bbf89b8cd482f31e203b4fba00dd46b99b4cc3af310",
+      "branches": {
+        "fixed": {
+          "batches": 6,
+          "events": 2326,
+          "reads": 867,
+          "writes": 960,
+          "messages": 497,
+          "dependencies": 2738,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 259595255808,
+          "hbm_bytes": 103192113152,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 131260416
+        },
+        "free": {
+          "batches": 4,
+          "events": 1552,
+          "reads": 643,
+          "writes": 766,
+          "messages": 332,
+          "dependencies": 1788,
+          "reader_waits": 0,
+          "remaining_state_keys": 0,
+          "released_requests": 3,
+          "flops": 259595255808,
+          "hbm_bytes": 81099190272,
+          "host_bytes": 90112,
+          "logical_tx_bytes": 131260416
+        }
+      }
+    }
+  }
+}

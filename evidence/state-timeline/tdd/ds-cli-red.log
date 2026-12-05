@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_cli_exposes_resource_timeline_for_all_text_paths (tests.test_ds41_graph.ReplayIntegrationTests.test_cli_exposes_resource_timeline_for_all_text_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 161, in test_cli_exposes_resource_timeline_for_all_text_paths
+    self.assertNotIn("--resource-timeline", unknown)
+AssertionError: '--resource-timeline' unexpectedly found in ['--resource-timeline']
+
+======================================================================
+FAIL: test_timeline_is_opt_in_and_the_same_adapter_prices_fixed_and_free (tests.test_ds41_graph.ReplayIntegrationTests.test_timeline_is_opt_in_and_the_same_adapter_prices_fixed_and_free)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 136, in test_timeline_is_opt_in_and_the_same_adapter_prices_fixed_and_free
+    self.assertIn("resource_timeline", signature(ds41_cli.simulate).parameters)
+AssertionError: 'resource_timeline' not found in mappingproxy(OrderedDict([('data', <Parameter "data">), ('world', <Parameter "world">), ('engram_placement', <Parameter "engram_placement='host'">), ('prefill_policy', <Parameter "prefill_policy='reference'">), ('engram_cache_rows', <Parameter "engram_cache_rows=0">), ('options', <Parameter "**options">)]))
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

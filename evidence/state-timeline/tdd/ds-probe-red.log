@@ -1,0 +1,21 @@
+..FF..
+======================================================================
+FAIL: test_engram_host_and_device_issue_only_owned_bucket_lookups (tests.ds41_torch_checks.ProbeNumerics.test_engram_host_and_device_issue_only_owned_bucket_lookups) (tp=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/ds41_torch_checks.py", line 42, in test_engram_host_and_device_issue_only_owned_bucket_lookups
+    self.assertEqual(ops["engram_host_lookup"]().shape, (owned, 264))
+AssertionError: torch.Size([96, 264]) != (24, 264)
+
+======================================================================
+FAIL: test_engram_host_and_device_issue_only_owned_bucket_lookups (tests.ds41_torch_checks.ProbeNumerics.test_engram_host_and_device_issue_only_owned_bucket_lookups) (tp=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/ds41_torch_checks.py", line 42, in test_engram_host_and_device_issue_only_owned_bucket_lookups
+    self.assertEqual(ops["engram_host_lookup"]().shape, (owned, 264))
+AssertionError: torch.Size([96, 264]) != (12, 264)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.833s
+
+FAILED (failures=2)

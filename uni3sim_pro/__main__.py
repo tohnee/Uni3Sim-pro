@@ -148,7 +148,9 @@ def main():
     tp2_cli.configure(commands)
     sxm_cli.configure(commands)
     glm_cli.configure(commands)
+    from . import qwen4_cli
     ds41_cli.configure(commands)
+    qwen4_cli.configure(commands)
     dspark_replay.configure(commands)
     sim=commands.add_parser("simulate",help="run the pinned Qwen3-4B CPU simulation")
     sim.add_argument("--upstream",type=Path,default=ROOT/"upstream/uni3sim")
@@ -188,6 +190,9 @@ def main():
     a=p.parse_args()
     if a.command=="dspark":
         dspark_replay.execute(a)
+        return
+    if a.command=="qwen4":
+        qwen4_cli.execute(a)
         return
     if a.command=="ds41":
         ds41_cli.execute(a)

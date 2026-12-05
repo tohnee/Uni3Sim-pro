@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_layer_work_conserves_shared_weights_and_paired_compressor_rows (tests.test_ds41_graph.LayerWorkTests.test_layer_work_conserves_shared_weights_and_paired_compressor_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 18, in test_layer_work_conserves_shared_weights_and_paired_compressor_rows
+    self.assertIn("layer_detail", signature(ds41_model.step_work).parameters)
+AssertionError: 'layer_detail' not found in mappingproxy(OrderedDict([('members', <Parameter "members">), ('tp', <Parameter "tp">), ('requests', <Parameter "requests">), ('routes', <Parameter "routes=None">), ('engram', <Parameter "engram=None">), ('placement', <Parameter "placement='host'">), ('prefill_policy', <Parameter "prefill_policy='reference'">), ('cache', <Parameter "cache=None">), ('seed', <Parameter "seed=0">), ('verify', <Parameter "verify=False">)]))
+
+======================================================================
+FAIL: test_per_token_per_layer_reads_capture_hashes_and_rank_local_hits (tests.test_ds41_graph.LayerWorkTests.test_per_token_per_layer_reads_capture_hashes_and_rank_local_hits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_ds41_graph.py", line 47, in test_per_token_per_layer_reads_capture_hashes_and_rank_local_hits
+    self.assertIn("layer_detail", signature(ds41_model.step_work).parameters)
+AssertionError: 'layer_detail' not found in mappingproxy(OrderedDict([('members', <Parameter "members">), ('tp', <Parameter "tp">), ('requests', <Parameter "requests">), ('routes', <Parameter "routes=None">), ('engram', <Parameter "engram=None">), ('placement', <Parameter "placement='host'">), ('prefill_policy', <Parameter "prefill_policy='reference'">), ('cache', <Parameter "cache=None">), ('seed', <Parameter "seed=0">), ('verify', <Parameter "verify=False">)]))
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

@@ -1,0 +1,45 @@
+FFFFF
+======================================================================
+FAIL: test_invalid_context_tp_and_hash_input (tests.test_qwen4_model.Geometry.test_invalid_context_tp_and_hash_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_model"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_qsa_at_first_compression_and_budget_edges (tests.test_qwen4_model.Geometry.test_qsa_at_first_compression_and_budget_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_model"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_qsa_main_and_index_replicated_after_tp_exceeds_kv_heads (tests.test_qwen4_model.Geometry.test_qsa_main_and_index_replicated_after_tp_exceeds_kv_heads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_model"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_real_checkpoint_hash_and_eos_history (tests.test_qwen4_model.Geometry.test_real_checkpoint_hash_and_eos_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_model"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_recurrent_and_conv_are_per_sequence_and_sharded (tests.test_qwen4_model.Geometry.test_recurrent_and_conv_are_per_sequence_and_sharded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 8, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_model"))
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (failures=5)

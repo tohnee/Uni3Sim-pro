@@ -1,0 +1,11 @@
+test_four_rank_gloo_rows (tests.check_qwen4_micro.ProbeTest.test_four_rank_gloo_rows) ... W1205 20:59:12.736000 30565 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+*****************************************
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.774s
+
+OK

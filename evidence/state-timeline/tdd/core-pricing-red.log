@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_message_backend_replaces_only_that_event_price (tests.test_state_timeline.SchedulingTest.test_message_backend_replaces_only_that_event_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 176, in test_message_backend_replaces_only_that_event_price
+    self.assertIn("message_model", signature(simulate_text).parameters)
+AssertionError: 'message_model' not found in mappingproxy(OrderedDict([('data', <Parameter "data">), ('world', <Parameter "world">), ('check_input', <Parameter "check_input">), ('make_costs', <Parameter "make_costs">), ('default_rates', <Parameter "default_rates">), ('duration_formula', <Parameter "duration_formula">), ('fixed', <Parameter "fixed=True">), ('budget', <Parameter "budget=16">), ('cap', <Parameter "cap=4">), ('rates', <Parameter "rates=None">), ('state_limit_bytes', <Parameter "state_limit_bytes=None">), ('client', <Parameter "client=None">)]))
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)

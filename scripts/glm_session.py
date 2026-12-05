@@ -83,6 +83,8 @@ def session(args):
     model = MODEL
     if family == "ds41":
         from uni3sim_pro.ds41_model import MODEL as model
+    elif family == "qwen4":
+        from uni3sim_pro.qwen4_model import MODEL as model
     journal_env = f"UNI3SIM_{family.upper()}_JOURNAL"
     gpu = os.environ.get(f"{family.upper()}_PYTHON", "python3.11")
     out = args.out.resolve()
@@ -105,6 +107,9 @@ def session(args):
         session_metadata["max_len"] = args.max_len
         env["UNI3SIM_DS41_SESSION_ID"] = session_metadata["session_id"]
         env["UNI3SIM_DS41_K"] = str(args.dspark_k)
+    if family == "qwen4":
+        session_metadata["session_id"] = uuid4().hex
+        env["UNI3SIM_QWEN4_SESSION_ID"] = session_metadata["session_id"]
     env.pop(journal_env, None)
     journal = out / "scheduler.jsonl"
     if args.mode == "observed":
@@ -223,6 +228,7 @@ def session(args):
                 family,
                 "replay",
                 *replay_options,
+                *(["--resource-timeline"] if getattr(args, "resource_timeline", False) else []),
                 "--trace",
                 str(trace),
                 "--world-size",

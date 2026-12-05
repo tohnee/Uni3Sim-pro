@@ -1,0 +1,21 @@
+F..F..
+======================================================================
+FAIL: test_device_lookup_starts_at_ple_layer (tests.test_qwen4_model.Timeline.test_device_lookup_starts_at_ple_layer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 108, in test_device_lookup_starts_at_ple_layer
+    self.assertIn(ev["L0.moe_reduce"]["id"], ev["ngram_lookup"]["after"])
+AssertionError: '0:L0.moe_reduce' not found in []
+
+======================================================================
+FAIL: test_host_prefetch_waits_for_embedding_but_can_overlap_first_decoder_layer (tests.test_qwen4_model.Timeline.test_host_prefetch_waits_for_embedding_but_can_overlap_first_decoder_layer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 103, in test_host_prefetch_waits_for_embedding_but_can_overlap_first_decoder_layer
+    self.assertIn(ev["embedding_reduce"]["id"], ev["ngram_lookup"]["after"])
+AssertionError: '0:embedding_reduce' not found in []
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.076s
+
+FAILED (failures=2)

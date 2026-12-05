@@ -137,6 +137,7 @@ def simulate(
     engram_placement="host",
     prefill_policy="reference",
     engram_cache_rows=0,
+    resource_timeline=False,
     **options,
 ):
     from .ds41_model import EngramCache, state_bytes, step_work
@@ -164,12 +165,22 @@ def simulate(
             cache=cache,
             prefill_policy=prefill_policy,
             placement=engram_placement,
+            layer_detail=resource_timeline,
         )
 
         def resident(lengths, tp):
             return with_engram_cache(state_bytes(lengths, tp), cache.resident_bytes(tp))
 
-        return text_replay.BatchCosts(requests, world, rates, limit, work, resident)
+        graph_for = None
+        if resource_timeline:
+            from .ds41_graph import populate
+
+            graph_for = partial(
+                populate, tp=world, requests=requests, prefill_policy=prefill_policy
+            )
+        return text_replay.BatchCosts(
+            requests, world, rates, limit, work, resident, graph_for=graph_for
+        )
 
     result = text_replay.simulate_text(
         data,
@@ -214,6 +225,11 @@ def configure(commands):
         commands, "ds41", "DeepSeek-V4.1-Flash-1017 text-only replay"
     )
     for p in actions:
+        p.add_argument(
+            "--resource-timeline",
+            action="store_true",
+            help="price explicit state and TP message dependencies",
+        )
         p.add_argument("--engram-placement", choices=("host", "device"), default="host")
         p.add_argument("--engram-cache-rows", type=int, default=0)
         p.add_argument(
@@ -231,4 +247,5 @@ def execute(a):
         engram_placement=a.engram_placement,
         prefill_policy=a.prefill_policy,
         engram_cache_rows=a.engram_cache_rows,
+        resource_timeline=a.resource_timeline,
     )

@@ -1,0 +1,28 @@
+test_comparison_replays_identical_arrivals_and_retains_full_events (tests.test_state_comparison.ComparisonTest.test_comparison_replays_identical_arrivals_and_retains_full_events) ... FAIL
+test_qwen4_command_exports_mtp_off_replay (tests.test_state_comparison.ComparisonTest.test_qwen4_command_exports_mtp_off_replay) ... FAIL
+
+======================================================================
+FAIL: test_comparison_replays_identical_arrivals_and_retains_full_events (tests.test_state_comparison.ComparisonTest.test_comparison_replays_identical_arrivals_and_retains_full_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_comparison.py", line 28, in test_comparison_replays_identical_arrivals_and_retains_full_events
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 1 != 0 : <project>/.venv/bin/python: No module named scripts.compare_state_timelines
+
+
+======================================================================
+FAIL: test_qwen4_command_exports_mtp_off_replay (tests.test_state_comparison.ComparisonTest.test_qwen4_command_exports_mtp_off_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_comparison.py", line 17, in test_qwen4_command_exports_mtp_off_replay
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : usage: __main__.py [-h]
+                   {calibration,fabric,tp2,sxm,glm,ds41,dspark,simulate,replay,locked,compare,memory,supply,reference}
+                   ...
+__main__.py: error: argument command: invalid choice: 'qwen4' (choose from 'calibration', 'fabric', 'tp2', 'sxm', 'glm', 'ds41', 'dspark', 'simulate', 'replay', 'locked', 'compare', 'memory', 'supply', 'reference')
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.398s
+
+FAILED (failures=2)

@@ -34,7 +34,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["serve"])
     p.add_argument("--target")
-    p.add_argument("--family", choices=("glm", "ds41"), default="glm")
+    p.add_argument("--family", choices=("glm", "ds41", "qwen4"), default="glm")
     p.add_argument("--engram-placement", default="host")
     p.add_argument("--dspark-k", type=int, choices=range(6), default=0)
     for field in ("tp", "port", "budget", "max-len", "max-seqs"):
@@ -44,6 +44,8 @@ def main():
     model = glm_model
     if a.family == "ds41":
         from uni3sim_pro import ds41_model as model
+    elif a.family == "qwen4":
+        from uni3sim_pro import qwen4_model as model
     a.out.write_text(
         json.dumps(
             {
@@ -136,8 +138,8 @@ def main():
             "world_size": a.tp,
             "dspark_k": a.dspark_k,
             **(
-                {"session_id": os.environ["UNI3SIM_DS41_SESSION_ID"]}
-                if a.family == "ds41"
+                {"session_id": os.environ[f"UNI3SIM_{a.family.upper()}_SESSION_ID"]}
+                if a.family in ("ds41", "qwen4")
                 else {}
             ),
         }

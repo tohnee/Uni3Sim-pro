@@ -1,0 +1,7 @@
+test_comparison_replays_identical_arrivals_and_retains_full_events (tests.test_state_comparison.ComparisonTest.test_comparison_replays_identical_arrivals_and_retains_full_events) ... ok
+test_qwen4_command_exports_mtp_off_replay (tests.test_state_comparison.ComparisonTest.test_qwen4_command_exports_mtp_off_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.567s
+
+OK

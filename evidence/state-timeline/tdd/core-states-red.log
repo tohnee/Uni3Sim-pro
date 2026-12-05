@@ -1,0 +1,98 @@
+test_abandoned_graph_never_publishes_or_overwrites_committed_state (tests.test_state_timeline.StateTimelineTest.test_abandoned_graph_never_publishes_or_overwrites_committed_state) ... FAIL
+test_invalid_resource_charge_and_unknown_predecessor (tests.test_state_timeline.StateTimelineTest.test_invalid_resource_charge_and_unknown_predecessor) ... ok
+test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) ...
+  test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('b', 'index', 2, 0, 1)) ... FAIL
+  test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 4, 0, 1)) ... FAIL
+  test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 2, 1, 1)) ... FAIL
+  test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 2, 0, 0)) ... FAIL
+  test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 2, 0, 2)) ... FAIL
+test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) ... ERROR
+test_join_waits_for_host_and_gpu_then_charges_one_gather (tests.test_state_timeline.StateTimelineTest.test_join_waits_for_host_and_gpu_then_charges_one_gather) ... ok
+test_two_ready_fetches_queue_on_shared_host_bus (tests.test_state_timeline.StateTimelineTest.test_two_ready_fetches_queue_on_shared_host_bus) ... ok
+test_versions_span_batches_and_reclamation_is_per_request (tests.test_state_timeline.StateTimelineTest.test_versions_span_batches_and_reclamation_is_per_request) ... FAIL
+test_writer_waits_for_all_readers_of_previous_version (tests.test_state_timeline.StateTimelineTest.test_writer_waits_for_all_readers_of_previous_version) ... FAIL
+
+======================================================================
+ERROR: test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 96, in test_invalid_state_reference_does_not_mutate_prior_version
+    self.assertEqual(g.finish()["live_state_keys"], 1)
+                     ^^^^^^^^^^
+  File "<project>/uni3sim_pro/state_timeline.py", line 95, in finish
+    result = timeline(dict(resources=RESOURCES, nodes=tasks), self.engine.price)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/uni3sim_pro/fabric_timeline.py", line 54, in timeline
+    integer(node["duration_ns"], "compute duration", 1)
+  File "<project>/uni3sim_pro/metrics.py", line 8, in integer
+    raise ValueError(f"{label} must be an integer >= {minimum}")
+ValueError: compute duration must be an integer >= 1
+
+======================================================================
+FAIL: test_abandoned_graph_never_publishes_or_overwrites_committed_state (tests.test_state_timeline.StateTimelineTest.test_abandoned_graph_never_publishes_or_overwrites_committed_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 103, in test_abandoned_graph_never_publishes_or_overwrites_committed_state
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('b', 'index', 2, 0, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 89, in test_invalid_state_reference_does_not_mutate_prior_version
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 4, 0, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 89, in test_invalid_state_reference_does_not_mutate_prior_version
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 2, 1, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 89, in test_invalid_state_reference_does_not_mutate_prior_version
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 2, 0, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 89, in test_invalid_state_reference_does_not_mutate_prior_version
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) (bad=('a', 'index', 2, 0, 2))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 89, in test_invalid_state_reference_does_not_mutate_prior_version
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_versions_span_batches_and_reclamation_is_per_request (tests.test_state_timeline.StateTimelineTest.test_versions_span_batches_and_reclamation_is_per_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 61, in test_versions_span_batches_and_reclamation_is_per_request
+    self.assertIn(producer, event["after"])
+AssertionError: '0:owner' not found in []
+
+======================================================================
+FAIL: test_writer_waits_for_all_readers_of_previous_version (tests.test_state_timeline.StateTimelineTest.test_writer_waits_for_all_readers_of_previous_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 80, in test_writer_waits_for_all_readers_of_previous_version
+    self.assertEqual(row["start_ns"], 103)
+AssertionError: 3 != 103
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+FAILED (failures=8, errors=1)

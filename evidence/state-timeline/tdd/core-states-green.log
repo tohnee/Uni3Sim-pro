@@ -1,0 +1,12 @@
+test_abandoned_graph_never_publishes_or_overwrites_committed_state (tests.test_state_timeline.StateTimelineTest.test_abandoned_graph_never_publishes_or_overwrites_committed_state) ... ok
+test_invalid_resource_charge_and_unknown_predecessor (tests.test_state_timeline.StateTimelineTest.test_invalid_resource_charge_and_unknown_predecessor) ... ok
+test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) ... ok
+test_join_waits_for_host_and_gpu_then_charges_one_gather (tests.test_state_timeline.StateTimelineTest.test_join_waits_for_host_and_gpu_then_charges_one_gather) ... ok
+test_two_ready_fetches_queue_on_shared_host_bus (tests.test_state_timeline.StateTimelineTest.test_two_ready_fetches_queue_on_shared_host_bus) ... ok
+test_versions_span_batches_and_reclamation_is_per_request (tests.test_state_timeline.StateTimelineTest.test_versions_span_batches_and_reclamation_is_per_request) ... ok
+test_writer_waits_for_all_readers_of_previous_version (tests.test_state_timeline.StateTimelineTest.test_writer_waits_for_all_readers_of_previous_version) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.044s
+
+OK

@@ -1,0 +1,14 @@
+test_corrupt_absolute_origin (tests.test_timeline_audit.AuditTests.test_corrupt_absolute_origin) ... ok
+test_corrupt_critical_path (tests.test_timeline_audit.AuditTests.test_corrupt_critical_path) ... ok
+test_corrupt_message_payload (tests.test_timeline_audit.AuditTests.test_corrupt_message_payload) ... ok
+test_corrupt_resource_time (tests.test_timeline_audit.AuditTests.test_corrupt_resource_time) ... ok
+test_corrupt_state_version (tests.test_timeline_audit.AuditTests.test_corrupt_state_version) ... ok
+test_counts_both_drained_schedules (tests.test_timeline_audit.AuditTests.test_counts_both_drained_schedules) ... ok
+test_missing_release (tests.test_timeline_audit.AuditTests.test_missing_release) ... ok
+test_overwrite_requires_direct_dependency_on_outstanding_reader (tests.test_timeline_audit.AuditTests.test_overwrite_requires_direct_dependency_on_outstanding_reader) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.719s
+
+OK
+{'batches': 112, 'events': 36800, 'reads': 25020, 'writes': 16462, 'messages': 9888, 'dependencies': 47747, 'reader_waits': 0, 'remaining_state_keys': 0, 'released_requests': 60, 'flops': 225443973300224, 'hbm_bytes': 6070857359168, 'host_bytes': 72169472, 'logical_tx_bytes': 75647904720}

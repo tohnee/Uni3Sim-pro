@@ -51,7 +51,7 @@ def timeline(scenario, price):
             info = devices[name].access(node["op"], node["addr"], node["bytes"], ready)
             end = info["end_ns"]
         elif kind == "compute":
-            integer(node["duration_ns"], "compute duration", 1)
+            integer(node["duration_ns"], "compute duration")  # zero for state publication
             end = begin + node["duration_ns"]
         else:
             op = Operation(**node["op"])

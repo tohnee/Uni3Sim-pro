@@ -10,7 +10,7 @@ from pathlib import Path
 
 from scripts.measure_collectives import save_new
 
-from .ds41_model import MODEL, REVISION, text_config
+from .ds41_model import MODEL, REVISION, engram_heads_per_rank, text_config
 from .glm_probe import distributed, hardware
 from .sxm_sku import CATALOG
 
@@ -420,9 +420,9 @@ def functions(torch, dist, a, cfg, cpu):
         uva = get_accelerator_view_from_cpu_tensor(host)
         if not host.is_pinned() or not uva.is_cuda:
             raise ValueError("host lookup requires pinned, GPU-addressable rows")
-    n_hashes = (cfg["engram_max_ngram_size"] - 1) * cfg["engram_n_heads"]
-    lookup_rows = b * q * n_hashes
-    domain = min(rows, n_hashes) if a.lookup_pattern == "hot" else rows
+    owned_heads = engram_heads_per_rank(cfg, a.tp)
+    lookup_rows = b * q * owned_heads
+    domain = min(rows, owned_heads) if a.lookup_pattern == "hot" else rows
     ids = [
         torch.randint(domain, (lookup_rows,), device=device)
         for _ in range(1 if cpu else a.warmup + a.repeats)

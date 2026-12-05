@@ -1,0 +1,33 @@
+test_cost_drives_both_clocks_and_changes_free_membership (tests.test_state_timeline.SchedulingTest.test_cost_drives_both_clocks_and_changes_free_membership) ... FAIL
+test_abandoned_graph_never_publishes_or_overwrites_committed_state (tests.test_state_timeline.StateTimelineTest.test_abandoned_graph_never_publishes_or_overwrites_committed_state) ... ok
+test_cost_mismatch_cannot_commit_new_version (tests.test_state_timeline.StateTimelineTest.test_cost_mismatch_cannot_commit_new_version) ... ERROR
+test_invalid_resource_charge_and_unknown_predecessor (tests.test_state_timeline.StateTimelineTest.test_invalid_resource_charge_and_unknown_predecessor) ... ok
+test_invalid_state_reference_does_not_mutate_prior_version (tests.test_state_timeline.StateTimelineTest.test_invalid_state_reference_does_not_mutate_prior_version) ... ok
+test_join_waits_for_host_and_gpu_then_charges_one_gather (tests.test_state_timeline.StateTimelineTest.test_join_waits_for_host_and_gpu_then_charges_one_gather) ... ok
+test_two_ready_fetches_queue_on_shared_host_bus (tests.test_state_timeline.StateTimelineTest.test_two_ready_fetches_queue_on_shared_host_bus) ... ok
+test_versions_span_batches_and_reclamation_is_per_request (tests.test_state_timeline.StateTimelineTest.test_versions_span_batches_and_reclamation_is_per_request) ... ok
+test_writer_waits_for_all_readers_of_previous_version (tests.test_state_timeline.StateTimelineTest.test_writer_waits_for_all_readers_of_previous_version) ... ok
+
+======================================================================
+ERROR: test_cost_mismatch_cannot_commit_new_version (tests.test_state_timeline.StateTimelineTest.test_cost_mismatch_cannot_commit_new_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 117, in test_cost_mismatch_cannot_commit_new_version
+    g.finish(expected=expected)
+TypeError: StepGraph.finish() got an unexpected keyword argument 'expected'
+
+======================================================================
+FAIL: test_cost_drives_both_clocks_and_changes_free_membership (tests.test_state_timeline.SchedulingTest.test_cost_drives_both_clocks_and_changes_free_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_timeline.py", line 156, in test_cost_drives_both_clocks_and_changes_free_membership
+    fast, slow = self.run_case(1), self.run_case(60)
+                 ^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_state_timeline.py", line 128, in run_case
+    self.assertIn("graph_for", signature(BatchCosts).parameters,
+AssertionError: 'graph_for' not found in mappingproxy(OrderedDict([('requests', <Parameter "requests">), ('world', <Parameter "world">), ('rates', <Parameter "rates">), ('state_limit_bytes', <Parameter "state_limit_bytes">), ('work_for', <Parameter "work_for">), ('state_for', <Parameter "state_for">)])) : batch cost cannot be supplied by a state graph
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.139s
+
+FAILED (failures=1, errors=1)

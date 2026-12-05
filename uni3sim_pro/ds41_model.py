@@ -211,8 +211,15 @@ def _expert_ids(routes, rid, pos, layer, seed):
     return ids
 
 
+def engram_heads_per_rank(cfg, tp):
+    """Number of whole hash buckets assigned to one rank at DP1."""
+    _tp(tp)
+    hashes = (cfg["engram_max_ngram_size"] - 1) * cfg["engram_n_heads"]
+    return (hashes + tp - 1) // tp
+
+
 def _engram_read(
-    engram, rid, pos, layer, history, tp, placement, cache, stats, rank_load
+    engram, rid, pos, layer, history, tp, placement, cache, stats, rank_load, reads=None
 ):
     primes, offsets, _ = engram_bucket_layout(layer)
     if engram is None:
@@ -223,9 +230,21 @@ def _engram_read(
             raise ValueError("Engram ID exceeds bucket bounds")
         rows = [o + i for o, i in zip(offsets, local, strict=True)]
     # vLLM 0.34 at DP1 gives each TP rank an equal number of whole hash buckets.
-    heads_per_rank = (len(primes) + tp - 1) // tp
+    heads_per_rank = engram_heads_per_rank(text_config(), tp)
     for head, row in enumerate(rows):
         rank = head // heads_per_rank
+        if reads is not None:
+            if head % heads_per_rank == 0:
+                reads.append(
+                    {
+                        "request": rid,
+                        "position": pos,
+                        "rank": rank,
+                        "row_ids": [],
+                        "host_rows": [],
+                    }
+                )
+            reads[-1]["row_ids"].append(row)
         stats["lookups"] += 1
         if placement == "device":
             stats["device_lookups"] += 1
@@ -234,6 +253,8 @@ def _engram_read(
         else:
             stats["misses"] += 1
             rank_load[rank] += TABLE_ROW
+            if reads is not None:
+                reads[-1]["host_rows"].append(row)
 
 
 def _history(prompt, output, pos, pad):
@@ -355,7 +376,7 @@ def _flops(s, c, tp, m):
     }
 
 
-def _traffic(s, c, m, tp, active, indexers, distinct, eng, rank_load, cache):
+def _traffic(s, c, m, tp, active, indexers, distinct, eng, rank_load, cache, src=None):
     n_layers = len(active)
     n = s["encoder_layer_tokens"] + s["decoder_layer_tokens"]
     h, d, ih, key = (
@@ -369,7 +390,8 @@ def _traffic(s, c, m, tp, active, indexers, distinct, eng, rank_load, cache):
     # The pure early CED chunk still fetches layer 20's SWA projection.
     extra_boundary = int(boundary not in active and s["boundary_kv_only"] > 0)
     # Whole group reads one copy of sharded weights; replicated matrices are charged per rank.
-    src = c["kv_source_layer_ids"]
+    if src is None:
+        src = c["kv_source_layer_ids"]
     compressor = sum((8 if c["compress_ratios"][l] > 1 else 2) * h * d for l in src)
     ar_payload = 2 * n * h * 2 + s["tokens"] * h * 2 + s["index_rows_scored"] * 4
     # Eager BF16 head gather, WKV output gather, then FP32 vocabulary gather on sampled rows.
@@ -405,6 +427,35 @@ def _traffic(s, c, m, tp, active, indexers, distinct, eng, rank_load, cache):
     }
 
 
+def _layer_work(layer, phases, reads, distinct, indexers, c, m, tp, cache):
+    stats = phases["prefill"] + phases["decode"]
+    load = [0] * tp
+    device_reads = 0
+    for record in reads:
+        host_reads = len(record["host_rows"])
+        load[record["rank"]] += host_reads * TABLE_ROW
+        device_reads += len(record["row_ids"]) - host_reads
+    traffic = _traffic(
+        stats,
+        c,
+        m,
+        tp,
+        {layer} if distinct else set(),
+        {layer} & indexers,
+        distinct,
+        {"device_lookups": device_reads, "hits": 0},
+        load,
+        cache,
+        src=[layer] if layer in c["kv_source_layer_ids"] else [],
+    )
+    return {
+        "stats": stats,
+        "flops_by_op": _flops(stats, c, tp, m),
+        "bytes_by_op": traffic,
+        "reads": reads,
+    }
+
+
 def step_work(
     members,
     tp,
@@ -417,6 +468,7 @@ def step_work(
     cache=None,
     seed=0,
     verify=False,
+    layer_detail=False,
 ):
     """Price one batch. FLOPs/traffic cover the node. Populated state is per rank.
 
@@ -440,6 +492,12 @@ def step_work(
     eng = {"lookups": 0, "misses": 0, "hits": 0, "device_lookups": 0}
     rank_load = [0] * tp
     counts = [Counter() for _ in layer_plan()]
+    layers = (
+        [{"prefill": Counter(), "decode": Counter()} for _ in counts]
+        if layer_detail
+        else None
+    )
+    reads = defaultdict(list) if layer_detail else None
     seen, indexers = set(), set()
     for member in members:
         rid = member["id"]
@@ -456,7 +514,10 @@ def step_work(
         for pos in range(start, start + q):
             history = _history(prompt, output, pos, c["engram_pad_token_id"])
             for layer, plan in enumerate(layer_plan()):
-                if not _attention_rows(s, pos, layer, plan, tail, bounded, indexers):
+                target = layers[layer][kind] if layer_detail else s
+                if not _attention_rows(
+                    target, pos, layer, plan, tail, bounded, indexers
+                ):
                     continue
                 counts[layer].update(_expert_ids(routes, rid, pos, layer, seed))
                 if layer in _MULTIPLIERS:
@@ -471,8 +532,13 @@ def step_work(
                         cache,
                         eng,
                         rank_load,
+                        reads[layer] if layer_detail else None,
                     )
-                    s["engram_tokens"] += 1
+                    target["engram_tokens"] += 1
+    if layer_detail:
+        for by_phase in layers:
+            for phase, layer_stats in by_phase.items():
+                stats[phase].update(layer_stats)
     active = {i for i, hist in enumerate(counts) if hist}
     distinct = sum(len(hist) for hist in counts)
     total = stats["prefill"] + stats["decode"]
@@ -491,7 +557,7 @@ def step_work(
         )
     }
     phase.update({f"{p}_tokens": s["tokens"] for p, s in stats.items()})
-    return {
+    result = {
         "flops_by_op": flops,
         "flops_by_phase": per_phase,
         "bytes_by_op": traffic,
@@ -527,3 +593,9 @@ def step_work(
             resident_bytes_by_rank=cache.resident_bytes(tp),
         ),
     }
+    if layer_detail:
+        result["_layers"] = [
+            _layer_work(i, phases, reads[i], len(counts[i]), indexers, c, m, tp, cache)
+            for i, phases in enumerate(layers)
+        ]
+    return result

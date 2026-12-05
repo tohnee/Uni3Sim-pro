@@ -170,7 +170,21 @@ def work_duration(work, world, rates):
 
 
 class BatchCosts:
-    def __init__(self, requests, world, rates, state_limit_bytes, work_for, state_for):
+    def __init__(
+        self,
+        requests,
+        world,
+        rates,
+        state_limit_bytes,
+        work_for,
+        state_for,
+        *,
+        graph_for=None,
+    ):
+        from .state_timeline import StateTimeline
+
+        self.graph_for = graph_for
+        self.calendar = StateTimeline(world, rates) if graph_for else None
         self.world = world
         self.requests = requests
         self.rates = rates
@@ -183,22 +197,38 @@ class BatchCosts:
 
     def price(self, members):
         work = self.work_for(members)
+        live = self.resident.copy()
         for m in members:
-            self.resident[m["id"]] = m["before"] + m["scheduled"]
-        state = self.state_for(list(self.resident.values()), self.world)
-        self.peak = max(self.peak, state["total"])
-        if self.limit is not None and self.peak > self.limit:
+            live[m["id"]] = m["before"] + m["scheduled"]
+        state = self.state_for(list(live.values()), self.world)
+        if self.limit is not None and state["total"] > self.limit:
             raise ValueError(
                 "step exceeds logical per-rank state budget; reduce concurrency or context"
             )
+        released = []
         for m in members:
             r = self.requests[m["id"]]
-            if (
-                self.resident[m["id"]]
-                == len(r["prompt_ids"]) + len(r["output_ids"]) - 1
-            ):
-                del self.resident[m["id"]]
-        ns, components = work_duration(work, self.world, self.rates)
+            if live[m["id"]] == len(r["prompt_ids"]) + len(r["output_ids"]) - 1:
+                released.append(m["id"])
+                del live[m["id"]]
+        if self.graph_for:
+            graph = self.calendar.new_step()
+            self.graph_for(graph, members, work)
+            traffic = work["bytes_by_op"]
+            host = sum(n for k, n in traffic.items() if k.endswith("_host"))
+            network = traffic["tp_collective"]
+            expected = {
+                "flops": sum(work["flops_by_op"].values()),
+                "hbm_bytes": sum(traffic.values()) - host - network,
+                "host_bytes": host,
+                "logical_tx_bytes": network,
+            }
+            report = graph.finish(release=released, expected=expected)
+            ns, components = report["duration_ns"], {"resource_timeline": report}
+        else:
+            ns, components = work_duration(work, self.world, self.rates)
+        self.peak = max(self.peak, state["total"])
+        self.resident = live
         self.rows.append(
             {"work": work, "live_state_bytes_per_rank": state, **components}
         )
@@ -248,14 +278,18 @@ def fixed_timeline(schedule, shell, pricer):
 
 def branch(trace, steps, pricer):
     from .__main__ import scores
+    from .state_timeline import summarize
 
     for step, costs in zip(steps, pricer.rows, strict=True):
         step.update(costs)
+        if "resource_timeline" in costs:
+            costs["resource_timeline"]["origin_ns"] = step["start_ns"]
     return {
         "trace": trace,
         "steps": steps,
         "scores": scores(trace),
         "peak_state_bytes_per_rank": pricer.peak,
+        **({"resource_summary": summarize(steps)} if pricer.graph_for else {}),
     }
 
 
@@ -336,7 +370,10 @@ def simulate_text(
     rates=None,
     state_limit_bytes=None,
     client=None,
+    message_model=None,
 ):
+    from .state_timeline import message_backend
+
     if world not in (4, 8) or type(world) is not int:
         raise ValueError("text replay expects TP4 or TP8")
     if (
@@ -382,12 +419,22 @@ def simulate_text(
             for r in order
         ],
     }
+    message_info, price = message_backend(message_model)
+
+    def fresh_costs():
+        costs = make_costs(data, req, world, rates, state_limit_bytes)
+        if costs.calendar:
+            costs.calendar.message_price = price
+        elif price:
+            raise ValueError("a message model requires --resource-timeline")
+        return costs
+
     fixed_report = None
     if fixed:
-        costs = make_costs(data, req, world, rates, state_limit_bytes)
+        costs = fresh_costs()
         locked_trace, locked_steps = fixed_timeline(schedule, shell, costs)
         fixed_report = branch(locked_trace, locked_steps, costs)
-    costs = make_costs(data, req, world, rates, state_limit_bytes)
+    costs = fresh_costs()
     profile = {
         "max_batched_tokens": budget,
         "max_seqs": cap,
@@ -432,11 +479,20 @@ def simulate_text(
         "tensor_parallel": world,
         "expert_parallel": 1,
         "source_kind": data["source_kind"],
-        "timing_source": "uncalibrated_analytical_scenario",
+        "timing_source": (
+            "uncalibrated_resource_timeline"
+            if costs.graph_for
+            else "uncalibrated_analytical_scenario"
+        ),
         "hardware_run_performed": False,
         "assumptions": {
             "per_rank_rates": rates,
-            "step_duration": duration_formula,
+            **({"messages": message_info} if costs.graph_for else {}),
+            "step_duration": (
+                "launch + makespan on TP-group GPU, shared host and fabric"
+                if costs.graph_for
+                else duration_formula
+            ),
             "state_budget": "resident logical bytes per rank, checked before release",
             "state_limit_bytes": state_limit_bytes,
             "max_batched_tokens": budget,
@@ -472,6 +528,12 @@ def configure_text(commands, command, title):
     for name in ("smoke", "replay", "predict"):
         p = sub.add_parser(name)
         actions.append(p)
+        if command in ("ds41", "qwen4"):
+            p.add_argument(
+                "--message-model",
+                type=Path,
+                help="per-message backend and design JSON for the resource timeline",
+            )
         p.add_argument("--world-size", type=int, choices=(4, 8), default=4)
         p.add_argument("--out", type=Path, required=True)
         p.add_argument(
@@ -515,6 +577,9 @@ def execute_text(a, smoke_input, simulate, **options):
         budget=a.budget,
         cap=a.cap,
         rates=json.loads(a.rates.read_text()) if a.rates else None,
+        message_model=json.loads(a.message_model.read_text())
+        if getattr(a, "message_model", None)
+        else None,
         state_limit_bytes=a.state_limit_bytes,
         client=json.loads(a.client.read_text()) if getattr(a, "client", None) else None,
     )

@@ -1,0 +1,25 @@
+test_comparison_replays_identical_arrivals_and_retains_full_events (tests.test_state_comparison.ComparisonTest.test_comparison_replays_identical_arrivals_and_retains_full_events) ... ok
+test_host_rate_can_move_prefetch_onto_the_critical_path (tests.test_state_comparison.ComparisonTest.test_host_rate_can_move_prefetch_onto_the_critical_path) ... ERROR
+test_long_context_fixture_crosses_budget_and_preserves_token_accounting (tests.test_state_comparison.ComparisonTest.test_long_context_fixture_crosses_budget_and_preserves_token_accounting) ... ERROR
+test_qwen4_command_exports_mtp_off_replay (tests.test_state_comparison.ComparisonTest.test_qwen4_command_exports_mtp_off_replay) ... ok
+
+======================================================================
+ERROR: test_host_rate_can_move_prefetch_onto_the_critical_path (tests.test_state_comparison.ComparisonTest.test_host_rate_can_move_prefetch_onto_the_critical_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_comparison.py", line 107, in test_host_rate_can_move_prefetch_onto_the_critical_path
+    compare(p, 8, None, host_gbytes_s=0.001)
+TypeError: compare() got an unexpected keyword argument 'host_gbytes_s'
+
+======================================================================
+ERROR: test_long_context_fixture_crosses_budget_and_preserves_token_accounting (tests.test_state_comparison.ComparisonTest.test_long_context_fixture_crosses_budget_and_preserves_token_accounting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_state_comparison.py", line 88, in test_long_context_fixture_crosses_budget_and_preserves_token_accounting
+    compare(dest, 8, None, fixture="boundary")
+TypeError: compare() got an unexpected keyword argument 'fixture'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.573s
+
+FAILED (errors=2)

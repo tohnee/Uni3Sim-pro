@@ -1,0 +1,29 @@
+FFF
+======================================================================
+FAIL: test_cli_exported_schedule_reprices_same_tokens (tests.test_qwen4_model.Replay.test_cli_exported_schedule_reprices_same_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 108, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_cli"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_reject_multimodal_and_mtp (tests.test_qwen4_model.Replay.test_reject_multimodal_and_mtp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 108, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_cli"))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_same_arrivals_and_logical_state_conserved_under_rescheduling (tests.test_qwen4_model.Replay.test_same_arrivals_and_logical_state_conserved_under_rescheduling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 108, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("uni3sim_pro.qwen4_cli"))
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

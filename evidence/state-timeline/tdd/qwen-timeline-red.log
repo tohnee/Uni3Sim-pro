@@ -1,0 +1,37 @@
+FFFF
+======================================================================
+FAIL: test_device_placement_replaces_host_bytes (tests.test_qwen4_model.Timeline.test_device_placement_replaces_host_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 54, in setUp
+    self.assertTrue(hasattr(self.model, "step_work"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_fixed_routes_reuse_expert_weights_and_reject_duplicates (tests.test_qwen4_model.Timeline.test_fixed_routes_reuse_expert_weights_and_reject_duplicates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 54, in setUp
+    self.assertTrue(hasattr(self.model, "step_work"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_pinned_host_owner_then_reduction_before_ple_and_each_collective (tests.test_qwen4_model.Timeline.test_pinned_host_owner_then_reduction_before_ple_and_each_collective)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 54, in setUp
+    self.assertTrue(hasattr(self.model, "step_work"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_recurrence_and_partial_index_carry_across_chunk_boundary (tests.test_qwen4_model.Timeline.test_recurrence_and_partial_index_carry_across_chunk_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_qwen4_model.py", line 54, in setUp
+    self.assertTrue(hasattr(self.model, "step_work"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=4)
